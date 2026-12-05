@@ -236,6 +236,13 @@ ${st.photo ? `<div class="shot"><img src="${st.photo}" alt="Your photo"></div>` 
 
 function dealerLabel() { return st.dealer ? `${st.dealer.name} (${st.dealer.code})` : `New: ${st.mname.trim()}`; }
 
+function photoTimeErr() {
+  if (st.mode !== 'late' || !st.photoTime || !st.vtime) return '';
+  const h = Number(SETTINGS.latePhotoHours || 2), [vh, vm] = st.vtime.split(':').map(Number);
+  const v = new Date(); v.setHours(vh, vm, 0, 0);
+  return Math.abs(st.photoTime - v.getTime()) > h * 3600000
+    ? `Photo time ${hhmm(new Date(st.photoTime))} does not match your visit time ${st.vtime}. Please use a photo taken within ${h} hour${h === 1 ? '' : 's'} of the visit.` : '';
+}
 function check() {
   if (st.mode === 'late') {
     if (!lateOpen()) return 'Earlier visits can only be recorded until ' + (SETTINGS.lateCutoff || '20:00') + '.';
@@ -246,7 +253,7 @@ function check() {
   if (!st.dealer && !(st.manual && st.mname.trim())) return 'Please choose the dealer.';
   if (!st.purp) return 'Please choose the purpose of the visit.';
   if (!st.photo) return 'Please add your photo with the signboard.';
-  return '';
+  return photoTimeErr();
 }
 
 function renderReview() {
@@ -381,6 +388,8 @@ document.getElementById('fileShot').addEventListener('change', async e => {
       render(); window.scrollTo(0, document.body.scrollHeight); return;
     }
     st.photoTime = ex.time; st.photoGps = ex.gps || null;
+    const te = photoTimeErr();
+    if (te) { st.photo = null; st.photoTime = null; st.photoGps = null; st.err = te; render(); window.scrollTo(0, document.body.scrollHeight); return; }
     const taken = ex.time ? hhmm(new Date(ex.time)) + (ymd(new Date(ex.time)) !== ymd(new Date()) ? ' ' + ymd(new Date(ex.time)) : '') : 'unknown';
     st.photo = watermark(c, [`Late entry · photo taken ${taken} · submitted ${hhmm(new Date())}`, st.dealer ? st.dealer.name : (st.mname || 'Dealer not selected'), `${ME.empId} ${ME.name}`]);
   }
