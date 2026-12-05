@@ -240,13 +240,14 @@ function dealerBox(nw) {
   const noNearby = gps.state === 'ok' && DEALERS && !st.nearby.length;
   let body = '', right = '';
   if (st.manual && st.mOk) {
-    body = `<p class="tag">✓ ${nw ? 'You added a new showroom' : 'You added a new dealer'}</p><div class="pick"><div class="pv">New: ${esc(st.mname.trim())}</div><button class="pb out" data-act="manchange">Change</button></div>`;
+    right = `<button class="sbtn" data-act="manchange">Change</button>`;
+    body = `<p class="tag">✓ ${nw ? 'You added a new showroom' : 'You added a new dealer'}</p><div class="pick"><div class="pv">New: ${esc(st.mname.trim())}</div></div>`;
   } else if (st.manual) {
     right = `<button class="sbtn plain" data-act="mancancel">Cancel</button>`;
     body = `<label class="hint" for="mn">${nw ? 'Brand and branch, e.g. OMODA_Sensok' : 'Dealer or garage name'}</label><div class="pick"><input id="mn" class="inp focus" value="${esc(st.mname)}" autocomplete="off"><button class="pb solid" id="mok" data-act="manok" ${st.mname.trim() ? '' : 'disabled'}>Confirm</button></div>`;
   } else {
     const shownNear = st.nearAll ? st.nearby : st.nearby.slice(0, 5);
-    const sel = st.dealer && !shownNear.find(d => d.code === st.dealer.code) ? `<p class="tag">✓ ${chose()}</p><div class="pick"><div class="pv">${esc(st.dealer.name)}<small>${esc(st.dealer.code)}</small></div><button class="pb out" data-act="dchange">Change</button></div>` : '';
+    const sel = st.dealer && !shownNear.find(d => d.code === st.dealer.code) ? `<p class="tag">✓ ${chose()}</p><div class="pick"><div class="pv">${esc(st.dealer.name)}<small>${esc(st.dealer.code)}</small></div></div>` : '';
     let near = '';
     if (gps.state !== 'ok') near = `<div class="static">${gps.state === 'bad' ? 'Location is off. Please allow location for Telegram.' : 'Finding your location…'}</div>`;
     else if (loading) near = loading;
@@ -266,7 +267,7 @@ function dealerBox(nw) {
       }
       body = `${noNearby ? near : ''}<label class="hint" for="q">${nw ? 'Search by brand or branch' : 'Search by name or code'}</label><input id="q" class="inp focus" value="${esc(st.q)}" placeholder="${nw ? 'Toyota or 60M' : 'S-Auto or V012230256'}" autocomplete="off">${res ? `<div id="res" style="display:flex;flex-direction:column;gap:8px">${res}</div>` : ''}`;
     } else {
-      right = `<button class="sbtn" data-act="search">${ICON_SEARCH}Search</button>`;
+      right = sel ? `<button class="sbtn" data-act="dchange">Change</button>` : `<button class="sbtn" data-act="search">${ICON_SEARCH}Search</button>`;
       body = sel && noNearby ? sel : `${sel}${near}`;
     }
     body += `<button class="link" data-act="man">Can't find it? Enter it yourself</button>`;
