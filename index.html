@@ -32,6 +32,7 @@ button,input,textarea{font:inherit;color:inherit}
 .inp:focus,.seg button:focus-visible,.row:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .list{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
 .row{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:48px;border:0;border-bottom:1px solid var(--line);cursor:pointer;background:var(--card);width:100%;text-align:left}
+.row.warn{background:var(--red);color:#fff;font-weight:600;cursor:default}
 .row:last-child{border-bottom:0}.row.on{background:var(--blue2)}.row.static{cursor:default;color:var(--mut)}
 .row .d{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
 .row .t{font-size:12px;color:var(--mut);display:block}
@@ -87,7 +88,7 @@ const hhmm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
 const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, '');
 
-let ME = null, SETTINGS = {}, COMPANIONS = [], view = 'loading';
+let ME = null, SETTINGS = {}, COMPANIONS = [], DEALERS = null, view = 'loading';
 let gps = { lat: null, lng: null, acc: null, state: 'locating' }, watchId = null, lastNearbyAt = null;
 let st, bind = { loc: null, cam: null, err: '', busy: false };
 
@@ -112,7 +113,7 @@ async function start() {
     const r = await api('me');
     if (!r.ok) throw new Error(r.message || r.error);
     SETTINGS = r.settings || {}; ME = r.profile || null; COMPANIONS = r.companions || [];
-    if (r.status === 'ready') { view = 'form'; startGps(); }
+    if (r.status === 'ready') { view = 'form'; startGps(); loadDealers(); }
     else if (r.status === 'companion_only') { view = 'companion'; ME.stats = r.companionStats; }
     else if (r.status === 'pending') { view = 'pending'; }
     else if (r.status === 'inactive') { view = 'inactive'; }
@@ -141,10 +142,38 @@ function gpsHtml() {
   return `<span class="gps" id="gpsb"><i></i>Locating…</span>`;
 }
 function updateGpsBadge() { const b = document.getElementById('gpsb'); if (b) b.outerHTML = gpsHtml(); }
-async function loadNearby() {
-  if (gps.state !== 'ok') return;
+// 車商名單：打開時下載一次，搜尋與附近車商都在手機上計算
+async function loadDealers(tries = 0) {
+  try {
+    const r = await api('dealers');
+    if (!r.ok) throw new Error(r.message || r.error);
+    DEALERS = r.dealers.map(d => ({ code: d[0], name: d[1], nc: d[2] === 1, la: d[3], lo: d[4], gtype: d[5], full: d[6] || '', key: norm(d[0] + ' ' + d[1] + ' ' + (d[6] || '')),
+      words: String(d[1] + ' ' + (d[6] || '')).toLowerCase().split(/[\s()_,.]+/).map(norm) }));
+    lastNearbyAt = null; loadNearby();
+    if (st.q.trim()) runSearch();
+    if (view === 'form') rerenderKeepFocus();
+  } catch (e) { if (tries < 2) setTimeout(() => loadDealers(tries + 1), 2000); else { DEALERS = DEALERS || []; st.dealerErr = true; if (view === 'form') rerenderKeepFocus(); } }
+}
+function kindList() { const nc = st.type !== 'Dealer'; return (DEALERS || []).filter(d => d.nc === nc); }
+function loadNearby() {
+  if (gps.state !== 'ok' || !DEALERS) return;
   lastNearbyAt = { lat: gps.lat, lng: gps.lng };
-  try { const r = await api('nearby', { lat: gps.lat, lng: gps.lng, type: st.type }); st.nearby = r.dealers || []; if (view === 'form') render(); } catch (e) {}
+  const R = Number(SETTINGS.nearbyRadius || 150), N = Number(SETTINGS.nearbyLimit || 12);
+  st.nearby = kindList().filter(d => d.la != null && d.lo != null)
+    .map(d => ({ code: d.code, name: d.name, gtype: d.gtype, dist: Math.round(moved({ lat: gps.lat, lng: gps.lng }, { lat: d.la, lng: d.lo })) }))
+    .filter(d => d.dist <= R).sort((a, b) => a.dist - b.dist).slice(0, N);
+  if (view === 'form') rerenderKeepFocus();
+}
+function runSearch() {
+  const nq = norm(st.q);
+  if (!nq || !DEALERS) { st.results = []; return; }
+  st.results = kindList().filter(d => d.key.includes(nq)).map(d => ({ d, rank: d.words.includes(nq) || norm(d.code) === nq ? 0 : d.words.some(w => w.startsWith(nq)) ? 1 : 2 }))
+    .sort((a, b) => a.rank - b.rank || a.d.name.localeCompare(b.d.name)).slice(0, 10).map(x => ({ code: x.d.code, name: x.d.name, gtype: x.d.gtype }));
+}
+function rerenderKeepFocus() {
+  const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart;
+  render();
+  if (id) { const n = document.getElementById(id); if (n) { n.focus(); try { if (pos != null) n.setSelectionRange(pos, pos); } catch (e) {} } }
 }
 
 // ===== 畫面 =====
@@ -183,9 +212,9 @@ ${!lateOpen() ? `<p class="lab" style="margin:8px 0 0">Earlier visits can be rec
 ${st.mode === 'late' ? `<div class="late">Earlier visits can be recorded until <b>${esc(SETTINGS.lateCutoff || '20:00')} today</b>. Your current location is saved but not used as the dealer's location.<label for="vt">Visit time</label><input id="vt" class="inp" type="time" value="${esc(st.vtime)}"><label for="why">Why are you recording it later?</label><input id="why" class="inp" value="${esc(st.why)}" placeholder="e.g. No signal at the dealer"></div>` : ''}</div>
 <div class="sec"><p class="lab">Visit type</p><div class="seg"><button data-t="Dealer" class="${!nw ? 'on' : ''}">Dealer</button><button data-t="New car sales" class="${nw ? 'on' : ''}">New car sales</button></div></div>
 <div class="sec"><p class="lab">${nw ? 'New car dealer' : 'Dealer'} <span class="req">*</span><span class="cnt">${gps.state === 'ok' ? st.nearby.length + ' within 150 m' : ''}</span></p>
-${gps.state === 'ok' ? `<div class="list">${rowsHtml(st.nearby, true) || '<div class="row static">No saved dealer nearby. Please search below.</div>'}</div>` : `<div class="list"><div class="row static">${gps.state === 'bad' ? 'Location is off. Please allow location for Telegram.' : 'Finding your location…'}</div></div>`}
+${gps.state === 'ok' ? `<div class="list">${!DEALERS ? '<div class="row static">Loading dealer list…</div>' : (rowsHtml(st.nearby, true) || '<div class="row warn">No saved dealer nearby. Please search below.</div>')}</div>` : `<div class="list"><div class="row static">${gps.state === 'bad' ? 'Location is off. Please allow location for Telegram.' : 'Finding your location…'}</div></div>`}
 <p class="lab" style="margin-top:14px">${nw ? 'Search by brand or branch' : 'Search by name or code'}</p><input id="q" class="inp" value="${esc(st.q)}" placeholder="${nw ? 'e.g. Toyota or 60M' : 'e.g. S-Auto or V012230256'}" autocomplete="off">
-${st.q.trim() ? `<div class="list" id="res">${st.searching ? '<div class="row static">Searching…</div>' : (rowsHtml(st.results, false) || '<div class="row static">No dealer found</div>')}</div>` : ''}
+${st.q.trim() ? `<div class="list" id="res">${!DEALERS ? '<div class="row static">Loading dealer list…</div>' : st.dealerErr && !DEALERS.length ? '<div class="row warn">Could not load the dealer list. Please close and open this page again.</div>' : (rowsHtml(st.results, false) || '<div class="row warn">No dealer found. Check the spelling or enter it yourself below.</div>')}</div>` : ''}
 ${st.dealer && !st.nearby.concat(st.results).find(d => d.code === st.dealer.code) ? `<div class="list">${rowsHtml([st.dealer], false)}</div>` : ''}
 <button class="link" id="man">${st.manual ? 'Cancel' : "Can't find it? Enter it yourself"}</button>
 ${st.manual ? `<input id="mn" class="inp" value="${esc(st.mname)}" placeholder="${nw ? 'Brand and branch, e.g. OMODA_Sensok' : 'Dealer or garage name'}">` : ''}</div>
@@ -227,7 +256,7 @@ function renderReview() {
 <div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="send">Send</button><button class="link" id="back" style="width:100%">Go back and edit</button></div>`;
 }
 function renderSending() {
-  root.innerHTML = `<div class="main">${header()}<div class="mid"><div class="spin"></div><b>Sending…</b><p class="lab" style="font-weight:400">Please keep this page open.</p></div></div>`;
+  root.innerHTML = `<div class="main">${header()}<div class="mid"><div class="spin"></div><b>Sending…</b><p class="lab" style="font-weight:400">This can take up to 10 seconds.<br>Please keep this page open.</p></div></div>`;
 }
 function renderDone() {
   root.innerHTML = `<div class="main"><div class="mid"><div class="big">✓</div><h2 style="margin:0">Visit recorded</h2><p class="lab" style="font-weight:400">Your team group has been updated.</p>
@@ -346,7 +375,12 @@ document.getElementById('fileShot').addEventListener('change', async e => {
   const ex = await readExif(f), im = await loadImage(f), c = toCanvas(im);
   if (pickTarget === 'shot-cam') { st.photoTime = Date.now(); st.photoGps = null; st.photo = watermark(c, nowLines()); }
   else {
-    st.photoTime = ex.time || null; st.photoGps = ex.gps || null;
+    if (!ex.time || ymd(new Date(ex.time)) !== ymd(new Date())) {
+      st.photo = null; st.photoTime = null; st.photoGps = null;
+      st.err = 'Please use a photo taken today with your phone camera.' + (ex.time ? ' This photo was taken on ' + ymd(new Date(ex.time)) + '.' : '');
+      render(); window.scrollTo(0, document.body.scrollHeight); return;
+    }
+    st.photoTime = ex.time; st.photoGps = ex.gps || null;
     const taken = ex.time ? hhmm(new Date(ex.time)) + (ymd(new Date(ex.time)) !== ymd(new Date()) ? ' ' + ymd(new Date(ex.time)) : '') : 'unknown';
     st.photo = watermark(c, [`Late entry · photo taken ${taken} · submitted ${hhmm(new Date())}`, st.dealer ? st.dealer.name : (st.mname || 'Dealer not selected'), `${ME.empId} ${ME.name}`]);
   }
@@ -377,7 +411,6 @@ async function send() {
 }
 
 // ===== 事件 =====
-let searchTimer = null;
 root.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const k = b.dataset;
   if (k.m) { st.mode = k.m; st.photo = null; st.photoTime = null; st.photoGps = null; }
@@ -416,11 +449,7 @@ root.addEventListener('input', e => {
   const t = e.target, id = t.id;
   if (id === 'cq') { st.cq = t.value; const p = t.selectionStart; render(); const n = document.getElementById('cq'); n.focus(); n.setSelectionRange(p, p); return; }
   if (id === 'q') {
-    st.q = t.value; clearTimeout(searchTimer);
-    if (!st.q.trim()) { st.results = []; st.searching = false; }
-    else { st.searching = true; searchTimer = setTimeout(async () => {
-      const q = st.q; try { const r = await api('search', { q, type: st.type }); if (q === st.q) { st.results = r.dealers || []; st.searching = false; } } catch (err) { st.searching = false; }
-      if (view === 'form') { const pos = document.getElementById('q') ? document.getElementById('q').selectionStart : null; render(); const n = document.getElementById('q'); if (n && pos != null) { n.focus(); n.setSelectionRange(pos, pos); } } }, 350); }
+    st.q = t.value; runSearch();
     const p = t.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(p, p); return;
   }
   if (id === 'eid') bind.eid = t.value; if (id === 'mn') st.mname = t.value; if (id === 'note') st.note = t.value; if (id === 'vt') st.vtime = t.value; if (id === 'why') st.why = t.value;
