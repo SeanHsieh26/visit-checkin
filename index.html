@@ -238,7 +238,6 @@ function dealerBox(nw) {
   const noun = nw ? 'New car dealer' : 'Dealer';
   const loading = !DEALERS ? '<div class="static">Loading dealer list…</div>' : '';
   const noNearby = gps.state === 'ok' && DEALERS && !st.nearby.length;
-  const open = st.sOpen || noNearby;
   let body = '', right = '';
   if (st.manual && st.mOk) {
     body = `<p class="tag">✓ ${nw ? 'You added a new showroom' : 'You added a new dealer'}</p><div class="pick"><div class="pv">New: ${esc(st.mname.trim())}</div><button class="pb out" data-act="manchange">Change</button></div>`;
@@ -254,6 +253,7 @@ function dealerBox(nw) {
     else if (noNearby) near = `<div class="warn">No saved ${nw ? 'showroom' : 'dealer'} nearby. Please search below.</div>`;
     else { const shown = st.nearAll ? st.nearby : st.nearby.slice(0, 5);
       near = `<div class="list">${rowsHtml(shown, true)}</div>${st.nearby.length > 5 && !st.nearAll ? `<button class="more" data-act="nearmore">+ ${st.nearby.length - 5} more nearby</button>` : ''}`; }
+    const open = st.sOpen || (noNearby && !sel);
     if (open) {
       right = noNearby ? '' : `<button class="sbtn plain" data-act="search">Close</button>`;
       let res = '';
@@ -267,7 +267,7 @@ function dealerBox(nw) {
       body = `${noNearby ? near : ''}<label class="hint" for="q">${nw ? 'Search by brand or branch' : 'Search by name or code'}</label><input id="q" class="inp focus" value="${esc(st.q)}" placeholder="${nw ? 'Toyota or 60M' : 'S-Auto or V012230256'}" autocomplete="off">${res ? `<div id="res" style="display:flex;flex-direction:column;gap:8px">${res}</div>` : ''}`;
     } else {
       right = `<button class="sbtn" data-act="search">${ICON_SEARCH}Search</button>`;
-      body = `${sel}${near}`;
+      body = sel && noNearby ? sel : `${sel}${near}`;
     }
     body += `<button class="link" data-act="man">Can't find it? Enter it yourself</button>`;
   }
