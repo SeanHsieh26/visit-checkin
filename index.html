@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visit Check-in</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#eef2f6;--ink:#111a22;--mut:#6b7a88;--card:#fff;--line:#dfe5ea;--blue:#2aabee;--blue2:#e6f5fd;--green:#2ea86b;--amber:#e39a1b;--amb2:#fff4e0;--red:#d9534f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1419;--ink:#e8eef3;--mut:#8e9daa;--card:#1b232b;--line:#2a343e;--blue2:#123447;--amb2:#3a2c12}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--card);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.main{flex:1 0 auto;padding-bottom:8px}
+.top{background:var(--blue);color:#fff;padding:9px 16px 10px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,40,80,.18)}
+.top b{font-size:15px;display:block;line-height:1.3}.top small{opacity:.9;font-size:12.5px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.gps{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.18);border-radius:20px;padding:2px 9px;font-size:12px;white-space:nowrap}
+.gps i{width:8px;height:8px;border-radius:50%;background:#ffd36b}.gps.ok i{background:#7dffb0}.gps.bad i{background:#ff8a80}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.lab{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 8px}
+.req{color:var(--red)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:12px}
+.seg button{border:0;background:none;border-radius:9px;min-height:42px;font-weight:600;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:disabled{opacity:.45}
+.late{background:var(--amb2);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px}
+.late label{display:block;margin-top:8px;font-weight:600}
+.inp{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+.inp:focus,.seg button:focus-visible,.row:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.list{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:48px;border:0;border-bottom:1px solid var(--line);cursor:pointer;background:var(--card);width:100%;text-align:left}
+.row:last-child{border-bottom:0}.row.on{background:var(--blue2)}.row.static{cursor:default;color:var(--mut)}
+.row .d{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+.row .t{font-size:12px;color:var(--mut);display:block}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}.row.on .dot{border:6px solid var(--blue)}
+.link{background:none;border:0;color:var(--blue);font-weight:600;padding:10px 0;cursor:pointer;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.cnt{float:right;font-weight:500}
+.shot{margin-top:8px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.shot img{display:block;width:100%}
+.cam{width:100%;min-height:52px;border:2px dashed var(--line);background:var(--bg);border-radius:12px;cursor:pointer;font-weight:600}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.thumbs div{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--bg)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px}
+.bar{position:sticky;bottom:0;padding:8px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.btn{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.btn:disabled{background:var(--line);color:var(--mut)}
+.err{color:var(--red);font-size:13px;margin:0 0 8px}
+.mid{padding:34px 22px;text-align:center}
+.big{width:72px;height:72px;border-radius:50%;margin:10px auto 16px;display:grid;place-items:center;font-size:34px;color:#fff;background:var(--green)}
+.spin{width:36px;height:36px;border:4px solid var(--line);border-top-color:var(--blue);border-radius:50%;margin:30px auto;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.sum{text-align:left;background:var(--bg);border-radius:12px;padding:12px;font-size:14px}.sum div{display:flex;gap:10px;padding:3px 0}.sum span{color:var(--mut);width:92px;flex:none}
+.perm{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;text-align:left}
+.perm b{display:block}.perm small{color:var(--mut)}
+.perm .ok{margin-left:auto;color:var(--green);font-weight:700;white-space:nowrap}.perm .no{margin-left:auto;color:var(--red);font-weight:600;font-size:13px}
+.perm .chip{margin-left:auto}
+.camview{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
+.camview video{flex:1;width:100%;object-fit:cover;min-height:0}
+.camctl{display:flex;justify-content:space-around;align-items:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.shutter{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25);cursor:pointer}
+.camctl .link{color:#fff;min-width:70px}
+</style>
+</head>
+<body>
+<div id="root" class="app"><div class="mid"><div class="spin"></div>Loading…</div></div>
+<input type="file" accept="image/*" id="fileShot" hidden>
+<input type="file" accept="image/*" id="fileCards" multiple hidden>
+<script>
+{
+// ===== 設定 =====
+const API_URL = 'https://script.google.com/macros/s/AKfycbyuLbLpNabFk1ReknBISFofj2sHJfBrY26fcHpUv35qt4h2L3f2Cup45XWXaMQkhPKAiQ/exec';
+const PURPOSES = ['Routine visit', 'Collect application', 'Disburse', 'New dealer'];
+const MAX_SIDE = 1280, JPEG_Q = 0.72;
+
+const tg = window.Telegram && window.Telegram.WebApp;
+const initData = tg ? tg.initData : '';
+const root = document.getElementById('root');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const pad = n => String(n).padStart(2, '0');
+const hhmm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, '');
+
+let ME = null, SETTINGS = {}, COMPANIONS = [], view = 'loading';
+let gps = { lat: null, lng: null, acc: null, state: 'locating' }, watchId = null, lastNearbyAt = null;
+let st, bind = { loc: null, cam: null, err: '', busy: false };
+
+function resetForm() {
+  st = { mode: 'now', type: 'Dealer', dealer: null, src: '', q: '', results: [], nearby: [], manual: false, mname: '', purp: '',
+    comp: [], cq: '', photo: null, photoTime: null, photoGps: null, cards: [], note: '', vtime: '', why: '', err: '', rid: newId(), sending: false };
+}
+resetForm();
+
+async function api(action, body) {
+  const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, initData }, body || {})) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+// ===== 啟動 =====
+async function start() {
+  if (tg) { tg.ready(); tg.expand(); }
+  if (!initData) { root.innerHTML = '<div class="mid"><h2>Please open this page from Telegram</h2><p>Use the 📍 Check in button in your team group.</p></div>'; return; }
+  try {
+    const r = await api('me');
+    if (!r.ok) throw new Error(r.message || r.error);
+    SETTINGS = r.settings || {}; ME = r.profile || null; COMPANIONS = r.companions || [];
+    if (r.status === 'ready') { view = 'form'; startGps(); }
+    else if (r.status === 'companion_only') { view = 'companion'; ME.stats = r.companionStats; }
+    else if (r.status === 'pending') { view = 'pending'; }
+    else if (r.status === 'inactive') { view = 'inactive'; }
+    else { view = 'bind'; bind.needId = r.status === 'unregistered'; }
+    render();
+  } catch (e) {
+    root.innerHTML = `<div class="mid"><h2>Can't connect</h2><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div>`;
+  }
+}
+
+// ===== 定位 =====
+function startGps() {
+  if (!navigator.geolocation) { gps.state = 'bad'; return; }
+  if (watchId != null) return;
+  watchId = navigator.geolocation.watchPosition(p => {
+    gps = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy), state: 'ok', at: Date.now() };
+    updateGpsBadge();
+    if (!lastNearbyAt || moved(lastNearbyAt, gps) > 50) loadNearby();
+  }, () => { gps.state = 'bad'; updateGpsBadge(); }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+}
+function moved(a, b) { const R = 6371e3, p1 = a.lat * Math.PI / 180, p2 = b.lat * Math.PI / 180, dp = (b.lat - a.lat) * Math.PI / 180, dl = (b.lng - a.lng) * Math.PI / 180;
+  const x = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
+function gpsHtml() {
+  if (gps.state === 'ok') return `<span class="gps ok" id="gpsb"><i></i>GPS ±${gps.acc} m</span>`;
+  if (gps.state === 'bad') return `<span class="gps bad" id="gpsb"><i></i>Location off</span>`;
+  return `<span class="gps" id="gpsb"><i></i>Locating…</span>`;
+}
+function updateGpsBadge() { const b = document.getElementById('gpsb'); if (b) b.outerHTML = gpsHtml(); }
+async function loadNearby() {
+  if (gps.state !== 'ok') return;
+  lastNearbyAt = { lat: gps.lat, lng: gps.lng };
+  try { const r = await api('nearby', { lat: gps.lat, lng: gps.lng, type: st.type }); st.nearby = r.dealers || []; if (view === 'form') render(); } catch (e) {}
+}
+
+// ===== 畫面 =====
+function header() {
+  return `<div class="top"><b>${esc(ME.name)} (${esc(ME.empId)})</b><div class="trow"><small>Section ${esc(ME.section)} · Team ${esc(ME.team)}</small>${gpsHtml()}</div></div>`;
+}
+function render() {
+  if (view === 'form') return renderForm();
+  if (view === 'review') return renderReview();
+  if (view === 'sending') return renderSending();
+  if (view === 'done') return renderDone();
+  if (view === 'bind') return renderBind();
+  if (view === 'companion') return root.innerHTML = `<div class="top"><b>${esc(ME.name)}</b><small>Team ${esc(ME.team)} · ${esc(ME.role === 'Section主管' ? 'Section manager' : ME.role === '組長' ? 'Team leader' : 'Manager')}</small></div>
+    <div class="mid"><div class="big" style="background:var(--blue)">👥</div><h2 style="margin:0 0 8px">You join visits as a companion</h2>
+    <p>Supervisors and managers do not check in themselves. When you visit a dealer with your team, ask the salesperson to add you under <b>Who is with you?</b> when they check in.</p>
+    <div class="sum" style="margin-top:18px"><div><span>This month</span><b>${ME.stats ? ME.stats.month : 0} visits with your team</b></div><div><span>Today</span>${ME.stats ? ME.stats.today : 0} visit(s)</div></div></div>`;
+  if (view === 'pending') return root.innerHTML = `<div class="top"><b>Almost done</b><small>Waiting for your manager</small></div><div class="mid"><div class="big" style="background:var(--amber)">⏳</div><h2 style="margin:0 0 8px">Details sent to your manager</h2><p>Your manager will check your Employee ID and complete your details. You will get a message when you can start checking in.</p></div>`;
+  if (view === 'inactive') return root.innerHTML = `<div class="mid"><h2>Your account is not active</h2><p>Please contact your manager.</p></div>`;
+}
+
+function rowsHtml(a, dist) {
+  return a.map(d => `<button class="row ${st.dealer && st.dealer.code === d.code ? 'on' : ''}" data-d="${esc(d.code)}" data-src="${dist ? 'nearby' : 'search'}"><span class="dot"></span><span>${esc(d.name)}<span class="t">${esc(d.code)} · ${esc(d.gtype || '')}</span></span>${dist ? `<span class="d">${d.dist} m</span>` : ''}</button>`).join('');
+}
+
+function lateOpen() { return hhmm(new Date()) < String(SETTINGS.lateCutoff || '20:00'); }
+
+function renderForm() {
+  const nw = st.type !== 'Dealer';
+  const cq = norm(st.cq);
+  const cands = COMPANIONS.filter(p => !st.comp.includes(p.empId) && (!cq || norm(p.name + ' ' + p.tgName + ' ' + p.username).includes(cq)));
+  const roleLabel = p => p.role === '組長' ? 'Team leader' : p.role === 'Section主管' ? 'Section manager' : 'Team ' + p.team;
+  const compChips = st.comp.map(e => { const p = COMPANIONS.find(x => x.empId === e); return `<button class="chip on" data-rc="${esc(e)}">${esc(p ? p.name : e)} ✕</button>`; }).join('');
+  root.innerHTML = `<div class="main">${header()}
+<div class="sec"><p class="lab">Where are you?</p><div class="seg"><button data-m="now" class="${st.mode === 'now' ? 'on' : ''}">At the dealer now</button><button data-m="late" class="${st.mode === 'late' ? 'on' : ''}" ${lateOpen() ? '' : 'disabled'}>Record an earlier visit</button></div>
+${!lateOpen() ? `<p class="lab" style="margin:8px 0 0">Earlier visits can be recorded until ${esc(SETTINGS.lateCutoff || '20:00')} each day.</p>` : ''}
+${st.mode === 'late' ? `<div class="late">Earlier visits can be recorded until <b>${esc(SETTINGS.lateCutoff || '20:00')} today</b>. Your current location is saved but not used as the dealer's location.<label for="vt">Visit time</label><input id="vt" class="inp" type="time" value="${esc(st.vtime)}"><label for="why">Why are you recording it later?</label><input id="why" class="inp" value="${esc(st.why)}" placeholder="e.g. No signal at the dealer"></div>` : ''}</div>
+<div class="sec"><p class="lab">Visit type</p><div class="seg"><button data-t="Dealer" class="${!nw ? 'on' : ''}">Dealer</button><button data-t="New car sales" class="${nw ? 'on' : ''}">New car sales</button></div></div>
+<div class="sec"><p class="lab">${nw ? 'New car dealer' : 'Dealer'} <span class="req">*</span><span class="cnt">${gps.state === 'ok' ? st.nearby.length + ' within 150 m' : ''}</span></p>
+${gps.state === 'ok' ? `<div class="list">${rowsHtml(st.nearby, true) || '<div class="row static">No saved dealer nearby. Please search below.</div>'}</div>` : `<div class="list"><div class="row static">${gps.state === 'bad' ? 'Location is off. Please allow location for Telegram.' : 'Finding your location…'}</div></div>`}
+<p class="lab" style="margin-top:14px">${nw ? 'Search by brand or branch' : 'Search by name or code'}</p><input id="q" class="inp" value="${esc(st.q)}" placeholder="${nw ? 'e.g. Toyota or 60M' : 'e.g. S-Auto or V012230256'}" autocomplete="off">
+${st.q.trim() ? `<div class="list" id="res">${st.searching ? '<div class="row static">Searching…</div>' : (rowsHtml(st.results, false) || '<div class="row static">No dealer found</div>')}</div>` : ''}
+${st.dealer && !st.nearby.concat(st.results).find(d => d.code === st.dealer.code) ? `<div class="list">${rowsHtml([st.dealer], false)}</div>` : ''}
+<button class="link" id="man">${st.manual ? 'Cancel' : "Can't find it? Enter it yourself"}</button>
+${st.manual ? `<input id="mn" class="inp" value="${esc(st.mname)}" placeholder="${nw ? 'Brand and branch, e.g. OMODA_Sensok' : 'Dealer or garage name'}">` : ''}</div>
+<div class="sec"><p class="lab">Purpose of visit <span class="req">*</span></p><div class="chips">${PURPOSES.map(p => `<button class="chip ${st.purp === p ? 'on' : ''}" data-p="${p}">${p}</button>`).join('')}</div></div>
+<div class="sec"><p class="lab">Who is with you? <span class="cnt">${st.comp.length}/6</span></p>
+<div class="chips">${compChips}</div>
+${st.comp.length < 6 ? `<input id="cq" class="inp" style="margin-top:8px" value="${esc(st.cq)}" placeholder="Name or Telegram name" autocomplete="off">
+<p class="lab" style="margin:6px 0 0;font-weight:400">Only people in Team ${esc(ME.team)}, your team leader and your section manager.</p>
+${st.cq ? `<div class="list">${cands.slice(0, 6).map(p => `<button class="row" data-c="${esc(p.empId)}"><span>${esc(p.name)}<span class="t">${p.username ? '@' + esc(p.username) + ' · ' : ''}${esc(p.tgName || 'Telegram not linked')}</span></span><span class="d">${esc(roleLabel(p))}</span></button>`).join('') || '<div class="row static">No one in your team matches</div>'}</div>` : ''}` : '<p class="lab">Maximum 6 people.</p>'}</div>
+${nw ? `<div class="sec"><p class="lab">New car salesperson's name card or Facebook page (optional)<span class="cnt">${st.cards.length}/5</span></p>
+${st.cards.length < 5 ? `<button class="cam" id="addcard">＋ Add name card or screenshot</button>` : ''}
+${st.cards.length ? `<div class="thumbs">${st.cards.map((u, i) => `<div><img src="${u}" alt="Name card ${i + 1}"><button data-rm="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>` : ''}</div>` : ''}
+<div class="sec"><p class="lab">Visit notes (optional)</p><textarea id="note" class="inp" rows="2" placeholder="e.g. Talked about the new promotion">${esc(st.note)}</textarea></div>
+<div class="sec"><p class="lab">Your photo with the ${nw ? 'showroom' : "dealer's"} signboard <span class="req">*</span></p>
+<button class="cam" id="cam">${st.photo ? 'Retake' : st.mode === 'now' ? '📷 Take photo' : '🖼 Choose from gallery'}</button>
+${st.photo ? `<div class="shot"><img src="${st.photo}" alt="Your photo"></div>` : ''}</div>
+</div><div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="go">Review and send</button></div>`;
+}
+
+function dealerLabel() { return st.dealer ? `${st.dealer.name} (${st.dealer.code})` : `New: ${st.mname.trim()}`; }
+
+function check() {
+  if (st.mode === 'late') {
+    if (!lateOpen()) return 'Earlier visits can only be recorded until ' + (SETTINGS.lateCutoff || '20:00') + '.';
+    if (!st.vtime) return 'Please enter the visit time.';
+    if (st.vtime > hhmm(new Date())) return 'The visit time cannot be later than now.';
+    if (!st.why.trim()) return 'Please tell us why you are recording it later.';
+  }
+  if (!st.dealer && !(st.manual && st.mname.trim())) return 'Please choose the dealer.';
+  if (!st.purp) return 'Please choose the purpose of the visit.';
+  if (!st.photo) return 'Please add your photo with the signboard.';
+  return '';
+}
+
+function renderReview() {
+  const names = st.comp.map(e => (COMPANIONS.find(x => x.empId === e) || {}).name || e);
+  root.innerHTML = `<div class="main">${header()}<div class="mid" style="padding-top:24px"><p class="lab" style="text-align:left">Please check before sending</p>
+<div class="sum"><div><span>Mode</span>${st.mode === 'now' ? 'At the dealer now' : 'Earlier visit at ' + esc(st.vtime)}</div><div><span>Type</span>${esc(st.type)}</div><div><span>Dealer</span>${esc(dealerLabel())}</div><div><span>Purpose</span>${esc(st.purp)}</div><div><span>With</span>${esc(names.join(', ') || 'Nobody')}</div>${st.type !== 'Dealer' ? `<div><span>Name cards</span>${st.cards.length}</div>` : ''}${st.note ? `<div><span>Notes</span>${esc(st.note)}</div>` : ''}</div></div></div>
+<div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="send">Send</button><button class="link" id="back" style="width:100%">Go back and edit</button></div>`;
+}
+function renderSending() {
+  root.innerHTML = `<div class="main">${header()}<div class="mid"><div class="spin"></div><b>Sending…</b><p class="lab" style="font-weight:400">Please keep this page open.</p></div></div>`;
+}
+function renderDone() {
+  root.innerHTML = `<div class="main"><div class="mid"><div class="big">✓</div><h2 style="margin:0">Visit recorded</h2><p class="lab" style="font-weight:400">Your team group has been updated.</p>
+<div class="sum"><div><span>Dealer</span>${esc(dealerLabel())}</div><div><span>Purpose</span>${esc(st.purp)}</div></div></div></div>
+<div class="bar"><button class="btn" id="close">Close</button><button class="link" id="again" style="width:100%">Record another visit</button></div>`;
+}
+
+function renderBind() {
+  const ok = v => v === true || v === 'unsupported';
+  const can = ok(bind.loc) && ok(bind.cam);
+  const state = v => v === true ? '<span class="ok">Allowed ✓</span>' : v === 'unsupported' ? '<span class="ok">OK ✓</span>' : v === false ? '<span class="no">Blocked</span>' : '';
+  root.innerHTML = `<div class="main"><div class="top"><b>Welcome${ME ? ', ' + esc(ME.name) : ''}</b><small>Set up your check-in page once</small></div><div class="mid" style="text-align:left">
+<p class="lab">Step 1. Allow location and camera</p>
+<div class="perm"><span>📍</span><span><b>Location</b><small>Used only when you check in</small></span>${state(bind.loc) || '<button class="chip" id="aloc">Allow</button>'}</div>
+<div class="perm"><span>📷</span><span><b>Camera</b><small>For your photo at the dealer</small></span>${state(bind.cam) || '<button class="chip" id="acam">Allow</button>'}</div>
+${bind.loc === false || bind.cam === false ? '<p class="err" style="margin-top:8px">Access was blocked. Please turn on Location and Camera for Telegram in your phone settings, then open this page again.</p>' : ''}
+${bind.needId ? `<p class="lab" style="margin-top:20px">Step 2. Enter your Employee ID</p><input id="eid" class="inp" value="${esc(bind.eid || '')}" placeholder="e.g. KH00123" autocapitalize="characters" ${can ? '' : 'disabled'}>` : ''}
+${bind.err ? `<p class="err" style="margin-top:8px">${esc(bind.err)}</p>` : ''}</div></div>
+<div class="bar"><button class="btn" id="link" ${can && !bind.busy ? '' : 'disabled'}>${bind.busy ? 'Please wait…' : 'Finish setup'}</button></div>`;
+}
+
+// ===== 權限 =====
+function askLocation() {
+  return new Promise(res => { if (!navigator.geolocation) return res(false);
+    navigator.geolocation.getCurrentPosition(() => res(true), () => res(false), { enableHighAccuracy: true, timeout: 20000 }); });
+}
+async function askCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'unsupported';
+  try { const s = await navigator.mediaDevices.getUserMedia({ video: true }); s.getTracks().forEach(t => t.stop()); return true; }
+  catch (e) { return (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) ? false : 'unsupported'; }
+}
+
+// ===== 相機（現場模式：只能現場拍，自動壓浮水印） =====
+async function openCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return pickFile(true);
+  let facing = 'user', stream;
+  const ov = document.createElement('div'); ov.className = 'camview';
+  ov.innerHTML = '<video playsinline autoplay muted></video><div class="camctl"><button class="link" id="cx">Cancel</button><button class="shutter" id="cs" aria-label="Take photo"></button><button class="link" id="cf">Flip</button></div>';
+  document.body.appendChild(ov);
+  const video = ov.querySelector('video');
+  const run = async () => { if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } } }); video.srcObject = stream; };
+  const close = () => { if (stream) stream.getTracks().forEach(t => t.stop()); ov.remove(); };
+  try { await run(); } catch (e) { close(); return pickFile(true); }
+  ov.querySelector('#cx').onclick = close;
+  ov.querySelector('#cf').onclick = async () => { facing = facing === 'user' ? 'environment' : 'user'; try { await run(); } catch (e) {} };
+  ov.querySelector('#cs').onclick = () => {
+    const w = video.videoWidth, h = video.videoHeight; if (!w) return;
+    const sc = Math.min(1, MAX_SIDE / Math.max(w, h));
+    const c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+    c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+    st.photoTime = Date.now(); st.photoGps = null;
+    st.photo = watermark(c, nowLines()); close(); st.err = ''; render();
+  };
+}
+function nowLines() {
+  const d = new Date();
+  return [`${ymd(d)} ${hhmm(d)}  ·  ${gps.state === 'ok' ? gps.lat.toFixed(5) + ', ' + gps.lng.toFixed(5) + '  ±' + gps.acc + ' m' : 'location unavailable'}`,
+    st.dealer ? st.dealer.name : (st.mname || 'Dealer not selected'), `${ME.empId} ${ME.name}`];
+}
+function watermark(c, lines) {
+  const x = c.getContext('2d'), fs = Math.max(18, Math.round(c.width / 34)), lh = Math.round(fs * 1.3), hgt = lh * lines.length + fs;
+  x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, c.height - hgt, c.width, hgt);
+  x.fillStyle = '#fff'; x.font = `600 ${fs}px sans-serif`;
+  lines.forEach((t, i) => x.fillText(t, Math.round(fs * 0.7), c.height - hgt + fs * 0.6 + lh * (i + 0.8)));
+  return c.toDataURL('image/jpeg', JPEG_Q);
+}
+let pickTarget = 'shot';
+function pickFile(useCamera) {
+  const f = document.getElementById('fileShot');
+  if (useCamera) f.setAttribute('capture', 'user'); else f.removeAttribute('capture');
+  f.value = ''; pickTarget = useCamera ? 'shot-cam' : 'shot-gallery'; f.click();
+}
+function loadImage(file) {
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = u; });
+}
+function toCanvas(im) {
+  const sc = Math.min(1, MAX_SIDE / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c;
+}
+
+// 讀 JPEG EXIF：拍攝時間（DateTimeOriginal）與 GPS
+async function readExif(file) {
+  try {
+    const buf = new DataView(await file.slice(0, 256 * 1024).arrayBuffer());
+    if (buf.getUint16(0) !== 0xFFD8) return {};
+    let o = 2;
+    while (o < buf.byteLength - 4) {
+      const mk = buf.getUint16(o), len = buf.getUint16(o + 2);
+      if (mk === 0xFFE1 && buf.getUint32(o + 4) === 0x45786966) return parseTiff(buf, o + 10);
+      o += 2 + len;
+    }
+  } catch (e) {}
+  return {};
+}
+function parseTiff(v, t) {
+  const le = v.getUint16(t) === 0x4949, u16 = p => v.getUint16(p, le), u32 = p => v.getUint32(p, le);
+  const ifd = p => { const n = u16(p), out = {}; for (let i = 0; i < n; i++) { const e = p + 2 + i * 12; out[u16(e)] = { type: u16(e + 2), count: u32(e + 4), off: e + 8 }; } return out; };
+  const str = en => { const p = en.count > 4 ? t + u32(en.off) : en.off; let s = ''; for (let i = 0; i < en.count - 1; i++) s += String.fromCharCode(v.getUint8(p + i)); return s; };
+  const rat = (p, i) => u32(p + i * 8) / u32(p + i * 8 + 4);
+  const res = {}, ifd0 = ifd(t + u32(t + 4));
+  if (ifd0[0x8769]) { const ex = ifd(t + u32(ifd0[0x8769].off)); const dt = ex[0x9003] || ex[0x9004];
+    if (dt) { const m = /(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/.exec(str(dt)); if (m) res.time = new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime(); } }
+  if (ifd0[0x8825]) { const g = ifd(t + u32(ifd0[0x8825].off));
+    if (g[2] && g[4]) { const la = t + u32(g[2].off), lo = t + u32(g[4].off);
+      let lat = rat(la, 0) + rat(la, 1) / 60 + rat(la, 2) / 3600, lng = rat(lo, 0) + rat(lo, 1) / 60 + rat(lo, 2) / 3600;
+      if (g[1] && String.fromCharCode(v.getUint8(g[1].off)) === 'S') lat = -lat;
+      if (g[3] && String.fromCharCode(v.getUint8(g[3].off)) === 'W') lng = -lng;
+      if (isFinite(lat) && isFinite(lng) && (lat || lng)) res.gps = { lat, lng }; } }
+  return res;
+}
+
+document.getElementById('fileShot').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const ex = await readExif(f), im = await loadImage(f), c = toCanvas(im);
+  if (pickTarget === 'shot-cam') { st.photoTime = Date.now(); st.photoGps = null; st.photo = watermark(c, nowLines()); }
+  else {
+    st.photoTime = ex.time || null; st.photoGps = ex.gps || null;
+    const taken = ex.time ? hhmm(new Date(ex.time)) + (ymd(new Date(ex.time)) !== ymd(new Date()) ? ' ' + ymd(new Date(ex.time)) : '') : 'unknown';
+    st.photo = watermark(c, [`Late entry · photo taken ${taken} · submitted ${hhmm(new Date())}`, st.dealer ? st.dealer.name : (st.mname || 'Dealer not selected'), `${ME.empId} ${ME.name}`]);
+  }
+  st.err = ''; render();
+});
+document.getElementById('fileCards').addEventListener('change', async e => {
+  for (const f of [...e.target.files].slice(0, 5 - st.cards.length)) { const im = await loadImage(f); st.cards.push(toCanvas(im).toDataURL('image/jpeg', JPEG_Q)); }
+  e.target.value = ''; render();
+});
+
+// ===== 送出 =====
+async function send() {
+  if (st.sending) return;
+  st.sending = true; view = 'sending'; render();
+  const body = { requestId: st.rid, mode: st.mode, type: st.type, dealerCode: st.dealer ? st.dealer.code : '', dealerSource: st.src,
+    manualName: st.dealer ? '' : st.mname.trim(), purpose: st.purp, companions: st.comp, note: st.note.trim(),
+    lat: gps.lat, lng: gps.lng, accuracy: gps.acc, phoneTime: Date.now(), photo: st.photo, photoTime: st.photoTime, photoGps: st.photoGps,
+    cards: st.type === 'Dealer' ? [] : st.cards, visitTime: st.vtime, lateReason: st.why.trim() };
+  try {
+    const r = await api('submit', body);
+    st.sending = false;
+    if (r.ok) { view = 'done'; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); }
+    else { view = 'review'; st.err = r.message || 'Could not send. Please try again.'; }
+  } catch (e) {
+    st.sending = false; view = 'review'; st.err = 'Could not send because of the connection. Your entry is kept. Please tap Send again.';
+  }
+  render();
+}
+
+// ===== 事件 =====
+let searchTimer = null;
+root.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const k = b.dataset;
+  if (k.m) { st.mode = k.m; st.photo = null; st.photoTime = null; st.photoGps = null; }
+  else if (k.t) { st.type = k.t; st.dealer = null; st.q = ''; st.results = []; st.manual = false; st.cards = []; st.nearby = []; lastNearbyAt = null; loadNearby(); }
+  else if (k.d) { st.dealer = st.nearby.concat(st.results).find(x => x.code === k.d) || st.dealer; st.src = k.src; st.manual = false; }
+  else if (k.p) st.purp = k.p;
+  else if (k.c) { if (st.comp.length < 6 && !st.comp.includes(k.c)) st.comp.push(k.c); st.cq = ''; }
+  else if (k.rc) st.comp = st.comp.filter(x => x !== k.rc);
+  else if (k.rm !== undefined) st.cards.splice(+k.rm, 1);
+  else if (b.id === 'man') { st.manual = !st.manual; if (st.manual) st.dealer = null; }
+  else if (b.id === 'cam') { if (st.mode === 'now') openCamera(); else pickFile(false); return; }
+  else if (b.id === 'addcard') { document.getElementById('fileCards').click(); return; }
+  else if (b.id === 'go') { st.err = check(); if (!st.err) { view = 'review'; } render(); window.scrollTo(0, st.err ? document.body.scrollHeight : 0); return; }
+  else if (b.id === 'back') { view = 'form'; st.err = ''; }
+  else if (b.id === 'send') { send(); return; }
+  else if (b.id === 'close') { if (tg) tg.close(); return; }
+  else if (b.id === 'again') { resetForm(); view = 'form'; loadNearby(); }
+  else if (b.id === 'aloc') { bind.loc = await askLocation(); }
+  else if (b.id === 'acam') { bind.cam = await askCamera(); }
+  else if (b.id === 'link') {
+    const ei = document.getElementById('eid'); if (ei) bind.eid = ei.value.trim();
+    bind.err = ''; bind.busy = true; render();
+    try {
+      const r = await api('bind', { empId: bind.needId ? (bind.eid || '') : '', perms: { location: bind.loc === true || bind.loc === 'unsupported', camera: bind.cam } });
+      bind.busy = false;
+      if (!r.ok) { bind.err = r.message || 'Please try again.'; }
+      else if (r.status === 'bound') { root.innerHTML = '<div class="mid"><div class="spin"></div>Loading…</div>'; return start(); }
+      else if (r.status === 'pending') view = 'pending';
+      else if (r.status === 'inactive') view = 'inactive';
+    } catch (err) { bind.busy = false; bind.err = 'Connection problem. Please try again.'; }
+  }
+  else return;
+  render();
+});
+root.addEventListener('input', e => {
+  const t = e.target, id = t.id;
+  if (id === 'cq') { st.cq = t.value; const p = t.selectionStart; render(); const n = document.getElementById('cq'); n.focus(); n.setSelectionRange(p, p); return; }
+  if (id === 'q') {
+    st.q = t.value; clearTimeout(searchTimer);
+    if (!st.q.trim()) { st.results = []; st.searching = false; }
+    else { st.searching = true; searchTimer = setTimeout(async () => {
+      const q = st.q; try { const r = await api('search', { q, type: st.type }); if (q === st.q) { st.results = r.dealers || []; st.searching = false; } } catch (err) { st.searching = false; }
+      if (view === 'form') { const pos = document.getElementById('q') ? document.getElementById('q').selectionStart : null; render(); const n = document.getElementById('q'); if (n && pos != null) { n.focus(); n.setSelectionRange(pos, pos); } } }, 350); }
+    const p = t.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(p, p); return;
+  }
+  if (id === 'eid') bind.eid = t.value; if (id === 'mn') st.mname = t.value; if (id === 'note') st.note = t.value; if (id === 'vt') st.vtime = t.value; if (id === 'why') st.why = t.value;
+});
+
+start();
+}
+</script>
+</body>
+</html>
