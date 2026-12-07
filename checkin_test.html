@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visit Check-in (TEST)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#EEF1F6;--ink:#121826;--mut:#3F4A5A;--card:#fff;--line:#D5DBE6;--navy:#13294B;--navy2:#EEF2FA;--gold:#D4BE84;--goldline:#D4BE84;--green:#2ea86b;--amber:#e39a1b;--amb2:#fff4e0;--red:#B3261E;--chip:#E6EAF2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.main{flex:1 0 auto;padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px}
+.top{background:var(--navy);color:#fff;padding:12px;border-bottom:4px solid var(--goldline);position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top img{width:38px;height:39px;flex:none}
+.top .who{flex:1;min-width:0}
+.top b{font-size:18px;display:block;line-height:1.25}.top b em{font-style:normal;font-weight:500;color:#E3D6B0}
+.top small{display:block;font-size:14px;color:#C9D3E6}
+.gps{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600;white-space:nowrap;color:#fff}
+.gps i{width:8px;height:8px;border-radius:50%;background:#ffd36b}.gps.ok i{background:#7dffb0}.gps.bad i{background:#ff8a80}
+.sec{background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.lab{font-size:16px;font-weight:700;color:var(--ink);margin:0;line-height:1.3}
+.hint{font-size:14px;color:var(--mut);margin:0}
+.req{color:var(--red)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cnt{font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg button,.pgrid button{min-height:48px;border-radius:10px;border:0;background:var(--chip);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer}
+.seg button.on,.pgrid button.on{background:var(--navy);color:#fff;font-weight:700}
+.seg button:disabled{opacity:.45}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ibtn{flex:none;width:104px;height:44px;border-radius:10px;border:0;background:#F1E8CF;color:#4A3D17;cursor:pointer;display:grid;place-items:center}
+.ibtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.late input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;text-align:left}
+.late input[type=time]::-webkit-date-and-time-value{text-align:left}
+.pgrid button{background:#fff;border:1px solid #C3CBD8}.pgrid button.on{border-color:var(--navy)}
+.late{background:var(--amb2);border-radius:10px;padding:10px 12px;font-size:15px}
+.late label{display:block;margin-top:8px;font-weight:700}
+.inp{width:100%;border:1px solid #C3CBD8;background:#F7F9FC;border-radius:10px;padding:10px 12px;font-size:16px;min-height:48px}
+.inp.focus{border:2px solid var(--navy);background:#fff}
+.inp:focus,.seg button:focus-visible,.row:focus-visible,.sbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.list{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 10px;min-height:56px;border:1px solid #CDD4E0;border-radius:12px;cursor:pointer;background:#fff;width:100%;text-align:left}
+.row.on{border:2px solid var(--navy);background:var(--navy);color:#fff}.row.on .t{color:#C9D3E6}.row.on .tag{color:#A6EBBE}
+.row .ic{width:32px;height:32px;border-radius:9px;background:var(--chip);display:grid;place-items:center;flex:none}
+.row.on .ic{background:rgba(255,255,255,.18)}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block;font-size:17px;font-weight:600}
+.row .t{font-size:14px;color:var(--mut);display:block}
+.row .d{margin-left:auto;font-size:15px;color:var(--mut);white-space:nowrap}.row.on .d{color:#fff;font-weight:700}
+.pick{display:flex;gap:8px;align-items:stretch}
+.pick .pv{flex:1;min-width:0;border-radius:10px;padding:9px 12px;background:var(--navy);color:#fff;font-weight:700;font-size:17px;display:flex;flex-direction:column;justify-content:center}
+.pick .pv small{font-size:14px;font-weight:500;color:#C9D3E6}
+.pick .inp{flex:1;align-self:stretch}
+.pick{align-items:center}.pick .pb{flex:none;width:104px;min-height:44px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer}
+.pb.solid{border:0;background:var(--navy);color:#fff;min-height:48px}.pb.solid:disabled{background:#C3CBD8;color:#5B6473}
+.pb.out{border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.tag{font-size:14px;font-weight:700;color:#0F6E56;margin:0}
+.row .tag{font-size:13px;display:block}
+.warn{background:var(--red);color:#fff;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600}
+.static{font-size:15px;color:var(--mut);padding:6px 2px}
+.sbtn{flex:none;width:104px;min-height:44px;padding:0 8px;border-radius:10px;border:0;background:#F1E8CF;color:#4A3D17;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sbtn.plain{background:var(--chip);color:var(--ink)}
+.more{min-height:42px;border:0;background:transparent;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer}
+.link{display:block;width:100%;min-height:46px;border:0;border-top:1px solid #E3E7EE;background:none;color:var(--navy);font-weight:700;font-size:16px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #C3CBD8;background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.photo{flex-direction:row;align-items:center;gap:12px}
+.photo .pi{width:46px;height:46px;border-radius:12px;background:#F4EEDD;display:grid;place-items:center;flex:none}
+.photo .pt{flex:1}.photo .pt b{display:block;font-size:17px}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line)}.shot img{display:block;width:100%}
+.cam{width:100%;min-height:52px;border:0;background:#F1E8CF;color:#4A3D17;border-radius:12px;cursor:pointer;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.thumbs div{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--bg)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px}
+.bar{position:sticky;bottom:0;padding:10px 8px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:4}
+.btn{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:#1A1406;font-weight:700;font-size:18px;cursor:pointer}
+.btn:disabled{background:#D9DEE7;color:#5B6473}
+.btn2{width:100%;min-height:44px;border:0;background:none;color:var(--navy);font-weight:700;font-size:16px;cursor:pointer}
+.err{color:var(--red);font-size:15px;font-weight:600;margin:0 0 8px}
+.mid{padding:28px 16px;text-align:center}
+.big{width:72px;height:72px;border-radius:50%;margin:10px auto 16px;display:grid;place-items:center;font-size:34px;color:#fff;background:var(--green)}
+.spin{width:36px;height:36px;border:4px solid var(--line);border-top-color:var(--navy);border-radius:50%;margin:30px auto;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.sum{text-align:left;background:#fff;border-radius:14px;padding:12px;font-size:16px}.sum div{display:flex;gap:10px;padding:4px 0}.sum span{color:var(--mut);width:96px;flex:none}
+.perm{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border-radius:14px;margin-top:8px;text-align:left}
+.perm b{display:block}.perm small{color:var(--mut)}
+.perm .ok{margin-left:auto;color:var(--green);font-weight:700;white-space:nowrap}.perm .no{margin-left:auto;color:var(--red);font-weight:700;font-size:14px}
+.perm .chip{margin-left:auto}
+.camview{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
+.camview video{flex:1;width:100%;object-fit:cover;min-height:0}
+.camctl{display:flex;justify-content:space-around;align-items:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.shutter{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25);cursor:pointer}
+.camctl .lk{background:none;border:0;color:#fff;font-weight:700;min-width:70px;min-height:44px}
+</style>
+<style>
+.back{background:none;border:0;color:#fff;width:32px;height:44px;padding:0;cursor:pointer;flex:none;margin-right:-4px}
+/* ===== 銀行版排版（只改排版：去框線、去陰影、細線分隔、整片白底） ===== */
+.main{padding:10px 0 12px;gap:10px}
+.sec{border-radius:0;padding:14px 16px}
+.list{gap:0;margin:0 -16px}
+.row{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 16px;min-height:60px}
+.row.on{border:0;border-top:1px solid var(--navy)}
+.row .ic{border-radius:50%}
+.pgrid button{border:0;background:var(--chip)}
+.pgrid button.on{border:0}
+.seg{background:var(--chip);border-radius:12px;padding:4px;gap:4px}
+.seg button{background:transparent;min-height:44px}
+.inp{border:0;background:#EEF1F6}
+.inp.focus{border:0;outline:2px solid var(--navy);background:#fff}
+.chip{border:0;background:var(--chip)}
+.pb.out{border:0;background:var(--chip)}
+.link{border-top:1px solid var(--line);margin:0 -16px;width:calc(100% + 32px)}
+.shot{border:0;border-radius:6px}
+.sum{border-radius:0;padding:4px 16px}
+.sum div{border-bottom:1px solid var(--line);padding:10px 0}.sum div:last-child{border-bottom:0}
+.perm{border-radius:0}
+.ibtn,.sbtn{border-radius:22px}
+.bar{border-top:0}
+</style>
+</head>
+<body>
+<div id="root" class="app"><div class="mid"><div class="spin"></div>Loading…</div></div>
+<input type="file" accept="image/*" id="fileShot" hidden>
+<input type="file" accept="image/*" id="fileCards" multiple hidden>
+<script>
+{
+// ===== 設定 =====
+const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
+const PURPOSES = ['Routine visit', 'Collect application', 'Disburse', 'New dealer'];
+const CUST_PURPOSES = ['Follow up', 'Collect document', 'Disburse', 'Other'];
+const purposeList = () => st.type === 'Customer' ? CUST_PURPOSES : PURPOSES;
+const MAX_SIDE = 1280, JPEG_Q = 0.72;
+const LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABiCAYAAACvUNYzAAABUWlDQ1BJQ0MgUHJvZmlsZQAAeJx9kL9LAmEcxj+nhWA2RA0NDTdFwxWiQS0NahBFw2EFatN5/gS1l7uLENr6B4T+gwqa25IGGxsagqgpamtqKmgpeePuDI2oZ3k/PO/Dw5cHApOGELUhoN5wrPRKUs1kc2roGQUFT4Zpi4Sur7v8/f7U+72fvZ11u37//6twoWibwCcQNYXlgKIB+p4jXN4HJqxMNgdKy+Wyzycu530+9zKb6RQo14BqVowCKC+Alh/wywNcr+2avRvc6yPFxtaG2wNMsUwVG0ENgyYqOvE/8vNePsUOgiYWVcpUcFBJILyGIiqrNDCZQ0MlRpQYMXfn3n53vf20vnfwBEsdKeVF31vrwNkChNt9b2YRxkbgqi0My/CsIBAoleD1FEazMH4D4W27FI/510eSMPwo5ds0hA6h25Ly40jK7jEEH+Cy8QUDp2ITOrol5gAAHtNJREFUeNrtfXmUnVW152+fc77hVhUhoIwiIKhoaoko0g9wIVSv5/MJKoRwbzsFEpBEgUoFbbq17X7f/dZ7tv3sp5ABNCGkAoja92YAUcQxwfecZVIq+pzgAQKCZqy69xvO2bv/uPcmNdxKKmOVgbPWt5KVVH3D2fvss/dv//Y+hCk6oihSABDHMQPAXXd95IhCHpylIWcyyxkCOhGEAgAFSMqMbUbrAcA9zEQ/vvSKRb9q3atSqehSqeSm4nfSVHypSqWoS6WqA4C7b+v7GzF0BZjfQUSneJ6BABAWiEjzKwhEgCICi8BZ3gaSnxPpO7f+iaqX3/DZIQGoHEXUEuhLAmgzREDlcmOSvnzrR17fEQQxBLPCwFNpZpFbBxHh5py3+30QAURKBYGBVgpJlv9GHH9m5tzFt40W7ksCGDF5QkQkALDu9oW9WtGnPKMPq9UziIgDoIiIJn47EQLE8432jEGe268Pudp175u77ImpJASaGvYeKo7By5bN844NO5b5vpmbJDmcY0eK9D6KlkUgnZ2BzjL3ZGbt+4pXLvnhVBECTQXNBwj3Lo8KHGz5SkdH8O5tg4mFiG6n8Q3NJhYSgez8ChIikBBAapznWN83BoLBPLXFWVcvuX8qCEFPtgJ0b9yougeK+NXLttzV2RnM3Lq9bhWRGT35TdsvntEqCDwV+J4KAqMC3yjfM8rzjCIisswggQOBhisYESl27JRWodK4eNa7zvl2afbKP0ZRpB544AF5UQqgUinqUlx1p19x+j93doZXDw4lORF5ozUegISBrzxPU275GWbekCb513Ln7rWWv5NZ+0Nn+anGPqKOKRQ8lVtHIsIjBEmk2IkzxoQAv332Jef9v3kLPz0ITJ4QzOSZnkgRxW5d/3WXeJ53w9BQ4gCMnnxWWqkwMJQm7kcMXlxg+e6FVy15YZzYwT/jpE1vSRL5kFI02xhj0tQ6omGKRtBpltuuzvBV24eSpUS4rFLZqF5Ue0DL7q+749ojweZBo9VJWW6ZaKf9FhH2PaMcy5CC3PDQ49OXtXz4KIpUd/dGOmpgBgHABgDd3RtluD2vruw911d6qeebN9XrqQON2swFLgw9nWa2dOncRdXJ2g9oMgOtNasWxJ1h8A+Dg8kIb0dE2PeNYpE/OucumzV3yY9FQNVqURWLVSbCeOaCRCKqVjdSqVR1lWXzDvfCwl2h719UqyUjhCAiHPgeZbnd6Dbrs0ofuzEBcNDNkJoM7S+Vqm7NLR8+GkLzkzQXUjsVQUTEGE3MvCnJ7UWz5i758bJl8zwioFSqul1MPgAIUcylUtVF0fmmNH/51mALz6ol6XcKBV+3grjWppxmmYSh1+0d4WYCkEqlqA95AZTLZQ0AEppSZ8E/xlrHw11HIhKlCFmaz3/vVUsfXb8+MvPnL8/3VDvj+AFbqRT1hX1LUtSzDySZfdzzDAHDhAAlBAgrulIAKhYr/GIQgAMARWqmcyw03AqKuI6Cr7Is/1Jp3i2r10fnm56e2O7ts0qlqpNKUc+65gvPW8f/TatRcQVBJaklYjl73bLeU4hIpAkCHpICaMENa+7sPQGCN2W5I9n5DkKkVJrmdfLU/xGANuCCfdZIKlU5iiKFw55bl6b2B0HgK9m5CojZcRB4nc7QOQBQ7d5Ih6wAqtWSAgDK6AzPM0cwO6bWEhBwGHrkmDfMunzxYxNBLkVAgpFXG8dCursbmzJIVhEAEpJhsQErrURrnDUZDsmk+L8MPs0YBQFGTDARAJH7AVD3BDSRCEIYebXbKwYGZggAkFM/SNO8TkS6BWSQELFjguC04T97SAdiivQriGikqhJUPcmFoB6ayIYbRZE5Hs/6rzwycH+ato3wBHDyySejvm2TXNi3JBt+j3I5ljgG7OHqCT3ongoD89o0zYkUgRuYE0TouIZ7HLvmKpJDdgUQ0eENgGGHDISIiFkytvznXWliy1V840lbPn7iaYf9Ip1GD07H4Y9Mf9X0h7diy6PpdPXg2lv7Xjc8q9ZyXUulG+sO+jJn5TwHeSuY36pE3mpzPg+gucO8IDmkV4AIq3GiQsmUm9AmKJDjfd87Nc0tlNoZSDgWsEZhXM/oyht/Oe5Nr7zpxYMFtZ9UUDDxn02z3LJz7JxjTSARCBHIKiLeVa653f5SHJghNAnpSjOFMmIgEs+R6gSAMoB4V7ZTQQGkIBAQKWnIjwRQtMsAbWrlhNUUeQ8SEfE8Txmlj54Mf/zFLgAQwL7RYMgb8CIaClOIoMHCENAFk+GPvySABi4DRfS21f3Xva5cjkUkUi8J4GDuAywuDL0OMEVEkA0boERALwng4K0CXa+nHATee9esXHBNT09siSDro8hEUaQEh54wzN4gmtVqSQ0MzKDu7o2ymwzVXsQCRHluWWu99J47Fh6z9U/6Mz03xENouqXrj3qeKpWi5sFdCINEVypFvXnzs6pSKR5QobXmYWBghuyNi2v2JI3YhBEcAHcAvSFiBgk76ejw/6Hz5Vlxdf+C24Tw7ZfLEb/p6YkTAFizsjejBvYpw/OrAiBXemszv+sOfrq1ogcGBiYsDNoToiwAVPqvOdaHfyYT3iLOvV5pOoq09F4ye8nGJtOBd3evtSsX9BcKwZzRedo2y815vtG+Z1CrpzkRPcGCZ8DyHIA3Gk+/Ls+dDMf1RCCKcB9D/gKIbtEdD0huQ1SqjfotC/7AYn9x2dylvx7+rRNZFWZXWHu1WlStyV+3su8dStMcEfnPRqujjach4oFIkNbdtAOE2uk8t5xnVkiRp7V6ja/Ua5RWyDOLLHcYA6oSKAz9i5RqLI2DsWk4x8hzqd+9auEjouQeL6fqu0o3/WEiZGAzHl7S0OSqW7Nywds9Yz5BhB5jFNLUIslzRp4zgRqMWUWNtGH5gEhBgRqanedWciEBiTTJum2diHo9c0IidOCxqxaiS0qpgu/rc4xW5ySSf2Jdf9+deSb/t1Ra/GQURapcjqXdXqnamYk4jrmy9Jque1YtvNnzzLe0Vj1ZnnOtljrbyOMqAhkABgTNGan9SFEXCFwbSJiawtAAmfE4oC1vqvF+B/YikCEiTURKRCRJMh4cShyzHF4o+NeFBf3Tdf3XXxXHMRNBojb5ZtXORn95We+p4TT/+2HBuybPc06SzDU+nvToJS8iItrJfpp8GKOo0OHrJj5kmyyGqRQVC9pn3hq2gEgziwwOJZaFjykUzIqv3r6wf9myqCOOYx4tBDV68qsret/U1eF9zxj9pm2Did2pdaMo3xArAtFakZamNpb3aVMT39ewzj2WJtmXtSZ7WFdofN9TTWGwiFiBWAjcPl3DqCm7TzvAiYhrJfKJQK2rxbCDwMkwgTT+n4y1LIODiQtCf86x4dav3bVs3stHC0G1bH6pVHV3r+g7LfTN14hwYq2eWUVkxhBlRZxnjOrqCI1nNAF4wUEl+7oFEIg9o0BEv585d/H7JZOzh+rZZ6x1jxJR3lEI1GFdoenqCE1Hh68LBU+H4V5cBU83hbq7qXcAqFDwdVdnqEPfV0RgACmIUgCpUoSOjkAXCr5WRNQsJBmxJEiR3jZYt2Ho9XSEhXvvW9Q7rQGzNARoGhtEWc567fNH5BmtU1odX69njtSYyWetlSoEvq6n2W+TelYF8Xdcon995DMPvQAAMe0b1i4CKKIgiiI18+r4QQAPRlH0ydNfufl1aZ53cyYzwDhWRI7QWk0nQtjIAkzM1RQRgiJmJ0coRac7bpJUx6o9dxQCnaaZTdPseyD6Hkh+qZQ8m1mkpBUJs2gl09IsewM7uRDA27s6g86hWtaoYRjGylZEZvtgYrs6w7Pr07K7qtXKJUAVIlU23d0biYi4elvv0mld3uu3Dya2zeS7MPC0c7wlSfPyoOb+2bOXbDtArqfEccyVSkUDVZRKsQXwWPPaL2PNygW3hIF/er2e8SjzKiJAIfRVmrvVbNSnZ82+6aHd3O7HAG69547rX50m+ceMUfMAUvkosjERmcGhxE47rPCu7dt/8L9mXVUtVypFbUqlqrt71Uff4/vq/YNDqaWxZscVCr7Oc/dIZvUHSld9dmOLlVAug4GyHIhgp1gsMlFJAFAURdRiQ7/QDPvL5bJQy6+TiXCSiqpUqnLljutOJovZaZZjdPaMAA4Co9Ms+5+Xzl3yqZZ5vgBQrecOv2cZQLW7m4oDA0KXx78D8JHVK/vu9jRWhIF3QpJmTKSGmTvSQ0Op83z65NpV1993aenGn5r+6IrQiS2LGIFgFFOQOQwDnWX8c64lF5Wu+cLz69dH5oILYkcU2zjGbhKH+8friONY2qQWd4byNJE6tBkEQLxcFcOOoGuoljgaxZYuFAJdS7Ill1255FMt6KVUil08ir+04x3G1jWry66Mv7m6/7q3A+ZrQeCfmqb5jpVABGIWhMYz1uafiqLoHXR3/8IPaE99MctyHulbCxtjCMJP25TPnTVvydPjFTxHE+RTHn/8s/qZZ45zZ5y8aWUYhleMgCIErlDwdJq7b8y84qYLh1dN7q8SWABY19/33SAwFyRJPsz8CButlWV+SoFOf+SJ6dv2Nn+8fn1kenpi+6Xl13R3BP4GAC9zzsnwuRUR8YwGiVxkHOTDulnzTDQWJsqz/MOXzbvl6fVRZHpKJbuPiW4GgLWr+ixwcKvuiWJes7z3BNayg5O6E0AiCQIPrp6tmDl30ZYoOt/E8QN79Y49PbFtCmGgcuu1fZ0d4V3WudFRuWitVJ67hUZE/ibLLY2opRK4QsHX9TS/97Krb7mvUinqntL4LOUvL+s9VXvc4YtyuR6f1yNMShHlYDlKhCHt6633+2jRUNhTr/aIpjvmkRgSQaVJ7jT4Ww0M7Oh9Wnk9PbFtxFU3f2ntygWzO8Lg72v1dJgpIpVmFhC8zdCouqwmnk7WOSGipeNZ2ObkyaJFvUHgqbVa627rOFdsdm2OWMCAV09yjIflHKihGa/3Cwb1euZa5qdpDsg5fs468xsiiEiF9xeMx6CbrHPvaFvZD4SmxWYaZftVlrknapu8HwCQYqk6romZNm0bMU8Lfe1r63j31ezUQNYmBUMgeUXj9UbgpKKNJuv4j5t5aPv69ZHZUC5jfRS1vccGAN3d3dJwkcdHOUvNOXsZTX/gz9mm3wW+95o8H73PQky7t/Q8DXb88OU3fHYoiiK1O8YYEVyzNQCLiJqyxYHA9NHqQSDRiqCInm9W4uy3xzVNd7Lu9r6feEa9Jssgo59v2sy/KCJA4Ynh9nN3eUQAJBA6SGZ970yQgt9GKCrNLERw+tpVfYsJu/O8GFobJez+8lxS/8z8+ctru2NTi8O/A4R2cPS4CRm2kuxJTqKBnRBDdh8WCWRPGm/sTxtUGGV+QASyjmG0OjEMvN7drU0RgecZbNtWHzQmuBlArUGrpF18Lz8nYIw29rvJCU9sfzwZJ2MTNk3v6PS1TklPZF7TzMFaN17LmQMQVTcjWGLTbvshANayDNmEG1Ubu67ENNoSs2w+wjBPTO7Kjmd1zTjmBMpQx0SM+AudG3Nv8PjK9u3pKSwuH2vlRsA8xAJLkLON0Sday2N1ojlD5XKZDmYeoPEepGkCsDkBBIIxSU4T5P4cRRiz+bcXAKHRdQrCJwO7pAhKqxIRwEf35GPXrlzQH/jeHGdTHt6vgohACulE2NGTPfYkSieSk6hRQzUmTWra2ec8s2DGWev6+6bPnBtvaZq48TeZKFITSQZs2AB1wQXgu1dtPUba5kQIwtgy1dnR0twLbOjJbstkJVLr+jefaR0DAjVmDyAaCYkTEeXOcRj4x2eZfTuAarVaVMD4Pi/FMU9AXQmAXbZsnvcyLzzOsQJoLBzPwk9PjkYDitRubZ6IkFYKzKLruzBBrTzL2jv7ZmhFb87SXNo5HgqgbWP+vckBFJG+/eW7R1FEAHBEGB5HhFOtdZBh27BAyDHDkP73g6zPHPgGBPo3KDlbCZ1DSs4e71KMs4XduURy0fHPHLdlF+aokSSzuCoMfb/ZJmEMhcYoovs935SSJBuBVdTTjAuB/9bV/dfNuay0dFUL5dtXPMYnusALvMPqw7CRZpGeStPcKqKBVsnQwQqPlVaQzP555uWLf4L91owktpXbemd4Wn+onmQsoB3gnwjEGAXn+D+MI9xMuZuF0biMEOXWsae9G9d8/rqHe3riR9dHkemJ90oI1Fq+a/r7PmI0j1nYnmcoz+3vn8+S3zQhVjm4vGAxIpHaUIa6YBz8H6OSMe1Q4CiKVLFY5vvuWxCkz+sV2qiuPLEjG0dBxPeMysSuMpfNWfT9tf0L7uvsCN5dG9qJzxOBrHUS+Ga66TD3rL217509V8e/Wh9FZgPAE4WgRYSWL59vSqXl+ZoVvdcUCsHZ9TQbka6DQDxjYJ375vz5y2uVSlHTQe7dI0RCFHMURejZyzoyqVQ0lUouLse09vm+VYXAnDNUy0YkfgBhzxiqp9kzxuILBgCckijP7d8ppYxj2eGbN2DTnMPAP4kC+daalQuv6Lky/t5wsm4rPTisGQcNNzlNMm++9vbeiw30v2S55TERIZHKshwg+koURWrz5mdVFEWyp+at1cDphX1gK+9Nn1MAqlwuOyJylVuvP9K/g5cHgTerVstGdutq/A4XQs9sH3T/cvHVi/9kKpWiLpaWPLx65XX/dFhnxz9uH6zbBvNrx9yoJM3Z98wJWtP9627vuwW+/uzM0ueewqj0YLsi53tuXXCMM7hei/qvDtDOsYzOPYShp5Mkv3fWVYt/NDxxs7/s8YYNoP15z+GtEoBY0LAIuOf2hRcz5J8DzzutVhvbpUtEXEchMIO15CfuySNujqJImWKxypVKUc8aeNn/XnfS5jMP6wovGRxKcmBn8zwiUlluhYi8zo6gr56ks9f2991DSn/TJdmjhx/V9UK9nlHuSElWLwjoqMDzX+uY/9YR3lkI/GNr9XQMXaMFhuUNWOLE1SsXVEkQCO0BXi0kRLIdoO1QGITQ06TkD5q8gYsv/+zjLchYokjdg837Nbb45h0f60y1vFIy+1YHXK61ehuJYKiejjI7jZyz52mdW7uJYeaU4jiLokiZRgKiyigC6rYbLq8n2de7OsLztg0lI4hZzYmTwaGEjdZHhgUzlxlzM1b12rZkMwNQEANjAhZMM54mjwzSLEcz99sWgGvsNYzAN280Rr1xj1MFTVyAmjgsc5OtbO22u1ctfAwi38xJ7qY58S/W3d6X7ysGGEWRiuOYV6/42Ek1sV+Hxalh6IfMgnqSCRFk7OQzG20UkUptln3wsquW/rpF5TetpdS88fbKrddfQsjXTOsqXLB9MHEYiVwSEWnrWNxQytJkBQuhQC1fohEmNrJODWhUEe26+y0RkOU5Z9neJuEFQo2HNXq4grRS04ynzzVanUtp/sk1/Qu+yCynWOvaBoB7/ETjusDoBgG1emYhjbkZ7esLi/N8TxMhTev5fynOW/qNKDrfEDW8STU8sR5FkSpdfeMmSmoX1ZP0i12dgdZaNUmyI7mPaLKCWUSsdTsu55o6TNDNn6E9oKHrvbtIN5nKpvl35VyTrVxLrGPxC6F/pVHq3CS12CWzeqK5BRIGpN7sa6rb8mdZXGdnoJWiZ/Pcvbs4b8k9lUpFD0/4q9HshiiK1HvmL69dcsWi2UP1/Dql1OauztAQocl9HMlWpiYFcueYGoV0TYKsIpAREanXMpc30Nf9iAmRGqXx0iQRN/izXYHOrb0/t/l5s65c/O12tB7VjmIiAoqiSM2ae9PNtbo9K8vsSq1Vvasz1J5nVNPWuAZTWdw+s5UnzGoeHyJuMJSFW51224C8en8qhzFaCMJotEm2EDgCKAx81dkRaMfyuyTN571n9k3vvHTOkt83ouOxnCqzK/eq8UtLfg/gqjV3LLjRpekHSejdStHrwiDQrfx6gzQtOyFl2r/IIwFgESRJ3pbQ6xlNnmc0M8Mxw1qGiLgmxn9AmBe5s0aRKoShgSLSIoI0s4lz/LPcyh35YPaV0nW3DLZihWYjqD2rkmz034xUuQwQxY8B+Ph9i3qjoU79hly7MzLr3qQgR7OgQEAXCATBEIgy2U8VQqohBAYwHYLzSEEP85TEGEXWuj9axwNEdBSAY4jouM6OQGe5RZ7ZXRcC7q1iWKRQ8miaZH9hkcc9T/84l+xHxTm3DAyPQYiqrhkr7Bs7odVnZ7Lava9Z3nsCDP1aEXXuiNZFXEdHqGv15LZZVy75UKVS1PmfXz7tsLDj1Y7c37PwFZ0F/9TBetZoakPt6wAKHb5OkuzeS+cufk/LzZzINrM+inQ7bKxSKeqJ1k+biTdC3fFSJFFE1e5uAqrYAUfEsdAw2Hk/DlUGeI3ZXCA0KQujnsAMr1lAjg9c8/nNAH4G4Gd33tm7SGf240brT7A4bhDi9ts+ID1xbFvVpK15iONG594D2bBJqB1beaegZD/zOkFxzGtX9bIwjd89kUii6HwSAaEc0QZA9cyOtwH4H2v7+x43Ri/P2fF+5iQ1M4V7bxWmVMsy7DMH9GgZjs+0kNhL5y66dfVtC/5TR8H/UG1kHmK/VKoeOs06DkDi/JlnjnMiQuQkTtJsk9ZayRSqujzk+/HEccwol2nWvCVPA3J/GHggEX5JAAdxNBkWBNC/NuIVeqlf0MEczfyyMNQvkzQXoVZ48ZIADsooN/9ME35eWGoHrIXKX0/nXKFW6nKPyp0EIi3wQ4admLeb+SyXyxLHMbyCroE5IaJO8NTov2UmkdYne0Fd8HxPk2uCmsxsPE+jVpMJfYdvM7E7IPupsRdMigBWr7jmJK2CaSTK5c4RkAFktEDXSlff+Lt2v2OJcgN50jruEpHGQW0El6a2QBp/GcGCHme4QCnKW5IffZjG5NQ1qMk4I1gp8wXPp0cs7EOk3SNKm4eNRw8r7dZXbus9audRVztNUvHyxU/ZPH3LFsHrbVboth2FGTYtvOHZP205zW0yn2isrPbmq2XuPCtdItLZ4POPBMSEMDjhgpS/1hXQ+jghbDZGK8pyr1VJ3uwT8QoROgXAC83TNtxIiHz51n14LlnBjMD3wjTbWTwNkkbFPfOTL54TNBz/Vhr4pJPmYGZbCD3SCm/b5ZElba4JGnNhUe80RmNEGZIQceNw6N+8aARglPm5dY6ExTQnj4igrGMw8/t/vmye16xLoLGg29hrl/VZIjQwMEO+etdHX64I72r0iNhRSCgg6DTNHZF5+KByUidDAMVio3Qzp+xnWWb/YowedigtqTTNOQz8M/7DFN4XxzGvj87f90RKtaTiOOYsya8vhP6xzrJrEQUaTaIMROSxp7e7gSbV/tAVQIv+Upp7y3Ok8K++b0DDGGtEgHMsSuPTdy7vPaGneRjbPmz6hkpV95Vl177Z88yCJMtZRn6zeEZDIN/o61uSNp8lh7QJ2rERg/qd4wajZxg1JbdWfM8c32nozmXL5nWUSlW3N0JYvz4ycRzbyuevf0Uh8L6siLqcG9GiQLQiqidZnZX+IjA5Hdsn7TTVxYsX+K/owg/DwHtzmlo3glfTTDWmaXbf5s34wNzrF22RSlGXd0+4pUqlkZ0qlapu9W0LT/EM1hijz0iSfMQzhMV1dYW6Vk/vuHTu4iv2IBX51x+IVasl1ddXTdet7C0D+OoYNSDStVriCoXgwiOPtN9Zu+LaXird/KPhOdcWE7o1XmgeZ9tKB669fcG7NHCLMfqV9SQb1RsIYjxFSZpv1db+owBUxovsTPkWN3LNir47O7v8Dw4OJWO6dUHEBYGnreUMhH5ALbvkis89PN4971vUG6TT1DmkaJ5S9D4RwObOYQxFXOxhnaEZHKp/dNZVS2+UCbRjOOQE0Oomu+6Oa48kMT/yjHlNkuZt+PTCRKQ6OwLU6qlVih4SlgcB/F6IakpICdApJK+F4GytVLfnadTqmRCJjOYFcXPyh+rp2llzF89qtuuctN6kk4pGtTSvsmrBmYHS3yFgep635fEIRBhEOvA9GKOaTVdkB4rDDFjrkGa5EIjHcjUbmt/VEZh6mj8Iwd9eMuemreP1cHhR5AMojrlSKerSnMUP1jN7KUi2+r7RTTLwaKxMA5Aky3hoKHHbBxM3NJS6oaHEbR9KbK2WuCzPuclO1W3Yi7arMzBpZn85mPElM+cu2oJymSZz8qdEQqblZr73Q0vWJ2n+ThY82dkRGGFp1+G2UUvfYF1rNC9CgxXdlobY6HyLrq6CSTP73ZSzv5s9b8nT0STa/SljgtCmb/XqFdec5Pn+LYHvXZhlFllmHRRajFOaaAPwVoAXhp52jmEt3/jUdv5EX9+SVKbI5E8pAYzutf/VVX3zmei/F0LvVdYy0syCmXlY060dJDdqljS18u1GaRUEBsKC3PG/saPyzLmf++7wChdMnfPTptaIokg1aY6ybNm8w4/r7PogO3mfCJ/peyZsejJoIpitkvQGmqcJzII8t5uI1AaG3D5rzqJ7W92rJtPb+asRwPCzWIbz6desvPbNRpu3schbHONUAo4EoSAsAsI2AjZppR8j4p+C+PsXX7708fGOYZlK4/8DIqu/e3FCCXUAAAAASUVORK5CYII=';
+const ICON_OK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const ICON_PIN = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const ICON_SEARCH = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+const ICON_CAM_BTN = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>';
+const ICON_CARD_ADD = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="11" rx="2"/><path d="M5.5 9.5h5M5.5 12.5h3"/><path d="M19.5 13v8M15.5 17h8"/></svg>';
+const ICON_GALLERY = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+const ICON_RETAKE = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';
+const ICON_CAM = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B5A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>';
+
+const tg = window.Telegram && window.Telegram.WebApp;
+const initData = tg ? tg.initData : '';
+// 手機暫存：上次的身分（me）與車商名單，讓頁面先顯示、背景再向後台確認
+const UIDK = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || 'x';
+const store = {
+  get(k) { try { const v = localStorage.getItem('ckt_' + k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('ckt_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const root = document.getElementById('root');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const pad = n => String(n).padStart(2, '0');
+const hhmm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const newId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g, '');
+
+let ME = null, SETTINGS = {}, COMPANIONS = [], DEALERS = null, view = 'loading';
+let gps = { lat: null, lng: null, acc: null, state: 'locating' }, watchId = null, lastNearbyAt = null;
+let st, bind = { loc: null, cam: null, err: '', busy: false };
+
+function resetForm() {
+  st = { mode: 'now', type: 'Dealer', dealer: null, src: '', q: '', results: [], nearby: [], manual: false, mname: '', purp: '',
+    comp: [], cq: '', cname: '', mOk: false, sOpen: false, nearAll: false, resAll: false, photo: null, photoTime: null, photoGps: null, cards: [], note: '', vtime: '', why: '', err: '', rid: newId(), sending: false };
+}
+resetForm();
+
+async function api(action, body) {
+  const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, initData }, body || {})) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+// ===== 啟動 =====
+function applyMe(r) {
+  SETTINGS = r.settings || {}; ME = r.profile || null; COMPANIONS = r.companions || [];
+  if (r.status === 'ready') view = 'form';
+  else if (r.status === 'companion_only') { view = 'companion'; ME.stats = r.companionStats; }
+  else if (r.status === 'pending') view = 'pending';
+  else if (r.status === 'inactive') view = 'inactive';
+  else { view = 'bind'; bind.needId = r.status === 'unregistered'; }
+}
+async function start() {
+  if (tg) { tg.ready(); tg.expand(); }
+  if (!initData) { root.innerHTML = '<div class="mid"><h2>Please open this page from Telegram</h2><p>Use the 📍 Check in button in your team group.</p></div>'; return; }
+  const cached = store.get('me_' + UIDK);
+  loadDealers();                       // 與 me 同時下載
+  if (cached && cached.status === 'ready') { applyMe(cached); startGps(); render(); }
+  try {
+    const r = await api('me');
+    if (!r.ok) throw new Error(r.message || r.error);
+    store.set('me_' + UIDK, r);
+    if (r.status === 'ready' && ME && ['form', 'review', 'sending', 'done'].indexOf(view) >= 0) {
+      SETTINGS = r.settings || {}; ME = r.profile || null; COMPANIONS = r.companions || [];
+      if (view === 'form') rerenderKeepFocus();
+    } else { applyMe(r); if (r.status === 'ready') startGps(); render(); }
+  } catch (e) {
+    if (!(cached && cached.status === 'ready')) root.innerHTML = `<div class="mid"><h2>Can't connect</h2><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div>`;
+  }
+}
+// ===== 定位 =====
+function startGps() {
+  if (!navigator.geolocation) { gps.state = 'bad'; return; }
+  if (watchId != null) return;
+  watchId = navigator.geolocation.watchPosition(p => {
+    gps = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy), state: 'ok', at: Date.now() };
+    updateGpsBadge();
+    if (!lastNearbyAt || moved(lastNearbyAt, gps) > 50) loadNearby();
+  }, () => { gps.state = 'bad'; updateGpsBadge(); }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+}
+function moved(a, b) { const R = 6371e3, p1 = a.lat * Math.PI / 180, p2 = b.lat * Math.PI / 180, dp = (b.lat - a.lat) * Math.PI / 180, dl = (b.lng - a.lng) * Math.PI / 180;
+  const x = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
+function gpsHtml() {
+  if (gps.state === 'ok') return `<span class="gps ok" id="gpsb"><i></i>GPS ±${gps.acc} m</span>`;
+  if (gps.state === 'bad') return `<span class="gps bad" id="gpsb"><i></i>Location off</span>`;
+  return `<span class="gps" id="gpsb"><i></i>Locating…</span>`;
+}
+function updateGpsBadge() { const b = document.getElementById('gpsb'); if (b) b.outerHTML = gpsHtml(); }
+function setDealers(list) {
+  DEALERS = list.map(d => ({ code: d[0], name: d[1], nc: d[2] === 1, la: d[3], lo: d[4], gtype: d[5], full: d[6] || '', key: norm(d[0] + ' ' + d[1] + ' ' + (d[6] || '')),
+    words: String(d[1] + ' ' + (d[6] || '')).toLowerCase().split(/[\s()_,.]+/).map(norm) }));
+  lastNearbyAt = null; loadNearby();
+  if (st.q.trim()) runSearch();
+  if (view === 'form') rerenderKeepFocus();
+}
+async function loadDealers(tries = 0) {
+  const c = store.get('dealers');
+  if (c && c.d && !DEALERS) setDealers(c.d);   // 先用手機上的名單
+  try {
+    const r = await api('dealers', { ver: c && c.d ? c.ver : '' });
+    if (!r.ok) throw new Error(r.message || r.error);
+    if (r.same) return;                          // 名單沒變，不用重下載
+    store.set('dealers', { ver: r.ver, d: r.dealers });
+    setDealers(r.dealers);
+  } catch (e) { if (tries < 2 && !DEALERS) setTimeout(() => loadDealers(tries + 1), 2000); else if (!DEALERS) { DEALERS = []; st.dealerErr = true; if (view === 'form') rerenderKeepFocus(); } }
+}
+function kindList() { if (st.type === 'Customer') return []; const nc = st.type !== 'Dealer'; return (DEALERS || []).filter(d => d.nc === nc); }
+function loadNearby() {
+  if (gps.state !== 'ok' || !DEALERS) return;
+  lastNearbyAt = { lat: gps.lat, lng: gps.lng };
+  const R = Number(SETTINGS.nearbyRadius || 150), N = Number(SETTINGS.nearbyLimit || 12);
+  st.nearby = kindList().filter(d => d.la != null && d.lo != null)
+    .map(d => ({ code: d.code, name: d.name, gtype: d.gtype, dist: Math.round(moved({ lat: gps.lat, lng: gps.lng }, { lat: d.la, lng: d.lo })) }))
+    .filter(d => d.dist <= R).sort((a, b) => a.dist - b.dist).slice(0, N);
+  if (view === 'form') rerenderKeepFocus();
+}
+function runSearch() {
+  const nq = norm(st.q);
+  if (!nq || !DEALERS) { st.results = []; return; }
+  st.results = kindList().filter(d => d.key.includes(nq)).map(d => ({ d, rank: d.words.includes(nq) || norm(d.code) === nq ? 0 : d.words.some(w => w.startsWith(nq)) ? 1 : 2 }))
+    .sort((a, b) => a.rank - b.rank || a.d.name.localeCompare(b.d.name)).slice(0, 10).map(x => ({ code: x.d.code, name: x.d.name, gtype: x.d.gtype }));
+}
+function rerenderKeepFocus() {
+  const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart;
+  render();
+  if (id) { const n = document.getElementById(id); if (n) { n.focus(); try { if (pos != null) n.setSelectionRange(pos, pos); } catch (e) {} } }
+}
+
+// ===== 畫面 =====
+function header() {
+  return topBar(`<b>${esc(ME.name)} <em>${esc(ME.empId)}</em></b><small>Section ${esc(ME.section)} · Team ${esc(ME.team)}</small>`, gpsHtml());
+}
+function topBar(who, right) { return `<div class="top"><button class="back" id="toPortal" aria-label="Back to Portal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><img src="${LOGO}" alt="Chailease"><div class="who">${who}</div>${right || ''}</div>`; }
+function render() {
+  if (view === 'form') return renderForm();
+  if (view === 'review') return renderReview();
+  if (view === 'sending') return renderSending();
+  if (view === 'done') return renderDone();
+  if (view === 'bind') return renderBind();
+  if (view === 'companion') return root.innerHTML = `${topBar(`<b>${esc(ME.name)}</b><small>Team ${esc(ME.team)} · ${esc(ME.role === 'Section主管' ? 'Section manager' : ME.role === '組長' ? 'Team leader' : 'Manager')}</small>`)}
+    <div class="mid"><div class="big" style="background:var(--navy)">👥</div><h2 style="margin:0 0 8px">You join visits as a companion</h2>
+    <p>Supervisors and managers do not check in themselves. When you visit a dealer with your team, ask the salesperson to add you under <b>Who is with you?</b> when they check in.</p>
+    <div class="sum" style="margin-top:18px"><div><span>This month</span><b>${ME.stats ? ME.stats.month : 0} visits with your team</b></div><div><span>Today</span>${ME.stats ? ME.stats.today : 0} visit(s)</div></div></div>`;
+  if (view === 'pending') return root.innerHTML = `${topBar('<b>Almost done</b><small>Waiting for your manager</small>')}<div class="mid"><div class="big" style="background:var(--amber)">⏳</div><h2 style="margin:0 0 8px">Details sent to your manager</h2><p>Your manager will check your Employee ID and complete your details. You will get a message when you can start checking in.</p></div>`;
+  if (view === 'inactive') return root.innerHTML = `<div class="mid"><h2>Your account is not active</h2><p>Please contact your manager.</p></div>`;
+}
+
+function rowsHtml(a, dist) {
+  return a.map(d => { const on = st.dealer && st.dealer.code === d.code;
+    return `<button class="row ${on ? 'on' : ''}" data-d="${esc(d.code)}" data-src="${dist ? 'nearby' : 'search'}"><span class="ic">${on ? ICON_OK : ICON_PIN}</span><span class="nm">${on ? `<span class="tag">✓ ${chose()}</span>` : ''}<b>${esc(d.name)}</b><span class="t">${esc(d.code)}${d.gtype ? ' · ' + esc(d.gtype) : ''}</span></span>${dist ? `<span class="d">${d.dist} m</span>` : ''}</button>`; }).join('');
+}
+
+function lateOpen() { return hhmm(new Date()) < String(SETTINGS.lateCutoff || '20:00'); }
+
+function chose() { return st.type === 'Dealer' ? 'You chose this dealer' : 'You chose this showroom'; }
+function dealerBox(nw) {
+  const noun = nw ? 'New car dealer' : 'Dealer';
+  const loading = !DEALERS ? '<div class="static">Loading dealer list…</div>' : '';
+  const noNearby = gps.state === 'ok' && DEALERS && !st.nearby.length;
+  let body = '', right = '';
+  if (st.manual && st.mOk) {
+    right = `<button class="sbtn" data-act="manchange">Change</button>`;
+    body = `<p class="tag">✓ ${nw ? 'You added a new showroom' : 'You added a new dealer'}</p><div class="pick"><div class="pv">New: ${esc(st.mname.trim())}</div></div>`;
+  } else if (st.manual) {
+    right = `<button class="sbtn plain" data-act="mancancel">Cancel</button>`;
+    body = `<label class="hint" for="mn">${nw ? 'Brand and branch, e.g. OMODA_Sensok' : 'Dealer or garage name'}</label><div class="pick"><input id="mn" class="inp focus" value="${esc(st.mname)}" autocomplete="off"><button class="pb solid" id="mok" data-act="manok" ${st.mname.trim() ? '' : 'disabled'}>Confirm</button></div>`;
+  } else {
+    const shownNear = st.nearAll ? st.nearby : st.nearby.slice(0, 5);
+    const sel = st.dealer && !shownNear.find(d => d.code === st.dealer.code) ? `<p class="tag">✓ ${chose()}</p><div class="pick"><div class="pv">${esc(st.dealer.name)}<small>${esc(st.dealer.code)}</small></div></div>` : '';
+    let near = '';
+    if (gps.state !== 'ok') near = `<div class="static">${gps.state === 'bad' ? 'Location is off. Please allow location for Telegram.' : 'Finding your location…'}</div>`;
+    else if (loading) near = loading;
+    else if (noNearby) near = `<div class="warn">No saved ${nw ? 'showroom' : 'dealer'} nearby. Please search below.</div>`;
+    else { const shown = st.nearAll ? st.nearby : st.nearby.slice(0, 5);
+      near = `<div class="list">${rowsHtml(shown, true)}</div>${st.nearby.length > 5 && !st.nearAll ? `<button class="more" data-act="nearmore">+ ${st.nearby.length - 5} more nearby</button>` : ''}`; }
+    const open = st.sOpen || (noNearby && !sel);
+    if (open) {
+      right = noNearby ? '' : `<button class="sbtn plain" data-act="search">Close</button>`;
+      let res = '';
+      if (st.q.trim()) {
+        if (loading) res = loading;
+        else if (st.dealerErr && !DEALERS.length) res = '<div class="warn">Could not load the dealer list. Please close and open this page again.</div>';
+        else if (!st.results.length) res = `<div class="warn">No ${nw ? 'showroom' : 'dealer'} found. Check the spelling or enter it yourself.</div>`;
+        else { const shown = st.resAll ? st.results : st.results.slice(0, 5);
+          res = `<div class="list">${rowsHtml(shown, false)}</div>${st.results.length > 5 && !st.resAll ? `<button class="more" data-act="resmore">+ ${st.results.length - 5} more results</button>` : ''}`; }
+      }
+      body = `${noNearby ? near : ''}<label class="hint" for="q">${nw ? 'Search by brand or branch' : 'Search by name or code'}</label><input id="q" class="inp focus" value="${esc(st.q)}" placeholder="${nw ? 'Toyota or 60M' : 'S-Auto or V012230256'}" autocomplete="off">${res ? `<div id="res" style="display:flex;flex-direction:column;gap:8px">${res}</div>` : ''}`;
+    } else {
+      right = sel ? `<button class="sbtn" data-act="dchange">Change</button>` : `<button class="sbtn" data-act="search">${ICON_SEARCH}Search</button>`;
+      body = sel && noNearby ? sel : `${sel}${near}`;
+    }
+    body += `<button class="link" data-act="man">Can't find it? Enter it yourself</button>`;
+  }
+  const cnt = gps.state === 'ok' && DEALERS && st.nearby.length && !st.manual ? ` <span class="cnt">· ${st.nearby.length} within ${Number(SETTINGS.nearbyRadius || 150)} m</span>` : '';
+  return `<div class="sec"><div class="hrow"><p class="lab">${noun} <span class="req">*</span>${cnt}</p>${right}</div>${body}</div>`;
+}
+
+function renderForm() {
+  const nw = st.type === 'New car sales', cu = st.type === 'Customer';
+  const cq = norm(st.cq);
+  const cands = COMPANIONS.filter(p => !st.comp.includes(p.empId) && (!cq || norm(p.name + ' ' + p.tgName + ' ' + p.username).includes(cq)));
+  const roleLabel = p => p.role === '組長' ? 'Team leader' : p.role === 'Section主管' ? 'Section manager' : 'Team ' + p.team;
+  const compChips = st.comp.map(e => { const p = COMPANIONS.find(x => x.empId === e); return `<button class="chip on" data-rc="${esc(e)}">${esc(p ? p.name : e)} ✕</button>`; }).join('');
+  const cut = esc(SETTINGS.lateCutoff || '20:00');
+  root.innerHTML = `${header()}<div class="main">
+<div class="sec"><p class="lab">Where are you?</p><div class="seg"><button data-m="now" class="${st.mode === 'now' ? 'on' : ''}">Visiting now</button><button data-m="late" class="${st.mode === 'late' ? 'on' : ''}" ${lateOpen() ? '' : 'disabled'}>Earlier visit</button></div>
+${!lateOpen() ? `<p class="hint">Earlier visits can be recorded until ${cut} each day.</p>` : ''}
+${st.mode === 'late' ? `<div class="late">Earlier visits can be recorded until <b>${cut} today</b>. Use a photo taken during the visit.<label for="vt">Visit time</label><input id="vt" class="inp" type="time" value="${esc(st.vtime)}"><label for="why">Why are you recording it later?</label><input id="why" class="inp" value="${esc(st.why)}" placeholder="No signal at the dealer"></div>` : ''}</div>
+<div class="sec"><p class="lab">Visit type</p><div class="seg three"><button data-t="Dealer" class="${st.type === 'Dealer' ? 'on' : ''}">Dealer</button><button data-t="New car sales" class="${nw ? 'on' : ''}">New car sales</button><button data-t="Customer" class="${cu ? 'on' : ''}">Customer</button></div></div>
+${cu ? `<div class="sec"><label class="lab" for="cn">Customer name <span class="req">*</span></label><input id="cn" class="inp" value="${esc(st.cname)}" placeholder="Customer's full name" autocomplete="off"></div>` : dealerBox(nw)}
+<div class="sec"><p class="lab">Purpose of visit <span class="req">*</span></p><div class="pgrid">${purposeList().map(p => `<button class="${st.purp === p ? 'on' : ''}" data-p="${p}">${p}</button>`).join('')}</div></div>
+<div class="sec"><div class="hrow"><p class="lab">Who is with you?</p><span class="cnt">${st.comp.length}/6</span></div>
+${compChips ? `<div class="chips">${compChips}</div>` : ''}
+${st.comp.length < 6 ? `<input id="cq" class="inp" value="${esc(st.cq)}" placeholder="Name or Telegram name" autocomplete="off">
+<p class="hint">Only people in Team ${esc(ME.team)}, your team leader and your section manager.</p>
+${st.cq ? `<div class="list">${cands.slice(0, 6).map(p => `<button class="row" data-c="${esc(p.empId)}"><span class="nm"><b>${esc(p.name)}</b><span class="t">${p.username ? '@' + esc(p.username) + ' · ' : ''}${esc(p.tgName || 'Telegram not linked')}</span></span><span class="d">${esc(roleLabel(p))}</span></button>`).join('') || '<div class="static">No one in your team matches</div>'}</div>` : ''}` : '<p class="hint">Maximum 6 people.</p>'}</div>
+<div class="sec"><label class="lab" for="note">Visit notes${st.purp === 'Other' ? ' <span class="req">*</span>' : ''}</label><textarea id="note" class="inp" rows="2" placeholder="${cu ? 'What did you talk about?' : 'Talked about the new promotion'}">${esc(st.note)}</textarea></div>
+${cu ? '' : `<div class="sec"><div class="hrow"><p class="lab">Seller's name card or FB page <span class="cnt">${st.cards.length}/5</span></p>${st.cards.length < 5 ? `<button class="ibtn" id="addcard" aria-label="Add name card or screenshot">${ICON_CARD_ADD}</button>` : ''}</div>
+${st.cards.length ? `<div class="thumbs">${st.cards.map((u, i) => `<div><img src="${u}" alt="Name card ${i + 1}"><button data-rm="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>` : ''}</div>`}
+<div class="sec"><div class="hrow"><p class="lab">${cu ? 'Take a photo with the customer' : 'Take a photo of you at the dealer'} <span class="req">*</span></p><button class="ibtn" id="cam" aria-label="${st.photo ? 'Retake photo' : st.mode === 'now' ? 'Take photo' : 'Choose photo'}">${st.photo ? ICON_RETAKE : st.mode === 'now' ? ICON_CAM_BTN : ICON_GALLERY}</button></div>${st.photo ? `<div class="shot"><img src="${st.photo}" alt="Your visiting photo"></div>` : ''}</div>
+</div><div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="go">Review and send</button></div>`;
+}
+
+function dealerLabel() { return st.type === 'Customer' ? st.cname.trim() : st.dealer ? `${st.dealer.name} (${st.dealer.code})` : `New: ${st.mname.trim()}`; }
+function placeName() { return st.type === 'Customer' ? 'Customer: ' + (st.cname.trim() || 'not entered') : st.dealer ? st.dealer.name : (st.mname || 'Dealer not selected'); }
+
+function photoTimeErr() {
+  if (st.mode !== 'late' || !st.photoTime || !st.vtime) return '';
+  const h = Number(SETTINGS.latePhotoHours || 2), [vh, vm] = st.vtime.split(':').map(Number);
+  const v = new Date(); v.setHours(vh, vm, 0, 0);
+  return Math.abs(st.photoTime - v.getTime()) > h * 3600000
+    ? `Photo time ${hhmm(new Date(st.photoTime))} does not match your visit time ${st.vtime}. Please use a photo taken within ${h} hour${h === 1 ? '' : 's'} of the visit.` : '';
+}
+function check() {
+  if (st.mode === 'late') {
+    if (!lateOpen()) return 'Earlier visits can only be recorded until ' + (SETTINGS.lateCutoff || '20:00') + '.';
+    if (!st.vtime) return 'Please enter the visit time.';
+    if (st.vtime > hhmm(new Date())) return 'The visit time cannot be later than now.';
+    if (!st.why.trim()) return 'Please tell us why you are recording it later.';
+  }
+  if (st.type === 'Customer') { if (!st.cname.trim()) return 'Please enter the customer name.'; }
+  else if (st.manual && !st.mOk) return st.mname.trim() ? 'Please tap Confirm to save the dealer name.' : 'Please enter the dealer name and tap Confirm.';
+  else if (!st.dealer && !(st.manual && st.mname.trim())) return 'Please choose the dealer.';
+  if (!st.purp) return 'Please choose the purpose of the visit.';
+  if (st.purp === 'Other' && !st.note.trim()) return 'Please write what the visit was about in Visit notes.';
+  if (!st.photo) return st.type === 'Customer' ? 'Please add your photo with the customer.' : 'Please add your photo with the signboard.';
+  return photoTimeErr();
+}
+
+function renderReview() {
+  const names = st.comp.map(e => (COMPANIONS.find(x => x.empId === e) || {}).name || e);
+  root.innerHTML = `${header()}<div class="main"><div class="mid" style="padding:16px 4px"><p class="lab" style="text-align:left;margin-bottom:8px">Please check before sending</p>
+<div class="sum"><div><span>Mode</span>${st.mode === 'now' ? 'Visiting now' : 'Earlier visit at ' + esc(st.vtime)}</div><div><span>Type</span>${esc(st.type)}</div><div><span>${st.type === 'Customer' ? 'Customer' : 'Dealer'}</span>${esc(dealerLabel())}</div><div><span>Purpose</span>${esc(st.purp)}</div><div><span>With</span>${esc(names.join(', ') || 'Nobody')}</div>${st.cards.length ? `<div><span>Name cards</span>${st.cards.length}</div>` : ''}${st.note ? `<div><span>Notes</span>${esc(st.note)}</div>` : ''}</div>
+${st.photo ? `<p class="lab" style="text-align:left;margin:14px 0 8px">Your photo</p><div class="shot"><img src="${st.photo}" alt="Your visit photo"></div>` : ''}
+${st.cards.length && st.type !== 'Customer' ? `<p class="lab" style="text-align:left;margin:14px 0 8px">Name cards</p><div class="thumbs">${st.cards.map((u, i) => `<div><img src="${u}" alt="Name card ${i + 1}"></div>`).join('')}</div>` : ''}</div></div>
+<div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="send">Send</button><button class="btn2" id="back">Go back and edit</button></div>`;
+}
+function renderSending() {
+  root.innerHTML = `${header()}<div class="main"><div class="mid"><div class="spin"></div><b>Sending…</b><p class="lab" style="font-weight:400">This can take up to 10 seconds.<br>Please keep this page open.</p></div></div>`;
+}
+function renderDone() {
+  root.innerHTML = `<div class="main"><div class="mid"><div class="big">✓</div><h2 style="margin:0">Visit recorded</h2><p class="lab" style="font-weight:400">Your team group has been updated.</p>
+<div class="sum"><div><span>${st.type === 'Customer' ? 'Customer' : 'Dealer'}</span>${esc(dealerLabel())}</div><div><span>Purpose</span>${esc(st.purp)}</div></div></div></div>
+<div class="bar"><button class="btn" id="close">Back to Portal</button><button class="btn2" id="again">Record another visit</button></div>`;
+}
+
+function renderBind() {
+  const ok = v => v === true || v === 'unsupported';
+  const can = ok(bind.loc) && ok(bind.cam);
+  const state = v => v === true ? '<span class="ok">Allowed ✓</span>' : v === 'unsupported' ? '<span class="ok">OK ✓</span>' : v === false ? '<span class="no">Blocked</span>' : '';
+  root.innerHTML = `${topBar(`<b>Welcome${ME ? ', ' + esc(ME.name) : ''}</b><small>Set up your check-in page once</small>`)}<div class="main"><div class="mid" style="text-align:left;padding:16px 4px">
+<p class="lab">Step 1. Allow location and camera</p>
+<div class="perm"><span>📍</span><span><b>Location</b><small>Used only when you check in</small></span>${state(bind.loc) || '<button class="chip" id="aloc">Allow</button>'}</div>
+<div class="perm"><span>📷</span><span><b>Camera</b><small>For your photo at the dealer</small></span>${state(bind.cam) || '<button class="chip" id="acam">Allow</button>'}</div>
+${bind.loc === false || bind.cam === false ? '<p class="err" style="margin-top:8px">Access was blocked. Please turn on Location and Camera for Telegram in your phone settings, then open this page again.</p>' : ''}
+${bind.needId ? `<p class="lab" style="margin-top:20px">Step 2. Enter your Employee ID</p><input id="eid" class="inp" value="${esc(bind.eid || '')}" placeholder="e.g. KH00123" autocapitalize="characters" ${can ? '' : 'disabled'}>` : ''}
+${bind.err ? `<p class="err" style="margin-top:8px">${esc(bind.err)}</p>` : ''}</div></div>
+<div class="bar"><button class="btn" id="link" ${can && !bind.busy ? '' : 'disabled'}>${bind.busy ? 'Please wait…' : 'Finish setup'}</button></div>`;
+}
+
+// ===== 權限 =====
+function askLocation() {
+  return new Promise(res => { if (!navigator.geolocation) return res(false);
+    navigator.geolocation.getCurrentPosition(() => res(true), () => res(false), { enableHighAccuracy: true, timeout: 20000 }); });
+}
+async function askCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'unsupported';
+  try { const s = await navigator.mediaDevices.getUserMedia({ video: true }); s.getTracks().forEach(t => t.stop()); return true; }
+  catch (e) { return (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) ? false : 'unsupported'; }
+}
+
+// ===== 相機（現場模式：只能現場拍，自動壓浮水印） =====
+async function openCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return pickFile(true);
+  let facing = 'user', stream;
+  const ov = document.createElement('div'); ov.className = 'camview';
+  ov.innerHTML = '<video playsinline autoplay muted></video><div class="camctl"><button class="lk" id="cx">Cancel</button><button class="shutter" id="cs" aria-label="Take photo"></button><button class="lk" id="cf">Flip</button></div>';
+  document.body.appendChild(ov);
+  const video = ov.querySelector('video');
+  const run = async () => { if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } } }); video.srcObject = stream; };
+  const close = () => { if (stream) stream.getTracks().forEach(t => t.stop()); ov.remove(); };
+  try { await run(); } catch (e) { close(); return pickFile(true); }
+  ov.querySelector('#cx').onclick = close;
+  ov.querySelector('#cf').onclick = async () => { facing = facing === 'user' ? 'environment' : 'user'; try { await run(); } catch (e) {} };
+  ov.querySelector('#cs').onclick = () => {
+    const w = video.videoWidth, h = video.videoHeight; if (!w) return;
+    const sc = Math.min(1, MAX_SIDE / Math.max(w, h));
+    const c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+    c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
+    st.photoTime = Date.now(); st.photoGps = null;
+    st.photo = watermark(c, nowLines()); close(); st.err = ''; render();
+  };
+}
+function nowLines() {
+  const d = new Date();
+  return [`${ymd(d)} ${hhmm(d)}  ·  ${gps.state === 'ok' ? gps.lat.toFixed(5) + ', ' + gps.lng.toFixed(5) + '  ±' + gps.acc + ' m' : 'location unavailable'}`,
+    placeName(), `${ME.empId} ${ME.name}`];
+}
+function watermark(c, lines) {
+  const x = c.getContext('2d'), fs = Math.max(18, Math.round(c.width / 34)), lh = Math.round(fs * 1.3), hgt = lh * lines.length + fs;
+  x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, c.height - hgt, c.width, hgt);
+  x.fillStyle = '#fff'; x.font = `600 ${fs}px sans-serif`;
+  lines.forEach((t, i) => x.fillText(t, Math.round(fs * 0.7), c.height - hgt + fs * 0.6 + lh * (i + 0.8)));
+  return c.toDataURL('image/jpeg', JPEG_Q);
+}
+let pickTarget = 'shot';
+function pickFile(useCamera) {
+  const f = document.getElementById('fileShot');
+  if (useCamera) f.setAttribute('capture', 'user'); else f.removeAttribute('capture');
+  f.value = ''; pickTarget = useCamera ? 'shot-cam' : 'shot-gallery'; f.click();
+}
+function loadImage(file) {
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = u; });
+}
+function toCanvas(im) {
+  const sc = Math.min(1, MAX_SIDE / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * sc); c.height = Math.round(im.naturalHeight * sc);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c;
+}
+
+// 讀 JPEG EXIF：拍攝時間（DateTimeOriginal）與 GPS
+async function readExif(file) {
+  try {
+    const buf = new DataView(await file.slice(0, 256 * 1024).arrayBuffer());
+    if (buf.getUint16(0) !== 0xFFD8) return {};
+    let o = 2;
+    while (o < buf.byteLength - 4) {
+      const mk = buf.getUint16(o), len = buf.getUint16(o + 2);
+      if (mk === 0xFFE1 && buf.getUint32(o + 4) === 0x45786966) return parseTiff(buf, o + 10);
+      o += 2 + len;
+    }
+  } catch (e) {}
+  return {};
+}
+function parseTiff(v, t) {
+  const le = v.getUint16(t) === 0x4949, u16 = p => v.getUint16(p, le), u32 = p => v.getUint32(p, le);
+  const ifd = p => { const n = u16(p), out = {}; for (let i = 0; i < n; i++) { const e = p + 2 + i * 12; out[u16(e)] = { type: u16(e + 2), count: u32(e + 4), off: e + 8 }; } return out; };
+  const str = en => { const p = en.count > 4 ? t + u32(en.off) : en.off; let s = ''; for (let i = 0; i < en.count - 1; i++) s += String.fromCharCode(v.getUint8(p + i)); return s; };
+  const rat = (p, i) => u32(p + i * 8) / u32(p + i * 8 + 4);
+  const res = {}, ifd0 = ifd(t + u32(t + 4));
+  if (ifd0[0x8769]) { const ex = ifd(t + u32(ifd0[0x8769].off)); const dt = ex[0x9003] || ex[0x9004];
+    if (dt) { const m = /(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/.exec(str(dt)); if (m) res.time = new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime(); } }
+  if (ifd0[0x8825]) { const g = ifd(t + u32(ifd0[0x8825].off));
+    if (g[2] && g[4]) { const la = t + u32(g[2].off), lo = t + u32(g[4].off);
+      let lat = rat(la, 0) + rat(la, 1) / 60 + rat(la, 2) / 3600, lng = rat(lo, 0) + rat(lo, 1) / 60 + rat(lo, 2) / 3600;
+      if (g[1] && String.fromCharCode(v.getUint8(g[1].off)) === 'S') lat = -lat;
+      if (g[3] && String.fromCharCode(v.getUint8(g[3].off)) === 'W') lng = -lng;
+      if (isFinite(lat) && isFinite(lng) && (lat || lng)) res.gps = { lat, lng }; } }
+  return res;
+}
+
+document.getElementById('fileShot').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const ex = await readExif(f), im = await loadImage(f), c = toCanvas(im);
+  if (pickTarget === 'shot-cam') { st.photoTime = Date.now(); st.photoGps = null; st.photo = watermark(c, nowLines()); }
+  else {
+    if (!ex.time || ymd(new Date(ex.time)) !== ymd(new Date())) {
+      st.photo = null; st.photoTime = null; st.photoGps = null;
+      st.err = 'Please use a photo taken today with your phone camera.' + (ex.time ? ' This photo was taken on ' + ymd(new Date(ex.time)) + '.' : '');
+      render(); window.scrollTo(0, document.body.scrollHeight); return;
+    }
+    st.photoTime = ex.time; st.photoGps = ex.gps || null;
+    const te = photoTimeErr();
+    if (te) { st.photo = null; st.photoTime = null; st.photoGps = null; st.err = te; render(); window.scrollTo(0, document.body.scrollHeight); return; }
+    const taken = ex.time ? hhmm(new Date(ex.time)) + (ymd(new Date(ex.time)) !== ymd(new Date()) ? ' ' + ymd(new Date(ex.time)) : '') : 'unknown';
+    st.photo = watermark(c, [`Late entry · photo taken ${taken} · submitted ${hhmm(new Date())}`, placeName(), `${ME.empId} ${ME.name}`]);
+  }
+  st.err = ''; render();
+});
+document.getElementById('fileCards').addEventListener('change', async e => {
+  for (const f of [...e.target.files].slice(0, 5 - st.cards.length)) { const im = await loadImage(f); st.cards.push(toCanvas(im).toDataURL('image/jpeg', JPEG_Q)); }
+  e.target.value = ''; render();
+});
+
+// ===== 送出 =====
+async function send() {
+  if (st.sending) return;
+  st.sending = true; view = 'sending'; render();
+  const body = { requestId: st.rid, mode: st.mode, type: st.type, dealerCode: st.dealer ? st.dealer.code : '', dealerSource: st.src,
+    manualName: st.type === 'Customer' || st.dealer ? '' : st.mname.trim(), customerName: st.type === 'Customer' ? st.cname.trim() : '', purpose: st.purp, companions: st.comp, note: st.note.trim(),
+    lat: gps.lat, lng: gps.lng, accuracy: gps.acc, phoneTime: Date.now(), photo: st.photo, photoTime: st.photoTime, photoGps: st.photoGps,
+    cards: st.type === 'Customer' ? [] : st.cards, visitTime: st.vtime, lateReason: st.why.trim() };
+  try {
+    const r = await api('submit', body);
+    st.sending = false;
+    if (r.ok) { view = 'done'; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); }
+    else { view = 'review'; st.err = r.message || 'Could not send. Please try again.'; }
+  } catch (e) {
+    st.sending = false; view = 'review'; st.err = 'Could not send because of the connection. Your entry is kept. Please tap Send again.';
+  }
+  render();
+}
+
+// ===== 事件 =====
+// ===== 回 Portal =====
+function goPortal() { location.href = 'portal_test.html' + location.hash; }
+function formDirty() { return view === 'review' || (view === 'form' && !!(st.dealer || st.purp || st.photo || st.cards.length || st.comp.length || st.note.trim() || st.cname.trim() || st.mname.trim() || st.why.trim())); }
+function askLeave() {
+  if (st.sending) return;
+  if (!formDirty()) return goPortal();
+  const msg = 'Leave without sending? What you entered will be lost.';
+  if (tg && tg.showConfirm) tg.showConfirm(msg, ok => { if (ok) goPortal(); }); else if (window.confirm(msg)) goPortal();
+}
+root.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const k = b.dataset;
+  if (b.id === 'toPortal') { askLeave(); return; }
+  if (k.m) { st.mode = k.m; st.photo = null; st.photoTime = null; st.photoGps = null; }
+  else if (k.t) { st.type = k.t; st.dealer = null; st.q = ''; st.results = []; st.manual = false; st.mOk = false; st.mname = ''; st.sOpen = false; st.nearAll = false; st.resAll = false; st.nearby = []; lastNearbyAt = null; if (purposeList().indexOf(st.purp) < 0) st.purp = ''; loadNearby(); }
+  else if (k.d) { st.dealer = st.nearby.concat(st.results).find(x => x.code === k.d) || st.dealer; st.src = k.src; st.manual = false; st.mOk = false; st.mname = ''; if (k.src === 'search') { st.sOpen = false; st.q = ''; st.results = []; st.resAll = false; } }
+  else if (k.act === 'dchange') { st.dealer = null; st.sOpen = true; st.q = ''; st.results = []; render(); const n = document.getElementById('q'); if (n) n.focus(); return; }
+  else if (k.act === 'manok') { if (!st.mname.trim()) return; st.mOk = true; st.err = ''; }
+  else if (k.act === 'manchange') { st.mOk = false; render(); const n = document.getElementById('mn'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } return; }
+  else if (k.act === 'search') { st.sOpen = !st.sOpen; if (st.sOpen) { st.q = ''; st.results = []; st.resAll = false; } render(); const n = document.getElementById('q'); if (n) n.focus(); return; }
+  else if (k.act === 'nearmore') st.nearAll = true;
+  else if (k.act === 'resmore') st.resAll = true;
+  else if (k.act === 'man') { st.manual = true; st.dealer = null; if (!st.mname.trim()) st.mname = st.q.trim(); render(); const n = document.getElementById('mn'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } return; }
+  else if (k.act === 'mancancel') { st.manual = false; st.mOk = false; st.mname = ''; }
+  else if (k.p) st.purp = k.p;
+  else if (k.c) { if (st.comp.length < 6 && !st.comp.includes(k.c)) st.comp.push(k.c); st.cq = ''; }
+  else if (k.rc) st.comp = st.comp.filter(x => x !== k.rc);
+  else if (k.rm !== undefined) st.cards.splice(+k.rm, 1);
+  else if (b.id === 'cam') { if (st.mode === 'now') openCamera(); else pickFile(false); return; }
+  else if (b.id === 'addcard') { document.getElementById('fileCards').click(); return; }
+  else if (b.id === 'go') { st.err = check(); if (!st.err) { view = 'review'; } render(); window.scrollTo(0, st.err ? document.body.scrollHeight : 0); return; }
+  else if (b.id === 'back') { view = 'form'; st.err = ''; }
+  else if (b.id === 'send') { send(); return; }
+  else if (b.id === 'close') { goPortal(); return; }
+  else if (b.id === 'again') { resetForm(); view = 'form'; loadNearby(); }
+  else if (b.id === 'aloc') { bind.loc = await askLocation(); }
+  else if (b.id === 'acam') { bind.cam = await askCamera(); }
+  else if (b.id === 'link') {
+    const ei = document.getElementById('eid'); if (ei) bind.eid = ei.value.trim();
+    bind.err = ''; bind.busy = true; render();
+    try {
+      const r = await api('bind', { empId: bind.needId ? (bind.eid || '') : '', perms: { location: bind.loc === true || bind.loc === 'unsupported', camera: bind.cam } });
+      bind.busy = false;
+      if (!r.ok) { bind.err = r.message || 'Please try again.'; }
+      else if (r.status === 'bound') { root.innerHTML = '<div class="mid"><div class="spin"></div>Loading…</div>'; return start(); }
+      else if (r.status === 'pending') view = 'pending';
+      else if (r.status === 'inactive') view = 'inactive';
+    } catch (err) { bind.busy = false; bind.err = 'Connection problem. Please try again.'; }
+  }
+  else return;
+  render();
+});
+root.addEventListener('input', e => {
+  const t = e.target, id = t.id;
+  if (id === 'cq') { st.cq = t.value; const p = t.selectionStart; render(); const n = document.getElementById('cq'); n.focus(); n.setSelectionRange(p, p); return; }
+  if (id === 'q') {
+    st.q = t.value; st.resAll = false; runSearch();
+    const p = t.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(p, p); return;
+  }
+  if (id === 'eid') bind.eid = t.value; if (id === 'mn') { st.mname = t.value; const ok = document.getElementById('mok'); if (ok) ok.disabled = !t.value.trim(); } if (id === 'note') st.note = t.value; if (id === 'cn') st.cname = t.value; if (id === 'vt') st.vtime = t.value; if (id === 'why') st.why = t.value;
+});
+
+start();
+}
+</script>
+</body>
+</html>
