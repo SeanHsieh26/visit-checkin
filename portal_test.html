@@ -78,6 +78,33 @@ textarea.inp{min-height:70px;resize:vertical}
 .zoom img{max-width:100%;max-height:100%}
 a.maplink{min-height:44px;display:flex;align-items:center;justify-content:center;background:var(--sand);color:var(--sandink);border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}
 </style>
+<style>
+/* ===== 銀行版排版（只改排版：去框線、去陰影、細線分隔、整片白底） ===== */
+.main{padding:10px 0 16px;gap:10px}
+.main>.hint,.main>.lab,.main>.btn,.main>.ghost,.main>.err,.main>a.maplink,.main>.tabs,.main>.mid{margin-left:16px;margin-right:16px;width:auto}
+.card,.hero,.perm{border-radius:0;box-shadow:none;padding:14px 16px}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#fff;border-top:1px solid var(--line)}
+.tile{border-radius:0;box-shadow:none;background:transparent;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:124px;padding:18px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tile:nth-child(3n){border-right:0}
+.tile svg{width:34px;height:34px}
+.tile b{font-size:14px;font-weight:600}
+.tile small{font-size:11px}
+.badge{top:12px;right:12px;min-width:22px;height:22px;font-size:12px}
+.row{border-radius:0;box-shadow:none;padding:14px 16px;border-bottom:1px solid var(--line)}
+.row+.row{margin-top:-10px}
+.main>.card+.row{margin-top:0}
+.shot{border:0;border-radius:6px}
+.ghost{border:0;background:#EEF1F6}
+.card .ghost{background:#EEF1F6}
+.main>.ghost{background:#fff}
+.inp{border:0;background:#EEF1F6}
+.chip{border:0;background:#EEF1F6}
+.cambtn{border-radius:22px}
+.tabs{gap:0;background:#fff;border-radius:10px;padding:4px}
+.tabs button{background:transparent;border-radius:8px}
+.tabs button.on{background:var(--navy)}
+.pics img{border-radius:4px}
+</style>
 </head>
 <body>
 <div id="root" class="app"><div class="mid"><div class="spin"></div>Loading…</div></div>
@@ -175,7 +202,7 @@ function renderHome() {
   const tiles = [];
   if (m.total > 0 || !h.isAdmin) tiles.push(`<button class="tile" data-act="openMapping">${m.open ? `<span class="badge b-${m.state}">${m.open}</span>` : ''}${I.pin}<b>Dealer mapping</b><small class="${m.open ? 't-' + m.state : ''}">${esc(line)}</small></button>`);
   if (h.isAdmin) tiles.push(`<button class="tile" data-act="openApprovals">${h.approvals ? `<span class="badge b-overdue">${h.approvals}</span>` : ''}${I.shield}<b>Approvals</b><small>${h.approvals ? h.approvals + ' waiting for you' : 'Nothing waiting'}</small></button>`);
-  if (h.checkin) tiles.push(`<button class="tile" data-act="openCheckin">${I.check}<b>Check in</b><small>Test group only</small></button>`);
+  if (h.checkin) tiles.push(`<button class="tile" data-act="openCheckin">${I.check}<b>Check in</b><small>Record a visit</small></button>`);
   page('Sales Vehicle Portal (TEST)', `<p class="hint">${hi}. Choose a task.</p><div class="tiles">${tiles.join('')}</div>
 ${m.open ? '<p class="hint card">Badge colour: blue = to do, orange = due within 2 days, red = overdue.</p>' : ''}`);
 }
@@ -438,7 +465,7 @@ root.addEventListener('click', async ev => {
   }
   if (act === 'openMapping') return openMapping();
   if (act === 'openApprovals') return loadApprovals();
-  if (act === 'openCheckin') return tg && tg.openTelegramLink ? tg.openTelegramLink(HOME.checkinLink) : (location.href = HOME.checkinLink);
+  if (act === 'openCheckin') { location.href = 'checkin_test.html' + location.hash; return; }   // 同一視窗換頁到打卡頁（Telegram 登入資料會帶過去）
   if (act === 'openDealer') return openDealer(Number(el.dataset.i));
   if (act === 'shoot') return shoot(Number(el.dataset.k));
   if (act === 'send') return send();
