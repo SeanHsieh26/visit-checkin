@@ -183,7 +183,7 @@ async function api(action, body) {
 function applyMe(r) {
   SETTINGS = r.settings || {}; ME = r.profile || null; COMPANIONS = r.companions || [];
   if (r.status === 'ready') view = 'form';
-  else if (r.status === 'companion_only') { view = 'companion'; ME.stats = r.companionStats; }
+  else if (r.status === 'companion_only') { view = 'companion'; ME.stats = r.companionStats; ME.board = !!r.board; }
   else if (r.status === 'pending') view = 'pending';
   else if (r.status === 'inactive') view = 'inactive';
   else { view = 'bind'; bind.needId = r.status === 'unregistered'; }
@@ -279,7 +279,8 @@ function render() {
   if (view === 'companion') return root.innerHTML = `${topBar(`<b>${esc(ME.name)}</b><small>Team ${esc(ME.team)} · ${esc(ME.role === 'Section主管' ? 'Section manager' : ME.role === '組長' ? 'Team leader' : 'Manager')}</small>`)}
     <div class="mid"><div class="big" style="background:var(--navy)">👥</div><h2 style="margin:0 0 8px">You join visits as a companion</h2>
     <p>Supervisors and managers do not check in themselves. When you visit a dealer with your team, ask the salesperson to add you under <b>Who is with you?</b> when they check in.</p>
-    <div class="sum" style="margin-top:18px"><div><span>This month</span><b>${ME.stats ? ME.stats.month : 0} visits with your team</b></div><div><span>Today</span>${ME.stats ? ME.stats.today : 0} visit(s)</div></div></div>`;
+    ${ME.board ? `<button class="btn" id="board" style="margin-top:18px">Open Team board</button><p class="hint" style="margin-top:8px">See your team's visits and the visits you joined.</p>`
+      : `<div class="sum" style="margin-top:18px"><div><span>This month</span><b>${ME.stats ? ME.stats.month : 0} visits with your team</b></div><div><span>Today</span>${ME.stats ? ME.stats.today : 0} visit(s)</div></div>`}</div>`;
   if (view === 'pending') return root.innerHTML = `${topBar('<b>Almost done</b><small>Waiting for your manager</small>')}<div class="mid"><div class="big" style="background:var(--amber)">⏳</div><h2 style="margin:0 0 8px">Details sent to your manager</h2><p>Your manager will check your Employee ID and complete your details. You will get a message when you can start checking in.</p></div>`;
   if (view === 'inactive') return root.innerHTML = `<div class="mid"><h2>Your account is not active</h2><p>Please contact your manager.</p></div>`;
 }
@@ -601,6 +602,7 @@ root.addEventListener('click', async e => {
   else if (b.id === 'back') { view = 'form'; st.err = ''; }
   else if (b.id === 'send') { send(); return; }
   else if (b.id === 'close') { goPortal(); return; }
+  else if (b.id === 'board') { try { sessionStorage.setItem('openBoard', '1'); } catch (e) {} goPortal(); return; }
   else if (b.id === 'again') { resetForm(); view = 'form'; loadNearby(); }
   else if (b.id === 'aloc') { bind.loc = await askLocation(); }
   else if (b.id === 'acam') { bind.cam = await askCamera(); }
