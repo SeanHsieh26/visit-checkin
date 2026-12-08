@@ -172,6 +172,16 @@ a.maplink{min-height:44px;display:flex;align-items:center;justify-content:center
 
 
 .pics img{border-radius:4px}
+.tk{table-layout:fixed;width:100%}
+.tk th{font-size:12px;font-weight:600;color:var(--mut);padding:6px 0;text-align:center}
+.tk tr.grp th{font-size:14px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--line)}
+.tk td{border-top:1px solid var(--line);padding:10px 0;text-align:center}
+.tk .nb{width:56px;height:44px;font-size:18px}
+.nb.sel{outline:3px solid var(--navy);outline-offset:1px}
+.lib{width:100%;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font:inherit;text-align:left;cursor:pointer}
+.lib:first-of-type{border-top:0}
+.lib small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.lib .bname{font-weight:600;color:var(--navy);display:block}
 </style>
 </head>
 <body>
@@ -179,7 +189,7 @@ a.maplink{min-height:44px;display:flex;align-items:center;justify-content:center
 <script>
 {
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const PORTAL_VERSION = '1.8';
+const PORTAL_VERSION = '1.9';
 const MAX_SIDE = 1280, JPEG_Q = 0.72;
 const LOGO = 'data:image/png;base64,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';
 const I = {
@@ -213,6 +223,7 @@ let cap = null;            // 拍照中的這一家：{ a, mode, shots:[null,nul
 let AP = null, apTab = 'a', CASE = null, caseUse = {}, rejectOpen = false, otherReason = '', result = null;
 let bind = { loc: null, cam: null, eid: '', err: '', busy: false };
 let DL = null, dq = '', DEALER = null, rq = null, rqRes = null, BOARD = null, bperson = null, INFO = null, from = 'dealers';
+let TASKS = null, TK = null, DFROM = 'dealers';   // My tasks：自己的回訪待辦（dx_tasks）、目前選的格子、車商頁從哪裡進來
 
 async function api(action, body) {
   const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, initData }, body || {})) });
@@ -235,6 +246,7 @@ function render() {
   switch (view) {
     case 'home': return renderHome();
     case 'list': return renderList();
+    case 'tasks': return renderTasks();
     case 'capture': return renderCapture();
     case 'sending': return page(cap && cap.mode === 'moved' ? 'Report: dealer moved' : rq ? 'Request edit' : 'Map this dealer', '<div class="mid"><div class="spin"></div>Sending…</div>');
     case 'done': return renderDone();
@@ -269,9 +281,9 @@ async function start() {
 }
 async function loadHome() {
   try {
-    const r = await api('dm_home');
+    const [r, t] = await Promise.all([api('dm_home'), api('dx_tasks').catch(() => null)]);
     if (!r.ok) throw new Error(r.message || r.error);
-    HOME = r;
+    HOME = r; TASKS = t && t.ok ? t : null;
     if (r.status === 'ready') { view = 'home'; startGps(); if (r.board && sessionStorage.getItem('openBoard')) { sessionStorage.removeItem('openBoard'); setTimeout(openBoard, 0); } }
     else if (r.status === 'pending') { view = 'msg'; err = 'We are checking your account. Your team leader will tell you when it is ready.'; }
     else if (r.status === 'inactive') { view = 'msg'; err = 'Your account is not active. Please tell your team leader.'; }
@@ -287,16 +299,18 @@ async function loadHome() {
 function renderHome() {
   const h = HOME, m = h.mapping || { open: 0, total: 0, state: 'todo' };
   const hour = new Date().getHours(), hi = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const line = m.total === 0 ? 'No dealers for you now' : m.open === 0 ? 'All done. Thank you!'
-    : m.overdue ? `${m.overdue} overdue · Deadline ${m.nextDue}` : `${m.open} to do · Deadline ${m.nextDue}`;
+  const rv = TASKS && TASKS.revisitOn ? TASKS.revisits : [], ro = rv.filter(v => v.late > 0).length;
+  const over = (m.overdue || 0) + ro, open = (m.open || 0) + rv.length;
+  const st = over ? 'overdue' : m.state === 'soon' || rv.some(v => v.late >= -2) ? 'soon' : 'todo';
+  const line = open === 0 ? (m.total === 0 && !(TASKS && TASKS.revisitOn) ? 'Nothing for you now' : 'All done. Thank you!') : over ? `${over} overdue · ${open - over} to do` : `${open} to do`;
   const tiles = [];
-  if (m.total > 0 || !h.isAdmin) tiles.push(`<button class="tile" data-act="openMapping">${m.open ? `<span class="badge b-${m.state}">${m.open}</span>` : ''}${I.pin}<b>Dealer mapping</b><small class="${m.open ? 't-' + m.state : ''}">${esc(line)}</small></button>`);
+  if (m.total > 0 || !h.isAdmin || rv.length) tiles.push(`<button class="tile" data-act="openTasks">${open ? `<span class="badge b-${st}">${open}</span>` : ''}${I.check}<b>My tasks</b><small class="${open ? 't-' + st : ''}">${esc(line)}</small></button>`);
   if (h.dealers) tiles.push(`<button class="tile" data-act="openDealers">${I.store}<b>Dealers</b><small>Search · Nearby</small></button>`);
   if (h.board) tiles.push(`<button class="tile" data-act="openBoard">${I.board}<b>Team board</b><small>Visits · Follow-ups</small></button>`);
   if (h.isAdmin) tiles.push(`<button class="tile" data-act="openApprovals">${h.approvals ? `<span class="badge b-overdue">${h.approvals}</span>` : ''}${I.shield}<b>Approvals</b><small>${h.approvals ? h.approvals + ' waiting for you' : 'Nothing waiting'}</small></button>`);
-  if (h.checkin) tiles.push(`<button class="tile" data-act="openCheckin">${I.check}<b>Check in</b><small>Record a visit</small></button>`);
+  if (h.checkin) tiles.push(`<button class="tile" data-act="openCheckin">${I.pin}<b>Check in</b><small>Record a visit</small></button>`);
   page('Sales Vehicle Portal (TEST)', `<p class="hint">${hi}. Choose a task.</p><div class="tiles">${tiles.join('')}</div>
-${m.open ? '<p class="hint card">Badge colour: blue = to do, orange = due within 2 days, red = overdue.</p>' : ''}`);
+${open ? '<p class="hint card">Badge colour: blue = to do, orange = due within 2 days, red = overdue.</p>' : ''}`);
 }
 
 // ===== 定位 =====
@@ -334,28 +348,33 @@ async function camSelfCheck() {
   try { const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); s.getTracks().forEach(t => t.stop()); return 'ok'; }
   catch (e) { return (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) ? 'denied' : 'unsupported'; }
 }
+// 相機檢查：有派建檔、第一次（或曾失敗）才做；back＝失敗時回到哪一頁
+async function camGate(back) {
+  if (!((HOME.mapping || {}).total > 0 && (HOME.camBlocked || !store.get('camok_' + UID)))) return true;
+  view = 'loading'; render();
+  const r = await camSelfCheck();
+  if (r === 'denied') { view = back; render(); showErr('Please allow the camera for Telegram in your phone settings, then try again.'); return false; }
+  if (r === 'unsupported') { try { await api('dm_camfail'); } catch (e) {} HOME.camBlocked = true; view = 'camfail'; render(); return false; }
+  store.set('camok_' + UID, true);
+  if (HOME.camBlocked) { try { await api('dm_camok'); } catch (e) {} HOME.camBlocked = false; }
+  return true;
+}
+// 回訪開著：先進 My tasks，點建檔車商時才檢查相機（相機壞了也看得到回訪）；只有建檔：照舊先檢查
 async function openMapping() {
-  if (HOME.camBlocked || !store.get('camok_' + UID)) {
-    view = 'loading'; render();
-    const r = await camSelfCheck();
-    if (r === 'denied') { view = 'home'; render(); showErr('Please allow the camera for Telegram in your phone settings, then open Dealer mapping again.'); return; }
-    if (r === 'unsupported') { try { await api('dm_camfail'); } catch (e) {} HOME.camBlocked = true; view = 'camfail'; render(); return; }
-    store.set('camok_' + UID, true);
-    if (HOME.camBlocked) { try { await api('dm_camok'); } catch (e) {} HOME.camBlocked = false; }
-  }
-  await loadList();
+  if (!(TASKS && TASKS.revisitOn) && !(await camGate('home'))) return;
+  await loadList('tasks');
 }
 function renderCamFail() {
   page('Dealer mapping', `<div class="card"><div class="err">Your phone camera can't open in this app.</div>
 <p style="margin:0;font-size:14px">Your dealers will be given to your colleagues. Please tell your team leader.</p>
-<p class="hint">If you change or fix your phone, open Dealer mapping again.</p></div>`);
+<p class="hint">If you change or fix your phone, open My tasks again.</p></div>`);
 }
 function showErr(t) { const m = root.querySelector('.main'); if (m) m.insertAdjacentHTML('afterbegin', `<div class="err">${esc(t)}</div>`); }
 
 // ===== 我的車商清單 =====
-async function loadList() {
+async function loadList(target) {
   view = 'loading'; render();
-  try { const r = await api('dm_list'); if (!r.ok) throw new Error(r.message || r.error); LIST = r.dealers; view = 'list'; sortList(true); render(); }
+  try { const [r, t] = await Promise.all([api('dm_list'), api('dx_tasks').catch(() => null)]); if (!r.ok) throw new Error(r.message || r.error); LIST = r.dealers; if (t && t.ok) TASKS = t; view = target || 'list'; sortList(true); render(); }
   catch (e) { view = 'home'; render(); showErr('Could not load your dealers. ' + e.message); }
 }
 // 排序（使用者 2026-12-07 決定）：未完成在前；照本人在這家近一年撥款台數由多到少；同數再照車商近一年總撥款
@@ -377,6 +396,34 @@ function renderList() {
   page('Dealer mapping', `<div class="card"><div class="sp"><span style="display:flex;flex-direction:column;gap:4px"><b style="color:var(--navy)">${done} / ${LIST.length} done</b>
 <span class="hint">${nextDue ? 'Deadline ' + dlabel(nextDue) + ' · ' : ''}sorted by your cars sold there</span></span>${gpsPill()}</div></div>
 ${LIST.length ? rows : '<div class="card"><p class="lab">No dealers for you now.</p></div>'}`);
+}
+
+// ===== My tasks（使用者 2026-12-08 同意）：上方 4 格一眼看完，0 不能點；點數字 → 下方清單；點車商 → 建檔拍照／車商頁 =====
+function tkLateTxt(late) { return late > 0 ? late + ' day' + (late === 1 ? '' : 's') + ' late' : late === 0 ? 'Due today' : (-late) + ' day' + (late === -1 ? '' : 's') + ' left'; }
+function renderTasks() {
+  const t = today(), on = !!(TASKS && TASKS.revisitOn), dd = TASKS && TASKS.revisitDays || 15;
+  const rvs = on ? TASKS.revisits : [];
+  const maps = (LIST || []).map((d, i) => ({ d, i, late: Math.round((new Date(t) - new Date(d.due)) / 86400000) })).filter(x => !x.d.done);
+  const c = { rs: rvs.filter(v => v.late <= 0), ro: rvs.filter(v => v.late > 0), mt: maps.filter(x => x.late <= 0), mo: maps.filter(x => x.late > 0) };
+  if (!TK || !c[TK].length) TK = ['mo', 'ro', 'mt', 'rs'].find(k => c[k].length) || null;
+  const cell = (k, cls) => { const n = c[k].length; return `<td>${n ? `<button class="nb ${cls || ''} ${TK === k ? 'sel' : ''}" data-act="tkPick" data-k="${k}">${n}</button>` : '<span class="nb z">0</span>'}</td>`; };
+  const grp = on ? '<tr class="grp"><th colspan="2">Revisit</th><th colspan="2">Mapping</th></tr><tr><th>Next 7d</th><th>Overdue</th><th>To do</th><th>Overdue</th></tr>'
+    : '<tr class="grp"><th colspan="2">Dealer mapping</th></tr><tr><th>To do</th><th>Overdue</th></tr>';
+  const row = (on ? cell('rs') + cell('ro', c.ro.some(v => v.late >= 7) ? 'rd' : 'or') : '') + cell('mt') + cell('mo', 'rd');
+  const top = lcard('', 'Right now', 'Your open tasks · tap a number for the dealers', `<table class="tb2 tk"><thead>${grp}</thead><tbody><tr>${row}</tr></tbody></table>`);
+  const T = { rs: ['Revisit', 'Next 7 days'], ro: ['Revisit', 'Overdue'], mt: ['Dealer mapping', 'To do'], mo: ['Dealer mapping', 'Overdue'] };
+  let list;
+  if (!TK) list = `<div class="card bc bf" style="text-align:center;padding:22px 14px!important"><b style="font-size:17px;color:var(--navy)">All done 👍</b><div class="hint" style="margin-top:6px">Nothing to ${on ? 'revisit or map' : 'map'} right now.</div></div>`;
+  else if (TK[0] === 'm') {
+    const done = (LIST || []).filter(d => d.done).length;
+    const rows = c[TK].map(x => { const d = x.d;
+      return `<button class="li lib" data-act="openDealer" data-i="${x.i}"><span><b class="bname">${esc(d.name)}</b><small>${esc(d.code)} · Due ${esc(dlabel(d.due))}${d.src === '搬家確認' ? ' · confirm new location' : d.src === '位置確認' ? ' · check the location' : ''}</small>${d.mine ? `<small style="color:var(--navy);font-weight:600">You: ${d.mine} car${d.mine > 1 ? 's' : ''}</small>` : ''}</span><span class="dy ${x.late > 0 ? 'r' : ''}">${tkLateTxt(x.late)}</span></button>`; }).join('');
+    list = lcard(T[TK][0], `${T[TK][1]} · ${c[TK].length}`, 'Sorted by your cars sold there · tap a dealer to start mapping' + (done ? ` · ${done} done` : ''), rows);
+  } else {
+    const rows = c[TK].map(v => `<button class="li lib" data-act="tkD" data-c="${esc(v.code)}"><span><b class="bname">${esc(v.dealer)}</b><small>${esc(v.code)} · Due ${esc(v.due)}</small></span><span class="dy ${v.late <= 0 ? '' : v.late >= 7 ? 'r' : 'o'}">${tkLateTxt(v.late)}</span></button>`).join('');
+    list = lcard(T[TK][0], `${T[TK][1]} · ${c[TK].length}`, (TK === 'ro' ? 'Most late first' : 'Soonest first') + ' · tap a dealer for phone, map, Check in', rows);
+  }
+  page('My tasks', top + list + `<p class="hint" style="margin:0 16px">${on ? `Revisit: visit each dealer again within ${dd} days. Next 7d = due within 7 days (including today). Overdue = past that day (orange 1–6 days late, red 7+).<br>` : ''}Mapping: To do = Dealer mapping not done yet. Overdue = past the due date (red).</p>`);
 }
 
 // ===== 拍照與送出 =====
@@ -489,7 +536,7 @@ function renderDone() {
   page('Sent', `<div class="card" style="align-items:flex-start;gap:10px"><span class="big">${I.ok}</span>
 <b style="font-size:17px;color:var(--navy)">${moved ? 'Move report sent' : 'Dealer mapped'}</b>
 <span style="font-size:14px">${moved ? REPORT_MSG[r.report] || REPORT_MSG.opened : 'Thank you. Your location and photos are saved' + (r.slot ? ' (' + esc(r.slot) + ')' : '') + '.'}</span></div>
-<button class="btn sand" data-act="toList">Back to my dealers</button>`);
+<button class="btn sand" data-act="toList">Back to My tasks</button>`);
 }
 
 
@@ -982,8 +1029,9 @@ async function finishBind() {
 // 返回上一頁（頁面左上角、logo、Telegram 返回鍵都走這裡）
 function goBack() {
   if ((view === 'capture' || view === 'sending') && cap && cap.dx) view = 'reqmenu';
-  else if (view === 'capture' || view === 'done') { view = 'list'; sortList(true); }
+  else if (view === 'capture' || view === 'done') { view = 'tasks'; sortList(true); }
   else if (view === 'case' || view === 'result' || view === 'info') view = 'approvals';
+  else if ((view === 'dealer' || view === 'reqdone') && DFROM === 'tasks') { view = 'tasks'; refreshTasks(); }
   else if (view === 'dealer' || view === 'reqdone') { view = 'dealers'; return renderDealers(); }
   else if (view === 'reqmenu') view = 'dealer';
   else if (view === 'reqclose' || view === 'reqpin' || view === 'reqinfo') view = 'reqmenu';
@@ -991,8 +1039,11 @@ function goBack() {
   else { view = 'home'; render(); window.scrollTo(0, 0); refreshHome(); return; }   // 先用手上的資料顯示首頁，再背景更新
   return render();
 }
+async function refreshTasks() {
+  try { const t = await api('dx_tasks'); if (t && t.ok) { TASKS = t; if (view === 'tasks') render(); } } catch (e) {}
+}
 async function refreshHome() {
-  try { const r = await api('dm_home'); if (r.ok && r.status === 'ready') { HOME = r; if (view === 'home') render(); } } catch (e) {}
+  try { const [r, t] = await Promise.all([api('dm_home'), api('dx_tasks').catch(() => null)]); if (t && t.ok) TASKS = t; if (r.ok && r.status === 'ready') { HOME = r; if (view === 'home') render(); } } catch (e) {}
 }
 root.addEventListener('change', ev => { const f = ev.target.dataset && ev.target.dataset.f; if (!f || view !== 'board') return; if (f === 's') { BS = ev.target.value; BT = ''; } else BT = ev.target.value; renderBoard(); });
 root.addEventListener('click', async ev => {
@@ -1001,9 +1052,11 @@ root.addEventListener('click', async ev => {
   if (act === 'use') { caseUse[el.dataset.id] = el.checked; return; }
   if (act === 'reload') return location.reload();
   if (act === 'back') return goBack();
-  if (act === 'openMapping') return openMapping();
+  if (act === 'openMapping' || act === 'openTasks') return openMapping();
+  if (act === 'tkPick') { TK = el.dataset.k; return render(); }
+  if (act === 'tkD') { DFROM = 'tasks'; return openD(el.dataset.c); }
   if (act === 'openApprovals') return loadApprovals();
-  if (act === 'openDealers') return openDealers();
+  if (act === 'openDealers') { DFROM = 'dealers'; return openDealers(); }
   if (act === 'openD') return openD(el.dataset.c);
   if (act === 'toReqMenu') { view = 'reqmenu'; cap = null; return render(); }
   if (act === 'rqClose') { newRq('close'); view = 'reqclose'; return render(); }
@@ -1033,12 +1086,12 @@ root.addEventListener('click', async ev => {
   if (act === 'infoReject') return infoDecide({ decision: 'reject', reason: el.dataset.r });
   if (act === 'infoRejectOther') { if (!otherReason.trim()) return; return infoDecide({ decision: 'reject', reason: otherReason.trim() }); }
   if (act === 'openCheckin') { location.href = 'checkin_test.html' + location.hash; return; }   // 同一視窗換頁到打卡頁（Telegram 登入資料會帶過去）
-  if (act === 'openDealer') return openDealer(Number(el.dataset.i));
+  if (act === 'openDealer') { if (view === 'tasks' && !(await camGate('tasks'))) return; return openDealer(Number(el.dataset.i)); }
   if (act === 'shoot') return shoot(Number(el.dataset.k));
   if (act === 'send') return send();
   if (act === 'moved') { const i = LIST.indexOf(cap.a); return openDealer(i, 'moved'); }
   if (act === 'cancelMoved') { const i = LIST.indexOf(cap.a); return openDealer(i); }
-  if (act === 'toList') { view = 'list'; sortList(true); return render(); }
+  if (act === 'toList') { view = 'tasks'; sortList(true); return render(); }
   if (act === 'tabA' || act === 'tabI') { apTab = act === 'tabA' ? 'a' : 'i'; return render(); }
   if (act === 'openCase') return openCase(Number(el.dataset.i));
   if (act === 'zoom') { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${el.src}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z); return; }
