@@ -17,7 +17,8 @@ button,input,textarea{font:inherit;color:inherit}
 .top .who{flex:1;display:flex;flex-direction:column;gap:3px}
 .top b{font-size:18px;line-height:1.25}
 .top small{font-size:13px;color:#C9D3E6}
-.back{background:none;border:0;color:#fff;width:32px;height:44px;padding:0;cursor:pointer;flex:none}
+.back{background:none;border:0;color:#fff;width:48px;height:56px;margin:-6px -6px -6px -10px;padding:0 0 0 6px;cursor:pointer;flex:none;display:flex;align-items:center;-webkit-tap-highlight-color:rgba(255,255,255,.15)}
+.top img.tapback{cursor:pointer}
 .main{flex:1 0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(19,41,75,.08)}
 .hint{font-size:13px;color:var(--mut);margin:0}
@@ -76,7 +77,39 @@ textarea.inp{min-height:70px;resize:vertical}
 .camctl .lk{background:none;border:0;color:#fff;font-weight:700;min-width:70px;min-height:44px;cursor:pointer}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:30;display:flex;align-items:center;justify-content:center;padding:12px}
 .zoom img{max-width:100%;max-height:100%}
+a.act{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--navy);color:#fff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.note{background:#FFF4E5;color:#7A3E00;padding:10px 16px;font-size:13px;font-weight:600}
+.opt{min-height:48px;border:2px solid #D5DBE6;background:#fff;border-radius:10px;font-size:15px;text-align:left;padding:0 14px;cursor:pointer;color:var(--navy)}
+.opt.on{border-color:var(--navy);background:#E8EDF5;font-weight:700}
+.dmap{height:52vh;min-height:340px;background:#DDE3EC}
+.dmap .leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.35}
+.dmap .leaflet-popup-content b{color:var(--navy);font-size:14px}
+.dmap .pbtn{margin-top:8px;width:100%;min-height:36px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.lg{display:flex;gap:14px;align-items:center;margin:0 16px;font-size:12px;color:var(--mut)}.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.pinmap{height:320px;border-radius:8px;overflow:hidden;background:#DDE3EC;position:relative}
+.pinmap:after{content:'';position:absolute;left:50%;top:50%;width:26px;height:38px;margin:-38px 0 0 -13px;z-index:500;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 38'%3E%3Cpath d='M13 0C5.8 0 0 5.8 0 13c0 9.8 13 25 13 25s13-15.2 13-25C26 5.8 20.2 0 13 0z' fill='%2313294B'/%3E%3Ccircle cx='13' cy='13' r='5' fill='%23D4BE84'/%3E%3C/svg%3E") no-repeat}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:#fff}
+.cmp>div{padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.cmp>div+div{border-left:1px solid var(--line);background:#F6FAF6}
+.cmp small{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.04em}
+.cmp .pics{grid-template-columns:1fr}
+.cmp .pics img{height:90px}
+figure{margin:0;display:flex;flex-direction:column;gap:3px}figcaption{font-size:11px;color:var(--mut)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.li span{display:flex;flex-direction:column}.li small{font-size:12px;color:var(--mut)}
+.acts.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 16px}
+.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{font-size:11px;color:var(--mut);font-weight:600;text-align:right;padding:4px 2px;vertical-align:bottom}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb td{padding:9px 2px;border-top:1px solid var(--line);text-align:right;cursor:pointer}
+.tb tr.tot td{font-weight:700;color:var(--navy);cursor:default}
+.zero{color:#9AA4B5}.warnv{color:var(--orange)}.redv{color:var(--red)}
+.cambtn.sm{width:52px}
 a.maplink{min-height:44px;display:flex;align-items:center;justify-content:center;background:var(--sand);color:var(--sandink);border-radius:10px;font-size:14px;font-weight:700;text-decoration:none}
+.vfs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.vf{font-size:11px;font-weight:700;border-radius:5px;padding:2px 6px;background:#E6EAF2;color:var(--navy)}.vf.r{background:#FDE7E7;color:var(--red)}.vf.o{background:#FFF1E0;color:#9A4A00}
+.sum2{display:flex;flex-direction:column;gap:6px;font-size:14px}.sum2 div{display:flex;gap:10px}.sum2 span:first-child{flex:0 0 120px;color:var(--mut)}
+.acts:not(.two){display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.acts button.dim{opacity:.35}
 </style>
 <style>
 /* ===== 銀行版排版（只改排版：去框線、去陰影、細線分隔、整片白底） ===== */
@@ -98,12 +131,73 @@ a.maplink{min-height:44px;display:flex;align-items:center;justify-content:center
 .card .ghost{background:#EEF1F6}
 .main>.ghost{background:#fff}
 .inp{border:0;background:#EEF1F6}
+.inp.focus{border:0;outline:2px solid var(--navy);background:#fff}
 .chip{border:0;background:#EEF1F6}
 .cambtn{border-radius:22px}
 .tabs{gap:0;background:#fff;border-radius:10px;padding:4px}
 .tabs button{background:transparent;border-radius:8px}
 .tabs button.on{background:var(--navy)}
+.tabs.three{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 16px}
+.bn{min-width:40px;min-height:36px;border:0;border-radius:8px;background:#E8EDF5;color:var(--navy);font-size:14px;font-weight:700;cursor:pointer;padding:0 8px}
+.bn.warnv{color:var(--orange)}.bn.redv{color:var(--red)}
+.bname{border:0;background:none;padding:0;font-size:13px;color:var(--navy);font-weight:600;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#C3CBD8}
+.tb td{cursor:default}
+.tb2{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:6px}
+.tb2 col.nc{width:52px}
+.tb2 th{font-size:11px;color:var(--mut);font-weight:600;text-align:center;padding:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.tb2 tr.grp th{color:var(--navy);font-weight:700;border-bottom:1px solid var(--line)}
+.tb2 td{padding:8px 0;border-top:1px solid var(--line);text-align:center;vertical-align:middle}
+.tb2 td.nmc{text-align:left;padding-right:6px;font-size:13px;line-height:1.3;word-break:break-word}
+.tb2 td.nmc small{display:block}
+.tb2 tr.tot td{font-weight:700}
+.nb{display:inline-flex;align-items:center;justify-content:center;width:44px;height:34px;border:0;border-radius:8px;background:#E8EDF5;color:var(--navy);font-size:14px;font-weight:700;padding:0;font-family:inherit;cursor:pointer;box-sizing:border-box}
+.nb.z{background:#F4F6F9;color:#A3ACBB;font-weight:600;cursor:default}
+.nb.v{background:#F4F6F9;color:var(--txt,#1B2333);cursor:default}
+.nb.or{background:#FBE3B8;color:#8A4B00}
+.nb.rd{background:#F7C9C4;color:#8F1D14}
+.nb.gr{background:#CFEBD8;color:#1F6E3A}
+.bc{margin:0 12px;border-radius:12px!important;padding:0 14px 10px!important;overflow:hidden;box-shadow:0 1px 3px rgba(19,41,75,.10)!important;gap:6px}
+.bc .bh{margin:0 -14px 2px;padding:10px 14px;background:rgba(19,41,75,.78);color:#fff;font-weight:700;font-size:15px}
+.bc.bf{padding:12px 14px!important}
+.bc .tb2{margin-top:0}
+.bc .bh small{display:block;font-size:12px;font-weight:600;color:var(--gold);margin-bottom:2px}
+.bc .bh .bhs{display:block;font-size:12px;font-weight:400;color:#DCE3EF;margin-top:2px}
+.bname::after{content:' \203A';text-decoration:none;display:inline-block;margin-left:2px}
+.dy{font-size:14px;font-weight:600;white-space:nowrap;text-align:right;color:var(--mut)}
+.dy.o{color:#C2560C}.dy.r{color:#B42318}
+.gp{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;font-size:14px;color:var(--text,#1A2B45);text-align:left;cursor:pointer}
+.gp span:first-child{flex:1;font-weight:600}
+.gp .gx{width:18px;text-align:center;color:var(--navy);font-size:16px}
+.gp.on{background:#F5F7FB}
+.gb{border-left:3px solid #C9D3E6;padding-left:10px;margin-bottom:6px}
+.more{border:0;background:none;color:var(--navy);font-weight:700;font-size:13px;padding:10px 0 4px;text-align:left;cursor:pointer}
+.dg{font-size:12px;font-weight:700;color:var(--navy);background:#EEF1F6;margin:6px -14px 0;padding:5px 14px}
+.pp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.pp4{grid-template-columns:repeat(4,1fr)}
+.pp button,.pp div{border:0;border-radius:10px;background:#EEF1F6;padding:8px 4px;text-align:center;font-size:12px;color:var(--mut);cursor:pointer}
+.pp b{display:block;font-size:20px;color:var(--navy)}
+.pp .on{background:var(--navy);color:#C9D3E3}.pp .on b{color:#fff}
+.pp .rd b{color:#B42318}.pp .or b{color:#C2560C}
+
+
 .pics img{border-radius:4px}
+.tk{table-layout:fixed;width:100%}
+.tk th{font-size:12px;font-weight:600;color:var(--mut);padding:6px 0;text-align:center}
+.tk tr.grp th{font-size:14px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--line)}
+.tk td{border-top:1px solid var(--line);padding:10px 0;text-align:center}
+.tk .nb{width:56px;height:44px;font-size:18px}
+.nb.sel{outline:3px solid var(--navy);outline-offset:1px}
+.lib{width:100%;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font:inherit;text-align:left;cursor:pointer}
+.lib:first-of-type{border-top:0}
+.lib small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.lib .bname{font-weight:600;color:var(--navy);display:block}
+.exs{display:flex;gap:12px;margin-top:4px;flex-wrap:nowrap;align-items:flex-start}
+.exs figure{margin:0!important;display:flex;flex-direction:column;gap:3px;flex:none!important;width:auto!important;align-items:flex-start}
+.exs img{height:88px!important;width:auto!important;max-width:none!important;object-fit:contain!important;border-radius:6px;cursor:zoom-in;display:block}
+.exs figcaption{font-size:11px;font-weight:700}
+.bc.hb{padding-bottom:0!important}.bc.hb .bh{margin-bottom:0}
+.bc .lib.vrow{color:inherit;font-size:14px}.bc .lib.vrow small{display:block}
+.exs .ok{color:var(--green)}.exs .no{color:var(--red)}
 </style>
 </head>
 <body>
@@ -111,7 +205,7 @@ a.maplink{min-height:44px;display:flex;align-items:center;justify-content:center
 <script>
 {
 const API_URL = 'https://script.google.com/macros/s/AKfycbyuLbLpNabFk1ReknBISFofj2sHJfBrY26fcHpUv35qt4h2L3f2Cup45XWXaMQkhPKAiQ/exec';
-const PORTAL_VERSION = '1.0';
+const PORTAL_VERSION = '1.18';
 const MAX_SIDE = 1280, JPEG_Q = 0.72;
 const LOGO = 'data:image/png;base64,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';
 const I = {
@@ -120,7 +214,12 @@ const I = {
   check: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>',
   shield: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
   cam: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
-  ok: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
+  ok: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+  store: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="1.8" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg>',
+  board: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  phone: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  nav: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+  up: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>'
 };
 const tg = window.Telegram && window.Telegram.WebApp;
 const initData = tg ? tg.initData : '';
@@ -139,6 +238,9 @@ let gps = { lat: null, lng: null, acc: null, state: 'locating' }, watchId = null
 let cap = null;            // 拍照中的這一家：{ a, mode, shots:[null,null], note, rid }
 let AP = null, apTab = 'a', CASE = null, caseUse = {}, rejectOpen = false, otherReason = '', result = null;
 let bind = { loc: null, cam: null, eid: '', err: '', busy: false };
+let DMODE = 'list', dMap = null, dLayer = null, dView = null;   // Dealers 地圖（1.11）
+let DL = null, dq = '', DEALER = null, rq = null, rqRes = null, BOARD = null, bperson = null, INFO = null, from = 'dealers';
+let TASKS = null, TK = null, DFROM = 'dealers';   // My tasks：自己的回訪待辦（dx_tasks）、目前選的格子、車商頁從哪裡進來
 
 async function api(action, body) {
   const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, initData }, body || {})) });
@@ -151,21 +253,42 @@ function topBar(title) {
   const p = HOME && HOME.profile;
   const sub = p ? [p.name, p.empId, p.team].filter(Boolean).join(' · ') : '';
   const back = view !== 'home' && view !== 'loading' && HOME && HOME.status === 'ready' ? `<button class="back" data-act="back" aria-label="Back">${I.back}</button>` : '';
-  return `<div class="top">${back}<img src="${LOGO}" alt="Chailease Royal"><div class="who"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>`;
+  tgBack(!!back);
+  return `<div class="top">${back}<img src="${LOGO}" alt="Chailease Royal"${back ? ' class="tapback" data-act="back"' : ''}><div class="who"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>`;
 }
+// Telegram 內建返回鍵（上方、Android 實體鍵）：有返回時顯示
+function tgBack(on) { try { if (tg && tg.BackButton && tg.isVersionAtLeast && tg.isVersionAtLeast('6.1')) { if (on) tg.BackButton.show(); else tg.BackButton.hide(); } } catch (e) {} }
 function page(title, body) { root.innerHTML = topBar(title) + `<div class="main">${body}</div>`; }
 function render() {
   switch (view) {
     case 'home': return renderHome();
     case 'list': return renderList();
+    case 'tasks': return renderTasks();
     case 'capture': return renderCapture();
-    case 'sending': return page(cap && cap.mode === 'moved' ? 'Report: dealer moved' : 'Map this dealer', '<div class="mid"><div class="spin"></div>Sending your photos…</div>');
+    case 'sending': return page(cap && cap.mode === 'moved' ? 'Report: dealer moved' : cap && cap.mcSending ? 'Dealer closed' : rq ? 'Request edit' : 'Map this dealer', '<div class="mid"><div class="spin"></div>Sending…</div>');
     case 'done': return renderDone();
     case 'camfail': return renderCamFail();
     case 'approvals': return renderApprovals();
     case 'case': return renderCase();
+    case 'late': return renderLate();
+    case 'farcase': return renderFarCase();
     case 'result': return renderResult();
     case 'bind': return renderBind();
+    case 'dealers': return renderDealers();
+    case 'dealer': return renderDealer();
+    case 'reqmenu': return renderReqMenu();
+    case 'reqclose': return renderReqClose();
+    case 'mclose': return renderMClose();
+    case 'reqpin': return renderReqPin();
+    case 'reqinfo': return renderReqInfo();
+    case 'reqdone': return renderReqDone();
+    case 'info': return renderInfo();
+    case 'board': return renderBoard();
+    case 'person': return renderPerson();
+    case 'sup': return renderSup();
+    case 'blist': return renderBList();
+    case 'visit': return renderVisit();
+    case 'flist': return renderFList();
     case 'msg': return page('Sales Vehicle Portal', `<div class="card"><p class="lab">${esc(err)}</p></div>`);
     default: root.innerHTML = '<div class="mid"><div class="spin"></div>Loading…</div>';
   }
@@ -179,10 +302,10 @@ async function start() {
 }
 async function loadHome() {
   try {
-    const r = await api('dm_home');
+    const r = await api('dm_home', { tasks: true }), t = r.tasks || (r.ok && r.status === 'ready' ? await api('dx_tasks').catch(() => null) : null);   // 1.13：一次拿回首頁＋My tasks
     if (!r.ok) throw new Error(r.message || r.error);
-    HOME = r;
-    if (r.status === 'ready') { view = 'home'; startGps(); }
+    HOME = r; TASKS = t && t.ok ? t : null;
+    if (r.status === 'ready') { view = 'home'; startGps(); if (r.board && sessionStorage.getItem('openBoard')) { sessionStorage.removeItem('openBoard'); setTimeout(openBoard, 0); } }
     else if (r.status === 'pending') { view = 'msg'; err = 'We are checking your account. Your team leader will tell you when it is ready.'; }
     else if (r.status === 'inactive') { view = 'msg'; err = 'Your account is not active. Please tell your team leader.'; }
     else { view = 'bind'; bind.needId = r.status === 'unregistered'; }
@@ -197,14 +320,18 @@ async function loadHome() {
 function renderHome() {
   const h = HOME, m = h.mapping || { open: 0, total: 0, state: 'todo' };
   const hour = new Date().getHours(), hi = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const line = m.total === 0 ? 'No dealers for you now' : m.open === 0 ? 'All done. Thank you!'
-    : m.overdue ? `${m.overdue} overdue · Deadline ${m.nextDue}` : `${m.open} to do · Deadline ${m.nextDue}`;
+  const rv = TASKS && TASKS.revisitOn ? TASKS.revisits : [], ro = rv.filter(v => v.late > 0).length;
+  const over = (m.overdue || 0) + ro, open = (m.open || 0) + rv.length;
+  const st = over ? 'overdue' : m.state === 'soon' || rv.some(v => v.late >= -2) ? 'soon' : 'todo';
+  const line = open === 0 ? (m.total === 0 && !(TASKS && TASKS.revisitOn) ? 'Nothing for you now' : 'All done. Thank you!') : over ? `${over} overdue · ${open - over} to do` : `${open} to do`;
   const tiles = [];
-  if (m.total > 0 || !h.isAdmin) tiles.push(`<button class="tile" data-act="openMapping">${m.open ? `<span class="badge b-${m.state}">${m.open}</span>` : ''}${I.pin}<b>Dealer mapping</b><small class="${m.open ? 't-' + m.state : ''}">${esc(line)}</small></button>`);
+  if (m.total > 0 || !h.isAdmin || rv.length) tiles.push(`<button class="tile" data-act="openTasks">${open ? `<span class="badge b-${st}">${open}</span>` : ''}${I.check}<b>My tasks</b><small class="${open ? 't-' + st : ''}">${esc(line)}</small></button>`);
+  if (h.dealers) tiles.push(`<button class="tile" data-act="openDealers">${I.store}<b>Dealers</b><small>Search · Nearby</small></button>`);
+  if (h.board) tiles.push(`<button class="tile" data-act="openBoard">${I.board}<b>Team board</b><small>Visits · Follow-ups</small></button>`);
   if (h.isAdmin) tiles.push(`<button class="tile" data-act="openApprovals">${h.approvals ? `<span class="badge b-overdue">${h.approvals}</span>` : ''}${I.shield}<b>Approvals</b><small>${h.approvals ? h.approvals + ' waiting for you' : 'Nothing waiting'}</small></button>`);
-  if (h.checkin) tiles.push(`<button class="tile" data-act="openCheckin">${I.check}<b>Check in</b><small>Test group only</small></button>`);
+  if (h.checkin) tiles.push(`<button class="tile" data-act="openCheckin">${I.pin}<b>Check in</b><small>Record a visit</small></button>`);
   page('Sales Vehicle Portal', `<p class="hint">${hi}. Choose a task.</p><div class="tiles">${tiles.join('')}</div>
-${m.open ? '<p class="hint card">Badge colour: blue = to do, orange = due within 2 days, red = overdue.</p>' : ''}`);
+${open ? '<p class="hint card">Badge colour: blue = to do, orange = due within 2 days, red = overdue.</p>' : ''}`);
 }
 
 // ===== 定位 =====
@@ -230,7 +357,7 @@ function gpsLine() {
 function updateGps() {
   const p = document.getElementById('gpsp'); if (p) p.outerHTML = gpsPill();
   const l = document.getElementById('gpsl'); if (l) l.outerHTML = gpsLine();
-  const sh = document.getElementById('cs'); if (sh) { sh.disabled = !(gps.state === 'ok' && gps.acc <= accLimit()); const t = document.getElementById('camgps'); if (t) t.textContent = gps.state === 'ok' ? `GPS ±${gps.acc} m` : 'Finding location…'; }
+  const sh = document.getElementById('cs'); if (sh) { sh.disabled = !(sh.dataset.any || (gps.state === 'ok' && gps.acc <= accLimit())); const t = document.getElementById('camgps'); if (t) t.textContent = gps.state === 'ok' ? `GPS ±${gps.acc} m` : 'Finding location…'; }
   if (view === 'list' && LIST) sortList();
 }
 function dist(a, b) { const R = 6371e3, p1 = a.lat * Math.PI / 180, p2 = b.lat * Math.PI / 180, dp = (b.lat - a.lat) * Math.PI / 180, dl = (b.lng - a.lng) * Math.PI / 180;
@@ -242,28 +369,36 @@ async function camSelfCheck() {
   try { const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); s.getTracks().forEach(t => t.stop()); return 'ok'; }
   catch (e) { return (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) ? 'denied' : 'unsupported'; }
 }
+// 相機檢查：有派建檔或回訪開著（Check in 也要拍照）、第一次（或曾失敗）才做；back＝失敗時回到哪一頁
+// 1.17：電腦版 Telegram（Desktop／Mac／Web）只看資料：不做相機檢查、不回報相機壞掉，拍照時請改用手機
+const DESKTOP = (() => { try { return ['tdesktop', 'macos', 'web', 'weba', 'webk', 'unigram'].indexOf(String(tg && tg.platform)) >= 0; } catch (e) { return false; } })();
+async function camGate(back) {
+  if (DESKTOP) return true;
+  if (!(((HOME.mapping || {}).total > 0 || (TASKS && TASKS.revisitOn)) && (HOME.camBlocked || !store.get('camok_' + UID)))) return true;
+  view = 'loading'; render();
+  const r = await camSelfCheck();
+  if (r === 'denied') { view = back; render(); showErr('Please allow the camera for Telegram in your phone settings, then try again.'); return false; }
+  if (r === 'unsupported') { try { await api('dm_camfail'); } catch (e) {} HOME.camBlocked = true; view = 'camfail'; render(); return false; }
+  store.set('camok_' + UID, true);
+  if (HOME.camBlocked) { try { await api('dm_camok'); } catch (e) {} HOME.camBlocked = false; }
+  return true;
+}
+// 使用者 12-08：相機有問題整個系統就不能用 → 一進 My tasks 就先檢查，不能用就通報
 async function openMapping() {
-  if (HOME.camBlocked || !store.get('camok_' + UID)) {
-    view = 'loading'; render();
-    const r = await camSelfCheck();
-    if (r === 'denied') { view = 'home'; render(); showErr('Please allow the camera for Telegram in your phone settings, then open Dealer mapping again.'); return; }
-    if (r === 'unsupported') { try { await api('dm_camfail'); } catch (e) {} HOME.camBlocked = true; view = 'camfail'; render(); return; }
-    store.set('camok_' + UID, true);
-    if (HOME.camBlocked) { try { await api('dm_camok'); } catch (e) {} HOME.camBlocked = false; }
-  }
-  await loadList();
+  if (!(await camGate('home'))) return;
+  await loadList('tasks');
 }
 function renderCamFail() {
   page('Dealer mapping', `<div class="card"><div class="err">Your phone camera can't open in this app.</div>
 <p style="margin:0;font-size:14px">Your dealers will be given to your colleagues. Please tell your team leader.</p>
-<p class="hint">If you change or fix your phone, open Dealer mapping again.</p></div>`);
+<p class="hint">If you change or fix your phone, open My tasks again.</p></div>`);
 }
 function showErr(t) { const m = root.querySelector('.main'); if (m) m.insertAdjacentHTML('afterbegin', `<div class="err">${esc(t)}</div>`); }
 
 // ===== 我的車商清單 =====
-async function loadList() {
+async function loadList(target) {
   view = 'loading'; render();
-  try { const r = await api('dm_list'); if (!r.ok) throw new Error(r.message || r.error); LIST = r.dealers; view = 'list'; sortList(true); render(); }
+  try { const r = await api('dm_list', { tasks: true }), t = r.tasks || await api('dx_tasks').catch(() => null); if (!r.ok) throw new Error(r.message || r.error); LIST = r.dealers; if (t && t.ok) TASKS = t; view = target || 'list'; sortList(true); render(); }
   catch (e) { view = 'home'; render(); showErr('Could not load your dealers. ' + e.message); }
 }
 // 排序（使用者 2026-12-07 決定）：未完成在前；照本人在這家近一年撥款台數由多到少；同數再照車商近一年總撥款
@@ -278,53 +413,95 @@ function renderList() {
   const nextDue = LIST.filter(d => !d.done).map(d => d.due).sort()[0];
   const rows = LIST.map((d, i) => {
     const late = !d.done && d.due < t;
-    const right = d.done ? 'Done' : 'Due ' + dlabel(d.due) + (d.m != null ? ' · ' + (d.m < 1000 ? Math.round(d.m) + ' m' : (d.m / 1000).toFixed(1) + ' km') : '');
+    const right = d.done ? (d.closed === 'ok' ? 'Closed' : d.closed ? 'Reported closed' : 'Done') : 'Due ' + dlabel(d.due) + (d.m != null ? ' · ' + (d.m < 1000 ? Math.round(d.m) + ' m' : (d.m / 1000).toFixed(1) + ' km') : '');
     return `<button class="row" data-act="openDealer" data-i="${i}"><span class="dot ${d.done ? 'ok' : late ? 'late' : ''}">${d.done ? '✓' : i + 1}</span>
-<span class="nm"><b>${esc(d.name)}</b><small>${esc(d.code)} · ${esc(d.kind)}${d.src === '搬家確認' ? ' · confirm new location' : ''}</small>${d.mine ? `<small style="color:var(--navy);font-weight:600">You: ${d.mine} car${d.mine > 1 ? 's' : ''}</small>` : ''}</span><span class="rt ${late ? 't-overdue' : ''}">${esc(right)}</span></button>`;
+<span class="nm"><b>${esc(d.name)}</b><small>${esc(d.code)} · ${esc(d.kind)}${d.src === '搬家確認' ? ' · confirm new location' : d.src === '位置確認' ? ' · check the location' : ''}</small>${d.mine ? `<small style="color:var(--navy);font-weight:600">You: ${d.mine} car${d.mine > 1 ? 's' : ''}</small>` : ''}${d.closed === 'wait' ? '<small style="color:var(--orange);font-weight:600">Waiting for Sean Hsieh</small>' : ''}</span><span class="rt ${late ? 't-overdue' : ''}">${esc(right)}</span></button>`;
   }).join('');
   page('Dealer mapping', `<div class="card"><div class="sp"><span style="display:flex;flex-direction:column;gap:4px"><b style="color:var(--navy)">${done} / ${LIST.length} done</b>
 <span class="hint">${nextDue ? 'Deadline ' + dlabel(nextDue) + ' · ' : ''}sorted by your cars sold there</span></span>${gpsPill()}</div></div>
 ${LIST.length ? rows : '<div class="card"><p class="lab">No dealers for you now.</p></div>'}`);
 }
 
+// ===== My tasks（使用者 2026-12-08 同意）：上方 4 格一眼看完，0 不能點；點數字 → 下方清單；點車商 → 建檔拍照／車商頁 =====
+function tkLateTxt(late) { return late > 0 ? late + ' day' + (late === 1 ? '' : 's') + ' late' : late === 0 ? 'Due today' : (-late) + ' day' + (late === -1 ? '' : 's') + ' left'; }
+function renderTasks() {
+  const t = today(), on = !!(TASKS && TASKS.revisitOn), dd = TASKS && TASKS.revisitDays || 15;
+  const rvs = on ? TASKS.revisits : [];
+  const maps = (LIST || []).map((d, i) => ({ d, i, late: Math.round((new Date(t) - new Date(d.due)) / 86400000) })).filter(x => !x.d.done);
+  const c = { rs: rvs.filter(v => v.late <= 0), ro: rvs.filter(v => v.late > 0), mt: maps.filter(x => x.late <= 0), mo: maps.filter(x => x.late > 0) };
+  if (!TK || !c[TK].length) TK = ['mo', 'ro', 'mt', 'rs'].find(k => c[k].length) || null;
+  const cell = (k, cls) => { const n = c[k].length; return `<td>${n ? `<button class="nb ${cls || ''} ${TK === k ? 'sel' : ''}" data-act="tkPick" data-k="${k}">${n}</button>` : '<span class="nb z">0</span>'}</td>`; };
+  const grp = on ? '<tr class="grp"><th colspan="2">Revisit</th><th colspan="2">Mapping</th></tr><tr><th>Next 7d</th><th>Overdue</th><th>To do</th><th>Overdue</th></tr>'
+    : '<tr class="grp"><th colspan="2">Dealer mapping</th></tr><tr><th>To do</th><th>Overdue</th></tr>';
+  const row = (on ? cell('rs') + cell('ro', c.ro.some(v => v.late >= 7) ? 'rd' : 'or') : '') + cell('mt') + cell('mo', 'rd');
+  const top = lcard('', 'Right now', 'Your open tasks · tap a number for the dealers', `<table class="tb2 tk"><thead>${grp}</thead><tbody><tr>${row}</tr></tbody></table>`);
+  const T = { rs: ['Revisit', 'Next 7 days'], ro: ['Revisit', 'Overdue'], mt: ['Dealer mapping', 'To do'], mo: ['Dealer mapping', 'Overdue'] };
+  let list;
+  if (!TK) list = `<div class="card bc bf" style="text-align:center;padding:22px 14px!important"><b style="font-size:17px;color:var(--navy)">All done 👍</b><div class="hint" style="margin-top:6px">Nothing to ${on ? 'revisit or map' : 'map'} right now.</div></div>`;
+  else if (TK[0] === 'm') {
+    const done = (LIST || []).filter(d => d.done).length;
+    const rows = c[TK].map(x => { const d = x.d;
+      return `<button class="li lib" data-act="openDealer" data-i="${x.i}"><span><b class="bname">${esc(d.name)}</b><small>${esc(d.code)} · Due ${esc(dlabel(d.due))}${d.src === '搬家確認' ? ' · confirm new location' : d.src === '位置確認' ? ' · check the location' : ''}</small>${d.mine ? `<small style="color:var(--navy);font-weight:600">You: ${d.mine} car${d.mine > 1 ? 's' : ''}</small>` : ''}</span><span class="dy ${x.late > 0 ? 'r' : ''}">${tkLateTxt(x.late)}</span></button>`; }).join('');
+    list = lcard(T[TK][0], `${T[TK][1]} · ${c[TK].length}`, 'Sorted by your cars sold there · tap a dealer to start mapping' + (done ? ` · ${done} done` : ''), rows);
+  } else {
+    const rows = c[TK].map(v => `<button class="li lib" data-act="tkD" data-c="${esc(v.code)}"><span><b class="bname">${esc(v.dealer)}</b><small>${esc(v.code)} · Due ${esc(v.due)}</small></span><span class="dy ${v.late <= 0 ? '' : v.late >= 7 ? 'r' : 'o'}">${tkLateTxt(v.late)}</span></button>`).join('');
+    list = lcard(T[TK][0], `${T[TK][1]} · ${c[TK].length}`, (TK === 'ro' ? 'Most late first' : 'Soonest first') + ' · tap a dealer for phone, map, Check in', rows);
+  }
+  page('My tasks', top + list + `<p class="hint" style="margin:0 16px">${on ? `Revisit: visit each dealer again within ${dd} days. Next 7d = due within 7 days (including today). Overdue = past that day (orange 1–6 days late, red 7+).<br>` : ''}Mapping: To do = Dealer mapping not done yet. Overdue = past the due date (red).</p>`);
+}
+
 // ===== 拍照與送出 =====
 function openDealer(i, mode) {
   const a = LIST[i];
   if (a.done && mode !== 'moved') { cur = a; cap = { a, mode: 'view' }; view = 'capture'; err = ''; render(); return; }
-  cur = a; cap = { a, mode: mode || 'map', shots: [null, null], note: '', rid: newId() }; err = ''; view = 'capture'; render();
+  cur = a; cap = { a, mode: mode || 'map', shots: [null, null, null], note: '', rid: newId() }; err = ''; view = 'capture'; render();
 }
 const PHOTOS = [
-  { t: 'Photo 1 – Front of the dealer', h: 'Whole shop front, signboard readable. Hold your phone sideways.' },
-  { t: 'Photo 2 – Cars on display', h: 'Display area or stock, as many cars as possible.' }
+  { t: 'Photo 1 – Front of the dealer', h: 'Whole shop front, signboard readable. Hold your phone sideways.', ex: [['front', 1], ['bad', 0]] },
+  { t: 'Photo 2 – Cars on display', h: 'Display area or stock, as many cars as possible.', ex: [['display', 1]] },
+  { t: 'Photo 3 – Name card or Facebook page', h: 'Optional. The dealer\'s name card, or their Facebook page. Take a photo or upload a screenshot.', ex: [['fb', 1]] }
 ];
+// 範例照（使用者 2026-12-08 同意）：圖檔放在 ex/ 資料夾；檔案不存在就不顯示那一張
+function exRow(p) {
+  if (!p.ex) return '';
+  return `<div class="exs">${p.ex.map(([f, ok]) => `<figure><img src="ex/${f}.jpg?v=1" alt="${ok ? 'Good example' : 'Not OK example'}" data-act="zoom" onerror="this.parentNode.remove()"><figcaption class="${ok ? 'ok' : 'no'}">${ok ? '✓ Example' : '✗ Not OK<br><span style="font-weight:500">Signboard not readable</span>'}</figcaption></figure>`).join('')}</div>`;
+}
+const gmap = (lat, lng) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+const gnav = (lat, lng) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 function renderCapture() {
   const a = cap.a, moved = cap.mode === 'moved';
   if (cap.mode === 'view') {
     page('Dealer mapping', `<div class="hero"><small>Sent · ${esc(a.slot)}</small><b>${esc(a.name)}</b><span>${esc(a.code)} · ${esc(a.kind)}</span></div>
-<div class="card"><p style="margin:0;font-size:14px">You already sent this dealer. Thank you! Photos can't be changed after sending.</p></div>
-<button class="ghost" data-act="moved">Report: dealer moved</button>`);
+${a.closed ? `<div class="card"><p style="margin:0;font-size:14px">${a.closed === 'ok' ? 'You reported this dealer closed or not found. Sean Hsieh approved it. Thank you!' : 'You reported this dealer closed or not found. Waiting for Sean Hsieh to review. Thank you!'}</p></div>`
+  : `<div class="card"><p style="margin:0;font-size:14px">You already sent this dealer. Thank you! Photos can't be changed after sending.</p></div>
+<button class="ghost" data-act="moved">Report: dealer moved</button>`}`);
     return;
   }
   const ready = cap.shots[0] && cap.shots[1];
-  const slots = PHOTOS.map((p, k) => `<div class="card"><div class="sp"><span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:15px">${p.t} <span style="color:var(--red)">*</span></b><span class="hint">${p.h}</span></span>
-${cap.shots[k] ? '' : `<button class="cambtn" data-act="shoot" data-k="${k}" aria-label="Take ${p.t}">${I.cam}</button>`}</div>
-${cap.shots[k] ? `<div class="shot"><img src="${cap.shots[k].data}" alt="${p.t}"></div><button class="ghost" data-act="shoot" data-k="${k}">Not clear? Retake photo</button>` : ''}</div>`).join('');
+  const slots = PHOTOS.slice(0, moved ? 2 : 3).map((p, k) => `<div class="card"><div class="sp"><span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:15px">${p.t}${k < 2 ? ' <span style="color:var(--red)">*</span>' : ''}</b><span class="hint">${p.h}</span></span>
+${cap.shots[k] ? '' : `<span style="display:flex;gap:6px;flex:none">${k === 2 ? `<button class="cambtn sm" data-act="upload" data-k="2" aria-label="Upload a screenshot">${I.up}</button>` : ''}<button class="cambtn${k === 2 ? ' sm' : ''}" data-act="shoot" data-k="${k}" aria-label="Take ${p.t}">${I.cam}</button></span>`}</div>
+${cap.shots[k] ? '' : exRow(p)}
+${cap.shots[k] ? `<div class="shot"><img src="${cap.shots[k].data}" alt="${p.t}"></div><button class="ghost" data-act="${k === 2 ? 'unshoot' : 'shoot'}" data-k="${k}">${k === 2 ? 'Remove photo 3' : 'Not clear? Retake photo'}</button>` : ''}</div>`).join('');
+  const hint = !moved && a.hint ? `<div class="card"><b style="font-size:14px">Reported location</b><span class="hint">${a.hint.by === 'checkin' ? 'A colleague checked in here' : a.hint.by === 'pin' ? 'A colleague pinned the new place here' : 'A colleague reported the dealer moved here'}. Go to the dealer, wherever it is now, and take the photos there.</span><a class="maplink" href="${gmap(a.hint.lat, a.hint.lng)}" target="_blank">Open reported location in Google Maps</a></div>` : '';
   page(moved ? 'Report: dealer moved' : 'Map this dealer', `<div class="hero"><small>${moved ? 'Stand at the NEW location, then take both photos' : 'Assigned to you · ' + esc(a.slot) + ' · due ' + dlabel(a.due)}</small><b>${esc(a.name)}</b><span>${esc(a.code)} · ${esc(a.kind)}</span></div>
-<div class="card"><div class="sp"><b style="font-size:14px">Location</b>${gpsLine()}</div></div>
+${hint}<div class="card"><div class="sp"><b style="font-size:14px">Location</b>${gpsLine()}</div></div>
 ${slots}
 <div class="card"><label class="lab" for="note">Note <span class="hint">(optional)</span></label><textarea id="note" class="inp" maxlength="300" placeholder="${moved ? 'e.g. new address, why it moved' : 'e.g. no signboard, opposite ABA Bank'}">${esc(cap.note)}</textarea></div>
 <p class="hint" style="padding:0 4px">Use the camera in this app only. Photos from Facebook or your gallery are not accepted. Take photos in daylight, not blurry, and don't let people or cars block the signboard.</p>
 ${err ? `<div class="err">${esc(err)}</div>` : ''}
 <button class="btn" data-act="send" ${ready ? '' : 'disabled'}>${ready ? (moved ? 'Send move report' : 'Submit') : 'Take both photos to submit'}</button>
-${moved ? '<button class="ghost" data-act="cancelMoved">Cancel move report</button>' : '<button class="ghost" data-act="moved">Report: dealer moved</button>'}`);
+${moved ? `<button class="ghost" data-act="${cap.dx ? 'toReqMenu' : 'cancelMoved'}">Cancel move report</button>` : '<button class="ghost" data-act="moved">Report: dealer moved</button><button class="ghost" style="color:var(--red)" data-act="mClose">Dealer closed / can\'t find it</button>'}`);
   const n = document.getElementById('note'); if (n) n.oninput = e => { cap.note = e.target.value; };
 }
 
-async function shoot(k) {
+async function shoot(k) { return camera(PHOTOS[k].t, cap.a, k === 2, s => { cap.shots[k] = s; err = ''; render(); }); }
+// 拍照（App 內相機）：label＝標題；a＝車商 {name, code}；anyGps＝名片可不等定位；cb(shot)
+async function camera(label, a, anyGps, cb) {
+  if (DESKTOP) { err = 'Please use the Telegram app on your phone to take photos.'; render(); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camBroken(); return; }
   let stream;
   const ov = document.createElement('div'); ov.className = 'camview';
-  ov.innerHTML = `<div class="camtop"><span>${esc(PHOTOS[k].t)}</span><span id="camgps"></span></div><video playsinline autoplay muted></video>
+  ov.innerHTML = `<div class="camtop"><span>${esc(label)}</span><span id="camgps"></span></div><video playsinline autoplay muted></video>
 <div class="camctl"><button class="lk" id="cx">Cancel</button><button class="shutter" id="cs" aria-label="Take photo"></button><span style="min-width:70px"></span></div>`;
   document.body.appendChild(ov);
   const video = ov.querySelector('video');
@@ -335,16 +512,32 @@ async function shoot(k) {
   ov.querySelector('#cx').onclick = close;
   ov.querySelector('#cs').onclick = () => {
     const w = video.videoWidth, h = video.videoHeight; if (!w) return;
-    if (!(gps.state === 'ok' && gps.acc <= accLimit())) return;
+    if (!anyGps && !(gps.state === 'ok' && gps.acc <= accLimit())) return;
     const sc = Math.min(1, MAX_SIDE / Math.max(w, h));
     const c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
     c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
     const d = new Date(), P = HOME.profile;
-    const lines = [`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}  ·  ${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)}  ±${gps.acc} m`,
-      `${cap.a.name} (${cap.a.code})`, `${P.empId} ${P.name}`];
-    cap.shots[k] = { data: watermark(c, lines), lat: gps.lat, lng: gps.lng, acc: gps.acc, time: Date.now() };
-    close(); err = ''; render();
+    const g = gps.state === 'ok' ? `${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)}  ±${gps.acc} m` : 'no GPS';
+    const lines = [`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}  ·  ${g}`,
+      `${a.name} (${a.code})`, `${P.empId} ${P.name}`];
+    const shot = { data: watermark(c, lines), lat: gps.lat, lng: gps.lng, acc: gps.acc, time: Date.now() };
+    close(); cb(shot);
   };
+  if (anyGps) ov.querySelector('#cs').dataset.any = '1';
+  updateGps();
+}
+// 上傳截圖（只有名片／FB 那一張可以）：縮小成 JPEG
+function pickImage(cb) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => { const sc = Math.min(1, MAX_SIDE / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); cb({ data: c.toDataURL('image/jpeg', JPEG_Q), upload: true, time: Date.now() }); };
+    im.onerror = () => { URL.revokeObjectURL(url); err = 'This file is not a picture.'; render(); };
+    im.src = url;
+  };
+  inp.click();
 }
 async function camBroken() { try { await api('dm_camfail'); } catch (e) {} HOME.camBlocked = true; store.set('camok_' + UID, false); view = 'camfail'; render(); }
 function watermark(c, lines) {
@@ -357,22 +550,496 @@ function watermark(c, lines) {
 async function send() {
   if (busy) return;
   const sendMin = (HOME.rules && HOME.rules.sendMin) || 15;
-  if (Date.now() - Math.min(cap.shots[0].time, cap.shots[1].time) > sendMin * 60000) { err = `Photos must be sent within ${sendMin} minutes. Please retake them.`; cap.shots = [null, null]; render(); return; }
+  if (Date.now() - Math.min(cap.shots[0].time, cap.shots[1].time) > sendMin * 60000) { err = `Photos must be sent within ${sendMin} minutes. Please retake them.`; cap.shots = [null, null, cap.shots[2]]; render(); return; }
   busy = true; view = 'sending'; render();
+  const photos = cap.mode !== 'moved' && cap.shots[2] ? cap.shots : cap.shots.slice(0, 2);
   try {
-    const r = await api('dm_submit', { requestId: cap.rid, kind: cap.mode === 'moved' ? 'moved' : 'map', assignmentId: cap.a.id, phoneTime: Date.now(), note: cap.note.trim(), photos: cap.shots });
+    const r = cap.dx ? await api('dx_request', { requestId: cap.rid, kind: 'moved_here', code: cap.a.code, phoneTime: Date.now(), note: cap.note.trim(), photos })
+      : await api('dm_submit', { requestId: cap.rid, kind: cap.mode === 'moved' ? 'moved' : 'map', assignmentId: cap.a.id, phoneTime: Date.now(), note: cap.note.trim(), photos });
     busy = false;
+    if (r.ok && cap.dx) { rqRes = r; view = 'reqdone'; render(); return; }
     if (r.ok) { cap.res = r; if (cap.mode !== 'moved') cap.a.done = true; view = 'done'; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); }
-    else { view = 'capture'; err = r.message || 'Could not send. Please try again.'; if (['accuracy', 'gap', 'stale'].indexOf(r.error) >= 0) cap.shots = [null, null]; }
+    else { view = 'capture'; err = r.message || 'Could not send. Please try again.'; if (['accuracy', 'gap', 'stale'].indexOf(r.error) >= 0) cap.shots = [null, null, cap.shots[2]]; }
   } catch (e) { busy = false; view = 'capture'; err = 'No connection. Your photos are still here. Please tap Submit again.'; }
   render();
 }
 function renderDone() {
   const moved = cap.mode === 'moved', r = cap.res || {};
+  if (cap.mode === 'closed') return page('Sent', `<div class="card" style="align-items:flex-start;gap:10px"><span class="big">${I.ok}</span>
+<b style="font-size:17px;color:var(--navy)">Report sent</b>
+<span style="font-size:14px">${r.waiting ? 'The other person will still go and check. Then Sean Hsieh will review.' : 'Sent to Sean Hsieh for review.'} Thank you!</span></div>
+<button class="btn sand" data-act="toList">Back to My tasks</button>`);
   page('Sent', `<div class="card" style="align-items:flex-start;gap:10px"><span class="big">${I.ok}</span>
 <b style="font-size:17px;color:var(--navy)">${moved ? 'Move report sent' : 'Dealer mapped'}</b>
-<span style="font-size:14px">${moved ? 'Two colleagues from other Sections will confirm the new location within 3 working days.' : 'Thank you. Your location and photos are saved' + (r.slot ? ' (' + esc(r.slot) + ')' : '') + '.'}</span></div>
-<button class="btn sand" data-act="toList">Back to my dealers</button>`);
+<span style="font-size:14px">${moved ? REPORT_MSG[r.report] || REPORT_MSG.opened : 'Thank you. Your location and photos are saved' + (r.slot ? ' (' + esc(r.slot) + ')' : '') + '.'}</span></div>
+<button class="btn sand" data-act="toList">Back to My tasks</button>`);
+}
+
+// 1.16（Sean 12-09）：建檔派工頁「Dealer closed / can't find it」→ 不拍照，記 GPS；另一人照常去，之後送 Sean Hsieh 核准
+function renderMClose() {
+  const a = cap.a, m = cap.mc;
+  page('Dealer closed', `<div class="hero"><small>Assigned to you · due ${dlabel(a.due)}</small><b>${esc(a.name)}</b><span>${esc(a.code)} · ${esc(a.kind)}</span></div>
+<div class="card"><b style="font-size:14px">What did you find? <span style="color:var(--red)">*</span></b>
+<button class="opt ${m.reason === 'closed' ? 'on' : ''}" data-act="mcReason" data-r="closed">The dealer is closed</button>
+<button class="opt ${m.reason === 'notfound' ? 'on' : ''}" data-act="mcReason" data-r="notfound">I can't find the dealer</button></div>
+<div class="card"><div class="sp"><b style="font-size:14px">Location</b>${gpsLine()}</div><span class="hint">Your location is sent with this report. Please send it at the dealer's place.</span></div>
+<div class="card"><label class="lab" for="mcn">Note <span class="hint">(optional)</span></label><textarea id="mcn" class="inp" maxlength="300" placeholder="e.g. shop is empty, sign removed, asked neighbours">${esc(m.note)}</textarea></div>
+<p class="hint" style="padding:0 4px">The other person assigned to this dealer will still go and check. Then Sean Hsieh will review.</p>
+${err ? `<div class="err">${esc(err)}</div>` : ''}<button class="btn" data-act="mcSend" ${m.reason ? '' : 'disabled'}>Send report</button>
+<button class="ghost" data-act="mcCancel">Cancel</button>`);
+  const n = document.getElementById('mcn'); if (n) n.oninput = e => { cap.mc.note = e.target.value; };
+}
+async function mcSend() {
+  if (busy) return;
+  if (gps.state !== 'ok') { err = 'Waiting for your location. Please turn on Location and try again.'; return render(); }
+  busy = true; cap.mcSending = true; view = 'sending'; render();
+  try {
+    const r = await api('dm_closed', { assignmentId: cap.a.id, reason: cap.mc.reason, note: cap.mc.note.trim(), lat: gps.lat, lng: gps.lng, acc: gps.acc });
+    busy = false; cap.mcSending = false;
+    if (!r.ok) { err = r.message || 'Could not send. Please try again.'; view = 'mclose'; return render(); }
+    cap.a.done = true; cap.a.closed = 'wait'; cap.res = r; cap.mode = 'closed'; view = 'done';
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+  } catch (e) { busy = false; cap.mcSending = false; err = 'No connection. Please try again.'; view = 'mclose'; }
+  render();
+}
+
+// ===== Dealers：搜尋＋附近 → 車商頁 → Request edit =====
+const REPORT_MSG = {
+  opened: 'Two colleagues from other Sections will check the location. Then Sean Hsieh will review it.',
+  merged: 'A check for this dealer is already open. Your report was added to it. Thank you!',
+  repeat: 'This dealer was reviewed recently, so your report goes straight to Sean Hsieh.',
+  sent: 'Sent to Sean Hsieh for approval. Thank you!'
+};
+async function openDealers() {
+  view = 'dealers'; render();
+  const c = store.get('dl');
+  if (c && c.d && !DL) setDL(c.d);
+  try { const r = await api('dealers', { ver: c && c.ver }); if (r.ok && !r.same) { store.set('dl', { ver: r.ver, d: r.dealers }); setDL(r.dealers); } else if (!DL) setDL([]); }
+  catch (e) { if (!DL) { DL = []; } }
+  if (view === 'dealers') renderDealers(true);
+}
+function setDL(list) { DL = list.map(d => ({ code: d[0], name: d[1], nc: d[2] === 1, lat: d[3], lng: d[4], gtype: d[5], full: d[6] || '', phone: d[7] || '', key: norm(d[0] + ' ' + d[1] + ' ' + (d[6] || '')) })); }
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const fmtDist = m => m == null ? '' : m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1) + ' km';
+function dealerRows(list) {
+  return list.map(d => `<button class="row" data-act="openD" data-c="${esc(d.code)}"><span class="nm"><b>${esc(d.name)}</b><small>${esc(d.code)} · ${d.nc ? 'New car dealer' : esc(d.gtype)}${d.phone ? ' · ☎' : ''}</small></span><span class="rt">${esc(fmtDist(d.m))}</span></button>`).join('');
+}
+function renderDealers(keep) {
+  const here = gps.state === 'ok' ? gps : null;
+  let body;
+  if (!DL) body = '<div class="mid"><div class="spin"></div>Loading dealer list…</div>';
+  else {
+    DL.forEach(d => { d.m = here && d.lat != null ? dist(here, { lat: d.lat, lng: d.lng }) : null; });
+    const q = norm(dq);
+    if (DMODE === 'map') body = `<div class="card" style="padding:0;overflow:hidden"><div id="dmap" class="dmap"><div class="mid">Loading map…</div></div></div>
+<div class="lg"><span><i style="background:#13294B"></i>New car dealer</span><span><i style="background:#C2560C"></i>Used car dealer</span><span><i style="background:#2F7BEA"></i>You</span></div>
+<p class="hint" style="margin:0 16px">Only dealers with a saved location are on the map. Tap a dot to open the dealer.</p>`;
+    else if (q) {
+      const hit = DL.filter(d => d.key.indexOf(q) >= 0).sort((a, b) => (norm(a.name).indexOf(q) === 0 ? 0 : 1) - (norm(b.name).indexOf(q) === 0 ? 0 : 1) || a.name.localeCompare(b.name)).slice(0, 40);
+      body = `<p class="hint" style="margin:0 16px">${hit.length ? hit.length + (hit.length === 40 ? '+' : '') + ' found' : 'No dealer found. Try another word or the dealer code.'}</p>${dealerRows(hit)}`;
+    } else if (!here) body = `<div class="card"><b style="font-size:14px">Nearby</b>${gpsLine()}<span class="hint">Or type a dealer name or code above.</span></div>`;
+    else {
+      const near = DL.filter(d => d.m != null && d.m <= 2000).sort((a, b) => a.m - b.m).slice(0, 20);
+      body = `<p class="hint" style="margin:0 16px">Nearby · within 2 km · ${near.length} dealer${near.length === 1 ? '' : 's'}</p>${near.length ? dealerRows(near) : '<div class="card"><p class="lab">No mapped dealers within 2 km.</p></div>'}`;
+    }
+  }
+  const y = window.scrollY;
+  const tabs = `<div class="tabs" style="margin:0 16px"><button class="${DMODE === 'list' ? 'on' : ''}" data-act="dMode" data-m="list">List</button><button class="${DMODE === 'map' ? 'on' : ''}" data-act="dMode" data-m="map">Map</button></div>`;
+  if (dMap) { dView = { c: dMap.getCenter(), z: dMap.getZoom() }; dMap.remove(); dMap = null; }
+  page('Dealers', `<div class="card"><label class="hint" for="dq">Search by name or code</label><input id="dq" class="inp focus" placeholder="S-Auto or V012230256" value="${esc(dq)}" autocomplete="off"></div>${tabs}${body}`);
+  const n = document.getElementById('dq');
+  if (n) { n.oninput = e => { dq = e.target.value; if (DMODE === 'map') return drawDots(); const p = e.target.selectionStart; renderDealers(true); const m = document.getElementById('dq'); m.focus(); m.setSelectionRange(p, p); }; }
+  if (keep) window.scrollTo(0, y);
+  if (DMODE === 'map' && DL) drawDMap();
+}
+// Dealers 地圖：已有座標的車商畫成圓點（新車深藍、二手橘），藍點＝自己；點圓點→小卡→Open 進車商頁
+async function drawDMap() {
+  try { await loadLeaflet(); } catch (e) { const m = document.getElementById('dmap'); if (m) m.innerHTML = '<div class="err" style="margin:12px">The map could not load. Please check your internet, or use List.</div>'; return; }
+  const el = document.getElementById('dmap'); if (!el || view !== 'dealers' || DMODE !== 'map') return;
+  el.innerHTML = '';
+  const here = gps.state === 'ok' ? gps : null;
+  const c = dView ? [dView.c.lat, dView.c.lng] : here ? [here.lat, here.lng] : [11.5564, 104.9282];
+  dMap = L.map(el, { zoomControl: true, preferCanvas: true }).setView(c, dView ? dView.z : 14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(dMap);
+  if (here) L.circleMarker([here.lat, here.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#2F7BEA', fillOpacity: 1 }).addTo(dMap);
+  drawDots();
+}
+function drawDots() {
+  if (!dMap) return;
+  if (dLayer) dLayer.remove();
+  const here = gps.state === 'ok' ? gps : null, q = norm(dq);
+  dLayer = L.layerGroup().addTo(dMap);
+  const pts = DL.filter(d => d.lat != null && (!q || d.key.indexOf(q) >= 0));
+  pts.forEach(d => {
+    const m = here ? dist(here, { lat: d.lat, lng: d.lng }) : null;
+    L.circleMarker([d.lat, d.lng], { radius: 7, color: '#fff', weight: 2, fillColor: d.nc ? '#13294B' : '#C2560C', fillOpacity: 1 }).addTo(dLayer)
+      .bindPopup(`<b>${esc(d.name)}</b><br><span style="color:#5B6B82">${esc(d.code)} · ${d.nc ? 'New car dealer' : esc(d.gtype)}${m != null ? ' · ' + fmtDist(m) : ''}${d.phone ? ' · ☎' : ''}</span><br><button class="pbtn" data-act="openD" data-c="${esc(d.code)}">Open dealer</button>`, { closeButton: false, minWidth: 190 });
+  });
+  if (q && pts.length) dMap.fitBounds(L.latLngBounds(pts.map(d => [d.lat, d.lng])).pad(0.2), { maxZoom: 16 });
+}
+async function openD(code) {
+  view = 'loading'; render();
+  try { const r = await api('dx_dealer', { code, noPhotos: true }); if (!r.ok) throw new Error(r.message || r.error); DEALER = r.dealer; err = ''; view = 'dealer'; render(); }
+  catch (e) { view = 'dealers'; render(); showErr(e.message); return; }
+  // 照片另外拿：先看得到電話、導航，照片隨後補上
+  try { const p = await api('dx_photos', { code }); if (DEALER && DEALER.code === code) { DEALER.photos = p.ok ? p.photos : []; if (view === 'dealer') render(); } }
+  catch (e) { if (DEALER && DEALER.code === code) { DEALER.photos = []; if (view === 'dealer') render(); } }
+}
+function renderDealer() {
+  const d = DEALER, here = gps.state === 'ok' ? gps : null;
+  const m = here && d.lat != null ? dist(here, { lat: d.lat, lng: d.lng }) : null;
+  const pics = d.photos === null ? '<span class="hint">Loading photos…</span>' : d.photos.length ? `<div class="pics">${d.photos.map(p => `<figure><img src="${p.data}" alt="${esc(p.label)}" data-act="${p.thumb ? 'zoomFull' : 'zoom'}" data-id="${esc(p.id)}"><figcaption>${esc(p.label)}</figcaption></figure>`).join('')}</div>` : '<span class="hint">No photos yet.</span>';
+  const note = d.locCheck ? `<div class="note">A location check for this dealer is ${d.locCheck === 'review' ? 'waiting for Sean Hsieh' : 'in progress'}.</div>` : d.pending.length ? '<div class="note">A change for this dealer is waiting for Sean Hsieh.</div>' : '';
+  page('Dealer', `<div class="hero"><small>${d.newcar ? 'New car dealer' : esc(d.gtype)}</small><b>${esc(d.name)}</b><span>${esc(d.code)}${d.newcar ? ' · ' + esc(d.full) : ''}</span></div>
+${note}<div class="card">${pics}</div>
+<div class="card"><div class="sp"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">Phone</b><span class="${d.phone ? '' : 'hint'}" style="font-size:15px">${d.phone ? esc(d.phone) : 'No phone number yet'}</span></span>${d.phone ? `<a class="act" href="tel:${esc(d.phone.replace(/[^\d+]/g, ''))}">${I.phone}Call</a>` : ''}</div></div>
+<div class="card"><div class="sp"><span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">Location</b><span class="${d.lat != null ? '' : 'hint'}" style="font-size:15px">${d.lat != null ? (m != null ? fmtDist(m) + ' from you' : 'Saved') : 'Not mapped yet'}</span></span>${d.lat != null ? `<a class="act" href="${gnav(d.lat, d.lng)}" target="_blank">${I.nav}Navigate</a>` : ''}</div></div>
+<button class="btn sand" data-act="toReqMenu">Request edit dealer information</button>`);
+}
+function renderReqMenu() {
+  const opts = [['rqClose', 'Closed, or I can\'t find it', 'No photo needed. Sean Hsieh will review.'], ['rqHere', 'Moved – I\'m at the new place now', 'Take 2 photos at the new place.'],
+    ['rqPin', 'Moved – show the new place on a map', 'Put a pin where the dealer is now.'], ['rqInfo', 'Update phone or photos', 'New phone number, dealer photos, name card or Facebook page.']];
+  page('Request edit', `<div class="hero"><small>Request edit dealer information</small><b>${esc(DEALER.name)}</b><span>${esc(DEALER.code)}</span></div>
+${opts.map(o => `<button class="row" data-act="${o[0]}"><span class="nm"><b>${esc(o[1])}</b><small>${esc(o[2])}</small></span><span class="rt">›</span></button>`).join('')}
+<p class="hint" style="margin:0 16px">Every change is checked by Sean Hsieh before it is saved.</p>`);
+}
+function newRq(kind) { rq = { kind, reason: '', note: '', pin: null, phone: '', shots: {}, rid: newId() }; err = ''; }
+function renderReqClose() {
+  const r = rq;
+  page('Request edit', `<div class="hero"><small>Closed, or I can't find it</small><b>${esc(DEALER.name)}</b><span>${esc(DEALER.code)}</span></div>
+<div class="card"><b style="font-size:14px">What did you find? <span style="color:var(--red)">*</span></b>
+<button class="opt ${r.reason === 'closed' ? 'on' : ''}" data-act="rqReason" data-r="closed">The dealer is closed</button>
+<button class="opt ${r.reason === 'notfound' ? 'on' : ''}" data-act="rqReason" data-r="notfound">I can't find the dealer</button></div>
+<div class="card"><label class="lab" for="rqn">Note <span class="hint">(optional)</span></label><textarea id="rqn" class="inp" maxlength="300" placeholder="e.g. shop is empty, sign removed">${esc(r.note)}</textarea></div>
+${err ? `<div class="err">${esc(err)}</div>` : ''}<button class="btn" data-act="rqSend" ${r.reason ? '' : 'disabled'}>Send to Sean Hsieh</button>`);
+  const n = document.getElementById('rqn'); if (n) n.oninput = e => { rq.note = e.target.value; };
+}
+// 地圖釘選（Leaflet＋OpenStreetMap，只在用到時載入）
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    const js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; js.onload = res; js.onerror = rej; document.head.appendChild(js);
+  });
+}
+let pinMap = null;
+async function renderReqPin() {
+  const r = rq;
+  page('Request edit', `<div class="hero"><small>Moved – show the new place on a map</small><b>${esc(DEALER.name)}</b><span>${esc(DEALER.code)}</span></div>
+<div class="card"><b style="font-size:14px">Drag the map so the pin is on the new place</b><div id="pinmap" class="pinmap"><div class="mid">Loading map…</div></div>
+<div class="sp"><span class="hint" id="pinxy">${r.pin ? r.pin.lat.toFixed(5) + ', ' + r.pin.lng.toFixed(5) : ''}</span><button class="chip" data-act="pinMe">Use my location</button></div></div>
+<div class="card"><label class="lab" for="rqn">Note <span class="hint">(optional)</span></label><textarea id="rqn" class="inp" maxlength="300" placeholder="e.g. new address, near which landmark">${esc(r.note)}</textarea></div>
+${err ? `<div class="err">${esc(err)}</div>` : ''}<button class="btn" data-act="rqSend">Send new place</button>`);
+  const n = document.getElementById('rqn'); if (n) n.oninput = e => { rq.note = e.target.value; };
+  try { await loadLeaflet(); } catch (e) { const m = document.getElementById('pinmap'); if (m) m.innerHTML = '<div class="err">The map could not load. Please check your internet, or go to the new place and use "Moved – I\'m at the new place now".</div>'; return; }
+  const el = document.getElementById('pinmap'); if (!el || view !== 'reqpin') return;
+  el.innerHTML = '';
+  const start = r.pin || (gps.state === 'ok' ? { lat: gps.lat, lng: gps.lng } : DEALER.lat != null ? { lat: DEALER.lat, lng: DEALER.lng } : { lat: 11.5564, lng: 104.9282 });
+  if (!r.pin) r.pin = { lat: start.lat, lng: start.lng };
+  pinMap = L.map(el, { zoomControl: true }).setView([start.lat, start.lng], 17);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(pinMap);
+  if (DEALER.lat != null) L.circleMarker([DEALER.lat, DEALER.lng], { radius: 7, color: '#B42318', fillOpacity: .6 }).addTo(pinMap).bindTooltip('Saved location');
+  pinMap.on('move', () => { const c = pinMap.getCenter(); rq.pin = { lat: c.lat, lng: c.lng }; const t = document.getElementById('pinxy'); if (t) t.textContent = c.lat.toFixed(5) + ', ' + c.lng.toFixed(5); });
+}
+function renderReqInfo() {
+  const r = rq, sh = r.shots;
+  const slot = (k, t, h, up, ex) => `<div class="card"><div class="sp"><span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:15px">${t}</b><span class="hint">${h}</span></span>
+${sh[k] ? '' : `<span style="display:flex;gap:6px;flex:none">${up ? `<button class="cambtn sm" data-act="infoUp" data-k="${k}" aria-label="Upload a screenshot">${I.up}</button>` : ''}<button class="cambtn${up ? ' sm' : ''}" data-act="infoShoot" data-k="${k}" aria-label="Take ${t}">${I.cam}</button></span>`}</div>
+${sh[k] ? `<div class="shot"><img src="${sh[k].data}" alt="${t}"></div><button class="ghost" data-act="infoDel" data-k="${k}">Remove</button>` : exRow({ ex: ex })}</div>`;
+  page('Request edit', `<div class="hero"><small>Update phone or photos</small><b>${esc(DEALER.name)}</b><span>${esc(DEALER.code)}</span></div>
+<div class="card"><label class="lab" for="rqp">New phone number</label><span class="hint">Now: ${DEALER.phone ? esc(DEALER.phone) : 'none'}</span><input id="rqp" class="inp" inputmode="tel" maxlength="40" placeholder="e.g. 012 345 678" value="${esc(r.phone)}"></div>
+${slot('front', 'New photo – Front of the dealer', 'Take it at the dealer. Whole shop front, signboard readable. Hold your phone sideways.', false, PHOTOS[0].ex)}
+${slot('display', 'New photo – Cars on display', 'Take it at the dealer. Display area or stock, as many cars as possible.', false, PHOTOS[1].ex)}
+${slot('card', 'Name card or Facebook page', 'Take a photo or upload a screenshot.', true, PHOTOS[2].ex)}
+<div class="card"><label class="lab" for="rqn">Note <span class="hint">(optional)</span></label><textarea id="rqn" class="inp" maxlength="300">${esc(r.note)}</textarea></div>
+${err ? `<div class="err">${esc(err)}</div>` : ''}<button class="btn" data-act="rqSend">Send to Sean Hsieh</button>`);
+  const n = document.getElementById('rqn'); if (n) n.oninput = e => { rq.note = e.target.value; };
+  const p = document.getElementById('rqp'); if (p) p.oninput = e => { rq.phone = e.target.value; };
+}
+async function rqSend() {
+  if (busy) return;
+  const r = rq, body = { requestId: r.rid, kind: r.kind, code: DEALER.code, note: r.note.trim() };
+  if (r.kind === 'close') { Object.assign(body, { reason: r.reason }); if (gps.state === 'ok') Object.assign(body, { lat: gps.lat, lng: gps.lng, acc: gps.acc }); }
+  if (r.kind === 'moved_pin') { if (!r.pin) { err = 'Please put the pin on the new place.'; return render(); } Object.assign(body, { lat: r.pin.lat, lng: r.pin.lng }); }
+  if (r.kind === 'info') {
+    if (!r.phone.trim() && !Object.keys(r.shots).length) { err = 'Enter a new phone number or add a photo.'; return render(); }
+    Object.assign(body, { phone: r.phone.trim(), photos: r.shots });
+  }
+  busy = true; view = 'sending'; render();
+  try { const x = await api('dx_request', body); busy = false; if (!x.ok) throw new Error(x.message || x.error); rqRes = x; view = 'reqdone'; if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success'); }
+  catch (e) { busy = false; err = e.message === 'Failed to fetch' ? 'No connection. Please try again.' : e.message; view = { close: 'reqclose', moved_pin: 'reqpin', info: 'reqinfo' }[r.kind]; }
+  render();
+}
+function renderReqDone() {
+  const r = rqRes || {};
+  page('Sent', `<div class="card" style="align-items:flex-start;gap:10px"><span class="big">${I.ok}</span><b style="font-size:17px;color:var(--navy)">Request sent</b>
+<span style="font-size:14px">${esc(REPORT_MSG[r.action] || REPORT_MSG.sent)}</span></div><button class="btn sand" data-act="openDealers">Back to Dealers</button>`);
+}
+
+// ===== Team board（組長、Section 主管、使用者） =====
+async function openBoard() {
+  view = 'loading'; render();
+  try { const r = await api('dx_board'); if (!r.ok) throw new Error(r.message || r.error); BOARD = r; view = 'board'; render(); }
+  catch (e) { view = 'home'; render(); showErr(e.message); }
+}
+let bsup = null, BP = 'week', BL = null, BS = '', BT = '', BM = 'visit', FL = null, PP = '', PFROM = 'visit';   // BS/BT＝Section／Team 篩選；看板期間（today｜week｜month）；BL＝點數字後的拜訪清單
+const BP_EN = { today: 'Today', week: 'This week', month: 'This month' };
+// 可以點的數字：點了列出那幾筆拜訪
+function bnum(list, title, cls) {
+  const n = list.length;
+  if (!n) return '<span class="zero">0</span>';
+  const k = 'b' + Math.random().toString(36).slice(2, 8);
+  BOARD._lists[k] = { ids: list, title };
+  return `<button class="bn ${cls || ''}" data-act="bList" data-k="${k}">${n}</button>`;
+}
+function renderBoard() {
+  const B0 = BOARD, P = BP; B0._lists = {};
+  const secs = [...new Set(B0.teams.map(t => t.sec))].sort();
+  const tms = B0.teams.filter(t => !BS || t.sec === BS).map(t => t.team);
+  if (BT && tms.indexOf(BT) < 0) BT = '';
+  const teams = B0.teams.filter(t => (!BS || t.sec === BS) && (!BT || t.team === BT));
+  const V = B0.visits, inTeam = (id, t) => !!V[id] && (V[id].teams || [V[id].team]).indexOf(t) >= 0, inT = id => !BT || inTeam(id, BT);
+  const F = B0.filters || 'none';
+  const supOf = (sec, team) => B0.sups.find(x => x.sec === sec && (team ? x.team === team && x.role === '組長' : x.role === 'Section主管'));
+  const roleOf = n => (B0.sups.find(q => q.name === n) || {}).role;
+  const cat = a => [].concat(...a);
+  const opt = (v, cur, lab) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(lab)}</option>`;
+  const selS = `<label class="hint">Section<select class="inp" data-f="s" style="margin-top:4px;height:44px">${opt('', BS, 'All')}${secs.map(x => opt(x, BS, 'Section ' + x)).join('')}</select></label>`;
+  const selT = `<label class="hint">Team<select class="inp" data-f="t" style="margin-top:4px;height:44px">${opt('', BT, 'All')}${tms.map(x => opt(x, BT, 'Team ' + x)).join('')}</select></label>`;
+  const filt = F === 'all' ? `<div class="card bc bf" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px">${selS}${selT}</div>`
+    : F === 'team' && tms.length > 1 ? `<div class="card bc bf" style="padding:12px 16px">${selT}</div>` : '';
+  const head = t => `<div class="bh">${t}</div>`;
+  // 表格：第一欄名稱（剩餘寬度），其餘數字欄固定寬、置中
+  const table = (cols, rows, group) => `<table class="tb2"><colgroup><col>${cols.map(() => '<col class="nc">').join('')}</colgroup><thead>${group || ''}<tr><th></th>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  const nm = (main, sub) => `<td class="nmc"><b>${main}</b>${sub ? `<small class="hint">${sub}</small>` : ''}</td>`;
+  const mode = `<div class="tabs${B0.first ? ' three' : ''}" style="margin:0 16px">${[['visit', 'Visit record'], ['follow', 'Follow up']].concat(B0.first ? [['first', 'First round']] : []).map(([k, l]) => `<button class="${BM === k ? 'on' : ''}" data-act="bMode" data-m="${k}">${l}</button>`).join('')}</div>`;
+  const scopeTxt = esc(BT ? 'Team ' + BT : BS ? 'Section ' + BS : B0.scope);
+
+  if (BM === 'first' && B0.first) {
+    const FR = B0.first, fp = Object.keys(FR.people).map(e => { const q = FR.people[e]; return Object.assign({ x: { emp: e, name: q.name, sec: q.sec, team: q.team } }, q); }).filter(r => r.a && (!BS || r.x.sec === BS) && (!BT || r.x.team === BT));
+    const pc = (d, a) => a ? Math.round(d / a * 100) : 0;
+    const pb = p => `<span class="nb ${p >= 100 ? 'gr' : ''}" style="cursor:default">${p}%</span>`;
+    const sum = rs => rs.reduce((o, r) => ({ a: o.a + r.a, d: o.d + r.d, l: o.l + (r.l || 0), it: o.it.concat(r.items || []) }), { a: 0, d: 0, l: 0, it: [] });
+    const cells = (o, lb) => `<td>${nf(o.it, 'a', lb + ' · assigned', '')}</td><td>${nf(o.it.filter(v => v.sent), 'a', lb + ' · done', '')}</td><td>${pb(pc(o.d, o.a))}</td>`;
+    const byP = (a, b) => pc(b.o.d, b.o.a) - pc(a.o.d, a.o.a) || b.o.d - a.o.d;
+    const all = sum(fp), p0 = pc(all.d, all.a);
+    const sR = [...new Set(teams.map(t => t.sec))].map(sec => ({ sec, m: supOf(sec, ''), o: sum(fp.filter(r => r.x.sec === sec)) })).sort(byP);
+    const tR = teams.map(t => ({ t, l: supOf(t.sec, t.team), o: sum(fp.filter(r => r.x.team === t.team)) })).filter(r => r.o.a).sort(byP);
+    const pR = fp.map(r => ({ x: r.x, lead: r.lead, o: { a: r.a, d: r.d, l: r.l || 0, it: r.items || [] } })).sort((a, b) => byP(a, b) || a.x.name.localeCompare(b.x.name));
+    const cols = ['Assigned', 'Done', 'Done %'];
+    const bar = `<div class="card bc"><div class="bh" style="display:flex;justify-content:space-between;align-items:center"><span>First-round progress</span><b style="font-size:20px">${p0}%</b></div>
+<div style="height:10px;border-radius:6px;background:#E8EDF5;margin:8px 0 6px;overflow:hidden"><div style="height:100%;width:${p0}%;background:var(--navy)"></div></div>
+<div class="hint">${scopeTxt}: ${all.d} of ${all.a} visits done</div><div class="hint" style="margin-top:4px">Due ${esc(FR.due)} · <b style="color:var(--navy)">${esc(FR.left)}</b></div>
+${BS || BT ? '' : `<div class="hint" style="margin-top:4px">Dealers mapped: ${FR.mapped} of ${FR.dealers} · Waiting for approval: ${FR.wait}</div>`}</div>`;
+    const fS = `<div class="card bc">${head('Sections', 'Ranked by done %')}${table(cols, sR.map(r => `<tr>${nm('Section ' + esc(r.sec), esc(r.m ? r.m.name : '–'))}${cells(r.o, 'Section ' + r.sec)}</tr>`))}</div>`;
+    const fT = `<div class="card bc">${head('Teams', 'Ranked by done %')}${table(cols, tR.map(r => `<tr>${nm('Team ' + esc(r.t.team), r.l ? esc(r.l.name) : 'No team leader')}${cells(r.o, 'Team ' + r.t.team)}</tr>`))}</div>`;
+    const fP = `<div class="card bc">${head('Salespeople', 'Ranked by done % · tap a name for the list')}${table(cols, pR.map((r, i) => `<tr><td class="nmc">${fname(r.o.it, (i + 1) + '. ' + r.x.name, r.x.name + ' · assigned')}<small class="hint">Team ${esc(r.x.team)}${r.lead ? ' · ' + esc(r.lead) : ''}</small></td>${cells(r.o, r.x.name)}</tr>`))}</div>`;
+    return page('Team board', `${mode}${filt}${bar}${F === 'none' ? '' : fS}${fT}${fP}
+<p class="hint" style="margin:0 16px">Ranking: by Done %. Tap a name for the list.<br>First round only (the ${FR.dealers} dealers assigned on ${esc(FR.start)}). Assigned = Dealer mapping visits given to the person. Done = sent. Everyone in the first round has the same due date. This view is turned off when the first round is finished.</p>`);
+  }
+  if (BM === 'visit') {
+    const pt = BP_EN[P] + ' · ' + B0.period[P];
+    // v1.18：主管也打卡：Visits（自己的、已計入）｜Joins（被業務加為陪訪）｜Late（補登待核准）
+    const supCells = (m, f, lb) => `<td>${nb(m.own[P].filter(f), lb + ' · visits · ' + BP_EN[P])}</td><td>${m.comp[P].filter(f).length ? `<button class="nb" data-act="openSup" data-e="${esc(m.emp)}" data-p="${P}">${m.comp[P].filter(f).length}</button>` : nz()}</td><td>${m.late[P].length ? nb(m.late[P], lb + ' · late check-ins waiting', 'or') : nz()}</td>`;
+    const supName = (m, sub) => `<td class="nmc"><button class="bname" data-act="openSup" data-e="${esc(m.emp)}">${esc(m.name)}</button><small class="hint">${sub}</small></td>`;
+    const SC = ['Visits', 'Joins', 'Late'], tot = (m, f) => m.own[P].filter(f).length + m.comp[P].filter(f).length;
+    const heads = B0.sups.filter(x => x.role === 'Head').sort((a, b) => tot(b, () => true) - tot(a, () => true));
+    const headT = heads.length && F === 'all' && !BS && !BT ? `<div class="card bc">${head('Heads')}${table(SC, heads.map(m => `<tr>${supName(m, 'Head')}${supCells(m, () => true, m.name)}</tr>`))}</div>` : '';
+    const secRows = [...new Set(teams.map(t => t.sec))].map(sec => { const m = supOf(sec, ''); return { sec, m, n: cat(teams.filter(t => t.sec === sec).map(t => t.people)).length }; })
+      .sort((a, b) => (b.m ? tot(b.m, inT) : -1) - (a.m ? tot(a.m, inT) : -1) || a.sec.localeCompare(b.sec));
+    const secT = `<div class="card bc">${head('Section managers')}${table(SC, secRows.map(r => `<tr>${r.m ? supName(r.m, 'Section ' + esc(r.sec) + ' · ' + r.n + ' sales') + supCells(r.m, inT, r.m.name) : nm('–', 'Section ' + esc(r.sec) + ' · ' + r.n + ' sales') + '<td>' + nz('–') + '</td><td>' + nz('–') + '</td><td>' + nz('–') + '</td>'}</tr>`))}</div>`;
+    const teamRows = teams.map(t => ({ t, l: supOf(t.sec, t.team) }))
+      .sort((a, b) => (b.l ? tot(b.l, id => inTeam(id, b.t.team) || !V[id].team) : -1) - (a.l ? tot(a.l, id => inTeam(id, a.t.team) || !V[id].team) : -1) || a.t.team.localeCompare(b.t.team));
+    const teamT = `<div class="card bc">${head('Team leaders')}${table(SC, teamRows.map(r => `<tr>${r.l ? supName(r.l, 'Team ' + esc(r.t.team) + ' · ' + r.t.people.length + ' sales') + supCells(r.l, () => true, r.l.name) : nm('No team leader', 'Team ' + esc(r.t.team) + ' · ' + r.t.people.length + ' sales') + '<td>' + nz('–') + '</td><td>' + nz('–') + '</td><td>' + nz('–') + '</td>'}</tr>`))}</div>`;
+    const tr = teams.map(t => { const v = cat(t.people.map(x => x.own[P])); return { t, v, n: t.people.length, avg: t.people.length ? v.length / t.people.length : 0 }; })
+      .sort((a, b) => b.avg - a.avg || b.v.length - a.v.length || a.t.team.localeCompare(b.t.team));
+    const sumN = tr.reduce((a, r) => a + r.n, 0), sumV = tr.reduce((a, r) => a + r.v.length, 0);
+    const totT = `<div class="card bc">${head('Team results', 'Ranked by visits per salesperson')}${table(['Sales', 'Visits', 'Per sales'], tr.map(r => `<tr>${nm('Team ' + esc(r.t.team), 'Section ' + esc(r.t.sec))}<td>${nv(r.n)}</td><td>${nb(r.v, 'Team ' + r.t.team + ' · visits · ' + BP_EN[P])}</td><td>${nv(r.avg.toFixed(1))}</td></tr>`)
+      .concat(tr.length > 1 ? [`<tr class="tot">${nm('Total', '')}<td>${nv(sumN)}</td><td>${nv(sumV)}</td><td>${nv((sumV / Math.max(1, sumN)).toFixed(1))}</td></tr>`] : []))}</div>`;
+    const ppl = cat(teams.map(t => t.people)).sort((a, b) => b.own[P].length - a.own[P].length || a.name.localeCompare(b.name));
+    const ws = (x, r) => x.withSup[P].filter(id => V[id] && V[id].with.some(n => roleOf(n) === r));
+    const salesT = `<div class="card bc">${head('Salespeople', 'Ranked by visits · tap a name for details')}${table(['Visits', 'SPV', 'Mgr'], ppl.map((x, i) => `<tr><td class="nmc"><button class="bname" data-act="openPerson" data-e="${esc(x.emp)}">${i + 1}. ${esc(x.name)}</button><small class="hint">Team ${esc(x.team)}</small></td><td>${nb(x.own[P], x.name + ' · visits · ' + BP_EN[P])}</td><td>${nb(ws(x, '組長'), x.name + ' · SPV join · ' + BP_EN[P])}</td><td>${nb(ws(x, 'Section主管'), x.name + ' · Mgr join · ' + BP_EN[P])}</td></tr>`))}</div>`;
+    return page('Team board', `${mode}<div class="tabs three">${['today', 'week', 'month'].map(k => `<button class="${P === k ? 'on' : ''}" data-act="bPeriod" data-p="${k}">${BP_EN[k]}</button>`).join('')}</div>
+${filt}<p class="hint" style="margin:0 16px">${scopeTxt} · ${esc(pt)} · Tap a number to see the visits.</p>
+${headT}${F === 'none' ? '' : secT}${teamT}${totT}${salesT}
+<p class="hint" style="margin:0 16px">Heads, Section managers and team leaders: Visits = their own check-ins. Joins = visits where a salesperson added them under "Who is with you?" (one dealer on one day = 1). If they also checked in within 30 minutes and 200 m of that visit, it counts only as a join. Late = earlier visits waiting for Sean Hsieh's approval (not counted yet). Ranked by Visits + Joins. Their own visits are not in Team results.<br>Team results: ranked by visits per salesperson. Salespeople: ranked by visits; SPV = team leader joined, Mgr = Section manager joined.</p>`);
+  }
+
+  // ===== Follow up：不分期間，沒完成就一直在 =====
+  const D = B0.detail, dd = B0.revisitDays, late = dd + (B0.overdueExtra || 7);
+  const items = ppl => { const o = { ro: [], rd: [], mo: [], md: [] };
+    ppl.forEach(x => { const d = D[x.emp] || { revisits: [], assigns: [] };
+      d.revisits.forEach(v => { const it = Object.assign({ who: x.name, team: x.team }, v); if (v.days > dd) o.rd.push(it); else if (v.days >= dd - 7) o.ro.push(it); });
+      d.assigns.forEach(v => { const it = Object.assign({ who: x.name, team: x.team }, v); if (v.late) o.md.push(it); else o.mo.push(it); }); });
+    return o; };
+  const fcells = (o, label) => `<td>${nf(o.ro, 'r', label + ' · revisit next 7 days', '')}</td><td>${nf(o.rd, 'r', label + ' · revisit overdue', o.rd.some(v => v.days >= late) ? 'rd' : o.rd.length ? 'or' : '')}</td><td>${nf(o.mo, 'm', label + ' · mapping to do', '')}</td><td>${nf(o.md, 'm', label + ' · mapping overdue', o.md.length ? 'rd' : '')}</td>`;
+  const grp = `<tr class="grp"><th></th><th colspan="2">Revisit</th><th colspan="2">Mapping</th></tr>`;
+  const cols = ['Next 7d', 'Overdue', 'To do', 'Overdue'];
+  const by = (a, b) => (b.o.rd.length + b.o.md.length) - (a.o.rd.length + a.o.md.length) || (b.o.ro.length + b.o.mo.length) - (a.o.ro.length + a.o.mo.length);
+  const sR = [...new Set(teams.map(t => t.sec))].map(sec => { const ts = teams.filter(t => t.sec === sec), m = supOf(sec, ''); return { sec, m, o: items(cat(ts.map(t => t.people))) }; }).sort(by);
+  const tR = teams.map(t => ({ t, l: supOf(t.sec, t.team), o: items(t.people) })).sort(by);
+  const pR = cat(teams.map(t => t.people)).map(x => ({ x, o: items([x]) })).filter(r => r.o.ro.length || r.o.rd.length || r.o.mo.length || r.o.md.length).sort((a, b) => by(a, b) || a.x.name.localeCompare(b.x.name));
+  const fS = `<div class="card bc">${head('Sections')}${table(cols, sR.map(r => `<tr>${nm('Section ' + esc(r.sec), esc(r.m ? r.m.name : '–'))}${fcells(r.o, 'Section ' + r.sec)}</tr>`), grp)}</div>`;
+  const fT = `<div class="card bc">${head('Teams')}${table(cols, tR.map(r => `<tr>${nm('Team ' + esc(r.t.team), r.l ? esc(r.l.name) : 'No team leader')}${fcells(r.o, 'Team ' + r.t.team)}</tr>`), grp)}</div>`;
+  const fP = `<div class="card bc">${head('Salespeople')}${pR.length ? table(cols, pR.map((r, i) => `<tr><td class="nmc"><button class="bname" data-act="openPerson" data-e="${esc(r.x.emp)}">${i + 1}. ${esc(r.x.name)}</button><small class="hint">Team ${esc(r.x.team)}</small></td>${fcells(r.o, r.x.name)}</tr>`), grp) : '<span class="hint">Nothing open.</span>'}</div>`;
+  page('Team board', `${mode}${filt}<p class="hint" style="margin:0 16px">${scopeTxt} · Right now (not by period) · Tap a number for the list.</p>
+${F === 'none' ? '' : fS}${fT}${fP}
+<p class="hint" style="margin:0 16px">Ranking: by Overdue, then the others. Salespeople: only people with something to follow up (tap a name for details).<br>Revisit: each dealer visited (routine or new dealer) should be visited again within ${dd} days. Next 7d = due within the next 7 days (including today). Overdue = past that day (orange 1–6 days late, red 7+ days late). Mapping: To do = Dealer mapping not done yet. Overdue = past the due date (red).</p>`);
+}
+// 數字方框：可點（深藍）、0（灰）、純數字（不可點）
+function nz(t) { return `<span class="nb z">${t || 0}</span>`; }
+function nv(v) { return `<span class="nb v">${v}</span>`; }
+function nb(list, title, cls) {
+  if (!list.length) return nz();
+  const k = 'b' + Math.random().toString(36).slice(2, 8); BOARD._lists[k] = { ids: list, title };
+  return `<button class="nb ${cls || ''}" data-act="bList" data-k="${k}">${list.length}</button>`;
+}
+function nf(list, kind, title, cls) {
+  if (!list.length) return nz();
+  const k = 'f' + Math.random().toString(36).slice(2, 8); BOARD._lists[k] = { items: list, kind, title };
+  return `<button class="nb ${cls}" data-act="fList" data-k="${k}">${list.length}</button>`;
+}
+// 名字按鈕：點了看這個人的第一輪清單
+function fname(list, label, title) {
+  const k = 'f' + Math.random().toString(36).slice(2, 8); BOARD._lists[k] = { items: list, kind: 'a', title };
+  return `<button class="bname" data-act="fList" data-k="${k}">${esc(label)}</button>`;
+}
+// 清單頁：Team 小標題（不用點）＋業務員一列一列（點 ＋ 展開明細，一次只開一個人）
+let OPENP = '';
+function grpList(items, who, team, body, tone) {
+  const ppl = {};
+  items.forEach(v => { const k = who(v); (ppl[k] = ppl[k] || { name: k, team: team(v), list: [] }).list.push(v); });
+  const P = Object.values(ppl);
+  if (P.length === 1) return body(P[0].list);
+  const T = {}; P.forEach(x => { (T[x.team] = T[x.team] || { team: x.team, ppl: [], n: 0 }).ppl.push(x); T[x.team].n += x.list.length; });
+  const teams = Object.values(T).sort((a, b) => b.n - a.n || a.team.localeCompare(b.team));
+  const multi = teams.length > 1;
+  return teams.map(t => (multi ? `<div class="dg">Team ${esc(t.team)} · ${t.n}</div>` : '') + t.ppl.sort((a, b) => b.list.length - a.list.length || a.name.localeCompare(b.name)).map(x => {
+    const k = 'p:' + x.name, open = OPENP === k;
+    return `<button class="gp${open ? ' on' : ''}" data-act="openP" data-k="${esc(k)}"><span>${esc(x.name)}</span><span class="nb ${tone ? tone(x.list) : ''}" style="cursor:pointer">${x.list.length}</span><b class="gx">${open ? '−' : '＋'}</b></button>` + (open ? `<div class="gb">${body(x.list)}</div>` : '');
+  }).join('')).join('');
+}
+function renderFList() {
+  const L = FL, kind = L.kind === 'r' ? 'r' : 'm';
+  const aRow = v => `<div class="li"><span>${esc(v.dealer)}<small>${esc(v.code)}</small></span>${v.sent ? `<span style="white-space:nowrap;text-align:right;color:var(--green);font-weight:600">Sent ${esc(v.sent)}<small class="hint" style="display:block;font-weight:400">${esc(v.res)}</small></span>` : '<span class="hint" style="white-space:nowrap">Not yet</span>'}</div>`;
+  const body = L.kind === 'a'
+    ? list => list.slice().sort((a, b) => (!!a.sent - !!b.sent)).map(aRow).join('')
+    : list => list.map(v => dueRow(v, kind)).sort((a, b) => b.late - a.late).map(r => r.html).join('');
+  const tone = L.kind === 'a' ? null : list => { const ls = list.map(v => dueRow(v, kind).late); if (kind === 'm') return ls.some(x => x > 0) ? 'rd' : ''; return ls.some(x => x >= 7) ? 'rd' : ls.some(x => x > 0) ? 'or' : ''; };
+  const n = L.items.length;
+  page('Team board', lcard(L.kind === 'r' ? 'Revisit' : L.kind === 'a' ? 'First round · Dealer mapping' : 'Dealer mapping', esc(L.title), n + ' dealer' + (n === 1 ? '' : 's') + (L.kind === 'a' ? ' · ' + L.items.filter(v => v.sent).length + ' sent' : ''),
+    grpList(L.items, v => v.who, v => v.team, body, tone)));
+}
+// 拜訪明細（1.12）：點拜訪列才向後台拿那一筆的照片
+let VIS = null;
+async function openVisit(id) {
+  const x = BOARD.visits[id]; if (!x) return;
+  VIS = { id, x, from: view, y: window.scrollY, res: null, err: '' }; view = 'visit'; window.scrollTo(0, 0); render();
+  try { const r = await api('dx_vphoto', { ids: x.ids || [id] }); if (!r.ok) throw new Error(r.message || r.error); if (VIS && VIS.id === id) { VIS.res = r.visits; if (view === 'visit') render(); } }
+  catch (e) { if (VIS && VIS.id === id) { VIS.err = e.message === 'Failed to fetch' ? 'No connection. Go back and tap the visit again.' : e.message; if (view === 'visit') render(); } }
+}
+function renderVisit() {
+  const x = VIS.x;
+  const top = lcard(esc(x.purpose), esc(x.dealer), `${esc(x.d)} · ${esc(x.by)}${x.with.length ? ' with ' + esc(x.with.join(', ')) : ''}`, '').replace('class="card bc"', 'class="card bc hb"');
+  let body;
+  if (VIS.err) body = lcard('', 'Photos', '', `<div class="err" style="margin:8px 0">${esc(VIS.err)}</div>`);
+  else if (!VIS.res) body = lcard('', 'Photos', '', '<div class="mid"><div class="spin"></div>Loading photos…</div>');
+  else if (!VIS.res.length) body = lcard('', 'Photos', '', '<span class="hint" style="padding:8px 0">This visit is not in the recent records.</span>');
+  else body = VIS.res.map(v => lcard('', VIS.res.length > 1 ? esc(v.by) : 'Photos', VIS.res.length > 1 ? esc(v.time.slice(5)) : '',
+    (v.pics.length ? `<div class="pics" style="padding-top:6px">${v.pics.map(p => `<figure><img src="${p.data}" alt="${esc(p.label)}" data-act="zoom"><figcaption>${esc(p.label)}</figcaption></figure>`).join('')}</div>` : '<span class="hint" style="padding:8px 0">No photo. Photos are kept for 12 months.</span>')
+    + (v.note ? `<div class="li" style="display:block"><small class="hint">Note</small><div style="font-size:14px">${esc(v.note)}</div></div>` : ''))).join('');
+  page('Visit', top + body);
+}
+function renderBList() {
+  const V = BOARD.visits, ids = BL.ids.filter(id => V[id]);
+  page('Team board', lcard('Visits', esc(BL.title), ids.length + ' visit' + (ids.length === 1 ? '' : 's'),
+    grpList(ids, id => V[id].by, id => V[id].team, list => visitDays(list, false))));
+}
+function dParse(t) { const [d, m] = String(t).split(' '); return new Date(2026, MON.indexOf(m), Number(d)); }
+function dFmt(dt) { return dt.getDate() + ' ' + MON[dt.getMonth()]; }
+function dDiff(a, b) { return Math.round((dParse(a) - dParse(b)) / 86400000); }
+// 回訪、建檔同一種寫法：右邊天數（過期 N days late／Due today／N days left），下面小字 code · Due 日期
+function dueRow(v, kind) {
+  const today = BOARD.period.today, dd = BOARD.revisitDays;
+  let due, late;
+  if (kind === 'r') { late = v.days - dd; if (v.due) due = v.due; else { const t = dParse(today); t.setDate(t.getDate() - v.days + dd); due = dFmt(t); } }
+  else { due = v.due; late = v.lateDays != null ? v.lateDays : dDiff(today, v.due); }
+  const txt = late > 0 ? late + ' day' + (late === 1 ? '' : 's') + ' late' : late === 0 ? 'Due today' : (-late) + ' day' + (late === -1 ? '' : 's') + ' left';
+  const cls = late <= 0 ? '' : kind === 'r' ? (late >= 7 ? 'r' : 'o') : 'r';
+  return { late, html: `<div class="li"><span>${esc(v.dealer)}<small>${v.code ? esc(v.code) + ' · ' : ''}Due ${esc(due)}${v.who && kind !== 'p' ? '' : ''}</small></span><span class="dy ${cls}">${txt}</span></div>` };
+}
+// 每區最多先顯示 6 筆，超過按 ＋ 展開
+let EXP = {};
+function capRows(htmlRows, key, groupOf) {
+  const open = EXP[key], n = htmlRows.length;
+  let out = '', shown = open ? n : Math.min(6, n), lastG = null;
+  for (let i = 0; i < shown; i++) { const g = groupOf ? groupOf(i) : null; if (g && g.k !== lastG) { out += `<div class="dg">${esc(g.k)} · ${g.n}</div>`; lastG = g.k; } out += htmlRows[i]; }
+  if (n > 6) out += `<button class="more" data-act="more" data-k="${key}">${open ? '− Show less' : '＋ Show ' + (n - 6) + ' more'}</button>`;
+  return out;
+}
+function lcard(kick, title, sub, inner) {
+  return `<div class="card bc"><div class="bh">${kick ? `<small>${kick}</small>` : ''}${title}${sub ? `<span class="bhs">${sub}</span>` : ''}</div>${inner}</div>`;
+}
+function dayLabel(d) {
+  const t = BOARD.period.today, day = String(d).split(' ').slice(0, 2).join(' ');
+  return day === t ? 'Today' : day;
+}
+// 拜訪依日期分段（最新在上）
+// v1.18：拜訪列旗標（位置太遠、補登、改算陪訪）
+function vflags(x) {
+  const f = [];
+  if (x.far) f.push(x.farSt === 'wait' ? `<span class="vf o">Location far · waiting</span>` : x.farSt === 'check' ? `<span class="vf o">Location far · being checked</span>` : `<span class="vf">Location far · reviewed</span>`);
+  if (x.late === 'wait') f.push('<span class="vf o">Late · waiting</span>'); else if (x.late === 'ok') f.push('<span class="vf">Late · approved</span>');
+  if (x.asJoin) f.push(`<span class="vf">Also checked in · counted as join</span>`);
+  return f.length ? `<span class="vfs">${f.join('')}</span>` : '';
+}
+function visitDays(ids, showBy, key) {
+  const v = ids.filter(id => BOARD.visits[id]).map(id => Object.assign({ _id: id }, BOARD.visits[id])).sort((a, b) => (b.day + b.d.slice(-5)).localeCompare(a.day + a.d.slice(-5)));
+  if (!v.length) return '<span class="hint" style="padding:8px 0">No visits</span>';
+  if (key) {
+    const cnt = {}; v.forEach(x => { const k = dayLabel(x.d); cnt[k] = (cnt[k] || 0) + 1; });
+    const rows = v.map(x => `<button class="li lib vrow" data-act="vOpen" data-v="${esc(x._id)}"><span>${esc(x.dealer)}<small>${esc(x.purpose)} · ${showBy ? esc(x.by) + (x.with.length ? ' with ' + esc(x.with.join(', ')) : '') : (x.with.length ? 'with ' + esc(x.with.join(', ')) : 'alone')}</small>${vflags(x)}</span><span class="hint" style="white-space:nowrap">${esc(x.d.slice(-5))} ›</span></button>`);
+    return capRows(rows, key, i => ({ k: dayLabel(v[i].d), n: cnt[dayLabel(v[i].d)] }));
+  }
+  const g = []; v.forEach(x => { const k = dayLabel(x.d); if (!g.length || g[g.length - 1].k !== k) g.push({ k, l: [] }); g[g.length - 1].l.push(x); });
+  return g.map(G => `<div class="dg">${esc(G.k)} · ${G.l.length}</div>` + G.l.map(x => `<button class="li lib vrow" data-act="vOpen" data-v="${esc(x._id)}"><span>${esc(x.dealer)}<small>${esc(x.purpose)} · ${showBy ? esc(x.by) + (x.with.length ? ' with ' + esc(x.with.join(', ')) : '') : (x.with.length ? 'with ' + esc(x.with.join(', ')) : 'alone')}</small></span><span class="hint" style="white-space:nowrap">${esc(x.d.slice(-5))} ›</span></button>`).join('')).join('');
+}
+function visitRows(ids) {
+  const v = ids.map(id => BOARD.visits[id]).filter(Boolean).sort((a, b) => (b.day + b.d.slice(-5)).localeCompare(a.day + a.d.slice(-5)));
+  return v.length ? v.map(x => `<div class="li"><span>${esc(x.dealer)}<small>${esc(x.purpose)} · ${esc(x.by)}${x.with.length ? ' with ' + esc(x.with.join(', ')) : ''}</small></span><span class="hint" style="text-align:right;white-space:nowrap">${esc(x.d)}</span></div>`).join('') : '<span class="hint">None</span>';
+}
+function renderSup() {
+  const m = BOARD.sups.find(x => x.emp === bsup), P = PP || BP;
+  const pbtn = k => `<button class="${P === k ? 'on' : ''}" data-act="pPeriod" data-p="${k}"><b>${m.own[k].length + m.comp[k].length}</b>${BP_EN[k]}</button>`;
+  const roleTxt = m.role === 'Head' ? 'Head' : m.role === 'Section主管' ? 'Section manager · Section ' + esc(m.sec) : 'Team leader · Team ' + esc(m.team);
+  const per = P === 'today' ? BOARD.period.today : P === 'week' ? BOARD.period.week : BOARD.period.month;
+  page('Team board', lcard('', esc(m.name), roleTxt, `<div class="pp">${pbtn('today')}${pbtn('week')}${pbtn('month')}</div><span class="hint" style="padding:6px 0 2px">Visits + Joins</span>`)
+    + (m.late[P].length ? lcard('', `<span style="color:var(--orange)">Late check-ins waiting · ${m.late[P].length}</span>`, 'Not counted until Sean Hsieh approves', visitDays(m.late[P], false, 'l' + P)) : '')
+    + lcard('', `Visits · ${BP_EN[P]} · ${m.own[P].length}`, per + ' · own check-ins', visitDays(m.own[P], false, 'o' + P))
+    + lcard('', `Joins · ${BP_EN[P]} · ${m.comp[P].length}`, per + ' · a salesperson added ' + (m.role === 'Head' ? 'this person' : m.role === 'Section主管' ? 'this manager' : 'this leader'), visitDays(m.comp[P], true, 's' + P))
+    + `<p class="hint" style="margin:0 16px">One dealer on one day = 1 join. If they also checked in within 30 minutes and 200 m of a salesperson's visit that added them, it counts only as a join.</p>`);
+}
+function renderPerson() {
+  const x = BOARD.teams.flatMap(t => t.people).find(p => p.emp === bperson), dt = BOARD.detail[bperson] || { revisits: [], assigns: [] };
+  const dd = BOARD.revisitDays, late = dd + (BOARD.overdueExtra || 7);
+  const rv = dt.revisits.slice().sort((a, b) => b.days - a.days), due = rv.filter(v => v.days > dd), soon = rv.filter(v => v.days <= dd && v.days >= dd - 7);
+  const grouped = (list, kind, key) => {
+    const rows = list.map(v => dueRow(v, kind)).filter(r => kind !== 'r' || r.late >= -7).sort((a, b) => b.late - a.late), nD = rows.filter(r => r.late > 0).length;
+    return rows.length ? capRows(rows.map(r => r.html), key, i => rows[i].late > 0 ? { k: 'Overdue', n: nD } : { k: kind === 'r' ? 'Next 7 days' : 'To do', n: rows.length - nD }) : '<span class="hint" style="padding:8px 0">Nothing to follow up</span>';
+  };
+  const rvCard = lcard('', `Revisit · Overdue ${due.length} · Next 7 days ${soon.length}`, `Visit again within ${dd} days. Late 1–6 days orange, 7+ red`, grouped(rv, 'r', 'rv'));
+  const top = inner => lcard('', esc(x.name), `Team ${esc(x.team)} · Section ${esc(x.sec)}`, inner);
+  if (PFROM === 'follow') {
+    const as = dt.assigns.slice().sort((a, b) => (b.late - a.late) || String(a.due).localeCompare(String(b.due))), asLate = as.filter(v => v.late);
+    const box = (n, l, c) => `<div class="${n && c ? c : ''}"><b>${n}</b>${l}</div>`;
+    const asCard = lcard('', `Dealer mapping · Overdue ${asLate.length} · To do ${as.length - asLate.length}`, 'Late = past the due date (red)', grouped(as, 'm', 'as'));
+    return page('Team board', top(`<div class="pp pp4">${box(soon.length, 'Revisit next 7 days')}${box(due.length, 'Revisit overdue', due.some(v => v.days >= late) ? 'rd' : 'or')}${box(as.length - asLate.length, 'Mapping to do')}${box(asLate.length, 'Mapping overdue', 'rd')}</div>`) + rvCard + asCard);
+  }
+  const P = PP || BP;
+  const pbtn = k => `<button class="${P === k ? 'on' : ''}" data-act="pPeriod" data-p="${k}"><b>${x.own[k].length}</b>${BP_EN[k]}</button>`;
+  page('Team board', top(`<div class="pp">${pbtn('today')}${pbtn('week')}${pbtn('month')}</div>`)
+    + lcard('', `Visits · ${BP_EN[P]} · ${x.own[P].length}`, P === 'today' ? BOARD.period.today : P === 'week' ? BOARD.period.week : BOARD.period.month, visitDays(x.own[P], false, 'v' + P))
+    + rvCard);
 }
 
 // ===== Approvals（只有 Sean） =====
@@ -381,14 +1048,20 @@ async function loadApprovals() {
   try { const r = await api('dm_approvals'); if (!r.ok) throw new Error(r.message || r.error); AP = r; view = 'approvals'; render(); }
   catch (e) { view = 'home'; render(); showErr('Could not load approvals. ' + e.message); }
 }
-const TYPE_EN = { '建檔': 'Mapping didn\'t match', '搬家': 'Dealer moved', '手動': 'Manual check' };
+const TYPE_EN = { '建檔': 'Mapping didn\'t match', '搬家': 'Dealer moved', '手動': 'Manual check', '位置確認': 'Location check', '歇業': 'Closed / not found', '資料修改': 'Phone / photos update' };
 function renderApprovals() {
-  const a = AP.approvals, o = AP.inconsistent;
+  const a = AP.approvals, o = AP.inconsistent, inf = AP.info || [], lt = AP.late || [], fr = AP.far || [];
+  const rep = x => /30天內再次回報/.test(x.how) ? '<span class="tag odd">Reported again within 30 days</span>' : '';
   const list = apTab === 'a'
-    ? (a.length ? a.map((x, i) => `<button class="row" style="flex-direction:column;align-items:flex-start;gap:6px" data-act="openCase" data-i="${i}"><span class="tag ${x.type === '搬家' ? 'move' : 'odd'}">${esc(TYPE_EN[x.type] || x.type)}</span>
-<b style="font-size:15px;color:var(--navy)">${esc(x.name)}</b><small class="hint">${esc(x.code)} · ${esc(x.kind)} · ${x.people} people sent</small><small class="hint">${esc(x.how)}</small></button>`).join('') : '<div class="card"><p class="lab">Nothing waiting for you.</p></div>')
+    ? (a.length || inf.length || lt.length || fr.length ? fr.map((x, i) => `<button class="row" style="flex-direction:column;align-items:flex-start;gap:6px" data-act="openFar" data-i="${i}"><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag odd">Far check-in · ${fmtDist(x.dist)}</span>${x.with.length ? `<span class="tag">With ${x.with.length}</span>` : ''}</span>
+<b style="font-size:15px;color:var(--navy)">${esc(x.who)}</b><small class="hint">${esc(x.roleEn)} · ${esc(x.dealer)} · ${esc(x.time)}</small><small class="hint">${x.note ? 'Note: ' + esc(x.note) : 'No note'}</small></button>`).join('') + lt.map((x, i) => `<button class="row" style="flex-direction:column;align-items:flex-start;gap:6px" data-act="openLate" data-i="${i}"><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag move">Late check-in</span>${x.join ? '<span class="tag">Salesperson added them</span>' : ''}${x.dist > 400 ? '<span class="tag odd">Location far</span>' : ''}</span>
+<b style="font-size:15px;color:var(--navy)">${esc(x.who)}</b><small class="hint">${esc(x.roleEn)} · ${esc(x.dealer)} · visit ${esc(x.time)}, sent ${esc(x.sent)}</small><small class="hint">Reason: ${esc(x.note)}</small></button>`).join('') + a.map((x, i) => `<button class="row" style="flex-direction:column;align-items:flex-start;gap:6px" data-act="openCase" data-i="${i}"><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag ${x.type === '搬家' || x.type === '位置確認' ? 'move' : 'odd'}">${esc(TYPE_EN[x.type] || x.type)}</span>${x.closed ? '<span class="tag odd">Reported closed</span>' : ''}${rep(x)}</span>
+<b style="font-size:15px;color:var(--navy)">${esc(x.name)}</b><small class="hint">${esc(x.code)} · ${esc(x.kind)} · ${x.people} people sent</small><small class="hint">${esc(x.how)}</small></button>`).join('')
+      + inf.map((x, i) => `<button class="row" style="flex-direction:column;align-items:flex-start;gap:6px" data-act="openInfo" data-i="${i}"><span class="tag ${x.type === '歇業' ? 'odd' : ''}">${esc(TYPE_EN[x.type] || x.type)}</span>
+<b style="font-size:15px;color:var(--navy)">${esc(x.name)}</b><small class="hint">${esc(x.code)} · ${esc(x.who)} (${esc(x.team)}) · ${esc(x.time)}${x.also ? ` · +${x.also} more reported` : ''}</small><small class="hint">${esc(x.what)}</small></button>`).join('')
+      : '<div class="card"><p class="lab">Nothing waiting for you.</p></div>')
     : `<p class="hint">View only. Dealers mapped after an extra person, and who did not match.</p>` + (o.length ? o.map(x => `<div class="card"><b style="color:var(--navy)">${esc(x.name)}</b><span class="hint">${esc(x.code)} · ${esc(x.how)}</span><span style="font-size:12px;color:var(--red);font-weight:600">${esc(x.who)}</span></div>`).join('') : '<div class="card"><p class="lab">No inconsistent points yet.</p></div>');
-  page('Approvals', `<div class="tabs"><button class="${apTab === 'a' ? 'on' : ''}" data-act="tabA">Approvals · ${a.length}</button><button class="${apTab === 'i' ? 'on' : ''}" data-act="tabI">Inconsistent · ${o.length}</button></div>${list}`);
+  page('Approvals', `<div class="tabs"><button class="${apTab === 'a' ? 'on' : ''}" data-act="tabA">Approvals · ${a.length + inf.length + lt.length + fr.length}</button><button class="${apTab === 'i' ? 'on' : ''}" data-act="tabI">Inconsistent · ${o.length}</button></div>${list}`);
 }
 async function openCase(i) {
   view = 'loading'; render();
@@ -399,19 +1072,30 @@ function renderCase() {
   const c = CASE;
   const pts = c.people.map(p => p.lat + ',' + p.lng).concat(c.old ? [c.old.lat + ',' + c.old.lng] : []);
   const map = 'https://www.google.com/maps/dir/' + pts.join('/');
-  const people = c.people.map(p => `<div class="card"><div class="sp"><b style="color:var(--navy);font-size:14px">${esc(p.name)}</b><span class="hint">${esc(p.team)}</span></div>
+  const people = c.people.map(p => p.closed ? `<div class="card" style="border-left:4px solid var(--red)"><div class="sp"><b style="color:var(--navy);font-size:14px">${esc(p.name)}</b><span class="hint">${esc(p.team)}</span></div>
+<b style="color:var(--red);font-size:14px">🏚 Reported ${/^找不到/.test(p.note) ? "can't find the dealer" : 'dealer closed'}</b>
+<span class="hint">${esc(p.time)}${p.acc ? ' · ±' + p.acc + ' m' : ''} · <a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank">where they were</a></span>
+${p.note.replace(/^(歇業|找不到)：?/, '') ? `<span style="font-size:13px">Note: ${esc(p.note.replace(/^(歇業|找不到)：?/, ''))}</span>` : ''}</div>` : `<div class="card"><div class="sp"><b style="color:var(--navy);font-size:14px">${esc(p.name)}</b><span class="hint">${esc(p.team)}</span></div>
 <span class="hint">${esc(p.type)} · ${esc(p.time)} · ±${p.acc} m · <a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank">map</a></span>
 ${p.note ? `<span style="font-size:13px">Note: ${esc(p.note)}</span>` : ''}
-<div class="pics"><img src="${p.front}" alt="Front photo by ${esc(p.name)}" data-act="zoom"><img src="${p.display}" alt="Display photo by ${esc(p.name)}" data-act="zoom"></div>
-<label class="chk"><input type="checkbox" data-act="use" data-id="${esc(p.id)}" ${caseUse[p.id] ? 'checked' : ''}> Use this location</label></div>`).join('');
+<div class="pics"><img src="${p.front}" alt="Front photo by ${esc(p.name)}" data-act="zoom"><img src="${p.display}" alt="Display photo by ${esc(p.name)}" data-act="zoom">${p.card ? `<img src="${p.card}" alt="Name card by ${esc(p.name)}" data-act="zoom">` : ''}</div>
+${c.closed ? '' : `<label class="chk"><input type="checkbox" data-act="use" data-id="${esc(p.id)}" ${caseUse[p.id] ? 'checked' : ''}> Use this location</label>`}</div>`).join('');
   const reasons = ['Not the same dealer', 'Photos unclear', 'Location doesn\'t match', 'Dealer closed'];
-  page('Approvals', `<div class="hero"><small>${esc(TYPE_EN[c.type] || c.type)}</small><b>${esc(c.name)}</b><span>${esc(c.code)} · ${esc(c.kind)}</span></div>
+  const loc = c.type === '搬家' || c.type === '位置確認', b = c.before;
+  const cmp = loc ? `<div class="cmp"><div><small>BEFORE · saved now</small>${b && b.lat != null ? `<a href="${gmap(b.lat, b.lng)}" target="_blank">${b.lat.toFixed(5)}, ${b.lng.toFixed(5)}</a>` : '<span class="hint">No location yet</span>'}${b && b.updated ? `<span class="hint">Updated ${esc(b.updated)}</span>` : ''}
+${b && b.photos.length ? `<div class="pics">${b.photos.map(p => `<img src="${p.data}" alt="Before: ${esc(p.label)}" data-act="zoom">`).join('')}</div>` : ''}</div>
+<div><small>AFTER · proposed</small>${c.proposed ? `<a href="${gmap(c.proposed.lat, c.proposed.lng)}" target="_blank">${c.proposed.lat.toFixed(5)}, ${c.proposed.lng.toFixed(5)}</a>${c.proposed.moved != null ? `<b style="color:var(--orange)">Moves ${fmtDist(c.proposed.moved)}</b>` : ''}` : '<span class="hint">Tick the people below. Approve uses their average.</span>'}</div></div>` : '';
+  const reps = (c.reports || []).length ? `<div class="card"><b style="font-size:14px">Reports · ${c.reports.length}</b>${c.reports.map(r => `<div class="li"><span>${esc(r.who)} (${esc(r.team)})<small>${esc(TYPE_EN[r.type] || r.type)}${r.merged ? ' · added later' : ''}${r.flag ? ' · ' + esc(r.flag) : ''} · ${esc(r.time)}${r.note ? ' · ' + esc(r.note) : ''}</small></span>${r.lat != null ? `<a class="hint" href="${gmap(r.lat, r.lng)}" target="_blank">${r.dist != null ? fmtDist(r.dist) + ' away' : 'map'}</a>` : ''}</div>`).join('')}</div>` : '';
+  page('Approvals', `<div class="hero"><small>${c.closed ? 'Reported closed / not found' : esc(TYPE_EN[c.type] || c.type)}</small><b>${esc(c.name)}</b><span>${esc(c.code)} · ${esc(c.kind)}</span></div>${cmp}${reps}
 <div class="card"><b style="font-size:14px">Distances</b>${c.dists.map(d => `<div class="sp" style="font-size:13px"><span>${esc(d.a)}</span><b style="color:${d.m <= 25 ? 'var(--green)' : d.m <= 40 ? 'var(--orange)' : 'var(--red)'}">${d.m} m</b></div>`).join('')}
 <span class="hint">${esc(c.how)}</span><a class="maplink" href="${map}" target="_blank">Open all points in Google Maps</a></div>
 ${people}
 ${err ? `<div class="err">${esc(err)}</div>` : ''}
-<div class="acts"><button style="background:var(--green)" data-act="approve">Approve</button><button style="background:var(--red)" data-act="askReject">Reject</button><button style="background:var(--sand);color:var(--sandink)" data-act="more">Send 1 more</button></div>
-<p class="hint">Approve uses the average of the people you tick.</p>
+${c.closed && (c.missing || []).length ? `<div class="card"><b style="font-size:14px">Not sent yet</b>${c.missing.map(m => `<div class="sp" style="font-size:13px"><span>${esc(m.name)} (${esc(m.team)})</span><span class="hint">due ${esc(dlabel(m.due))}</span></div>`).join('')}</div>` : ''}
+${c.closed ? `<div class="acts"><button style="background:var(--red)" data-act="caseClosed">Approve closed</button><button style="background:var(--green)" data-act="caseOpen">Still open</button><button style="background:var(--sand);color:var(--sandink)" data-act="sendMore">Send 1 more</button></div>
+<p class="hint">Approve closed: the dealer is removed from the dealer list and mapping. Still open: the closed report is cancelled and new people are sent so 2 people map it. Send 1 more: one more person checks, then it comes back here.</p>`
+  : `<div class="acts"><button style="background:var(--green)" data-act="approve">Approve</button><button style="background:var(--red)" data-act="askReject">Reject</button><button style="background:var(--sand);color:var(--sandink)" data-act="sendMore">Send 1 more</button></div>
+<p class="hint">${c.people.length ? 'Approve uses the average of the people you tick.' : 'No photos yet. Send 1 more, or Reject to keep the saved information.'}</p>`}
 ${rejectOpen ? `<div class="card"><b style="font-size:14px">Reason (sent to salespeople)</b>${reasons.map(r => `<button class="ghost" style="text-align:left;padding:0 12px" data-act="reject" data-r="${esc(r)}">${esc(r)}</button>`).join('')}
 <input id="other" class="inp" placeholder="Other reason, in English" value="${esc(otherReason)}"><button class="ghost" data-act="rejectOther">Send other reason</button></div>` : ''}`);
   const o = document.getElementById('other'); if (o) o.oninput = e => { otherReason = e.target.value; };
@@ -423,8 +1107,88 @@ async function decide(body) {
   catch (e) { busy = false; err = 'No connection. Please try again.'; view = 'case'; render(); }
 }
 function renderResult() {
+  if (result.ck) return page('Approvals', `<div class="card"><b style="font-size:17px;color:var(--navy)">Done</b><span style="font-size:14px">${esc(result.message)}</span></div><button class="btn sand" data-act="openApprovals">Back to Approvals</button>`);
   page('Approvals', `<div class="card"><b style="font-size:17px;color:var(--navy)">Done</b><span class="hint">Sent to each salesperson's Team group, with their team leader and Section manager copied:</span></div>
 <div class="card" style="font-size:13px;white-space:pre-line">${esc(result.message)}</div><button class="btn sand" data-act="openApprovals">Back to Approvals</button>`);
+}
+
+// ===== Approvals：歇業、電話／照片（前後比較） =====
+async function openInfo(i) {
+  view = 'loading'; render();
+  try { const r = await api('dx_info', { id: AP.info[i].id }); if (!r.ok) throw new Error(r.message || r.error); INFO = r.item; rejectOpen = false; otherReason = ''; err = ''; view = 'info'; render(); }
+  catch (e) { view = 'approvals'; render(); showErr(e.message); }
+}
+// v1.18：打卡審核（遠距打卡、主管補登）：照片點進來才向後台拿
+let FAR = null, LATE = null, farPick = '', farCnt = true, farJoin = true, CKPICS = null;
+async function ckPics(x) {
+  CKPICS = null;
+  try { const r = await api('dx_vphoto', { ids: [x.vid] }); CKPICS = r.ok && r.visits.length ? r.visits[0].pics : []; } catch (e) { CKPICS = []; }
+  if ((view === 'farcase' && FAR === x) || (view === 'late' && LATE === x)) render();
+}
+function ckPicsHtml() {
+  if (!CKPICS) return '<div class="mid" style="padding:10px 0"><div class="spin"></div>Loading photo…</div>';
+  return CKPICS.length ? `<div class="pics" style="padding-top:8px">${CKPICS.map(p => `<figure><img src="${p.data}" alt="${esc(p.label)}" data-act="zoom"><figcaption>${esc(p.label)}</figcaption></figure>`).join('')}</div>` : '<span class="hint">No photo</span>';
+}
+function renderFarCase() {
+  const x = FAR, d = fmtDist(x.dist), wait = !!x.open;
+  const pickTxt = { ok: 'Approve', no: 'Reject', send: 'Send people to check', wait: 'Wait for the open check' }[farPick];
+  const third = wait ? ['wait', 'Wait for the open check'] : ['send', 'Send people to check'];
+  page('Approvals', `<div class="hero"><small>Far check-in · ${esc(x.roleEn)}</small><b>${esc(x.who)}</b><span>${esc(x.dealer)} · ${esc(x.code)}</span></div>
+${x.back ? `<div class="card" style="border-left:4px solid var(--navy)"><b style="font-size:14px;color:var(--navy)">Location check finished${x.back.when ? ' · ' + esc(x.back.when) : ''}: ${esc(x.back.result)}</b>${x.back.m != null ? `<span style="font-size:14px">Their check-in ↔ dealer location now: <b style="color:${x.back.m > 400 ? 'var(--red)' : 'var(--green)'}">${fmtDist(x.back.m)}</b></span>` : ''}</div>` : ''}
+<div class="card"><div class="sum2"><div><span>Checked in</span><b>${esc(x.time)}</b></div><div><span>Distance</span><b style="color:var(--red)">${d} from the saved location</b></div>
+<div><span>Their note</span>${x.note ? esc(x.note) : '<span class="hint">No note</span>'}</div><div><span>Purpose</span>${esc(x.purpose)}</div><div><span>With</span>${x.with.length ? esc(x.with.join(', ')) : 'Nobody'}</div>${x.acc != null ? `<div><span>GPS accuracy</span>±${x.acc} m</div>` : ''}</div>
+${ckPicsHtml()}
+${x.lat != null ? `<a class="maplink" href="${gmap(x.lat, x.lng)}" target="_blank">Where they checked in (Google Maps)</a>` : ''}${x.dlat != null ? `<a class="maplink" href="${gmap(x.dlat, x.dlng)}" target="_blank">Where the dealer is saved (Google Maps)</a>` : ''}</div>
+${x.open ? `<div class="card" style="border-left:4px solid var(--orange)"><b style="font-size:14px">A location check is already open for this dealer</b><span class="hint">${esc(x.open)}</span></div>` : ''}
+${x.past.length ? `<div class="card"><b style="font-size:14px">Their far check-ins in the last 30 days · ${x.past.length}</b>${x.past.map(v => `<span class="hint">${esc(v)}</span>`).join('')}</div>` : ''}
+${err ? `<div class="err">${esc(err)}</div>` : ''}
+<div class="acts"><button class="${farPick && farPick !== 'ok' ? 'dim' : ''}" style="background:var(--green)" data-act="farPick" data-p="ok">Approve</button><button class="${farPick && farPick !== 'no' ? 'dim' : ''}" style="background:var(--red)" data-act="farPick" data-p="no">Reject</button>${x.back ? '' : `<button class="${farPick && farPick !== third[0] ? 'dim' : ''}" style="background:var(--navy)" data-act="farPick" data-p="${third[0]}">${third[1]}</button>`}</div>
+${farPick ? `<div class="card"><b style="font-size:14px">${pickTxt}${farPick === 'send' ? ' · 2 colleagues will check the location. It comes back here with the result.' : farPick === 'wait' ? ' · It comes back here when that check is finished.' : ''}</b>
+<label class="chk"><input type="checkbox" data-act="farCnt" ${farCnt ? 'checked' : ''}> Count this visit for ${esc(x.who)}</label>
+${x.with.length ? `<label class="chk"><input type="checkbox" data-act="farJoin" ${farJoin ? 'checked' : ''}> Count joins for ${esc(x.with.join(', '))}</label>` : ''}
+${farPick === 'send' || farPick === 'wait' ? '<span class="hint">You can change these again when the check comes back.</span>' : ''}
+<button class="btn" style="margin-top:6px" data-act="ckConfirm">Confirm</button></div>` : `<p class="hint" style="margin:0 4px">Approve = you accept it, the dealer location stays. Reject = not accepted. ${x.back ? '' : wait ? 'Wait = it comes back when the open check is finished. ' : 'Send people to check = 2 colleagues go to the dealer; it comes back to you. '}After you choose, tick whether the visit and joins count. Until you decide, the visit counts and shows "Location far · waiting" on the Team board.</p>`}`);
+}
+function renderLate() {
+  const x = LATE;
+  page('Approvals', `<div class="hero"><small>Late check-in · ${esc(x.roleEn)}</small><b>${esc(x.who)}</b><span>${esc(x.dealer)} · ${esc(x.code)}</span></div>
+<div class="card"><div class="sum2"><div><span>Visit time</span><b>${esc(x.time)}</b></div><div><span>Sent at</span>${esc(x.sent)}</div><div><span>Reason</span>${esc(x.note)}</div><div><span>Purpose</span>${esc(x.purpose)}</div>${x.photoTime ? `<div><span>Photo taken</span>${esc(x.photoTime)}</div>` : ''}
+<div><span>Sent from</span>${x.dist == null ? '<span class="hint">Dealer has no saved location</span>' : x.dist > 400 ? `<b style="color:var(--red)">${fmtDist(x.dist)} from the dealer</b>` : fmtDist(x.dist) + ' from the dealer'}</div></div>
+${ckPicsHtml()}</div>
+${x.join ? `<div class="card" style="border-left:4px solid var(--navy)"><b style="font-size:14px;color:var(--navy)">A salesperson added them to a visit near this time</b><span style="font-size:14px">${esc(x.join.by)} (${esc(x.join.team)}) checked in at ${esc(x.join.dealer)} at ${esc(x.join.time)}</span><span class="hint">${x.join.min} minutes apart</span></div>` : ''}
+${x.other && x.other.length ? `<div class="card"><b style="font-size:14px">Their other check-ins that day</b>${x.other.map(v => `<span class="hint">${esc(v.time)} · ${esc(v.dealer)}</span>`).join('')}</div>` : ''}
+${err ? `<div class="err">${esc(err)}</div>` : ''}
+<div class="acts${x.join ? '' : ' two'}"><button style="background:var(--green)" data-act="lateDo" data-p="ok">Approve</button>${x.join ? '<button style="background:var(--navy)" data-act="lateDo" data-p="join">Count as join</button>' : ''}<button style="background:var(--red)" data-act="lateDo" data-p="no">Reject</button></div>
+<p class="hint" style="margin:0 4px">Approve = counts as their own visit. ${x.join ? 'Count as join = counts only as joining ' + esc(x.join.by) + '\'s visit. ' : ''}Reject = not counted. They get a message either way.</p>`);
+}
+async function ckDecide(back, body) {
+  if (busy) return;
+  busy = true; view = 'loading'; render();
+  try { const r = await api('dx_ck_decide', body); busy = false; if (!r.ok) { err = r.message || r.error; view = back; render(); return; }
+    result = { message: r.message, ck: true }; HOME.approvals = Math.max(0, (HOME.approvals || 1) - 1); view = 'result'; render(); }
+  catch (e) { busy = false; err = 'No connection. Please try again.'; view = back; render(); }
+}
+function renderInfo() {
+  const x = INFO, b = x.before || { photos: [] }, a = x.after, close = x.type === '歇業';
+  const pics = l => l.length ? `<div class="pics">${l.map(p => `<figure><img src="${p.data}" alt="${esc(p.label)}" data-act="zoom"><figcaption>${esc(p.label)}</figcaption></figure>`).join('')}</div>` : '<span class="hint">No photos</span>';
+  const cmp = close ? `<div class="cmp"><div><small>BEFORE</small><span>Open, in the dealer list</span>${pics(b.photos)}</div><div><small>AFTER</small><b style="color:var(--red)">${esc(a.reason)}</b><span class="hint">Removed from the dealer list, search, nearby and dealer mapping. Big group is told.</span></div></div>`
+    : `<div class="cmp"><div><small>BEFORE</small><span>Phone: ${b.phone ? esc(b.phone) : '<span class="hint">none</span>'}</span>${pics(b.photos)}</div><div><small>AFTER</small><span>Phone: ${a.phone ? `<b>${esc(a.phone)}</b>` : '<span class="hint">no change</span>'}</span>${pics(a.photos)}</div></div>`;
+  const reasons = close ? ['Dealer is still open', 'Wrong dealer', 'Need more proof'] : ['Wrong number', 'Photos unclear', 'Not the same dealer'];
+  page('Approvals', `<div class="hero"><small>${esc(TYPE_EN[x.type] || x.type)}</small><b>${esc(x.name)}</b><span>${esc(x.code)}</span></div>
+<div class="card"><span style="font-size:14px">${esc(x.who)} (${esc(x.team)}) · ${esc(x.time)}</span>${x.note ? `<span style="font-size:13px">Note: ${esc(x.note)}</span>` : ''}${x.lat != null ? `<a class="hint" href="${gmap(x.lat, x.lng)}" target="_blank">Where they were${x.dist !== '' && x.dist != null ? ' · ' + fmtDist(Number(x.dist)) + ' from saved location' : ''}</a>` : ''}
+${x.merged.length ? `<span class="hint">Also reported by: ${x.merged.map(m => esc(m.who) + ' (' + esc(m.team) + ', ' + esc(m.time) + ')').join('; ')}</span>` : ''}</div>
+${cmp}
+${err ? `<div class="err">${esc(err)}</div>` : ''}
+<div class="acts two"><button style="background:var(--green)" data-act="infoApprove">Approve</button><button style="background:var(--red)" data-act="askReject">Reject</button></div>
+${rejectOpen ? `<div class="card"><b style="font-size:14px">Reason (sent to salespeople)</b>${reasons.map(r => `<button class="ghost" style="text-align:left;padding:0 12px" data-act="infoReject" data-r="${esc(r)}">${esc(r)}</button>`).join('')}
+<input id="other" class="inp" placeholder="Other reason, in English" value="${esc(otherReason)}"><button class="ghost" data-act="infoRejectOther">Send other reason</button></div>` : ''}`);
+  const o = document.getElementById('other'); if (o) o.oninput = e => { otherReason = e.target.value; };
+}
+async function infoDecide(body) {
+  if (busy) return;
+  busy = true; view = 'loading'; render();
+  try { const r = await api('dx_info_decide', Object.assign({ id: INFO.id }, body)); busy = false; if (!r.ok) { err = r.message || r.error; view = 'info'; render(); return; } result = r; HOME.approvals = Math.max(0, (HOME.approvals || 1) - 1); view = 'result'; render(); }
+  catch (e) { busy = false; err = 'No connection. Please try again.'; view = 'info'; render(); }
 }
 
 // ===== 第一次使用：權限＋員編 =====
@@ -452,39 +1216,107 @@ async function finishBind() {
 }
 
 // ===== 按鈕 =====
+// 返回上一頁（頁面左上角、logo、Telegram 返回鍵都走這裡）
+function goBack() {
+  if ((view === 'capture' || view === 'sending') && cap && cap.dx) view = 'reqmenu';
+  else if (view === 'mclose') view = 'capture';
+  else if (view === 'capture' || view === 'done') { view = 'tasks'; sortList(true); }
+  else if (view === 'case' || view === 'result' || view === 'info' || view === 'late' || view === 'farcase') { view = 'approvals'; CKPICS = null; }
+  else if ((view === 'dealer' || view === 'reqdone') && DFROM === 'tasks') { view = 'tasks'; refreshTasks(); }
+  else if (view === 'dealer' || view === 'reqdone') { view = 'dealers'; return renderDealers(); }
+  else if (view === 'reqmenu') view = 'dealer';
+  else if (view === 'reqclose' || view === 'reqpin' || view === 'reqinfo') view = 'reqmenu';
+  else if (view === 'visit' && VIS) { view = VIS.from; const y = VIS.y; render(); window.scrollTo(0, y); return; }
+  else if (view === 'person' || view === 'sup' || view === 'blist' || view === 'flist') view = 'board';
+  else { view = 'home'; render(); window.scrollTo(0, 0); refreshHome(); return; }   // 先用手上的資料顯示首頁，再背景更新
+  return render();
+}
+async function refreshTasks() {
+  try { const t = await api('dx_tasks'); if (t && t.ok) { TASKS = t; if (view === 'tasks') render(); } } catch (e) {}
+}
+async function refreshHome() {
+  try { const r = await api('dm_home', { tasks: true }), t = r.tasks; if (t && t.ok) TASKS = t; if (r.ok && r.status === 'ready') { HOME = r; if (view === 'home') render(); } } catch (e) {}
+}
+root.addEventListener('change', ev => { const f = ev.target.dataset && ev.target.dataset.f; if (!f || view !== 'board') return; if (f === 's') { BS = ev.target.value; BT = ''; } else BT = ev.target.value; renderBoard(); });
 root.addEventListener('click', async ev => {
   const el = ev.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act;
   if (act === 'use') { caseUse[el.dataset.id] = el.checked; return; }
   if (act === 'reload') return location.reload();
-  if (act === 'back') {
-    if (view === 'capture' || view === 'done') { view = 'list'; sortList(true); }
-    else if (view === 'case' || view === 'result') view = 'approvals';
-    else { view = 'home'; loadHome(); return; }
-    return render();
-  }
-  if (act === 'openMapping') return openMapping();
+  if (act === 'back') return goBack();
+  if (act === 'openMapping' || act === 'openTasks') return openMapping();
+  if (act === 'tkPick') { TK = el.dataset.k; return render(); }
+  if (act === 'tkD') { DFROM = 'tasks'; return openD(el.dataset.c); }
   if (act === 'openApprovals') return loadApprovals();
-  if (act === 'openCheckin') return tg && tg.openTelegramLink ? tg.openTelegramLink(HOME.checkinLink) : (location.href = HOME.checkinLink);
-  if (act === 'openDealer') return openDealer(Number(el.dataset.i));
+  if (act === 'openDealers') { DFROM = 'dealers'; return openDealers(); }
+  if (act === 'dMode') { DMODE = el.dataset.m; return renderDealers(); }
+  if (act === 'openD') { if (dMap) { dView = { c: dMap.getCenter(), z: dMap.getZoom() }; dMap.remove(); dMap = null; } return openD(el.dataset.c); }
+  if (act === 'toReqMenu') { view = 'reqmenu'; cap = null; return render(); }
+  if (act === 'rqClose') { newRq('close'); view = 'reqclose'; return render(); }
+  if (act === 'rqPin') { newRq('moved_pin'); view = 'reqpin'; return render(); }
+  if (act === 'rqInfo') { newRq('info'); view = 'reqinfo'; return render(); }
+  if (act === 'rqHere') { rq = null; cap = { a: { name: DEALER.name, code: DEALER.code, kind: DEALER.newcar ? 'New car dealer' : DEALER.gtype }, mode: 'moved', dx: true, shots: [null, null, null], note: '', rid: newId() }; err = ''; view = 'capture'; return render(); }
+  if (act === 'rqReason') { rq.reason = el.dataset.r; return render(); }
+  if (act === 'rqSend') return rqSend();
+  if (act === 'pinMe') { if (gps.state === 'ok' && pinMap) pinMap.setView([gps.lat, gps.lng], 18); return; }
+  if (act === 'infoShoot') { const k = el.dataset.k; return camera(k === 'front' ? 'New photo – Front' : k === 'display' ? 'New photo – Cars on display' : 'Name card or Facebook page', DEALER, k === 'card', s => { rq.shots[k] = s; err = ''; render(); }); }
+  if (act === 'infoUp') { const k = el.dataset.k; return pickImage(s => { rq.shots[k] = s; err = ''; render(); }); }
+  if (act === 'infoDel') { delete rq.shots[el.dataset.k]; return render(); }
+  if (act === 'upload') return pickImage(s => { cap.shots[2] = s; err = ''; render(); });
+  if (act === 'unshoot') { cap.shots[Number(el.dataset.k)] = null; return render(); }
+  if (act === 'openBoard') return openBoard();
+  if (act === 'pPeriod') { PP = el.dataset.p; EXP = {}; return render(); }
+  if (act === 'openP') { OPENP = OPENP === el.dataset.k ? '' : el.dataset.k; return render(); }
+  if (act === 'more') { EXP[el.dataset.k] = !EXP[el.dataset.k]; return render(); }
+  if (act === 'openSup') { bsup = el.dataset.e; PP = el.dataset.p || ''; EXP = {}; view = 'sup'; window.scrollTo(0, 0); return render(); }
+  if (act === 'openPerson') { bperson = el.dataset.e; PFROM = BM; PP = ''; EXP = {}; view = 'person'; window.scrollTo(0, 0); return render(); }
+  if (act === 'bMode') { BM = el.dataset.m; return render(); }
+  if (act === 'fList') { OPENP = ''; FL = BOARD._lists[el.dataset.k]; if (!FL) return; view = 'flist'; window.scrollTo(0, 0); return render(); }
+  if (act === 'bPeriod') { BP = el.dataset.p; return render(); }
+  if (act === 'vOpen') return openVisit(el.dataset.v);
+  if (act === 'bList') { OPENP = ''; BL = BOARD._lists[el.dataset.k]; if (!BL) return; view = 'blist'; window.scrollTo(0, 0); return render(); }
+  if (act === 'openInfo') return openInfo(Number(el.dataset.i));
+  if (act === 'openFar') { FAR = AP.far[Number(el.dataset.i)]; farPick = ''; err = ''; view = 'farcase'; window.scrollTo(0, 0); render(); return ckPics(FAR); }
+  if (act === 'ckConfirm') return ckDecide('farcase', { id: FAR.id, pick: farPick, count: farCnt, join: farJoin });
+  if (act === 'lateDo') return ckDecide('late', { id: LATE.id, pick: el.dataset.p });
+  if (act === 'farPick') { farPick = el.dataset.p; farCnt = farJoin = farPick !== 'no'; return render(); }
+  if (act === 'farCnt') { farCnt = el.checked; return; }
+  if (act === 'farJoin') { farJoin = el.checked; return; }
+  if (act === 'openLate') { LATE = AP.late[Number(el.dataset.i)]; err = ''; view = 'late'; window.scrollTo(0, 0); render(); return ckPics(LATE); }
+  if (act === 'infoApprove') return infoDecide({ decision: 'approve' });
+  if (act === 'infoReject') return infoDecide({ decision: 'reject', reason: el.dataset.r });
+  if (act === 'infoRejectOther') { if (!otherReason.trim()) return; return infoDecide({ decision: 'reject', reason: otherReason.trim() }); }
+  if (act === 'openCheckin') { location.href = 'index.html' + location.hash; return; }   // 同一視窗換頁到打卡頁（Telegram 登入資料會帶過去）
+  if (act === 'openDealer') { if (view === 'tasks' && !(await camGate('tasks'))) return; return openDealer(Number(el.dataset.i)); }
   if (act === 'shoot') return shoot(Number(el.dataset.k));
   if (act === 'send') return send();
   if (act === 'moved') { const i = LIST.indexOf(cap.a); return openDealer(i, 'moved'); }
+  if (act === 'mClose') { cap.mc = cap.mc || { reason: '', note: '' }; err = ''; view = 'mclose'; window.scrollTo(0, 0); return render(); }
+  if (act === 'mcReason') { cap.mc.reason = el.dataset.r; return render(); }
+  if (act === 'mcSend') return mcSend();
+  if (act === 'mcCancel') { err = ''; view = 'capture'; return render(); }
   if (act === 'cancelMoved') { const i = LIST.indexOf(cap.a); return openDealer(i); }
-  if (act === 'toList') { view = 'list'; sortList(true); return render(); }
+  if (act === 'toList') { view = 'tasks'; sortList(true); return render(); }
   if (act === 'tabA' || act === 'tabI') { apTab = act === 'tabA' ? 'a' : 'i'; return render(); }
   if (act === 'openCase') return openCase(Number(el.dataset.i));
+  if (act === 'zoomFull') {   // 1.13：車商頁是縮圖，放大時先顯示縮圖，原圖到了再換上
+    const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${el.src}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z);
+    try { const r = await api('dx_photo', { code: DEALER.code, id: el.dataset.id }); if (r.ok) { const i = z.querySelector('img'); if (i) i.src = r.data; } } catch (e) {}
+    return;
+  }
   if (act === 'zoom') { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${el.src}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z); return; }
   if (act === 'approve') { const use = Object.keys(caseUse).filter(k => caseUse[k]); if (!use.length) { err = 'Tick "Use this location" for at least one person.'; return render(); } return decide({ decision: 'approve', use }); }
   if (act === 'askReject') { rejectOpen = !rejectOpen; return render(); }
   if (act === 'reject') return decide({ decision: 'reject', reason: el.dataset.r });
   if (act === 'rejectOther') { if (!otherReason.trim()) return; return decide({ decision: 'reject', reason: otherReason.trim() }); }
-  if (act === 'more') return decide({ decision: 'more' });
+  if (act === 'sendMore') return decide({ decision: 'more' });   // 1.16：原本 data-act="more" 被 Team board 的「Show N more」先接走，改名
+  if (act === 'caseClosed') return decide({ decision: 'closed' });
+  if (act === 'caseOpen') return decide({ decision: 'open' });
   if (act === 'aloc') { bind.loc = await new Promise(res => { if (!navigator.geolocation) return res(false); navigator.geolocation.getCurrentPosition(() => res(true), () => res(false), { enableHighAccuracy: true, timeout: 20000 }); }); return render(); }
   if (act === 'acam') { const r = await camSelfCheck(); bind.cam = r === 'ok' ? true : r === 'denied' ? false : 'unsupported'; return render(); }
   if (act === 'finishBind') return finishBind();
 });
-if (tg && tg.BackButton) { /* Telegram 的返回鍵不用，頁面上已有返回按鈕 */ }
+if (tg && tg.BackButton) { try { tg.BackButton.onClick(() => { if (document.querySelector('.camview, .zoom')) return; goBack(); }); } catch (e) {} }
 start();
 }
 </script>
