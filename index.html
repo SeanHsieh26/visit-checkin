@@ -208,14 +208,37 @@ async function start() {
   }
 }
 // ===== 定位 =====
+// 12-11：網頁定位被 Telegram 擋（部分 iPhone）→ 改用 Telegram 小程式內建定位（LocationManager，Bot API 8.0）
+const TL = { mgr: null, ready: null, timer: null };
+function tlInit() {
+  if (TL.ready) return TL.ready;
+  TL.mgr = tg && tg.LocationManager;
+  TL.ready = new Promise(res => { if (!TL.mgr || !TL.mgr.init) return res(false); setTimeout(() => res(false), 4000);
+    try { TL.mgr.init(() => res(!!TL.mgr.isLocationAvailable)); } catch (e) { res(false); } });
+  return TL.ready;
+}
+function tlGet() { return tlInit().then(ok => new Promise(res => { if (!ok) return res(null); setTimeout(() => res(null), 25000);
+  try { TL.mgr.getLocation(d => res(d && d.latitude != null ? d : null)); } catch (e) { res(null); } })); }
+function tlDenied() { return !!(TL.mgr && TL.mgr.isInited && TL.mgr.isAccessRequested && !TL.mgr.isAccessGranted); }
+function tlSettings() { try { if (TL.mgr && TL.mgr.openSettings) TL.mgr.openSettings(); } catch (e) {} }
+function tlGps(d) { return { lat: d.latitude, lng: d.longitude, acc: Math.round(d.horizontal_accuracy || 99), state: 'ok', at: Date.now(), tl: true }; }
+// 網頁定位失敗後：每 5 秒向 Telegram 拿一次位置；拿不到就維持 bad
+function tlWatch(onUpdate) {
+  if (TL.timer) return;
+  const tick = async () => { const d = await tlGet(); if (d) gps = tlGps(d); else gps.state = 'bad'; onUpdate();
+    if (!d && tlDenied()) { clearInterval(TL.timer); TL.timer = null; } };
+  tick(); TL.timer = setInterval(tick, 5000);
+}
 function startGps() {
-  if (!navigator.geolocation) { gps.state = 'bad'; return; }
+  const onTl = () => { updateGpsBadge(); if (gps.state === 'ok' && (!lastNearbyAt || moved(lastNearbyAt, gps) > 50)) loadNearby(); };
   if (watchId != null) return;
+  if (!navigator.geolocation) { watchId = -1; tlWatch(onTl); return; }
   watchId = navigator.geolocation.watchPosition(p => {
+    if (TL.timer) { clearInterval(TL.timer); TL.timer = null; }
     gps = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy), state: 'ok', at: Date.now() };
     updateGpsBadge();
     if (!lastNearbyAt || moved(lastNearbyAt, gps) > 50) loadNearby();
-  }, () => { gps.state = 'bad'; updateGpsBadge(); }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+  }, () => { if (gps.tl && gps.state === 'ok') return; tlWatch(onTl); }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
 }
 function moved(a, b) { const R = 6371e3, p1 = a.lat * Math.PI / 180, p2 = b.lat * Math.PI / 180, dp = (b.lat - a.lat) * Math.PI / 180, dl = (b.lng - a.lng) * Math.PI / 180;
   const x = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
@@ -311,7 +334,7 @@ function dealerBox(nw) {
     const shownNear = st.nearAll ? st.nearby : st.nearby.slice(0, 5);
     const sel = st.dealer && !shownNear.find(d => d.code === st.dealer.code) ? `<p class="tag">✓ ${chose()}</p><div class="pick"><div class="pv">${esc(st.dealer.name)}<small>${esc(st.dealer.code)}</small></div></div>` : '';
     let near = '';
-    if (gps.state !== 'ok') near = `<div class="static">${gps.state === 'bad' ? 'Location is off. Please allow location for Telegram.' : 'Finding your location…'}</div>`;
+    if (gps.state !== 'ok') near = `<div class="static">${gps.state === 'bad' ? 'Location is off. Please allow location for Telegram.' + (tlDenied() ? ' <button class="chip" id="tlset">Open settings</button>' : '') : 'Finding your location…'}</div>`;
     else if (loading) near = loading;
     else if (noNearby) near = `<div class="warn">No saved ${nw ? 'showroom' : 'dealer'} nearby. Please search below.</div>`;
     else { const shown = st.nearAll ? st.nearby : st.nearby.slice(0, 5);
@@ -434,7 +457,7 @@ function renderBind() {
 <p class="lab">Step 1. Allow location and camera</p>
 <div class="perm"><span>📍</span><span><b>Location</b><small>Used only when you check in</small></span>${state(bind.loc) || '<button class="chip" id="aloc">Allow</button>'}</div>
 <div class="perm"><span>📷</span><span><b>Camera</b><small>For your photo at the dealer</small></span>${stCam(bind.cam) || '<button class="chip" id="acam">Allow</button>'}</div>
-${bind.loc === false ? '<p class="err" style="margin-top:8px">Location was blocked. Please turn on Location for Telegram in your phone settings, then open this page again.</p>' : ''}
+${bind.loc === false ? `<p class="err" style="margin-top:8px">Location was blocked. Please turn on Location for Telegram in your phone settings, then open this page again.${tlDenied() ? '<br><button class="chip" style="margin-top:8px;color:#13294B;background:#fff" id="tlset">Open Telegram location settings</button>' : ''}</p>` : ''}
 ${bind.needId ? `<p class="lab" style="margin-top:20px">Step 2. Enter your Employee ID</p><input id="eid" class="inp" value="${esc(bind.eid || '')}" placeholder="e.g. KH00123" autocapitalize="characters" ${can ? '' : 'disabled'}>` : ''}
 ${bind.err ? `<p class="err" style="margin-top:8px">${esc(bind.err)}</p>` : ''}</div></div>
 <div class="bar"><button class="btn" id="link" ${can && !bind.busy ? '' : 'disabled'}>${bind.busy ? 'Please wait…' : 'Finish setup'}</button></div>`;
@@ -443,7 +466,8 @@ ${bind.err ? `<p class="err" style="margin-top:8px">${esc(bind.err)}</p>` : ''}<
 // ===== 權限 =====
 function askLocation() {
   return new Promise(res => { if (!navigator.geolocation) return res(false);
-    navigator.geolocation.getCurrentPosition(() => res(true), () => res(false), { enableHighAccuracy: true, timeout: 20000 }); });
+    navigator.geolocation.getCurrentPosition(() => res(true), () => res(false), { enableHighAccuracy: true, timeout: 20000 }); })
+    .then(ok => ok || tlGet().then(d => !!d));   // 網頁定位被擋 → Telegram 定位
 }
 async function askCamera() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'unsupported';
@@ -613,6 +637,7 @@ root.addEventListener('click', async e => {
   else if (b.id === 'board') { try { sessionStorage.setItem('openBoard', '1'); } catch (e) {} goPortal(); return; }
   else if (b.id === 'again') { resetForm(); view = 'form'; loadNearby(); }
   else if (b.id === 'aloc') { bind.loc = await askLocation(); }
+  else if (b.id === 'tlset') { tlSettings(); return; }
   else if (b.id === 'acam') { bind.cam = await askCamera(); }
   else if (b.id === 'link') {
     const ei = document.getElementById('eid'); if (ei) bind.eid = ei.value.trim();
