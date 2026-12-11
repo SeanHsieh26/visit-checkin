@@ -427,13 +427,14 @@ function renderDone() {
 
 function renderBind() {
   const ok = v => v === true || v === 'unsupported';
-  const can = ok(bind.loc) && ok(bind.cam);
+  const can = ok(bind.loc) && bind.cam != null;   // 12-11：相機被擋也能完成設定，拍照時會改用手機內建相機
   const state = v => v === true ? '<span class="ok">Allowed ✓</span>' : v === 'unsupported' ? '<span class="ok">OK ✓</span>' : v === false ? '<span class="no">Blocked</span>' : '';
+  const stCam = v => v === false || v === 'unsupported' ? '<span class="ok" style="text-align:right">Will use<br>phone camera ✓</span>' : state(v);
   root.innerHTML = `${topBar(`<b>Welcome${ME ? ', ' + esc(ME.name) : ''}</b><small>Set up your check-in page once</small>`)}<div class="main"><div class="mid" style="text-align:left;padding:16px 4px">
 <p class="lab">Step 1. Allow location and camera</p>
 <div class="perm"><span>📍</span><span><b>Location</b><small>Used only when you check in</small></span>${state(bind.loc) || '<button class="chip" id="aloc">Allow</button>'}</div>
-<div class="perm"><span>📷</span><span><b>Camera</b><small>For your photo at the dealer</small></span>${state(bind.cam) || '<button class="chip" id="acam">Allow</button>'}</div>
-${bind.loc === false || bind.cam === false ? '<p class="err" style="margin-top:8px">Access was blocked. Please turn on Location and Camera for Telegram in your phone settings, then open this page again.</p>' : ''}
+<div class="perm"><span>📷</span><span><b>Camera</b><small>For your photo at the dealer</small></span>${stCam(bind.cam) || '<button class="chip" id="acam">Allow</button>'}</div>
+${bind.loc === false ? '<p class="err" style="margin-top:8px">Location was blocked. Please turn on Location for Telegram in your phone settings, then open this page again.</p>' : ''}
 ${bind.needId ? `<p class="lab" style="margin-top:20px">Step 2. Enter your Employee ID</p><input id="eid" class="inp" value="${esc(bind.eid || '')}" placeholder="e.g. KH00123" autocapitalize="characters" ${can ? '' : 'disabled'}>` : ''}
 ${bind.err ? `<p class="err" style="margin-top:8px">${esc(bind.err)}</p>` : ''}</div></div>
 <div class="bar"><button class="btn" id="link" ${can && !bind.busy ? '' : 'disabled'}>${bind.busy ? 'Please wait…' : 'Finish setup'}</button></div>`;
@@ -617,7 +618,7 @@ root.addEventListener('click', async e => {
     const ei = document.getElementById('eid'); if (ei) bind.eid = ei.value.trim();
     bind.err = ''; bind.busy = true; render();
     try {
-      const r = await api('bind', { empId: bind.needId ? (bind.eid || '') : '', perms: { location: bind.loc === true || bind.loc === 'unsupported', camera: bind.cam } });
+      const r = await api('bind', { empId: bind.needId ? (bind.eid || '') : '', perms: { location: bind.loc === true || bind.loc === 'unsupported', camera: bind.cam === true ? true : 'unsupported' } });
       bind.busy = false;
       if (!r.ok) { bind.err = r.message || 'Please try again.'; }
       else if (r.status === 'bound') { root.innerHTML = '<div class="mid"><div class="spin"></div>Loading…</div>'; return start(); }
