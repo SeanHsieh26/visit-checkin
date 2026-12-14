@@ -440,7 +440,7 @@ function renderSending() {
   root.innerHTML = `${header()}<div class="main"><div class="mid"><div class="spin"></div><b>Sending…</b><p class="lab" style="font-weight:400">This can take up to 10 seconds.<br>Please keep this page open.</p></div></div>`;
 }
 function renderDone() {
-  if (st.waitApprove) { root.innerHTML = `<div class="main"><div class="mid"><div class="big" style="background:var(--amber)">⏳</div><h2 style="margin:0">Sent for approval</h2><p class="lab" style="font-weight:400">Your earlier visit was sent to Sean Hsieh.<br>It counts after Sean Hsieh approves it. You will get a message.</p>
+  if (st.waitApprove) { root.innerHTML = `<div class="main"><div class="mid"><div class="big" style="background:var(--amber)">⏳</div><h2 style="margin:0">Sent for approval</h2><p class="lab" style="font-weight:400">Your visit was sent to Sean Hsieh.<br>It counts after Sean Hsieh approves it.</p>
 <div class="sum"><div><span>${st.type === 'Customer' ? 'Customer' : 'Dealer'}</span>${esc(dealerLabel())}</div><div><span>Visit time</span>${esc(st.vtime)}</div><div><span>Reason</span>${esc(st.why)}</div></div></div></div>
 <div class="bar"><button class="btn" id="close">Back to Portal</button><button class="btn2" id="again">Record another visit</button></div>`; return; }
   root.innerHTML = `<div class="main"><div class="mid"><div class="big">✓</div><h2 style="margin:0">Visit recorded</h2><p class="lab" style="font-weight:400">Your team group has been updated.${st.review === 'far' ? '<br>You were far from this dealer, so Sean Hsieh will review this visit.' : ''}${st.joined ? '<br>A salesperson already added you to this visit, so it counts as your join.' : ''}</p>
