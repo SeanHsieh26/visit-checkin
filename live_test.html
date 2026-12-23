@@ -18,7 +18,7 @@ button{cursor:pointer;background:none;border:0;text-align:left}
 button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 [hidden]{display:none!important}
 .mut{color:var(--mut)}.red{color:var(--red)}.or{color:var(--orange)}
-#app{height:100dvh;display:grid;grid-template:auto auto 1fr/370px 1fr 390px;grid-template-areas:"h h h" "f f f" "l m d"}
+#app{height:100dvh;display:grid;grid-template:auto auto 1fr/370px minmax(0,1fr) clamp(320px,var(--dw,480px),max(320px,calc(100vw - 670px)));grid-template-areas:"h h h" "f f f" "l m d"}
 header{grid-area:h;background:var(--navy);color:#fff;display:flex;align-items:center;gap:26px;padding:10px 20px;min-height:56px}
 header h1{font-size:18px;white-space:nowrap}
 header .k{white-space:nowrap;color:#D8E0EE}header .k b{font-size:20px;color:var(--gold);margin-right:5px}
@@ -38,14 +38,17 @@ header .r button{color:#fff;border:1px solid #4A5F85;border-radius:7px;padding:5
 .p span{font-size:13px;color:var(--mut);white-space:nowrap}
 .p u{width:9px;height:9px;border-radius:9px;background:var(--green)}
 .p.z u{background:var(--red)}.p.z span,.p.z em{color:var(--red)}.p.o u{background:var(--orange)}.p.o span,.p.o em{color:var(--orange)}.p.g u{background:#B9C3D3}
+.ld{background:#EAF0F8}.ld u{width:auto;height:auto;background:none!important;color:var(--navy);text-decoration:none;font-size:11px;line-height:1}.p.ld{grid-template-columns:10px minmax(0,1fr) auto}.ld b small{font-weight:400;font-size:12px;color:var(--mut)}.ld .red{color:var(--red);font-weight:600}
 em{font-style:normal;font-weight:700;text-align:right;font-size:16px}
 .p.sel,.tm.sel{background:var(--sand)}.p:hover:not(.sel){background:#F7F9FC}
 .sec{padding:9px 16px;background:var(--navy);color:#fff;font-weight:600;font-size:13px}
 #map{grid-area:m;z-index:0;background:#E4E9E4}
 .mk{border-radius:50%;background:var(--navy);color:#fff;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);display:grid;place-items:center;font-weight:700;font-size:13px}
 .mk.on{background:var(--orange)}
-#side{grid-area:d;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
-#stops{flex:1;overflow:auto}
+#side{grid-area:d;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;position:relative}
+#dv,#dh{touch-action:none;user-select:none;flex:none}#dv{position:absolute;left:0;top:0;bottom:0;width:9px;cursor:col-resize;z-index:3}#dh{height:11px;cursor:row-resize;background:#E4E9F1;border-top:1px solid var(--line);display:grid;place-items:center}#dh::after{content:'';width:44px;height:3px;border-radius:3px;background:#A9B4C6}#dv::after{content:'';position:absolute;left:2px;top:calc(50% - 22px);width:3px;height:44px;border-radius:3px;background:#A9B4C6}#dv:hover,#dv.on,#dh:hover,#dh.on{background:#D5DDEA}
+#side.noask #dh{display:none}
+#stops{flex:1;min-height:0;overflow:auto}
 .hd{padding:14px 18px 10px}.hd h2{font-size:17px}
 .dg{padding:7px 18px;background:#F1F4F9;font-size:12px;font-weight:600;color:#4A5568;border-top:1px solid var(--line)}
 .st{width:100%;display:grid;grid-template-columns:28px 46px 1fr;gap:4px;padding:9px 18px;border-top:1px solid var(--soft);align-items:start}
@@ -56,7 +59,7 @@ em{font-style:normal;font-weight:700;text-align:right;font-size:16px}
 .pics{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.pics img{height:112px;border-radius:7px;display:block;cursor:zoom-in}.pics small{color:var(--mut);font-size:11px}
 .lk{color:var(--blue);text-decoration:none;font-size:13px}
 .tag{display:inline-block;font-size:11px;border-radius:5px;padding:1px 6px;background:#FDEBDD;color:var(--orange);margin-left:4px}
-#ask{border-top:1px solid var(--line);background:#F7F9FC;padding:11px 18px 14px;max-height:62%;overflow:auto}
+#ask{flex:none;background:#F7F9FC;padding:9px 18px 14px;max-height:62%;overflow:auto}#side.set #ask{height:var(--ah);min-height:130px;max-height:calc(100% - 170px)}
 #ask h3{font-size:14px}
 .b{padding:8px 11px;border-radius:10px;margin:7px 0;font-size:13px;max-width:92%;overflow-wrap:anywhere}.b small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
 .me{background:#DDE6F5;margin-left:auto}.yo{background:#fff;border:1px solid var(--line)}
@@ -79,7 +82,7 @@ textarea{width:100%;border:1px solid #B9C3D3;border-radius:8px;padding:9px;resiz
  header{gap:14px;padding:9px 14px;flex-wrap:wrap}header h1{font-size:16px}header .k{font-size:12px}header .k b{font-size:16px;margin-right:3px}header .r{gap:8px;font-size:11px}header .r button{padding:4px 8px}
  #filters{padding:8px 12px;gap:8px 12px;overflow-x:auto;flex-wrap:nowrap}#filters>*,#filters button{flex:none}.seg{flex-wrap:nowrap}.dates input{width:136px}
  #tabs{grid-area:t;display:flex;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line)}#tabs button{flex:1;text-align:center;padding:9px;border-radius:8px;background:var(--bg)}#tabs .on{background:var(--navy);color:#fff}
- #list,#map,#side{grid-area:x;border:0}
+ #list,#map,#side{grid-area:x;border:0}#dv,#dh{display:none}#side.set #ask{height:auto;min-height:0}
  #app[data-tab=team] #map,#app[data-tab=team] #side,#app[data-tab=map] #list,#app[data-tab=ask] #list,#app[data-tab=ask] #map{display:none}
  #app[data-tab=map]{grid-template:auto auto auto minmax(200px,44%) 1fr/1fr;grid-template-areas:"h" "f" "t" "m" "d"}
  #app[data-tab=map] #map{grid-area:m}#app[data-tab=map] #side{grid-area:d}#app[data-tab=map] #ask{display:none}
@@ -96,7 +99,7 @@ textarea{width:100%;border:1px solid #B9C3D3;border-radius:8px;padding:9px;resiz
  <div id="tabs"></div>
  <div id="list"></div>
  <div id="map"></div>
- <div id="side"><div id="stops"></div>
+ <div id="side"><div id="dv" title="Drag to resize. Double-click to reset."></div><div id="stops"></div><div id="dh" title="Drag to resize. Double-click to reset."></div>
   <div id="ask"><h3 id="askT"></h3><div id="thread"></div>
    <div id="form"><div class="qs" id="qs"></div><textarea id="q" maxlength="500" placeholder="Type in Chinese or English…"></textarea><div class="row"><button class="btn" id="pvB" data-a="preview">Preview</button><span class="mut" style="font-size:12px">The group sees English + Khmer</span></div></div>
    <div id="pv"></div></div></div>
@@ -1719,7 +1722,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '1.2', POLL = 10000;
+const BOARD_VERSION = '1.3', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -1827,14 +1830,17 @@ function render() {
 function list() {
   if (!D) { $('list').innerHTML = '<p class="mut" style="padding:20px">Loading…</p>'; return; }
   const day = isDay(), rk = { z: 0, o: 1, '': 2, g: 3 }, P = Object.values(ST).filter(inSec), T = {};
-  P.filter(p => p.r === 'S').forEach(p => (T[p.s + '|' + p.t] = T[p.s + '|' + p.t] || []).push(p));
-  const line = p => { const txt = p.r !== 'S' ? `${p.v.length} own · ${p.j.length} joined` : p.v.length ? (day ? 'Last ' + p.lv.slice(11) : p.miss ? p.miss + ' day' + (p.miss > 1 ? 's' : '') + ' missed' : 'Every day') : p.k === 'o' ? 'Mapping ' + p.mp + (day ? ' · ' + p.ml : '') : p.x ? 'Exempt' : 'No check-in';
-    return `<button class="p ${p.r === 'S' ? p.k : p.v.length + p.j.length ? '' : 'g'} ${selE === p.e ? 'sel' : ''}" data-a="emp" data-k="${esc(p.e)}"><u></u><b>${esc(p.n)}</b><span>${esc(txt)}</span><em>${p.r === 'S' ? p.v.length : p.v.length + p.j.length}</em></button>`; };
-  const L = Object.values(ST), out = Object.keys(T).sort().map(k => { const ps = T[k], t = ps[0].t, ld = L.find(p => p.r === 'L' && p.t === t), ok = ps.filter(p => p.v.length).length;
+  P.filter(p => p.r !== 'M').forEach(p => { const k = p.s + '|' + p.t; T[k] = T[k] || []; if (p.r === 'S') T[k].push(p); });
+  const boss = p => { const own = p.v.length, j = p.j.length;   // 主管：自己拜訪 0 次標紅
+    return `<button class="p ld ${selE === p.e ? 'sel' : ''}" data-a="emp" data-k="${esc(p.e)}"><u>◆</u><b>${esc(p.n)} <small>${p.r === 'L' ? 'Leader' : 'Section manager'}</small></b><span class="${own + j ? '' : 'red'}"><span class="${own ? '' : 'red'}">${own} own</span> · ${j} joined</span></button>`; };
+  const line = p => { const txt = p.v.length ? (day ? 'Last ' + p.lv.slice(11) : p.miss ? p.miss + ' day' + (p.miss > 1 ? 's' : '') + ' missed' : 'Every day') : p.k === 'o' ? 'Mapping ' + p.mp + (day ? ' · ' + p.ml : '') : p.x ? 'Exempt' : 'No check-in';
+    return `<button class="p ${p.k} ${selE === p.e ? 'sel' : ''}" data-a="emp" data-k="${esc(p.e)}"><u></u><b>${esc(p.n)}</b><span>${esc(txt)}</span><em>${p.v.length}</em></button>`; };
+  const L = Object.values(ST), ms = s => P.filter(p => p.r === 'M' && p.s === s).map(boss).join(''); let cs = null;
+  const out = Object.keys(T).sort().map(k => { const ps = T[k], [s, t] = k.split('|'), ld = L.filter(p => p.r === 'L' && p.s === s && p.t === t), top = s !== cs ? `<div class="sec">Section ${esc(s)}</div>${ms(s)}` : '', ok = ps.filter(p => p.v.length).length;
     ps.sort((a, b) => rk[a.k] - rk[b.k] || b.v.length - a.v.length || a.n.localeCompare(b.n));
-    return `<button class="tm ${selT === t && !selE ? 'sel' : ''}" data-a="team" data-k="${esc(t)}"><b>Team ${esc(t)}</b><span>${ld ? esc(ld.n) : ''}</span><span>${ok}/${ps.length}</span><em>${ps.reduce((a, p) => a + p.v.length, 0)}</em></button>` + ps.map(line).join(''); });
-  const sup = P.filter(p => p.r !== 'S').sort((a, b) => 'HML'.indexOf(a.r) - 'HML'.indexOf(b.r) || a.t.localeCompare(b.t));
-  $('list').innerHTML = `<div class="mb">${togg()}${replies('')}</div>` + (out.join('') || '<p class="mut" style="padding:20px">No people</p>') + (sup.length ? '<div class="sec">Leaders and managers</div>' + sup.map(line).join('') : '');
+    cs = s;
+    return top + `<button class="tm ${selT === t && !selE ? 'sel' : ''}" data-a="team" data-k="${esc(t)}"><b>Team ${esc(t)}</b><span></span><span>${ok}/${ps.length}</span><em>${ps.reduce((a, p) => a + p.v.length, 0)}</em></button>` + ld.map(boss).join('') + ps.map(line).join(''); });
+  $('list').innerHTML = `<div class="mb">${togg()}${replies('')}</div>` + (out.join('') || '<p class="mut" style="padding:20px">No people</p>');
 }
 const mine = () => { const p = ST[selE]; if (!p) return []; const s = new Set(); return p.v.concat(p.r === 'S' ? [] : p.j).filter(v => !s.has(v.i) && s.add(v.i)).sort((a, b) => a.t < b.t ? -1 : 1); };
 const homeAsks = () => (D.asks || []).filter(a => !D.all || askF === 'all' || a.m);   // 首頁：Mine／All
@@ -1916,10 +1922,10 @@ async function zoom(img) {
 
 // ===== 提問 =====
 const QS = { v: ['What is the next step?', 'When will the customer apply?', 'How many cars in stock?'], e: ['No check-in yet. Where are you working now?', 'What is your plan this afternoon?'], t: ['What is the plan this afternoon?', 'Please check in when you visit a dealer.'] };
-function target() { const p = ST[selE]; if (p) { const v = selV && mine().find(x => x.i === selV); return { emp: p.e, name: p.n, team: p.t, vid: v ? v.i : '', label: v ? `${v.n} · ${dl(v.t.slice(0, 10))} ${v.t.slice(11)} · ${v.p}` : '', q: v ? QS.v : p.v.length ? QS.e.slice(1) : QS.e }; } return selT ? { team: selT, name: 'Team ' + selT, vid: '', label: '', q: QS.t } : null; }
+function target() { const p = ST[selE]; if (p) { const v = selV && mine().find(x => x.i === selV); return { emp: p.e, name: p.n, team: p.t, vid: v ? v.i : '', label: v ? `${v.n} · ${dl(v.t.slice(0, 10))} ${v.t.slice(11)} · ${v.p}` : '', q: v ? QS.v : p.v.length || p.r !== 'S' && p.j.length ? QS.e.slice(1) : QS.e }; } return selT ? { team: selT, name: 'Team ' + selT, vid: '', label: '', q: QS.t } : null; }
 function clearPv() { PV = null; pvErr = ''; }
 function ask() {
-  const a = $('ask'); a.hidden = !D || !D.admin; if (a.hidden) return;
+  const a = $('ask'); a.hidden = !D || !D.admin; $('side').classList.toggle('noask', a.hidden); if (a.hidden) return;
   const t = target(); $('askT').textContent = t ? 'Ask ' + t.name : 'Ask in the Telegram group';
   const th = t ? (D.asks || []).filter(x => t.vid ? x.v === t.vid : t.emp ? x.e === t.emp : x.k === 'team' && x.tm === t.team) : [], g = {}; th.forEach(x => (g[x.v || ''] = g[x.v || ''] || []).push(x));
   $('thread').innerHTML = t ? (t.label ? `<p class="mut" style="font-size:12px">About ${esc(t.label)}</p>` : '') + (t.vid || !t.emp ? th.map(x => thr(x)).join('') : Object.keys(g).map(k => `<div class="dg">${k ? esc(g[k][0].lb) : 'Not about a visit'}</div>` + g[k].map(x => thr(x)).join('')).join('')) : '<p class="mut" style="font-size:13px">Choose a person, a visit or a team first.</p>';
@@ -1970,6 +1976,24 @@ document.addEventListener('click', async e => {
   if (a === 'send') return send();
   if (a === 'remind') { el.disabled = true; el.textContent = 'Sending…'; try { const r = await api('lb_remind', { id: k }); if (!r.ok) throw new Error(r.message || r.error); ver = ''; load(true); } catch (x) { el.disabled = false; el.textContent = 'Try again'; } }
 });
+// ===== 拖拉分隔線（位置記在這台電腦；點兩下恢復預設） =====
+function sizes() {
+  const w = +ls.get('dw'), h = +ls.get('ah'), S = $('side');
+  if (w) $('app').style.setProperty('--dw', w + 'px'); else $('app').style.removeProperty('--dw');
+  S.classList.toggle('set', !!h); if (h) S.style.setProperty('--ah', h + 'px'); else S.style.removeProperty('--ah');
+  if (map) map.invalidateSize();
+}
+function dragger(id, key, size, real) {
+  const b = $(id); let on = false;
+  b.addEventListener('pointerdown', e => { if (e.button) return; on = true; b.classList.add('on'); b.setPointerCapture(e.pointerId); e.preventDefault(); });
+  b.addEventListener('pointermove', e => { if (on) { ls.set(key, Math.max(1, Math.round(size(e)))); sizes(); } });
+  const end = () => { if (!on) return; on = false; b.classList.remove('on'); if (ls.get(key)) ls.set(key, Math.round(real())); sizes(); };   // 存實際大小，下次拖才不會跳
+  b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+  b.addEventListener('dblclick', () => { ls.del(key); sizes(); });
+}
+dragger('dv', 'dw', e => innerWidth - e.clientX, () => $('side').offsetWidth);
+dragger('dh', 'ah', e => $('side').getBoundingClientRect().bottom - e.clientY - 5, () => $('ask').offsetHeight);
+sizes();
 (function boot() {
   if (tg && initData) { try { tg.ready(); tg.expand(); } catch (e) {} const sp = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '', m = /^lb-([0-9a-f]{32})$/.exec(sp); let used = ''; try { used = sessionStorage.getItem('lbq'); } catch (e) {} if (m && used !== m[1]) { try { sessionStorage.setItem('lbq', m[1]); } catch (e) {} return confirmLogin(m[1]); } return start(); }
   if (session) start(); else showLogin();
