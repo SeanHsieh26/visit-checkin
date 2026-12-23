@@ -70,6 +70,10 @@ em{font-style:normal;font-weight:700;text-align:right;font-size:16px}
 .pg .hb{display:grid;grid-template-columns:1fr 34px 62px;gap:4px 10px;align-items:center;margin-bottom:13px}.pg .hb span{grid-column:1/-1;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pg .hb div{height:18px;background:#EEF1F6;border-radius:4px}.pg .hb b{text-align:right}.pg .hb small{color:#5C6A85;font-size:14px}
 #prt{display:none}
 @media print{@page{size:A4 landscape;margin:8mm}html,body{height:auto;background:#fff}body>*:not(#prt){display:none!important}#prt{display:block}#prt .pg{zoom:.73;margin:0;padding:0;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}#prt .pg:last-child{break-after:auto}#prt tr,#prt .hb{break-inside:avoid}#prt .th{display:flex;justify-content:space-between;font-size:15px;color:#47577A;border-bottom:2px solid #13294B;padding-bottom:6px;margin-bottom:12px}}
+.mk.sl{box-shadow:0 0 0 3px var(--navy),0 2px 8px rgba(0,0,0,.5)}
+#mlg{grid-area:m;align-self:end;justify-self:start;z-index:1;margin:0 0 14px 14px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:9px;padding:7px 12px;display:flex;flex-wrap:wrap;gap:5px 14px;font-size:13px;max-width:calc(100% - 28px)}#mlg i{display:inline-block;width:12px;height:12px;border-radius:12px;margin-right:6px;vertical-align:-1px}#mlg .dim{opacity:.4}#mlg span{color:var(--mut)}#mlg b{color:var(--navy)}
+.dy{width:100%;display:flex;align-items:center;gap:7px}.dy u{width:11px;height:11px;border-radius:11px}.dy span{margin-left:auto;font-weight:400;color:var(--blue)}.dy.on{background:var(--sand)}
+#app[data-mode=rep] #mlg{display:none}
 #stops{flex:1;min-height:0;overflow:auto}
 .hd{background:#E3EAF5;border-bottom:1px solid #C6D2E6;padding:9px 18px;position:sticky;top:0;z-index:2}.hd h2{font-size:17px}.hd .mut{color:#4A566B}
 .hd.who{display:flex;align-items:center;gap:12px;padding:6px 18px}.who h2{font-size:16px;line-height:1.2;flex:none;white-space:nowrap}.who .mut{font-size:13px;line-height:1.25;margin-left:auto;text-align:right;text-wrap:balance}
@@ -106,9 +110,10 @@ textarea{width:100%;border:1px solid #B9C3D3;border-radius:8px;padding:9px;resiz
  header{gap:14px;padding:9px 14px;flex-wrap:wrap}header h1{font-size:16px}header .k{font-size:12px}header .k b{font-size:16px;margin-right:3px}header .r{gap:8px;font-size:11px}header .r button{padding:4px 8px}
  #filters{padding:8px 12px;gap:8px 12px;overflow-x:auto;flex-wrap:nowrap}#filters>*,#filters button{flex:none}.seg{flex-wrap:nowrap}.dates input{width:136px}
  #tabs{grid-area:t;display:flex;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line)}#tabs button{flex:1;text-align:center;padding:9px;border-radius:8px;background:var(--bg)}#tabs .on{background:var(--navy);color:#fff}
+ .who h2{flex:0 1 auto;white-space:normal}.who .mut{flex:0 0 42%}
  .md button{padding:3px 11px;font-size:13px}.pgs{margin-left:0;order:-1}.pg .bar{width:auto}.pg .bar div{display:none}.pg .k:last-child{grid-column:1/-1}.pg table{font-size:14px}.pg{width:auto;padding:14px;font-size:15px}.pg h2{font-size:20px}.pg .ks{grid-template-columns:1fr 1fr;gap:8px}.pg .k{padding:10px 12px}.pg .k b{font-size:28px}.pg .g2,.pg .g2.w{grid-template-columns:minmax(0,1fr)}.pg section{min-height:0;padding:12px}.pg .cols{height:300px}.pg .h{min-width:44px}
  #list,#map,#side{grid-area:x;border:0}#dv,#dh{display:none}#side.set #ask{height:auto;min-height:0}
- #app[data-tab=team] #map,#app[data-tab=team] #side,#app[data-tab=map] #list,#app[data-tab=ask] #list,#app[data-tab=ask] #map{display:none}
+ #app[data-tab=team] #mlg,#app[data-tab=ask] #mlg,#app[data-tab=team] #map,#app[data-tab=team] #side,#app[data-tab=map] #list,#app[data-tab=ask] #list,#app[data-tab=ask] #map{display:none}
  #app[data-tab=map]{grid-template:auto auto auto minmax(200px,44%) 1fr/1fr;grid-template-areas:"h" "f" "t" "m" "d"}
  #app[data-tab=map] #map{grid-area:m}#app[data-tab=map] #side{grid-area:d}#app[data-tab=map] #ask{display:none}
  #app[data-tab=ask] #stops{display:none}#app[data-tab=ask] #ask{max-height:none;flex:1;border:0}
@@ -124,6 +129,7 @@ textarea{width:100%;border:1px solid #B9C3D3;border-radius:8px;padding:9px;resiz
  <div id="tabs"></div>
  <div id="list"></div>
  <div id="map"></div>
+ <div id="mlg" hidden></div>
  <div id="rep" hidden></div>
  <div id="side"><div id="dv" title="Drag to resize. Double-click to reset."></div><div id="stops"></div><div id="dh" title="Drag to resize. Double-click to reset."></div>
   <div id="ask"><h3 id="askT"></h3><div id="thread"></div>
@@ -1748,14 +1754,14 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '1.8', POLL = 10000;
+const BOARD_VERSION = '1.9', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const kh = () => new Date(Date.now() + 25200000), ymd = d => d.toISOString().slice(0, 10), addD = (s, n) => ymd(new Date(Date.parse(s + 'T00:00:00Z') + n * 86400000));
 const dl = s => { const d = new Date(s + 'T00:00:00Z'); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
-let session = initData ? '' : ls.get('session') || '', D = null, ver = '', preset = 'today', from = '', to = '', sec = '', selE = '', selT = '', selV = '', tab = 'team', askF = 'mine', homeT = 'no', mode = 'live', pgN = 0, liveSet = null, busy = false, last = 0, offline = false, timer = 0, PV = null, pvErr = '', PICS = {}, picErr = {};
+let session = initData ? '' : ls.get('session') || '', D = null, ver = '', preset = 'today', from = '', to = '', sec = '', selE = '', selT = '', selV = '', tab = 'team', askF = 'mine', homeT = 'no', selD = '', mode = 'live', pgN = 0, liveSet = null, busy = false, last = 0, offline = false, timer = 0, PV = null, pvErr = '', PICS = {}, picErr = {};
 let map = null, layer = null, fitKey = '';
 async function api(action, body) {
   const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, initData ? { initData } : { session }, body || {})) });
@@ -1880,7 +1886,7 @@ function stats() {
   Object.values(m).forEach(p => { p.miss = work.filter(d => !p.days.has(d)).length; p.lv = p.v.length ? p.v[p.v.length - 1].t : ''; p.k = p.x ? 'g' : p.v.length || p.j.length ? '' : isDay() && !work.length ? 'g' : p.mp ? 'o' : 'z'; });
   return m;
 }
-let ST = {};
+let ST = {}, dayKey = '';
 const RN = { L: 'Team leader', M: 'Section manager', H: 'Head' };
 const inSec = p => !sec || p.s === sec;
 const rn = () => { const [f, t] = range(); return ({ today: 'today', yest: 'yesterday', week: 'this week', lweek: 'last week', month: 'this month' })[preset] || (f === t ? dl(f) : dl(f) + ' – ' + dl(t)); };
@@ -1903,6 +1909,7 @@ function filters() {
 <div class="dates"><input type="date" id="df" aria-label="From" value="${f}" max="${td}"><span>–</span><input type="date" id="dt" aria-label="To" value="${t}" max="${td}"><span class="mut" style="font-size:12px;white-space:nowrap">max 31 days</span></div>` + (mode === 'rep' ? `<div class="seg pgs">${PG.map((l, i) => `<button class="${pgN === i ? 'on' : ''}" data-a="pg" data-k="${i}">${i + 1} ${l}</button>`).join('')}</div>` : '');
 }
 function render() {
+  const dk = selE + D?.from + D?.to; if (dk !== dayKey) { dayKey = dk; selD = ''; }
   if (D) ST = stats();
   $('app').classList.toggle('old', !!D && stale());
   head(); if (!$('filters').contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') filters();
@@ -1972,9 +1979,9 @@ function stops() {
     el.scrollTop = y; return;
   }
   const p = ST[selE], vs = mine(); let day = '', n = 0;
-  const h = vs.map(v => { const d = v.t.slice(0, 10); let g = ''; if (d !== day) { day = d; n = 0; if (!isDay()) g = `<div class="dg">${dl(d)} · ${vs.filter(x => x.t.slice(0, 10) === d).length}</div>`; } n++;
+  const h = vs.map(v => { const d = v.t.slice(0, 10); let g = ''; if (d !== day) { day = d; n = 0; if (!isDay()) g = `<button class="dg dy ${selD === d ? 'on' : ''}" data-a="day" data-k="${d}">${byDay() ? `<u style="background:${dayC(d)}"></u>` : ''}${dl(d)} · ${vs.filter(x => x.t.slice(0, 10) === d).length}<span>${selD === d ? 'Show all days' : 'Show route'}</span></button>`; } n++;
     const w = v.e === selE ? (v.w ? 'with ' + v.w.join(', ') : '') : 'joined ' + ((ST[v.e] || {}).n || v.by || '');
-    return g + `<button class="st ${selV === v.i ? 'on' : ''}" data-a="visit" data-k="${esc(v.i)}"><i>${n}</i><span>${v.t.slice(11)}</span><span>${esc(v.n)}<small>${esc(v.p)}${v.d != null ? ` · <span class="${v.d > 400 ? 'or' : ''}">${v.d > 999 ? (v.d / 1000).toFixed(1) + ' km' : v.d + ' m'} from dealer</span>` : ''}${w ? ' · ' + esc(w) : ''}${v.l ? '<span class="tag">Late entry</span>' : ''}${v.q ? '<span class="tag">Not approved yet</span>' : ''}${(q => !q.length ? '' : q.some(a => a.st === 'Waiting') ? '<span class="tag">Waiting</span>' : '<span class="tag ok">Answered</span>')(asksOf(v.i))}</small></span></button>` + (selV === v.i ? detail(v) : ''); }).join('');
+    return g + `<button class="st ${selV === v.i ? 'on' : ''}" data-a="visit" data-k="${esc(v.i)}"><i${!isDay() && byDay() ? ` style="background:${dayC(d)}"` : ''}>${n}</i><span>${v.t.slice(11)}</span><span>${esc(v.n)}<small>${esc(v.p)}${v.d != null ? ` · <span class="${v.d > 400 ? 'or' : ''}">${v.d > 999 ? (v.d / 1000).toFixed(1) + ' km' : v.d + ' m'} from dealer</span>` : ''}${w ? ' · ' + esc(w) : ''}${v.l ? '<span class="tag">Late entry</span>' : ''}${v.q ? '<span class="tag">Not approved yet</span>' : ''}${(q => !q.length ? '' : q.some(a => a.st === 'Waiting') ? '<span class="tag">Waiting</span>' : '<span class="tag ok">Answered</span>')(asksOf(v.i))}</small></span></button>` + (selV === v.i ? detail(v) : ''); }).join('');
   el.innerHTML = `<div class="hd who">${BK}<h2>${esc(p.n)}</h2><span class="mut">${p.r === 'S' ? 'Team ' + esc(p.t) : esc(RN[p.r])} · ${vs.length} visit${vs.length === 1 ? '' : 's'}${p.mp ? ' · ' + p.mp + ' mapping' : ''}${!isDay() && p.r === 'S' && !p.x && p.miss ? ' · ' + p.miss + ' day' + (p.miss === 1 ? '' : 's') + ' missed' : ''}</span></div>` + (h || `<p class="${p.k === 'z' ? 'red' : 'mut'}" style="padding:0 18px">No check-in ${isDay() ? 'on this day' : 'in this period'}.${p.mp ? ' Did ' + p.mp + ' dealer mapping' + (isDay() ? ', last at ' + p.ml : '') + '.' : ''}</p>`);
   const inf = el.querySelector('.who .mut'); inf.textContent = inf.textContent.replace(/([^·]) /g, '$1\u00a0');   // 只在「·」後面換行
   el.scrollTop = y;
@@ -2043,6 +2050,7 @@ document.addEventListener('fullscreenchange', () => { if (mode === 'rep') { head
 document.addEventListener('keydown', e => { if (mode !== 'rep' || $('app').hidden || /INPUT|TEXTAREA/.test(e.target.tagName) || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const n = Math.max(0, Math.min(2, pgN + (e.key === 'ArrowRight' ? 1 : -1))); if (n !== pgN) { pgN = n; render(); $('rep').scrollTop = 0; } });
 
 // ===== 地圖 =====
+const DAYC = ['#5E6878', '#1B64BE', '#D9600F', '#6A4CE2', '#007A3D', '#D6409F', '#8A6400'], dayC = d => !byDay() ? '#13294B' : DAYC[new Date(d + 'T00:00:00Z').getUTCDay()], byDay = () => D.days.length <= 7;   // 顏色跟著星期幾，日～六
 function drawMap() {
   if (!window.L) { $('map').innerHTML = '<p class="mut" style="padding:20px">The map could not load. Check the connection and refresh.</p>'; return; }
   if (!map) { map = L.map('map', { zoomControl: true, preferCanvas: true }).setView([11.5564, 104.9282], 12); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map); layer = L.layerGroup().addTo(map); }
@@ -2055,12 +2063,21 @@ function drawMap() {
     const g = vs.filter(ok); if (g.length > 1) L.polyline(g.map(v => [v.la, v.ln]), { color: '#13294B', weight: 3, dashArray: '7 7', opacity: .8 }).addTo(layer);
     vs.forEach((v, i) => { if (!ok(v)) return; pts.push([v.la, v.ln]); const on = selV === v.i, s = on ? 36 : 30;
       L.marker([v.la, v.ln], { zIndexOffset: on ? 1000 : i, icon: L.divIcon({ className: '', html: `<div class="mk ${on ? 'on' : ''}" style="width:${s}px;height:${s}px">${i + 1}</div>`, iconSize: [s, s], iconAnchor: [s / 2, s / 2] }) }).addTo(layer).bindTooltip(`<b>${esc(v.t.slice(11))}</b> ${esc(v.n)}`).on('click', () => pickVisit(selE, v.i)); });
-  } else if (has) {   // 區間：同一家車商合併，去越多次越大
-    const g = {}; vs.filter(ok).forEach(v => { const k = v.c || v.n; (g[k] = g[k] || []).push(v); });
-    Object.values(g).forEach(a => { const v = a[a.length - 1]; pts.push([v.la, v.ln]); const s = Math.min(54, 22 + a.length * 5), on = a.some(x => x.i === selV);
-      L.marker([v.la, v.ln], { icon: L.divIcon({ className: '', html: `<div class="mk ${on ? 'on' : ''}" style="width:${s}px;height:${s}px">${a.length}</div>`, iconSize: [s, s], iconAnchor: [s / 2, s / 2] }) }).addTo(layer).bindTooltip(`<b>${esc(v.n)}</b><br>${a.length} visit${a.length > 1 ? 's' : ''}, last ${esc(v.t.slice(5))}`).on('click', () => pickVisit(selE, v.i)); });
+  } else if (has) {   // 區間：一週內每天一個顏色、照順序連線；再長只標車商，去過 2 次以上才寫次數
+    const days = {}; vs.forEach(v => { const d = v.t.slice(0, 10); (days[d] = days[d] || []).push(v); });
+    const pin = (v, txt, col, s, on, dim, tip, z) => { pts.push([v.la, v.ln]); L.marker([v.la, v.ln], { zIndexOffset: z, opacity: dim ? .3 : 1, icon: L.divIcon({ className: '', html: `<div class="mk ${on ? 'sl' : ''}" style="width:${s}px;height:${s}px;background:${col}">${txt}</div>`, iconSize: [s, s], iconAnchor: [s / 2, s / 2] }) }).addTo(layer).bindTooltip(tip).on('click', () => pickVisit(selE, v.i)); };
+    const route = (d, dim) => { const g = days[d].filter(ok), col = dayC(d); if (g.length > 1) L.polyline(g.map(v => [v.la, v.ln]), { color: col, weight: 3, dashArray: '7 7', opacity: dim ? .25 : .85 }).addTo(layer);
+      days[d].forEach((v, n) => { if (ok(v)) pin(v, n + 1, col, selV === v.i ? 36 : 28, selV === v.i, dim, `<b>${dl(d)} ${esc(v.t.slice(11))}</b><br>${esc(v.n)}`, selV === v.i ? 1000 : dim ? 0 : 200); }); };
+    if (byDay()) Object.keys(days).sort().forEach(d => route(d, selD && selD !== d));
+    else {
+      const g = {}; vs.filter(ok).forEach(v => { const k = v.c || v.n; (g[k] = g[k] || []).push(v); });
+      Object.values(g).forEach(a => { const v = a[a.length - 1], n = a.length, on = a.some(x => x.i === selV); pin(v, n > 1 ? n + '×' : '', '#13294B', on ? 34 : n > 1 ? 32 : 16, on, !!selD, `<b>${esc(v.n)}</b><br>${n} visit${n > 1 ? 's' : ''}, last ${esc(v.t.slice(5))}`, on ? 1000 : n); });
+      if (selD && days[selD]) route(selD);
+    }
   }
-  const k = [selE, selT, sec, D.from, D.to].join('|');
+  const lg = $('mlg'); lg.hidden = !has || isDay() || !vs.length;
+  if (!lg.hidden) lg.innerHTML = byDay() ? [...new Set(vs.map(v => v.t.slice(0, 10)))].map(d => `<button class="${selD && selD !== d ? 'dim' : ''}" data-a="day" data-k="${d}"><i style="background:${dayC(d)}"></i>${dl(d).slice(0, 6)}</button>`).join('') + '<span>Number = order of the day</span>' : '<span><i style="background:#13294B"></i>Dealer visited once</span><span><b>2×</b> Visited 2 times</span><span>Click a day in the list to see its route</span>';
+  const k = [selE, selT, sec, D.from, D.to].join('|'); if (selD && has) { pts.length = 0; vs.filter(v => ok(v) && v.t.slice(0, 10) === selD).forEach(v => pts.push([v.la, v.ln])); }
   if (pts.length && k !== fitKey && $('map').offsetWidth) { fitKey = k; map.fitBounds(L.latLngBounds(pts).pad(.12), { maxZoom: 15, animate: false }); }
 }
 function pickVisit(e, id) {
@@ -2140,6 +2157,7 @@ document.addEventListener('click', async e => {
     const until = Date.now() + 15000, go = () => { if (selE !== q.e) return; if (!D || !D.visits.some(v => v.i === q.v)) { if (Date.now() < until) setTimeout(go, 200); return; } selV = q.v; render(); pics([q.v]); setTimeout(() => { const o = document.querySelector('.st.on'); if (o) o.scrollIntoView({ block: 'start' }); }, 50); };
     if (q.v) go(); return;
   }
+  if (a === 'day') { selD = selD === k ? '' : k; fitKey = ''; const y = $('stops').scrollTop; stops(); drawMap(); $('stops').scrollTop = y; return; }
   if (a === 'visit') return pickVisit(el.dataset.e || selE, k);
   if (a === 'zoom') return zoom(el);
   if (a === 'q') { $('q').value = el.textContent; $('q').focus(); return; }
