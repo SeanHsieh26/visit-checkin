@@ -68,6 +68,9 @@ em{font-style:normal;font-weight:700;text-align:right;font-size:16px}
 .pg .tt{background:#fff;border:1px solid #DDE3EC;border-radius:10px;padding:8px 16px;font-size:16px}.pg .bar{width:290px;text-align:left}.pg .bar div{display:inline-block;width:212px;height:18px;vertical-align:middle;margin-right:12px;background:#EEF1F6;border-radius:4px}.pg .bar i,.pg .hb i{display:block;height:100%;background:#2A5F9E;border-radius:0 4px 4px 0}
 .pg .f td{height:33px}.pg .f .h{width:90px}.pg .f tr:first-child td{font-size:13px}.pg .f td i,.pg .lg2 i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle}.pg i.v{background:#2A5F9E}.pg i.m{background:#fff;border:4px solid #D9822B}.pg i.n{background:#fff;border:2px solid #B3261E;position:relative}.pg i.n::after{content:'';position:absolute;left:3px;right:3px;top:6px;height:2px;background:#B3261E}.pg .lg2 i{margin:0 7px 0 18px}.pg .lg2 i:first-child{margin-left:0}
 .pg .hb{display:grid;grid-template-columns:1fr 34px 62px;gap:4px 10px;align-items:center;margin-bottom:13px}.pg .hb span{grid-column:1/-1;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pg .hb div{height:18px;background:#EEF1F6;border-radius:4px}.pg .hb b{text-align:right}.pg .hb small{color:#5C6A85;font-size:14px}
+.dl .t3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:12px}.pg button.k{text-align:left;padding:10px 20px;color:#47577A}.pg button.k.on{border:2px solid #13294B;background:#F6EFE0;padding:9px 19px}.dl .k small{font-size:14px}.dl .k .big{font-size:17px;color:#47577A}.dl .k .big b{display:inline;font-size:32px;color:#13294B;margin-right:6px}
+.dl section{min-height:0;padding:12px 20px}.dl .hh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.dl h3{margin:0}.dl table{border-spacing:0;font-size:14.5px}.dl td{height:34px;border-bottom:1px solid #EDF0F5;border-radius:0;padding:0 10px 0 0}.dl tr:first-child td{font-size:13px}.dl s{text-decoration:none;color:#5C6A85;font-size:13px}.dl u{text-decoration:none;color:#B3261E;font-weight:600}.dl em{font-style:normal;font-size:13px;color:#8A430B;background:#FBEBDD;border-radius:5px;padding:2px 7px;margin-left:4px}.dl .dn{color:#B4570F;font-weight:700}
+.dl .nm{max-width:250px;overflow:hidden;text-overflow:ellipsis}.pg.dl .go:hover .l{text-decoration:none}.dl tr.go:hover td{background:#F6F8FB}.dl tr.op td{background:#EEF3FA}.pg.dl .dt td{background:#F7F9FC;padding:8px 12px;text-align:left;height:auto}.dl .vr,.dl .sr{display:grid;grid-template-columns:120px 210px 60px 1fr;align-items:center;min-height:27px;font-size:14.5px}.dl .sr{grid-template-columns:260px 90px 1fr}.dl .vr.go:hover b{text-decoration:underline}
 #prt{display:none}
 @media print{@page{size:A4 landscape;margin:8mm}html,body{height:auto;background:#fff}body>*:not(#prt){display:none!important}#prt{display:block}#prt .pg{zoom:.73;margin:0;padding:0;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}#prt .pg:last-child{break-after:auto}#prt tr,#prt .hb{break-inside:avoid}#prt .th{display:flex;justify-content:space-between;font-size:15px;color:#47577A;border-bottom:2px solid #13294B;padding-bottom:6px;margin-bottom:12px}}
 .mk.sl{box-shadow:0 0 0 3px var(--navy),0 2px 8px rgba(0,0,0,.5)}
@@ -112,7 +115,7 @@ textarea{width:100%;border:1px solid #B9C3D3;border-radius:8px;padding:9px;resiz
  #filters{padding:8px 12px;gap:8px 12px;overflow-x:auto;flex-wrap:nowrap}#filters>*,#filters button{flex:none}.seg{flex-wrap:nowrap}.dates input{width:136px}
  #tabs{grid-area:t;display:flex;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line)}#tabs button{flex:1;text-align:center;padding:9px;border-radius:8px;background:var(--bg)}#tabs .on{background:var(--navy);color:#fff}
  .who h2{flex:0 1 auto;white-space:normal}.who .mut{flex:0 0 42%}
- .md button{padding:3px 11px;font-size:13px}.pgs{margin-left:0;order:-1}.pg .bar{width:auto}.pg .bar div{display:none}.pg .k:last-child{grid-column:1/-1}.pg table{font-size:14px}.pg{width:auto;padding:14px;font-size:15px}.pg h2{font-size:20px}.pg .ks{grid-template-columns:1fr 1fr;gap:8px}.pg .k{padding:10px 12px}.pg .k b{font-size:28px}.pg .g2,.pg .g2.w{grid-template-columns:minmax(0,1fr)}.pg section{min-height:0;padding:12px}.pg .cols{height:300px}.pg .h{min-width:44px}
+ .md button{padding:3px 11px;font-size:13px}.pgs{margin-left:0;order:-1}.pg .bar{width:auto}.pg .bar div{display:none}.pg .k:last-child{grid-column:1/-1}.pg table{font-size:14px}.pg{width:auto;padding:14px;font-size:15px}.pg h2{font-size:20px}.pg .ks{grid-template-columns:1fr 1fr;gap:8px}.pg .k{padding:10px 12px}.pg .k b{font-size:28px}.pg .g2,.pg .g2.w{grid-template-columns:minmax(0,1fr)}.pg section{min-height:0;padding:12px}.dl .t3{grid-template-columns:minmax(0,1fr);gap:8px}.dl .k .big b{font-size:24px}.dl .nm{max-width:190px}.dl .hh .seg{overflow-x:auto;max-width:100%}.dl .hh .seg button{flex:none;white-space:nowrap}.dl .vr{grid-template-columns:100px 170px 40px 1fr}.dl .sr{grid-template-columns:190px 70px 1fr}.pg .cols{height:300px}.pg .h{min-width:44px}
  #list,#map,#side{grid-area:x;border:0}#dv,#dh{display:none}#side.set #ask{height:auto;min-height:0}
  #app[data-tab=team] #mlg,#app[data-tab=ask] #mlg,#app[data-tab=team] #map,#app[data-tab=team] #side,#app[data-tab=map] #list,#app[data-tab=ask] #list,#app[data-tab=ask] #map{display:none}
  #app[data-tab=map]{grid-template:auto auto auto minmax(200px,44%) 1fr/1fr;grid-template-areas:"h" "f" "t" "m" "d"}
@@ -1755,7 +1758,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '2.0', POLL = 10000;
+const BOARD_VERSION = '2.1', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -1908,7 +1911,7 @@ function filters() {
   const secs = D ? [...new Set(D.people.filter(p => p.r === 'S').map(p => p.s))].sort() : [], [f, t] = range(), td = ymd(kh());
   $('filters').innerHTML = (secs.length > 1 ? `<div class="seg">${[['', 'All']].concat(secs.map(s => [s, 'Section ' + s])).map(([k, l]) => `<button class="${sec === k ? 'on' : ''}" data-a="sec" data-k="${esc(k)}">${esc(l)}</button>`).join('')}</div>` : '')
     + `<div class="seg">${(mode === 'rep' ? [['week', 'This week'], ['lweek', 'Last week'], ['month', 'This month']] : [['today', 'Today'], ['yest', 'Yesterday'], ['week', 'This week'], ['month', 'This month']]).map(([k, l]) => `<button class="${preset === k ? 'on' : ''}" data-a="pre" data-k="${k}">${l}</button>`).join('')}</div>
-<div class="dates"><input type="date" id="df" aria-label="From" value="${f}" max="${td}"><span>–</span><input type="date" id="dt" aria-label="To" value="${t}" max="${td}"><span class="mut" style="font-size:12px;white-space:nowrap">max 31 days</span></div>` + (mode === 'rep' ? `<div class="seg pgs">${PG.map((l, i) => `<button class="${pgN === i ? 'on' : ''}" data-a="pg" data-k="${i}">${i + 1} ${l}</button>`).join('')}</div>` : '');
+<div class="dates"><input type="date" id="df" aria-label="From" value="${f}" max="${td}"><span>–</span><input type="date" id="dt" aria-label="To" value="${t}" max="${td}">${mode === 'rep' ? '' : '<span class="mut" style="font-size:12px;white-space:nowrap">max 31 days</span>'}</div>` + (mode === 'rep' ? `<div class="seg pgs">${PG.map((l, i) => `<button class="${pgN === i ? 'on' : ''}" data-a="pg" data-k="${i}">${i + 1} ${l}</button>`).join('')}</div>` : '');
 }
 function render() {
   const dk = selE + D?.from + D?.to; if (dk !== dayKey) { dayKey = dk; selD = ''; }
@@ -1995,7 +1998,7 @@ function stops() {
 }
 
 // ===== 開會報表（Report） =====
-const PG = ['Overview', 'Teams', 'Follow-up'], FIRST = '2026-12-11', asked = {};   // FIRST＝打卡正式開始日
+const PG = ['Dealers', 'Overview', 'Teams', 'Follow-up'], FIRST = '2026-12-11', asked = {};   // FIRST＝打卡正式開始日
 const RAMP = ['#EAF1FA', '#C9DCF2', '#9DBFE6', '#5E91CC', '#2A5F9E', '#13294B'], pct = x => Math.round(x * 100);
 const span2 = (a, b) => (a === b ? +a.slice(8) + ' ' + MON[+a.slice(5, 7) - 1] : (a.slice(5, 7) === b.slice(5, 7) ? +a.slice(8) : +a.slice(8) + ' ' + MON[+a.slice(5, 7) - 1]) + '–' + +b.slice(8) + ' ' + MON[+b.slice(5, 7) - 1]);
 // 只算業務員、只算完整的日子（到昨天）；免打卡的人不列入
@@ -2020,6 +2023,7 @@ const heat = (x, tip) => { const i = Math.min(5, x >= 1 ? 5 : Math.floor(x * 100
 function groups(R, k) { const g = {}; R.A.forEach(x => (g[x.p[k]] = g[x.p[k]] || []).push(x)); return Object.entries(g).map(([n, l]) => ({ n: n, l: l, r: R.rate(l) })).sort((a, b) => b.r - a.r || a.n.localeCompare(b.n)); }
 const boss = (r, k, v) => (D.people.find(p => p.r === r && p[k] === v) || {}).n || '', lead = g => boss('L', 't', g.n) || boss('M', 's', g.l[0].p.s);
 function pageHtml(i, R, Q) {
+  i--;   // 第 1 頁是車商頁，另外畫
   const c = R.cols, day = R.work.length <= 7, hd = c.map(x => `<td>${esc(x.l)}</td>`).join(''), ht = (l, n) => c.map(x => heat(R.rate(l, x.d), `${n}: ${l.reduce((a, y) => a + x.d.filter(d => y.d.has(d)).length, 0)} of ${l.length * x.d.length} sales-days, ${x.s || x.l}`)).join('');
   const per = (l, w) => (R.sum(l, 'w') / l.length / w).toFixed(1), all = R.rate(R.A), secs = new Set(R.A.map(x => x.p.s)).size;
   if (i === 0) {
@@ -2037,24 +2041,58 @@ function pageHtml(i, R, Q) {
   const top = Object.keys(n).sort((a, b) => n[b] - n[a] || who[b].size - who[a].size || nm[a].localeCompare(nm[b])).slice(0, 8), one = (x, col) => { if (!day) return heat(R.rate([x], col.d), `${x.p.n}: ${col.d.filter(d => x.d.has(d)).length} of ${col.d.length} days`); const d = col.d[0], k = x.d.has(d) ? 'v' : x.m.has(d) ? 'm' : 'n'; return `<td title="${esc(col.s)}: ${{ v: 'Checked in', m: 'Mapping only', n: 'Nothing' }[k]}"><i class="${k}"></i></td>`; };
   return `<h2>${R.bad.length} sales had no check-in on ${R.need} day${R.need > 1 ? 's' : ''} or more</h2><div class="g2 w"><section><h3>Sales to follow up</h3>${R.bad.length ? `<div class="sx"><table class="f"><tr><td class="l">Team</td><td class="l">Name</td>${hd}<td>Days missed</td></tr>${R.bad.map(x => `<tr class="go" data-a="remp" data-k="${esc(x.p.e)}"><th>${esc(x.p.t)}</th><td class="l"><b>${esc(x.p.n)}</b></td>${c.map(col => one(x, col)).join('')}<td>${x.miss} of ${R.work.length}</td></tr>`).join('')}</table></div>` : '<p class="nt">Nobody.</p>'}<p class="lg2">${day ? '<i class="v"></i>Checked in<i class="m"></i>Mapping only<i class="n"></i>Nothing' : '% of working days with a check-in, by week.'}</p></section><section><h3>Most visited dealers</h3>${top.map(k => `<div class="hb"><span>${esc(nm[k])}</span><div><i style="width:${Math.round(n[k] / n[top[0]] * 100)}%"></i></div><b>${n[k]}</b><small>${who[k].size} sales</small></div>`).join('') || '<p class="nt">No visits.</p>'}</section></div>`;
 }
+// ----- 車商頁：重要車商、賣目標產品的車商、新車展間 -----
+let DL = {}, dlG = 'K', dlS = 'loans', dlO = '';
+const DG = { K: ['Key dealers', 'Top 100 by loans in 12 months'], T: ['Target products', 'Used-car dealers, 3+ target cars in 12 months'], N: ['New car showrooms', 'All showrooms on our list'] };
+function dealers() {   // 排名資料每月才變，開一次抓一次
+  if (DL.rows || DL.on || DL.err) return; const me = DL; me.on = 1;
+  api('lb_dealers').then(r => { if (!r.ok) throw new Error(r.message || ''); me.rows = r.rows; me.span = r.span; }).catch(e => { me.err = 1; }).then(() => { me.on = 0; if (DL === me && mode === 'rep' && pgN === 0) rep(); });
+}
+const falling = x => x.b >= 6 && x.a <= x.b / 2, away = x => x.v.length && x.t && !x.v.some(v => (ST[v.e] || {}).t === x.t);   // 撥款少一半以上；別組有去、主力組沒去
+function dealerRows() {   // 含主管自己的拜訪、含今天
+  const at = {}, by = {}, secOf = {}; D.people.forEach(p => { if (p.t && !secOf[p.t]) secOf[p.t] = p.s; });
+  DL.rows.forEach(x => { by[x.k] = Object.assign({}, x, { v: [], m: {} }); x.c.forEach(c => { at[c] = by[x.k]; }); });
+  D.visits.forEach(v => { const x = at[v.c]; if (x && ST[v.e]) { x.v.push(v); x.m[v.e] = (x.m[v.e] || 0) + 1; } });
+  return Object.values(by).filter(x => !sec || secOf[x.t] === sec).map(x => { x.v.sort((a, b) => (a.t < b.t ? 1 : -1)); x.p = Object.keys(x.m).length; return x; });
+}
+const dday = t => +t.slice(8, 10) + ' ' + MON[+t.slice(5, 7) - 1], who = e => (ST[e] ? `${esc(ST[e].n)} <s>${esc(ST[e].t || 'Section ' + ST[e].s)}</s>` : '');
+function dealerHtml(print) {
+  if (!DL.rows) { dealers(); return DL.err ? '<h2>The dealer list could not load</h2><p class="nt"><button class="btn" data-a="dlre">Try again</button></p>' : '<p class="nt">Loading dealers…</p>'; }
+  if (!DL.rows.length) return '<h2>No dealer ranking yet</h2>';
+  const A = dealerRows(), inG = k => A.filter(x => x.f.indexOf(k) >= 0), G = inG(dlG), nw = dlG === 'N', shops = l => l.reduce((a, x) => a.concat(x.s.map(s => ({ c: s[0], n: s[1], v: x.v.filter(v => v.c === s[0]) }))), []);
+  const tile = k => { const l = k === 'N' ? shops(inG(k)) : inG(k); return `<button class="k ${dlG === k ? 'on' : ''}" data-a="dg" data-k="${k}"><small>${DG[k][0]}</small><span class="big"><b>${l.filter(x => x.v.length).length} of ${l.length}</b> visited</span><small>${DG[k][1]}</small></button>`; };
+  const F = { loans: [dlG === 'T' ? 'Most target cars' : 'Most loans', () => true, (a, b) => (dlG === 'T' ? b.g - a.g : 0) || b.l - a.l], visits: ['Most visited', () => true, (a, b) => b.v.length - a.v.length || b.p - a.p || b.l - a.l],
+    none: [nw ? 'Has unvisited showrooms' : 'Not visited', x => (nw ? shops([x]).some(s => !s.v.length) : !x.v.length)], down: ['Loans falling', falling], away: ['Main team did not go', away] };
+  const S = G.filter(F[dlS][1]).sort(F[dlS][2] || F.loans[2]), cols = nw ? 8 : 8;
+  const often = x => { const e = Object.keys(x.m).sort((a, b) => x.m[b] - x.m[a]); if (!e.length || x.m[e[0]] < 2) return e.length > 1 ? '<s>Once each</s>' : ''; return e[1] && x.m[e[1]] === x.m[e[0]] ? `<s>Tie, ${x.m[e[0]]}× each</s>` : `${who(e[0])} <s>${x.m[e[0]]}×</s>`; };
+  const last = v => (v ? `${dday(v.t)}&ensp;${who(v.e)}` : '<u>Not visited</u>');
+  const open = x => { const sh = shops([x]).sort((a, b) => b.v.length - a.v.length), old = x.v.filter(v => !x.s.some(s => s[0] === v.c));
+    return `<tr class="dt"><td colspan="${cols}">${nw ? sh.map(s => `<div class="sr"><b>${esc(s.n)}</b><span>${s.v.length} visit${s.v.length === 1 ? '' : 's'}</span><span>${last(s.v[0])}</span></div>`).join('') + (old.length ? `<div class="sr"><b class="mut">Showroom not recorded</b><span>${old.length} visit${old.length === 1 ? '' : 's'}</span><span>${last(old[0])}</span></div>` : '')
+      : x.v.map(v => `<div class="vr go" data-a="remp" data-k="${esc(v.e)}"><span>${dday(v.t)} ${v.t.slice(11, 16)}</span><b>${esc(ST[v.e].n)}</b><s>${esc(ST[v.e].t)}</s><span>${esc(v.p)}</span></div>`).join('') || '<div class="vr">No visits in this period.</div>'}</td></tr>`; };
+  const row = x => `<tr class="go ${dlO === x.k ? 'op' : ''}" data-a="dr" data-k="${esc(x.k)}"><td class="l nm"><b>${esc(x.n)}</b></td><td class="l"><b>${x.l}</b>${dlG === 'T' ? ` <s>${x.g} target</s>` : ''}</td><td class="l ${falling(x) ? 'dn' : ''}">${x.b} → ${x.a}</td><td class="l">${x.t ? `<b>${esc(x.t)}</b> <s>${x.tn} loans</s>${away(x) ? ' <em>did not go</em>' : ''}` : '<s>–</s>'}</td><td class="l">${x.v.length ? `<b>${x.v.length}</b> <s>by ${x.p} ${x.p === 1 ? 'person' : 'people'}</s>` : '<u>0</u>'}</td>${nw ? `<td class="l">${x.s.filter(s => x.v.some(v => v.c === s[0])).length} of ${x.s.length}</td>` : ''}<td class="l">${last(x.v[0])}</td><td class="l">${often(x)}</td>${nw ? '' : ''}</tr>${dlO === x.k ? open(x) : ''}`;
+  return `<div class="t3">${tile('K')}${tile('T')}${tile('N')}</div><section><div class="hh"><h3>${DG[dlG][0]}${sec ? ` · main team in Section ${esc(sec)}` : ''}</h3>${print ? `<span>${F[dlS][0]}</span>` : `<div class="seg">${Object.keys(F).map(k => `<button class="${dlS === k ? 'on' : ''}" data-a="ds" data-k="${k}">${F[k][0]}${F[k][2] ? '' : ' ' + G.filter(F[k][1]).length}</button>`).join('')}</div>`}</div>
+<div class="sx"><table><tr><td class="l">Dealer</td><td class="l">Loans, 12 months</td><td class="l">Previous → last 3 mo.</td><td class="l">Team with most loans</td><td class="l">Visits</td>${nw ? '<td class="l">Showrooms</td>' : ''}<td class="l">Last visit</td><td class="l">Goes most often</td></tr>${S.map(row).join('')}</table></div>${S.length ? '' : '<p class="nt">None.</p>'}</section>
+<p class="ft">Visits: ${span2(D.from, D.to)}, by sales and leaders, today included. Loans: disbursed cases ${esc(DL.span.replace('~', ' to '))}, updated monthly. Orange = loans down by half or more, or other teams went but the main team did not.${nw ? ' Old and new dealer codes of one company are added together.' : ''}</p>`;
+}
 const realD = c => /^V/.test(c) && c !== 'V999230001';   // 不含手動輸入、直客
 const repNote = R => `Working days ${span2(R.work[0], R.work[R.work.length - 1])} (${R.work.length}). Complete days only, so today is not included. Sales only. Leave is not recorded yet, so it counts as no check-in.`;
 function rep() {
   const el = $('rep'), y = el.scrollTop; if (!D) { el.innerHTML = '<p class="nt" style="padding:30px">Loading…</p>'; return; }
+  if (pgN === 0) { el.innerHTML = `<div class="pg dl">${dealerHtml(false)}</div>`; fit(); el.scrollTop = y; return; }
   const [f, t] = [D.from, D.to], R = model(D, f, t);
   el.innerHTML = `<div class="pg">${R ? pageHtml(pgN, R, stale() ? null : prevModel()) + `<p class="ft">${repNote(R)}</p>` : '<h2>No full working day in this period yet</h2><p class="nt">Choose Last week or other dates.</p>'}</div>`;
   fit(); el.scrollTop = y;
 }
 function fit() { const p = document.querySelector('#rep .pg'); if (p) p.style.zoom = innerWidth > 900 ? Math.max(.6, Math.min($('rep').clientWidth / 1440, $('rep').clientHeight / 720)) : 1; }
-function pdf() {   // 三頁一次印；瀏覽器的列印視窗選「另存為 PDF」
-  const R = D && !stale() && model(D, D.from, D.to); if (!R) return; const Q = prevModel(), o = document.createElement('div'), old = document.title; o.id = 'prt';
+function pdf() {   // 每頁一次印；瀏覽器的列印視窗選「另存為 PDF」
+  const R = D && !stale() && model(D, D.from, D.to); if (!R || !DL.rows) return; const Q = prevModel(), o = document.createElement('div'), old = document.title; o.id = 'prt';
   const nm = `Visit report ${span2(R.f, R.e)} ${R.e.slice(0, 4)}${sec ? ' Section ' + sec : ''}`;
-  o.innerHTML = PG.map((l, i) => `<div class="pg"><p class="th"><b>${esc(nm)}</b><span>${i + 1} ${l}</span></p>${pageHtml(i, R, Q)}<p class="ft">${repNote(R)}</p></div>`).join('');
+  o.innerHTML = PG.map((l, i) => `<div class="pg${i ? '' : ' dl'}"><p class="th"><b>${esc(nm)}</b><span>${i + 1} ${l}</span></p>${i ? pageHtml(i, R, Q) + `<p class="ft">${repNote(R)}</p>` : dealerHtml(true)}</div>`).join('');
   document.body.appendChild(o); document.title = nm; const end = () => { o.remove(); document.title = old; window.removeEventListener('afterprint', end); }; window.addEventListener('afterprint', end); window.print();
 }
 window.addEventListener('resize', () => { if (mode === 'rep') fit(); });
 document.addEventListener('fullscreenchange', () => { if (mode === 'rep') { head(); fit(); } });
-document.addEventListener('keydown', e => { if (mode !== 'rep' || $('app').hidden || /INPUT|TEXTAREA/.test(e.target.tagName) || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const n = Math.max(0, Math.min(2, pgN + (e.key === 'ArrowRight' ? 1 : -1))); if (n !== pgN) { pgN = n; render(); $('rep').scrollTop = 0; } });
+document.addEventListener('keydown', e => { if (mode !== 'rep' || $('app').hidden || /INPUT|TEXTAREA/.test(e.target.tagName) || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const n = Math.max(0, Math.min(3, pgN + (e.key === 'ArrowRight' ? 1 : -1))); if (n !== pgN) { pgN = n; render(); $('rep').scrollTop = 0; } });
 
 // ===== 地圖 =====
 const DAYC = ['#5E6878', '#1B64BE', '#D9600F', '#6A4CE2', '#007A3D', '#D6409F', '#8A6400'], dayC = d => !byDay() ? '#13294B' : DAYC[new Date(d + 'T00:00:00Z').getUTCDay()], byDay = () => D.days.length <= 7;   // 顏色跟著星期幾，日～六
@@ -2150,14 +2188,18 @@ document.addEventListener('click', async e => {
   if (a === 'qrNo') return start();
   if (a === 'qrOk') { el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; } $('login').innerHTML = `<div class="lg"><h1>${r.ok ? 'Done' : 'Live board'}</h1><p>${r.ok ? 'Your computer is logged in for 7 days.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Open Live board here</button></div>`; return; }
   if (a === 'logout') { const s = session; signOut(); if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); return; }
-  if (a === 'refresh') return load('all');
+  if (a === 'refresh') { DL = {}; return load('all'); }
   if (a === 'pre') return setRange(k);
   if (a === 'mode') {   // Live／Report 各自記住日期
     if (mode === k) return; const c = [preset, from, to]; mode = k; const n = k === 'rep' ? liveSet && liveSet.rep || ['lweek'] : liveSet && liveSet.live || ['today'];
     liveSet = Object.assign({}, liveSet, { [k === 'rep' ? 'live' : 'rep']: c }); if (n[0] === 'custom') { from = n[1]; to = n[2]; } setRange(n[0]); return;
   }
+  if (a === 'dg') { dlG = k; dlS = 'loans'; dlO = ''; render(); $('rep').scrollTop = 0; return; }
+  if (a === 'ds') { dlS = k; dlO = ''; render(); return; }
+  if (a === 'dr') { dlO = dlO === k ? '' : k; render(); return; }
+  if (a === 'dlre') { DL = {}; render(); return; }
   if (a === 'pg') { pgN = +k; render(); $('rep').scrollTop = 0; return; }
-  if (a === 'rsec') { sec = k; pgN = 1; render(); $('rep').scrollTop = 0; return; }
+  if (a === 'rsec') { sec = k; pgN = 2; render(); $('rep').scrollTop = 0; return; }
   if (a === 'rteam' || a === 'remp') { mode = 'live'; liveSet = Object.assign({}, liveSet, { rep: [preset, from, to] }); clearPv(); selV = ''; if (a === 'rteam') { selT = k; selE = ''; } else { selE = k; selT = ''; } tab = 'map'; render(); return; }
   if (a === 'full') { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch (x) {} return; }
   if (a === 'pdf') return pdf();
