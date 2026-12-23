@@ -44,7 +44,7 @@ em{font-style:normal;font-weight:700;text-align:right;font-size:16px}
 .sec{padding:9px 16px;background:var(--navy);color:#fff;font-weight:600;font-size:13px}
 #map{grid-area:m;z-index:0;background:#E4E9E4}
 .mk{border-radius:50%;background:var(--navy);color:#fff;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);display:grid;place-items:center;font-weight:700;font-size:13px}
-.mk.on{background:var(--orange)}
+.mk.on{background:var(--orange)}.mk.dm{border-radius:8px;background:#B4570F}
 #side{grid-area:d;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;position:relative}
 #dv,#dh{touch-action:none;user-select:none;flex:none}#dv{position:absolute;left:0;top:0;bottom:0;width:9px;cursor:col-resize;z-index:3}#dh{height:11px;cursor:row-resize;background:#E4E9F1;border-top:1px solid var(--line);display:grid;place-items:center}#dh::after{content:'';width:44px;height:3px;border-radius:3px;background:#A9B4C6}#dv::after{content:'';position:absolute;left:2px;top:calc(50% - 22px);width:3px;height:44px;border-radius:3px;background:#A9B4C6}#dv:hover,#dv.on,#dh:hover,#dh.on{background:#D5DDEA}
 #side.noask #dh{display:none}
@@ -82,6 +82,7 @@ em{font-style:normal;font-weight:700;text-align:right;font-size:16px}
 .st{width:100%;display:grid;grid-template-columns:28px 46px 1fr;gap:4px;padding:9px 18px;border-top:1px solid var(--soft);align-items:start}
 .st i{width:22px;height:22px;border-radius:22px;background:var(--navy);color:#fff;text-align:center;font:700 12px/22px inherit;font-style:normal;font-size:12px;line-height:22px}
 .st small{display:block;color:var(--mut);font-size:12px}.st:hover{background:#F7F9FC}.st.on{background:#FBF4EC}.st.on i{background:var(--orange)}
+.st.dm i{border-radius:6px;background:#B4570F}.lgh{background:#FBEBDD;color:#8A430B}.st small.gn{color:var(--green)}.st small.or{color:var(--orange)}
 .st>span:nth-child(2){color:var(--mut);padding-top:1px}
 .dt{padding:4px 18px 14px;background:#FBF4EC}.dt p{margin-bottom:8px;overflow-wrap:anywhere}
 .pics{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.pics img{height:112px;border-radius:7px;display:block;cursor:zoom-in}.pics small{color:var(--mut);font-size:11px}
@@ -1754,7 +1755,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '1.9', POLL = 10000;
+const BOARD_VERSION = '2.0', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -1813,10 +1814,10 @@ function pickSto(f, t) { return STO.filter(o => o.today === ymd(kh()) && covers(
 // 把 src 的今天資料放進 o
 function setToday(o, src) {
   const d = src.today; if (o === src || o.today !== d || o.to !== d) return;
-  o.visits = o.visits.filter(v => v.t.slice(0, 10) !== d).concat(src.visits.filter(v => v.t.slice(0, 10) === d)); o.maps = o.maps.filter(x => x[1] !== d).concat(src.maps.filter(x => x[1] === d)); o.people = src.people;
+  o.visits = o.visits.filter(v => v.t.slice(0, 10) !== d).concat(src.visits.filter(v => v.t.slice(0, 10) === d)); o.maps = o.maps.filter(x => x[1] !== d).concat(src.maps.filter(x => x[1] === d)); o.logs = o.logs.filter(x => x.t.slice(0, 10) !== d).concat(src.logs.filter(x => x.t.slice(0, 10) === d)); o.people = src.people;
 }
 function keep(r, at) {   // at＝送出時間；較晚送出的今天資料才算新
-  const o = { from: r.from, to: r.to, today: r.today, ver: r.ver, at: at, people: r.people, visits: r.visits, maps: r.maps, days: r.days };
+  const o = { from: r.from, to: r.to, today: r.today, ver: r.ver, at: at, people: r.people, visits: r.visits, maps: r.maps, logs: r.logs || [], days: r.days };
   STO = STO.filter(x => x.today === o.today && !(x.from === o.from && x.to === o.to)); STO.unshift(o); STO = STO.slice(0, 12);
   if (o.to === o.today) { if (at >= tdAt) { tdAt = at; ver = r.ver; STO.forEach(x => setToday(x, o)); } else { const n = STO.find(x => x !== o && x.to === x.today); if (n) setToday(o, n); } }
   META = { test: r.test, admin: r.admin, all: r.all, me: r.me, scope: r.scope }; if (at >= askAt) { askAt = at; ASKS = r.asks; }
@@ -1824,7 +1825,7 @@ function keep(r, at) {   // at＝送出時間；較晚送出的今天資料才�
 function view() {   // 目前日期有資料就換上；沒有就先留著舊畫面
   const [f, t] = range(), o = pickSto(f, t); if (!o) return false;
   const inD = d => d >= f && d <= t, vs = o.visits.filter(v => inD(v.t.slice(0, 10))), ids = new Set(vs.map(v => v.i)), rec = Date.now() - 3 * 86400000;
-  D = Object.assign({}, META, { from: f, to: t, today: o.today, people: o.people, visits: vs, maps: o.maps.filter(x => inD(x[1])), days: o.days.filter(x => inD(x[0])), asks: ASKS.filter(a => inD(a.t.slice(0, 10)) || (a.v && ids.has(a.v)) || Date.parse(a.t.replace(' ', 'T') + ':00+07:00') > rec) });
+  D = Object.assign({}, META, { from: f, to: t, today: o.today, people: o.people, visits: vs, maps: o.maps.filter(x => inD(x[1])), logs: o.logs.filter(x => inD(x.t.slice(0, 10))), days: o.days.filter(x => inD(x[0])), asks: ASKS.filter(a => inD(a.t.slice(0, 10)) || (a.v && ids.has(a.v)) || Date.parse(a.t.replace(' ', 'T') + ':00+07:00') > rec) });
   return true;
 }
 const stale = () => { const [f, t] = range(); return !D || D.from !== f || D.to !== t; };
@@ -1879,9 +1880,10 @@ function setRange(p, d) {
 // ===== 統計 =====
 const isDay = () => D.from === D.to;
 function stats() {
-  const m = {}; D.people.forEach(p => { m[p.e] = Object.assign({ v: [], j: [], mp: 0, ml: '', days: new Set() }, p); });
+  const m = {}; D.people.forEach(p => { m[p.e] = Object.assign({ v: [], j: [], g: [], mp: 0, ml: '', days: new Set() }, p); });
   D.visits.forEach(v => { if (m[v.e]) { m[v.e].v.push(v); m[v.e].days.add(v.t.slice(0, 10)); } (v.we || []).forEach(k => { if (m[k] && m[k].r !== 'S') m[k].j.push(v); }); });
   D.maps.forEach(x => { const p = m[x[0]]; if (p) { p.mp += x[2]; if (x[3] > p.ml) p.ml = x[3]; } });
+  D.logs.forEach(x => { if (m[x.e]) m[x.e].g.push(x); });
   const work = D.days.filter(d => d[1] && (isDay() || d[0] !== D.today)).map(d => d[0]);
   Object.values(m).forEach(p => { p.miss = work.filter(d => !p.days.has(d)).length; p.lv = p.v.length ? p.v[p.v.length - 1].t : ''; p.k = p.x ? 'g' : p.v.length || p.j.length ? '' : isDay() && !work.length ? 'g' : p.mp ? 'o' : 'z'; });
   return m;
@@ -1947,10 +1949,15 @@ function thr(a, names) {
     + a.rp.map(r => `<div class="b yo">${esc(r.en || r.o)}${r.o !== r.en && r.en ? `<small>${esc(r.o)}</small>` : ''}<small>${esc(r.by)} · ${esc(r.t.slice(5))}${r.maybe ? '<span class="tag">Maybe a reply</span>' : ''}</small></div>`).join('')
     + (a.st === 'Waiting' ? `<div class="row" style="margin:2px 0 8px"><span class="or" style="font-size:13px">Waiting for a reply${a.rm ? ' · reminded ' + a.rm + '×' : ''}</span>${a.rm < 3 && D.admin ? `<button class="gh" style="padding:3px 10px;font-size:12px" data-a="remind" data-k="${esc(a.id)}">Remind</button>` : ''}</div>` : '');
 }
+// 建檔：橘色方塊 A、B、C，不算拜訪
+const abc = n => String.fromCharCode(65 + n % 26), logs = () => (ST[selE] ? ST[selE].g : []);
+const LS = { y: ['gn', 'Location confirmed'], w: ['', 'Not confirmed yet'], x: ['or', 'Location does not match'], n: ['', 'Location not used'], c: ['or', 'Reported closed'], cy: ['or', 'Reported closed · confirmed closed'], cn: ['', 'Reported closed · still open'], m: ['or', 'Reported moved'] };
+const logRow = (g, n) => `<button class="st dm ${selV === g.i ? 'on' : ''}" data-a="visit" data-k="${esc(g.i)}"><i>${abc(n)}</i><span>${g.t.slice(11)}</span><span>${esc(g.n)}<small class="${(LS[g.s] || LS.w)[0]}">${(LS[g.s] || LS.w)[1]}</small></span></button>` + (selV === g.i ? detail(g) : '');
+const logGrp = l => (l.length ? `<div class="dg lgh">Dealer mapping · ${l.length}</div>` + l.map(logRow).join('') : '');
 function detail(v) {
   const p = PICS[v.i], a = asksOf(v.i), note = v.nt || (p && p.note) || '';
   return `<div class="dt">${note ? `<p>${esc(note)}</p>` : ''}${picErr[v.i] ? `<p class="err">${esc(picErr[v.i])}</p>` : !p ? '<p class="mut">Loading photos…</p>' : p.pics.length ? `<div class="pics">${p.pics.map((q, i) => `<div><img src="${esc(q.data)}" alt="${esc(q.label)}" data-a="zoom" data-v="${esc(v.i)}" data-k="${i}"><small>${esc(q.label)}</small></div>`).join('')}</div>` : '<p class="mut">No photo</p>'}
-${v.la != null ? `<a class="lk" href="https://www.google.com/maps/search/?api=1&query=${v.la},${v.ln}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}${D.admin ? `<div class="mb"><button class="gh" style="margin-top:10px" data-a="tab" data-k="ask">Ask about this visit${a.length ? ' (' + a.length + ')' : ''}</button></div>` : ''}</div>`;
+${v.la != null ? `<a class="lk" href="https://www.google.com/maps/search/?api=1&query=${v.la},${v.ln}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}${D.admin && !v.s ? `<div class="mb"><button class="gh" style="margin-top:10px" data-a="tab" data-k="ask">Ask about this visit${a.length ? ' (' + a.length + ')' : ''}</button></div>` : ''}</div>`;
 }
 // 右邊首頁：四個按鈕，每個都是一人一列
 const BK = '<button class="bk" data-a="home" title="Back to overview" aria-label="Back to overview"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8H2.5M8 2.5L2.5 8 8 13.5"/></svg></button>';
@@ -1978,13 +1985,13 @@ function stops() {
     home(el);
     el.scrollTop = y; return;
   }
-  const p = ST[selE], vs = mine(); let day = '', n = 0;
-  const h = vs.map(v => { const d = v.t.slice(0, 10); let g = ''; if (d !== day) { day = d; n = 0; if (!isDay()) g = `<button class="dg dy ${selD === d ? 'on' : ''}" data-a="day" data-k="${d}">${byDay() ? `<u style="background:${dayC(d)}"></u>` : ''}${dl(d)} · ${vs.filter(x => x.t.slice(0, 10) === d).length}<span>${selD === d ? 'Show all days' : 'Show route'}</span></button>`; } n++;
+  const p = ST[selE], vs = mine(), lg = logs(), one = isDay(), on = (l, d) => (one ? l : l.filter(x => x.t.slice(0, 10) === d));
+  const h = (one ? [D.from] : [...new Set(vs.concat(lg).map(x => x.t.slice(0, 10)))].sort()).map(d => { const dv = on(vs, d), dg = on(lg, d); return (one ? '' : `<button class="dg dy ${selD === d ? 'on' : ''}" data-a="day" data-k="${d}">${byDay() ? `<u style="background:${dayC(d)}"></u>` : ''}${dl(d)} · ${dv.length} visit${dv.length === 1 ? '' : 's'}<span>${selD === d ? 'Show all days' : 'Show route'}</span></button>`) + dv.map((v, n) => {
     const w = v.e === selE ? (v.w ? 'with ' + v.w.join(', ') : '') : 'joined ' + ((ST[v.e] || {}).n || v.by || '');
-    return g + `<button class="st ${selV === v.i ? 'on' : ''}" data-a="visit" data-k="${esc(v.i)}"><i${!isDay() && byDay() ? ` style="background:${dayC(d)}"` : ''}>${n}</i><span>${v.t.slice(11)}</span><span>${esc(v.n)}<small>${esc(v.p)}${v.d != null ? ` · <span class="${v.d > 400 ? 'or' : ''}">${v.d > 999 ? (v.d / 1000).toFixed(1) + ' km' : v.d + ' m'} from dealer</span>` : ''}${w ? ' · ' + esc(w) : ''}${v.l ? '<span class="tag">Late entry</span>' : ''}${v.q ? '<span class="tag">Not approved yet</span>' : ''}${(q => !q.length ? '' : q.some(a => a.st === 'Waiting') ? '<span class="tag">Waiting</span>' : '<span class="tag ok">Answered</span>')(asksOf(v.i))}</small></span></button>` + (selV === v.i ? detail(v) : ''); }).join('');
-  el.innerHTML = `<div class="hd who">${BK}<h2>${esc(p.n)}</h2><span class="mut">${p.r === 'S' ? 'Team ' + esc(p.t) : esc(RN[p.r])} · ${vs.length} visit${vs.length === 1 ? '' : 's'}${p.mp ? ' · ' + p.mp + ' mapping' : ''}${!isDay() && p.r === 'S' && !p.x && p.miss ? ' · ' + p.miss + ' day' + (p.miss === 1 ? '' : 's') + ' missed' : ''}</span></div>` + (h || `<p class="${p.k === 'z' ? 'red' : 'mut'}" style="padding:0 18px">No check-in ${isDay() ? 'on this day' : 'in this period'}.${p.mp ? ' Did ' + p.mp + ' dealer mapping' + (isDay() ? ', last at ' + p.ml : '') + '.' : ''}</p>`);
+    return `<button class="st ${selV === v.i ? 'on' : ''}" data-a="visit" data-k="${esc(v.i)}"><i${!isDay() && byDay() ? ` style="background:${dayC(d)}"` : ''}>${n + 1}</i><span>${v.t.slice(11)}</span><span>${esc(v.n)}<small>${esc(v.p)}${v.d != null ? ` · <span class="${v.d > 400 ? 'or' : ''}">${v.d > 999 ? (v.d / 1000).toFixed(1) + ' km' : v.d + ' m'} from dealer</span>` : ''}${w ? ' · ' + esc(w) : ''}${v.l ? '<span class="tag">Late entry</span>' : ''}${v.q ? '<span class="tag">Not approved yet</span>' : ''}${(q => !q.length ? '' : q.some(a => a.st === 'Waiting') ? '<span class="tag">Waiting</span>' : '<span class="tag ok">Answered</span>')(asksOf(v.i))}</small></span></button>` + (selV === v.i ? detail(v) : ''); }).join('') + logGrp(dg); }).join('');
+  el.innerHTML = `<div class="hd who">${BK}<h2>${esc(p.n)}</h2><span class="mut">${p.r === 'S' ? 'Team ' + esc(p.t) : esc(RN[p.r])} · ${vs.length} visit${vs.length === 1 ? '' : 's'}${p.mp ? ' · ' + p.mp + ' mapping' : ''}${!isDay() && p.r === 'S' && !p.x && p.miss ? ' · ' + p.miss + ' day' + (p.miss === 1 ? '' : 's') + ' missed' : ''}</span></div>` + (vs.length ? '' : `<p class="${p.k === 'z' ? 'red' : 'mut'}" style="padding:12px 18px">No check-in ${one ? 'on this day' : 'in this period'}.</p>`) + h;
   const inf = el.querySelector('.who .mut'); inf.textContent = inf.textContent.replace(/([^·]) /g, '$1\u00a0');   // 只在「·」後面換行
-  el.scrollTop = y;
+  el.scrollTop = y; near();
 }
 
 // ===== 開會報表（Report） =====
@@ -2066,8 +2073,8 @@ function drawMap() {
   } else if (has) {   // 區間：一週內每天一個顏色、照順序連線；再長只標車商，去過 2 次以上才寫次數
     const days = {}; vs.forEach(v => { const d = v.t.slice(0, 10); (days[d] = days[d] || []).push(v); });
     const pin = (v, txt, col, s, on, dim, tip, z) => { pts.push([v.la, v.ln]); L.marker([v.la, v.ln], { zIndexOffset: z, opacity: dim ? .3 : 1, icon: L.divIcon({ className: '', html: `<div class="mk ${on ? 'sl' : ''}" style="width:${s}px;height:${s}px;background:${col}">${txt}</div>`, iconSize: [s, s], iconAnchor: [s / 2, s / 2] }) }).addTo(layer).bindTooltip(tip).on('click', () => pickVisit(selE, v.i)); };
-    const route = (d, dim) => { const g = days[d].filter(ok), col = dayC(d); if (g.length > 1) L.polyline(g.map(v => [v.la, v.ln]), { color: col, weight: 3, dashArray: '7 7', opacity: dim ? .25 : .85 }).addTo(layer);
-      days[d].forEach((v, n) => { if (ok(v)) pin(v, n + 1, col, selV === v.i ? 36 : 28, selV === v.i, dim, `<b>${dl(d)} ${esc(v.t.slice(11))}</b><br>${esc(v.n)}`, selV === v.i ? 1000 : dim ? 0 : 200); }); };
+    const route = (d, dim) => { const g = (days[d] || []).filter(ok), col = dayC(d); if (g.length > 1) L.polyline(g.map(v => [v.la, v.ln]), { color: col, weight: 3, dashArray: '7 7', opacity: dim ? .25 : .85 }).addTo(layer);
+      (days[d] || []).forEach((v, n) => { if (ok(v)) pin(v, n + 1, col, selV === v.i ? 36 : 28, selV === v.i, dim, `<b>${dl(d)} ${esc(v.t.slice(11))}</b><br>${esc(v.n)}`, selV === v.i ? 1000 : dim ? 0 : 200); }); };
     if (byDay()) Object.keys(days).sort().forEach(d => route(d, selD && selD !== d));
     else {
       const g = {}; vs.filter(ok).forEach(v => { const k = v.c || v.n; (g[k] = g[k] || []).push(v); });
@@ -2075,27 +2082,39 @@ function drawMap() {
       if (selD && days[selD]) route(selD);
     }
   }
+  if (has && (isDay() || selD)) logs().filter(g => isDay() || g.t.slice(0, 10) === selD).forEach((g, i) => { if (!ok(g)) return; pts.push([g.la, g.ln]);
+    const on = selV === g.i, s = on ? 34 : 28, nr = vs.some(v => ok(v) && Math.abs(v.la - g.la) + Math.abs(v.ln - g.ln) < .0006);   // 跟拜訪同一點就往右移，不蓋住號碼
+    L.marker([g.la, g.ln], { zIndexOffset: on ? 1000 : 300 + i, icon: L.divIcon({ className: '', html: `<div class="mk dm ${on ? 'sl' : ''}" style="width:${s}px;height:${s}px">${abc(i)}</div>`, iconSize: [s, s], iconAnchor: nr ? [-6, s / 2] : [s / 2, s / 2] }) }).addTo(layer).bindTooltip(`<b>${esc(g.t.slice(11))}</b> ${esc(g.n)}<br>Dealer mapping`).on('click', () => pickVisit(selE, g.i)); });
   const lg = $('mlg'); lg.hidden = !has || isDay() || !vs.length;
   if (!lg.hidden) lg.innerHTML = byDay() ? [...new Set(vs.map(v => v.t.slice(0, 10)))].map(d => `<button class="${selD && selD !== d ? 'dim' : ''}" data-a="day" data-k="${d}"><i style="background:${dayC(d)}"></i>${dl(d).slice(0, 6)}</button>`).join('') + '<span>Number = order of the day</span>' : '<span><i style="background:#13294B"></i>Dealer visited once</span><span><b>2×</b> Visited 2 times</span><span>Click a day in the list to see its route</span>';
-  const k = [selE, selT, sec, D.from, D.to].join('|'); if (selD && has) { pts.length = 0; vs.filter(v => ok(v) && v.t.slice(0, 10) === selD).forEach(v => pts.push([v.la, v.ln])); }
+  const k = [selE, selT, sec, D.from, D.to].join('|'); if (selD && has) { pts.length = 0; vs.concat(logs()).filter(v => ok(v) && v.t.slice(0, 10) === selD).forEach(v => pts.push([v.la, v.ln])); }
   if (pts.length && k !== fitKey && $('map').offsetWidth) { fitKey = k; map.fitBounds(L.latLngBounds(pts).pad(.12), { maxZoom: 15, animate: false }); }
 }
 function pickVisit(e, id) {
   if (!ST[e]) { const v = D.visits.find(x => x.i === id); e = v && (v.we || []).find(k => ST[k]) || ''; } if (!e) return;
   selE = e; selV = selV === id && selE === e ? '' : id; if (tab === 'team') tab = 'map'; clearPv(); render(); if (selV) { pics([selV]); setTimeout(() => { const o = document.querySelector('.st.on'); if (o) o.scrollIntoView({ block: 'nearest' }); }, 30); }
 }
-// 照片：點人時先載前 5 站，點一站才顯示
-const wait = {};
+// 照片：右邊看得到的先在背後載（一批 3 筆、同時最多 2 批），點到的單獨先拿
+const wait = {}, bad = {}; let lanes = 0, nearT = 0;
+const item = i => D && (D.visits.find(v => v.i === i) || D.logs.find(g => g.i === i));
 async function pics(ids, quiet) {
-  const need = ids.filter(i => !PICS[i] && !wait[i]); if (!need.length) return; need.forEach(i => { wait[i] = 1; delete picErr[i]; });
-  const ds = need.map(i => (D.visits.find(v => v.i === i) || { t: D.from }).t.slice(0, 10)).sort();
+  const need = ids.filter(i => !PICS[i] && !wait[i] && item(i)); if (!need.length) return; need.forEach(i => { wait[i] = 1; delete picErr[i]; });
+  const ds = need.map(i => item(i).t.slice(0, 10)).sort();
   try { const r = await api('lb_pics', { ids: need, day: ds[0], day2: ds[ds.length - 1] }); if (!r.ok) throw new Error(r.message || r.error); need.forEach(i => { PICS[i] = r.visits.find(v => v.id === i) || { pics: [] }; }); }
-  catch (e) { if (!quiet) need.forEach(i => { picErr[i] = 'Photos could not load. Tap the visit again.'; }); }
+  catch (e) { need.forEach(i => { bad[i] = 1; if (!quiet) picErr[i] = 'Photos could not load. Tap the visit again.'; }); }
   need.forEach(i => { delete wait[i]; }); if (D && need.indexOf(selV) >= 0) { if (!PICS[selV] && !picErr[selV]) return pics([selV]); stops(); }
 }
+function near() { clearTimeout(nearT); nearT = setTimeout(pump, 120); }
+function pump() {
+  if (!D || !ST[selE] || document.hidden || mode !== 'live') return;
+  const b = $('stops').getBoundingClientRect(), top = Math.max(b.top, 0) - 100, bot = Math.min(b.bottom, innerHeight) + 300; if (!b.height) return;
+  const q = [...$('stops').querySelectorAll('.st')].filter(x => { const y = x.getBoundingClientRect(); return y.bottom > top && y.top < bot; }).map(x => x.dataset.k).filter(i => !PICS[i] && !wait[i] && !bad[i]);
+  while (lanes < 2 && q.length) { lanes++; pics(q.splice(0, 3), true).finally(() => { lanes--; near(); }); }
+}
+document.addEventListener('scroll', near, true);
 async function zoom(img) {
   const p = PICS[img.dataset.v].pics[Number(img.dataset.k)], z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = '<img alt="">'; z.firstChild.src = p.full || p.data; z.onclick = () => z.remove(); document.body.appendChild(z);
-  if (p.full || !p.thumb) return; const v = D.visits.find(x => x.i === img.dataset.v); if (!v) return;
+  if (p.full || !p.thumb) return; const v = item(img.dataset.v); if (!v) return;
   try { const r = await api('lb_pics', { ids: [v.i], day: v.t.slice(0, 10), full: p.id }), g = r.ok && r.visits[0] && r.visits[0].pics[0]; if (g) { p.full = g.data; z.firstChild.src = g.data; } } catch (e) {}
 }
 
@@ -2144,7 +2163,7 @@ document.addEventListener('click', async e => {
   if (a === 'pdf') return pdf();
   if (a === 'sec') { sec = k; selE = selT = selV = ''; clearPv(); return render(); }
   if (a === 'tab') { tab = k; return render(); }
-  if (a === 'emp') { selE = selE === k && tab === 'team' && innerWidth > 900 ? '' : k; selT = selE ? selT : ''; selV = ''; clearPv(); if (innerWidth <= 900) tab = 'map'; render(); $('stops').scrollTop = 0; const v = mine(); if (v.length) pics((isDay() ? v.slice(0, 5) : v.slice(-5)).map(x => x.i), true); return; }
+  if (a === 'emp') { selE = selE === k && tab === 'team' && innerWidth > 900 ? '' : k; selT = selE ? selT : ''; selV = ''; clearPv(); if (innerWidth <= 900) tab = 'map'; render(); $('stops').scrollTop = 0; near(); return; }
   if (a === 'team') { selT = selT === k && !selE ? '' : k; selE = selV = ''; clearPv(); if (innerWidth <= 900) tab = 'map'; return render(); }
   if (a === 'askf') { askF = k; return render(); }
   if (a === 'ht') { homeT = k; stops(); $('stops').scrollTop = 0; return; }
