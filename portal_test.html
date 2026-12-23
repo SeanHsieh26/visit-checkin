@@ -439,7 +439,7 @@ function renderHome() {
   if (h.dealers) tiles.push(`<button class="tile" data-act="openDealers">${I.store}<b>Dealers</b><small>Search · Nearby</small></button>`);
   if (h.board) tiles.push(`<button class="tile" data-act="openBoard">${I.board}<b>Team board</b><small>Visits · Follow-ups</small></button>`);
   if (h.isAdmin) tiles.push(`<button class="tile" data-act="openApprovals">${h.approvals ? `<span class="badge b-overdue">${h.approvals}</span>` : ''}${I.shield}<b>Approvals</b><small>${h.approvals ? h.approvals + ' waiting for you' : 'Nothing waiting'}</small></button>`);
-  if (h.board && h.isAdmin) tiles.push(`<button class="tile" data-act="openLive">${I.board}<b>Live board</b><small>Map · Ask the group</small></button>`);
+  if (h.board) tiles.push(`<button class="tile" data-act="openLive">${I.board}<b>Live board</b><small>Map · Visits</small></button>`);
   if (h.checkin) tiles.push(`<button class="tile" data-act="openCheckin">${I.pin}<b>Check in</b><small>Record a visit</small></button>`);
   page('Sales Vehicle Portal (TEST)', `<p class="hint">${hi}. Choose a task.</p><div class="tiles">${tiles.join('')}</div>
 ${open ? '<p class="hint card">Badge colour: blue = to do, orange = due within 2 days, red = overdue.</p>' : ''}`);
