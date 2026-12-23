@@ -172,6 +172,9 @@ function resetForm() {
     comp: [], cq: '', cname: '', mOk: false, sOpen: false, nearAll: false, resAll: false, photo: null, photoTime: null, photoGps: null, cards: [], note: '', vtime: '', why: '', farWhy: '', err: '', rid: newId(), sending: false, far: 0, farOk: false };
 }
 resetForm();
+let PRE = ''; try { PRE = sessionStorage.getItem('ckPre') || ''; sessionStorage.removeItem('ckPre'); } catch (e) {}   // Portal 車商頁「Check in here」帶來的車商代號
+function applyPre() { if (!PRE || !DEALERS) return; const d = DEALERS.find(x => x.code === PRE); if (!d) return; PRE = ''; if (st.dealer) return;
+  st.type = d.nc ? 'New car sales' : 'Dealer'; st.dealer = d; st.src = 'search'; st.sOpen = false; st.manual = false; }
 
 async function api(action, body) {
   const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -251,7 +254,7 @@ function updateGpsBadge() { const b = document.getElementById('gpsb'); if (b) b.
 function setDealers(list) {
   DEALERS = list.map(d => ({ code: d[0], name: d[1], nc: d[2] === 1, la: d[3], lo: d[4], gtype: d[5], full: d[6] || '', key: norm(d[0] + ' ' + d[1] + ' ' + (d[6] || '')),
     words: String(d[1] + ' ' + (d[6] || '')).toLowerCase().split(/[\s()_,.]+/).map(norm) }));
-  lastNearbyAt = null; loadNearby();
+  applyPre(); lastNearbyAt = null; loadNearby();
   if (st.q.trim()) runSearch();
   if (view === 'form') rerenderKeepFocus();
 }
