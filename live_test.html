@@ -53,6 +53,8 @@ em{font-style:normal;font-weight:700;text-align:right;font-size:16px}
 .ct .on{background:var(--navy);border-color:var(--navy);color:#fff}.ct .on b{color:#fff}
 .hr{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:1px 8px;align-items:baseline;padding:8px 18px;border-bottom:1px solid var(--soft)}.hr:hover{background:#F7F9FC}
 .hr i{font-style:normal;color:var(--mut);font-size:13px}.hr .same{visibility:hidden}.hr b{font-weight:600}.hr span{color:var(--mut);font-size:13px}.hr em{color:var(--orange);font-size:14px}.hr small{grid-column:2/-1;color:var(--mut);font-size:12.5px}.hr q{display:block;quotes:none;color:var(--ink);font-size:14px}
+#app.old #list,#app.old #map,#app.old #side,#app.old #hd .k{opacity:.4;pointer-events:none}
+.hr b small{color:var(--mut);font-weight:400;font-size:12.5px}
 #stops{flex:1;min-height:0;overflow:auto}
 .hd{background:#E3EAF5;border-bottom:1px solid #C6D2E6;padding:9px 18px;position:sticky;top:0;z-index:2}.hd h2{font-size:17px}.hd .mut{color:#4A566B}
 .hd.who{display:flex;align-items:center;gap:12px;padding:6px 18px}.who h2{font-size:16px;line-height:1.2;flex:none;white-space:nowrap}.who .mut{font-size:13px;line-height:1.25;margin-left:auto;text-align:right;text-wrap:balance}
@@ -1729,7 +1731,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '1.5', POLL = 10000;
+const BOARD_VERSION = '1.6', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -1745,7 +1747,7 @@ async function api(action, body) {
   if (!j.ok && j.error === 'login' && !/^lb_qr/.test(action)) { signOut(); throw new Error('login'); }
   return j;
 }
-function signOut() { session = ''; ls.del('session'); ls.del('last'); D = null; ver = ''; clearTimeout(timer); if (initData) return fatal('Please close this page and open it again from Telegram.'); showLogin(); }
+function signOut() { session = ''; ls.del('session'); ls.del('last'); D = null; ver = ''; STO = []; ASKS = []; tdAt = askAt = 0; af = ''; clearTimeout(timer); if (initData) return fatal('Please close this page and open it again from Telegram.'); showLogin(); }
 function fatal(t) { $('app').hidden = true; $('login').hidden = false; $('login').innerHTML = `<div class="lg"><h1>Live board</h1><p>${esc(t)}</p></div>`; }
 
 // ===== 登入（電腦顯示 QR code；手機在 Telegram 裡確認） =====
@@ -1779,27 +1781,77 @@ function range() {
   if (preset === 'today') return [t, t]; if (preset === 'yest') return [addD(t, -1), addD(t, -1)]; if (preset === 'week') return [addD(t, -dow), t]; if (preset === 'month') return [t.slice(0, 8) + '01', t];
   return [from, to];
 }
+// 抓過的期間都留在 STO，切換日期直接從裡面篩；開啟後先在背景抓一次本月（含本週、昨天）
+let STO = [], ASKS = [], META = {}, tdAt = 0, askAt = 0, af = '', fly = {};
+const OLD_MS = 300000;   // 過去日子多久在背景更新一次
+const covers = (o, f, t) => o.from <= f && o.to >= t;
+function span() { const t = ymd(kh()), dow = (new Date(t + 'T00:00:00Z').getUTCDay() + 6) % 7; return [[t.slice(0, 8) + '01', addD(t, -dow), addD(t, -1)].sort()[0], t]; }
+function pickSto(f, t) { return STO.filter(o => o.today === ymd(kh()) && covers(o, f, t)).sort((a, b) => b.at - a.at)[0]; }
+// 把 src 的今天資料放進 o
+function setToday(o, src) {
+  const d = src.today; if (o === src || o.today !== d || o.to !== d) return;
+  o.visits = o.visits.filter(v => v.t.slice(0, 10) !== d).concat(src.visits.filter(v => v.t.slice(0, 10) === d)); o.maps = o.maps.filter(x => x[1] !== d).concat(src.maps.filter(x => x[1] === d)); o.people = src.people;
+}
+function keep(r, at) {   // at＝送出時間；較晚送出的今天資料才算新
+  const o = { from: r.from, to: r.to, today: r.today, ver: r.ver, at: at, people: r.people, visits: r.visits, maps: r.maps, days: r.days };
+  STO = STO.filter(x => x.today === o.today && !(x.from === o.from && x.to === o.to)); STO.unshift(o); STO = STO.slice(0, 12);
+  if (o.to === o.today) { if (at >= tdAt) { tdAt = at; ver = r.ver; STO.forEach(x => setToday(x, o)); } else { const n = STO.find(x => x !== o && x.to === x.today); if (n) setToday(o, n); } }
+  META = { test: r.test, admin: r.admin, all: r.all, me: r.me, scope: r.scope }; if (at >= askAt) { askAt = at; ASKS = r.asks; }
+}
+function view() {   // 目前日期有資料就換上；沒有就先留著舊畫面
+  const [f, t] = range(), o = pickSto(f, t); if (!o) return false;
+  const inD = d => d >= f && d <= t, vs = o.visits.filter(v => inD(v.t.slice(0, 10))), ids = new Set(vs.map(v => v.i)), rec = Date.now() - 3 * 86400000;
+  D = Object.assign({}, META, { from: f, to: t, today: o.today, people: o.people, visits: vs, maps: o.maps.filter(x => inD(x[1])), days: o.days.filter(x => inD(x[0])), asks: ASKS.filter(a => inD(a.t.slice(0, 10)) || (a.v && ids.has(a.v)) || Date.parse(a.t.replace(' ', 'T') + ':00+07:00') > rec) });
+  return true;
+}
+const stale = () => { const [f, t] = range(); return !D || D.from !== f || D.to !== t; };
+async function grab(f, t, v) {   // 同一段期間同時只抓一次
+  const k = f + t; if (fly[k]) return fly[k];
+  const at = Date.now(); if (!af || f < af) af = f;
+  return fly[k] = (async () => {
+    try {
+      const r = await api('lb_data', { from: f, to: t, v: v || '', af: af });
+      if (!r.ok) { if (r.error === 'scope') { fatal(r.message); throw new Error('login'); } throw new Error(r.message || r.error); }
+      offline = false; last = Date.now();
+      if (r.same) { const o = STO.find(x => x.from === f && x.to === t); if (o) o.at = at; return r; }
+      keep(r, at); if (f === t && t === r.today && !initData) ls.set('last', JSON.stringify(Object.assign({}, r, { asks: [] })));
+      if (view()) render(); return r;
+    } finally { delete fly[k]; }
+  })();
+}
 async function start() {
   $('login').hidden = true; $('app').hidden = false;
-  if (!D && !initData) { try { const c = JSON.parse(ls.get('last') || 'null'); if (c && c.today === ymd(kh())) { D = c; offline = true; } } catch (e) {} }
+  if (!D && !initData) { try { const c = JSON.parse(ls.get('last') || 'null'); if (c && c.today === ymd(kh())) { keep(c, 0); ver = ''; offline = true; view(); } } catch (e) {} }
   render(); load(true);
 }
-async function load(force) {
-  clearTimeout(timer);
-  if (busy) { timer = setTimeout(load, 400, force); return; }
-  busy = true; const [f, t] = range(), k = f + t;
-  if (force) head();
-  try {
-    const r = await api('lb_data', { from: f, to: t, v: !force || (D && D.from + D.to === k) ? ver : '' });
-    if (!r.ok) { if (r.error === 'scope') return fatal(r.message); throw new Error(r.message || r.error); }
-    offline = false; last = Date.now();
-    const now = range(); if (now[0] + now[1] === k) { if (!r.same) { D = r; ver = r.ver; if (preset === 'today' && !initData) ls.set('last', JSON.stringify(Object.assign({}, r, { asks: [] }))); render(); } else head(); }
-  } catch (e) { if (e.message === 'login') return; offline = true; head(); }
-  finally { busy = false; }
-  if (!document.hidden && !$('app').hidden) timer = setTimeout(load, POLL);
+// 目前要看的期間：沒抓過就抓；本月的等背景那一次；過去日子每 5 分鐘更新
+function want(force) {
+  const [f, t] = range(), td = ymd(kh()), [a, b] = span(), S = f >= a, o = pickSto(f, t), big = S ? STO.find(x => x.today === td && x.from === a && x.to === b) : STO.find(x => x.today === td && x.from === f && x.to === t);
+  if (f === td && t === td && !o) return null;   // 今天由輪詢抓
+  if (big && !force && Date.now() - big.at < OLD_MS) return null;
+  if (big && force && f === td) return null;
+  return S ? grab(a, b, force || !big ? '' : big.ver) : grab(f, t, force || !big ? '' : big.ver);
 }
+async function load(force) {
+  clearTimeout(timer); const td = ymd(kh()), quiet = p => p && p.catch(e => { if (e.message !== 'login') { offline = true; head(); } });
+  if (force) head();
+  if (stale() || force === 'all') quiet(want(force === 'all'));
+  if (busy) { again = again || !!force; return; }
+  busy = true;
+  try { const r = await grab(td, td, force ? '' : ver); if (r.same) head(); }
+  catch (e) { if (e.message === 'login') { busy = false; return; } offline = true; head(); }
+  busy = false; if ($('app').hidden) return;
+  if (again) { again = false; return load(true); }
+  if (!offline) quiet(want());
+  if (!document.hidden) timer = setTimeout(load, POLL);
+}
+let again = false;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden && Date.now() - last > 3000) load(); });
-function setRange(p, d) { preset = p; if (d) from = to = d; ver = ''; selV = ''; const [f, t] = range(); from = f; to = t; if (D && D.from + D.to !== f + t) D = null; render(); load(true); }
+function setRange(p, d) {
+  preset = p; if (d) from = to = d; selV = ''; const [f, t] = range(); from = f; to = t;
+  if (view()) return render();
+  render(); const w = want(); if (w) w.catch(e => { if (e.message !== 'login') { offline = true; head(); } }); else if (!busy) load(true);
+}
 
 // ===== 統計 =====
 const isDay = () => D.from === D.to;
@@ -1808,18 +1860,19 @@ function stats() {
   D.visits.forEach(v => { if (m[v.e]) { m[v.e].v.push(v); m[v.e].days.add(v.t.slice(0, 10)); } (v.we || []).forEach(k => { if (m[k] && m[k].r !== 'S') m[k].j.push(v); }); });
   D.maps.forEach(x => { const p = m[x[0]]; if (p) { p.mp += x[2]; if (x[3] > p.ml) p.ml = x[3]; } });
   const work = D.days.filter(d => d[1] && (isDay() || d[0] !== D.today)).map(d => d[0]);
-  Object.values(m).forEach(p => { p.miss = work.filter(d => !p.days.has(d)).length; p.lv = p.v.length ? p.v[p.v.length - 1].t : ''; p.k = p.x ? 'g' : p.v.length ? '' : isDay() && !work.length ? 'g' : p.mp ? 'o' : 'z'; });
+  Object.values(m).forEach(p => { p.miss = work.filter(d => !p.days.has(d)).length; p.lv = p.v.length ? p.v[p.v.length - 1].t : ''; p.k = p.x ? 'g' : p.v.length || p.j.length ? '' : isDay() && !work.length ? 'g' : p.mp ? 'o' : 'z'; });
   return m;
 }
 let ST = {};
 const RN = { L: 'Team leader', M: 'Section manager', H: 'Head' };
 const inSec = p => !sec || p.s === sec;
+const rn = () => { const [f, t] = range(); return ({ today: 'today', yest: 'yesterday', week: 'this week', month: 'this month' })[preset] || (f === t ? dl(f) : dl(f) + ' – ' + dl(t)); };
 function head() {
   if (!D) { $('hd').innerHTML = `<h1>Live board</h1><span class="k">Loading…</span><span class="r">${initData ? '' : '<button data-a="logout">Log out</button>'}</span>`; return; }
   const S = Object.values(ST).filter(p => p.r === 'S' && inSec(p) && !p.x), n = S.reduce((a, p) => a + p.v.length, 0), c = S.filter(p => p.v.length).length, o = S.filter(p => p.k === 'o').length;
   const d = new Date((last || Date.now()) + 25200000).toISOString().slice(11, 19);
   $('hd').innerHTML = `<h1>Live board${D.test ? ' <small style="color:var(--gold)">TEST</small>' : ''}</h1><span class="k"><b>${n}</b>visits</span><span class="k"><b>${c}/${S.length}</b>checked in</span><span class="k"><b>${S.length - c}</b>not yet${o ? ` <span style="color:#F0A35E">(${o} mapping)</span>` : ''}</span>
-<span class="r"><span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Reconnecting…' : 'Updated ' + d}</span><button data-a="refresh">Refresh</button>${initData ? '' : '<button data-a="logout">Log out</button>'}</span>`;
+<span class="r"><span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Reconnecting…' : stale() ? 'Loading ' + rn() + '…' : 'Updated ' + d}</span><button data-a="refresh">Refresh</button>${initData ? '' : '<button data-a="logout">Log out</button>'}</span>`;
 }
 function filters() {
   const secs = D ? [...new Set(D.people.filter(p => p.r === 'S').map(p => p.s))].sort() : [], [f, t] = range(), td = ymd(kh());
@@ -1829,6 +1882,7 @@ function filters() {
 }
 function render() {
   if (D) ST = stats();
+  $('app').classList.toggle('old', !!D && stale());
   head(); if (!$('filters').contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') filters();
   $('tabs').innerHTML = [['team', 'Team'], ['map', 'Map'], ['ask', 'Ask']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-a="tab" data-k="${k}">${l}</button>`).join('');
   $('app').dataset.tab = tab;
@@ -1871,17 +1925,17 @@ ${v.la != null ? `<a class="lk" href="https://www.google.com/maps/search/?api=1&
 // 右邊首頁：四個按鈕，每個都是一人一列
 const BK = '<button class="bk" data-a="home" title="Back to overview" aria-label="Back to overview"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8H2.5M8 2.5L2.5 8 8 13.5"/></svg></button>';
 function home(el) {
-  const day = isDay(), S = Object.values(ST).filter(p => p.r === 'S' && inSec(p) && (!selT || p.t === selT)), z = S.filter(p => p.k === 'z'), o = S.filter(p => p.k === 'o');
+  const day = isDay(), S = Object.values(ST).filter(p => p.r !== 'H' && inSec(p) && (!selT || p.t === selT)), z = S.filter(p => p.k === 'z'), o = S.filter(p => p.k === 'o');   // 含組長、Section 主管
   const far = D.visits.filter(v => v.d > 400 && ST[v.e] && inSec(ST[v.e]) && (!selT || ST[v.e].t === selT));
   const wait = homeAsks().filter(a => a.st === 'Waiting' && (!selT || a.tm === selT) && (ST[a.e] ? inSec(ST[a.e]) : true)), nr = newRp(selT), km = d => (d > 999 ? (d / 1000).toFixed(1) + ' km' : d + ' m');
   const tabs = [['no', 'No visit', z.length, 'r'], ['map', 'Mapping only', o.length, 'o'], ['far', 'Over 400 m', far.length, 'o']].concat(D.admin ? [['rep', 'Replies', nr.length + wait.length, 'g']] : []);
   if (!tabs.some(t => t[0] === homeT)) homeT = 'no';
   let last = '';
-  const row = (t, n, act, right, sub) => { const same = t === last; last = t; return `<button class="hr" ${act}><i class="${same ? 'same' : ''}">${esc(t)}</i><b>${esc(n)}</b><span>${right}</span>${sub ? `<small>${sub}</small>` : ''}</button>`; };
-  const emp = p => `data-a="emp" data-k="${esc(p.e)}"`, srt = l => l.slice().sort((a, b) => a.t.localeCompare(b.t) || a.n.localeCompare(b.n)), when = t => esc(t.slice(0, 10) === D.today ? t.slice(11) : t.slice(5));
+  const row = (t, n, act, right, sub, pos) => { const same = t === last; last = t; return `<button class="hr" ${act}><i class="${same ? 'same' : ''}">${esc(t)}</i><b>${esc(n)}${pos ? ` <small>${pos}</small>` : ''}</b><span>${right}</span>${sub ? `<small>${sub}</small>` : ''}</button>`; };
+  const emp = p => `data-a="emp" data-k="${esc(p.e)}"`, srt = l => l.slice().sort((a, b) => a.t.localeCompare(b.t) || (a.r === 'S') - (b.r === 'S') || a.n.localeCompare(b.n)), pos = p => ({ L: 'Leader', M: 'Section manager' })[p.r] || '', when = t => esc(t.slice(0, 10) === D.today ? t.slice(11) : t.slice(5));
   const askRow = (a, right, first) => row(a.tm, a.k === 'team' ? 'Whole team' : (ST[a.e] || {}).n || a.e, `data-a="goask" data-k="${esc(a.id)}"`, right, first + `${a.m ? 'You' : esc(a.by)} asked: ${esc(a.en)}` + (a.lb ? '<br>' + esc(a.lb) : ''));
-  const body = homeT === 'no' ? srt(z).map(p => row(p.t, p.n, emp(p), '')).join('')
-    : homeT === 'map' ? srt(o).map(p => row(p.t, p.n, emp(p), p.mp + ' mapping' + (day ? ' · ' + esc(p.ml) : ''))).join('')
+  const body = homeT === 'no' ? srt(z).map(p => row(p.t, p.n, emp(p), '', '', pos(p))).join('')
+    : homeT === 'map' ? srt(o).map(p => row(p.t, p.n, emp(p), p.mp + ' mapping' + (day ? ' · ' + esc(p.ml) : ''), '', pos(p))).join('')
     : homeT === 'far' ? far.slice().sort((a, b) => ST[a.e].t.localeCompare(ST[b.e].t) || (a.t < b.t ? -1 : 1)).map(v => row(ST[v.e].t, ST[v.e].n, `data-a="visit" data-e="${esc(v.e)}" data-k="${esc(v.i)}"`, `<em>${km(v.d)}</em>`, esc(v.n) + ' · ' + esc(day ? v.t.slice(11) : v.t.slice(5)))).join('')
     : togg() + nr.map(a => { const x = a.rp[a.rp.length - 1]; return askRow(a, when(x.t), `<q>${esc(x.en || x.o)}${x.maybe ? '<span class="tag">Maybe a reply</span>' : ''}</q>`); }).join('') + wait.map(a => askRow(a, '<span class="tag">Waiting</span>', '')).join('');
   el.innerHTML = `<div class="hd hm">${selT ? BK : ''}<h2>${selT ? 'Team ' + esc(selT) : 'To check'}</h2><span class="mut">${day ? dl(D.from) : dl(D.from) + ' – ' + dl(D.to)}</span></div><div class="ct">${tabs.map(([k, l, n, c]) => `<button class="${homeT === k ? 'on ' : ''}${n ? c : ''}" data-a="ht" data-k="${k}"><b>${n}</b>${l}</button>`).join('')}</div>`
@@ -1974,7 +2028,7 @@ document.addEventListener('click', async e => {
   if (a === 'qrNo') return start();
   if (a === 'qrOk') { el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; } $('login').innerHTML = `<div class="lg"><h1>${r.ok ? 'Done' : 'Live board'}</h1><p>${r.ok ? 'Your computer is logged in for 7 days.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Open Live board here</button></div>`; return; }
   if (a === 'logout') { const s = session; signOut(); if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); return; }
-  if (a === 'refresh') { ver = ''; return load(true); }
+  if (a === 'refresh') return load('all');
   if (a === 'pre') return setRange(k);
   if (a === 'sec') { sec = k; selE = selT = selV = ''; clearPv(); return render(); }
   if (a === 'tab') { tab = k; return render(); }
