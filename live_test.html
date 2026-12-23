@@ -48,6 +48,11 @@ em{font-style:normal;font-weight:700;text-align:right;font-size:16px}
 #side{grid-area:d;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;position:relative}
 #dv,#dh{touch-action:none;user-select:none;flex:none}#dv{position:absolute;left:0;top:0;bottom:0;width:9px;cursor:col-resize;z-index:3}#dh{height:11px;cursor:row-resize;background:#E4E9F1;border-top:1px solid var(--line);display:grid;place-items:center}#dh::after{content:'';width:44px;height:3px;border-radius:3px;background:#A9B4C6}#dv::after{content:'';position:absolute;left:2px;top:calc(50% - 22px);width:3px;height:44px;border-radius:3px;background:#A9B4C6}#dv:hover,#dv.on,#dh:hover,#dh.on{background:#D5DDEA}
 #side.noask #dh{display:none}
+.hm{display:flex;align-items:center;gap:12px;min-height:45px;padding:6px 18px}.hm .mut{margin-left:auto}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;padding:12px 18px;border-bottom:1px solid var(--line)}.ct button{border:1px solid var(--line);border-radius:10px;padding:8px 6px 9px;text-align:center;font-size:12.5px;color:#4A566B;background:#fff;white-space:nowrap}.ct b{display:block;font-size:22px;line-height:1.15;color:#8A94A6}.ct .r b{color:var(--red)}.ct .o b{color:var(--orange)}.ct .g b{color:var(--green)}
+.ct .on{background:var(--navy);border-color:var(--navy);color:#fff}.ct .on b{color:#fff}
+.hr{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:1px 8px;align-items:baseline;padding:8px 18px;border-bottom:1px solid var(--soft)}.hr:hover{background:#F7F9FC}
+.hr i{font-style:normal;color:var(--mut);font-size:13px}.hr .same{visibility:hidden}.hr b{font-weight:600}.hr span{color:var(--mut);font-size:13px}.hr em{color:var(--orange);font-size:14px}.hr small{grid-column:2/-1;color:var(--mut);font-size:12.5px}.hr q{display:block;quotes:none;color:var(--ink);font-size:14px}
 #stops{flex:1;min-height:0;overflow:auto}
 .hd{background:#E3EAF5;border-bottom:1px solid #C6D2E6;padding:9px 18px;position:sticky;top:0;z-index:2}.hd h2{font-size:17px}.hd .mut{color:#4A566B}
 .hd.who{display:flex;align-items:center;gap:12px;padding:6px 18px}.who h2{font-size:16px;line-height:1.2;flex:none;white-space:nowrap}.who .mut{font-size:13px;line-height:1.25;margin-left:auto;text-align:right;text-wrap:balance}
@@ -89,7 +94,7 @@ textarea{width:100%;border:1px solid #B9C3D3;border-radius:8px;padding:9px;resiz
  #app[data-tab=map]{grid-template:auto auto auto minmax(200px,44%) 1fr/1fr;grid-template-areas:"h" "f" "t" "m" "d"}
  #app[data-tab=map] #map{grid-area:m}#app[data-tab=map] #side{grid-area:d}#app[data-tab=map] #ask{display:none}
  #app[data-tab=ask] #stops{display:none}#app[data-tab=ask] #ask{max-height:none;flex:1;border:0}
- .p{min-height:48px}.mb{display:block}.who h2{flex:0 1 auto;white-space:normal}
+ .p{min-height:48px}.mb{display:block}.ct{gap:6px;padding:10px 12px}.ct button{font-size:11.5px;padding:7px 2px 8px}.who h2{flex:0 1 auto;white-space:normal}
 }
 </style>
 </head>
@@ -1724,14 +1729,14 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '1.4', POLL = 10000;
+const BOARD_VERSION = '1.5', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const kh = () => new Date(Date.now() + 25200000), ymd = d => d.toISOString().slice(0, 10), addD = (s, n) => ymd(new Date(Date.parse(s + 'T00:00:00Z') + n * 86400000));
 const dl = s => { const d = new Date(s + 'T00:00:00Z'); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
-let session = initData ? '' : ls.get('session') || '', D = null, ver = '', preset = 'today', from = '', to = '', sec = '', selE = '', selT = '', selV = '', tab = 'team', askF = 'mine', busy = false, last = 0, offline = false, timer = 0, PV = null, pvErr = '', PICS = {}, picErr = {};
+let session = initData ? '' : ls.get('session') || '', D = null, ver = '', preset = 'today', from = '', to = '', sec = '', selE = '', selT = '', selV = '', tab = 'team', askF = 'mine', homeT = 'no', busy = false, last = 0, offline = false, timer = 0, PV = null, pvErr = '', PICS = {}, picErr = {};
 let map = null, layer = null, fitKey = '';
 async function api(action, body) {
   const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, initData ? { initData } : { session }, body || {})) });
@@ -1863,22 +1868,36 @@ function detail(v) {
   return `<div class="dt">${note ? `<p>${esc(note)}</p>` : ''}${picErr[v.i] ? `<p class="err">${esc(picErr[v.i])}</p>` : !p ? '<p class="mut">Loading photos…</p>' : p.pics.length ? `<div class="pics">${p.pics.map((q, i) => `<div><img src="${esc(q.data)}" alt="${esc(q.label)}" data-a="zoom" data-v="${esc(v.i)}" data-k="${i}"><small>${esc(q.label)}</small></div>`).join('')}</div>` : '<p class="mut">No photo</p>'}
 ${v.la != null ? `<a class="lk" href="https://www.google.com/maps/search/?api=1&query=${v.la},${v.ln}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}${D.admin ? `<div class="mb"><button class="gh" style="margin-top:10px" data-a="tab" data-k="ask">Ask about this visit${a.length ? ' (' + a.length + ')' : ''}</button></div>` : ''}</div>`;
 }
+// 右邊首頁：四個按鈕，每個都是一人一列
+const BK = '<button class="bk" data-a="home" title="Back to overview" aria-label="Back to overview"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8H2.5M8 2.5L2.5 8 8 13.5"/></svg></button>';
+function home(el) {
+  const day = isDay(), S = Object.values(ST).filter(p => p.r === 'S' && inSec(p) && (!selT || p.t === selT)), z = S.filter(p => p.k === 'z'), o = S.filter(p => p.k === 'o');
+  const far = D.visits.filter(v => v.d > 400 && ST[v.e] && inSec(ST[v.e]) && (!selT || ST[v.e].t === selT));
+  const wait = homeAsks().filter(a => a.st === 'Waiting' && (!selT || a.tm === selT) && (ST[a.e] ? inSec(ST[a.e]) : true)), nr = newRp(selT), km = d => (d > 999 ? (d / 1000).toFixed(1) + ' km' : d + ' m');
+  const tabs = [['no', 'No visit', z.length, 'r'], ['map', 'Mapping only', o.length, 'o'], ['far', 'Over 400 m', far.length, 'o']].concat(D.admin ? [['rep', 'Replies', nr.length + wait.length, 'g']] : []);
+  if (!tabs.some(t => t[0] === homeT)) homeT = 'no';
+  let last = '';
+  const row = (t, n, act, right, sub) => { const same = t === last; last = t; return `<button class="hr" ${act}><i class="${same ? 'same' : ''}">${esc(t)}</i><b>${esc(n)}</b><span>${right}</span>${sub ? `<small>${sub}</small>` : ''}</button>`; };
+  const emp = p => `data-a="emp" data-k="${esc(p.e)}"`, srt = l => l.slice().sort((a, b) => a.t.localeCompare(b.t) || a.n.localeCompare(b.n)), when = t => esc(t.slice(0, 10) === D.today ? t.slice(11) : t.slice(5));
+  const askRow = (a, right, first) => row(a.tm, a.k === 'team' ? 'Whole team' : (ST[a.e] || {}).n || a.e, `data-a="goask" data-k="${esc(a.id)}"`, right, first + `${a.m ? 'You' : esc(a.by)} asked: ${esc(a.en)}` + (a.lb ? '<br>' + esc(a.lb) : ''));
+  const body = homeT === 'no' ? srt(z).map(p => row(p.t, p.n, emp(p), '')).join('')
+    : homeT === 'map' ? srt(o).map(p => row(p.t, p.n, emp(p), p.mp + ' mapping' + (day ? ' · ' + esc(p.ml) : ''))).join('')
+    : homeT === 'far' ? far.slice().sort((a, b) => ST[a.e].t.localeCompare(ST[b.e].t) || (a.t < b.t ? -1 : 1)).map(v => row(ST[v.e].t, ST[v.e].n, `data-a="visit" data-e="${esc(v.e)}" data-k="${esc(v.i)}"`, `<em>${km(v.d)}</em>`, esc(v.n) + ' · ' + esc(day ? v.t.slice(11) : v.t.slice(5)))).join('')
+    : togg() + nr.map(a => { const x = a.rp[a.rp.length - 1]; return askRow(a, when(x.t), `<q>${esc(x.en || x.o)}${x.maybe ? '<span class="tag">Maybe a reply</span>' : ''}</q>`); }).join('') + wait.map(a => askRow(a, '<span class="tag">Waiting</span>', '')).join('');
+  el.innerHTML = `<div class="hd hm">${selT ? BK : ''}<h2>${selT ? 'Team ' + esc(selT) : 'To check'}</h2><span class="mut">${day ? dl(D.from) : dl(D.from) + ' – ' + dl(D.to)}</span></div><div class="ct">${tabs.map(([k, l, n, c]) => `<button class="${homeT === k ? 'on ' : ''}${n ? c : ''}" data-a="ht" data-k="${k}"><b>${n}</b>${l}</button>`).join('')}</div>`
+    + (body || `<p class="mut" style="padding:14px 18px">${{ no: 'Nobody. Everyone has a visit or mapping.', map: 'Nobody.', far: 'No check-in is over 400 m from the dealer.', rep: 'No questions waiting and no new replies.' }[homeT]}</p>`);
+}
 function stops() {
   const el = $('stops'), y = el.scrollTop; if (!D) { el.innerHTML = ''; return; }
   if (!ST[selE]) {
-    const S = Object.values(ST).filter(p => p.r === 'S' && inSec(p) && (!selT || p.t === selT)), z = S.filter(p => p.k === 'z'), o = S.filter(p => p.k === 'o'), far = D.visits.filter(v => v.d > 400 && ST[v.e] && inSec(ST[v.e]) && (!selT || ST[v.e].t === selT)), wait = homeAsks().filter(a => a.st === 'Waiting' && (!selT || a.tm === selT));
-    const grp = (t, l, f) => l.length ? `<div class="dg">${t} · ${l.length}</div>` + l.map(f).join('') : '', pb = p => `<button class="p ${p.k}" data-a="emp" data-k="${esc(p.e)}"><u></u><b>${esc(p.n)}</b><span>${esc(p.t)}${p.k === 'o' ? ' · mapping ' + p.mp : ''}</span><em></em></button>`;
-    el.innerHTML = `<div class="hd"><h2>${selT ? 'Team ' + esc(selT) : 'Needs attention'}</h2><span class="mut">${isDay() ? dl(D.from) : dl(D.from) + ' – ' + dl(D.to)} · tap a person to see the day</span></div>`
-      + togg() + replies(selT) + (wait.length ? `<div class="dg">Waiting for a reply · ${wait.length}</div><div style="padding:0 18px">${wait.map(a => thr(a, true)).join('')}</div>` : '') + grp('No check-in, no mapping', z, pb) + grp('No check-in, but did mapping', o, pb)
-      + grp('Far from the dealer (over 400 m)', far, v => `<button class="p o" data-a="visit" data-e="${esc(v.e)}" data-k="${esc(v.i)}"><u></u><b>${esc(v.n)}</b><span>${esc((ST[v.e] || {}).n)} · ${v.d > 999 ? (v.d / 1000).toFixed(1) + ' km' : v.d + ' m'}</span><em></em></button>`)
-      + (z.length + o.length + far.length + wait.length + newRp(selT).length ? '' : '<p class="mut" style="padding:0 18px">Nothing. Everyone has checked in.</p>');
+    home(el);
     el.scrollTop = y; return;
   }
   const p = ST[selE], vs = mine(); let day = '', n = 0;
   const h = vs.map(v => { const d = v.t.slice(0, 10); let g = ''; if (d !== day) { day = d; n = 0; if (!isDay()) g = `<div class="dg">${dl(d)} · ${vs.filter(x => x.t.slice(0, 10) === d).length}</div>`; } n++;
     const w = v.e === selE ? (v.w ? 'with ' + v.w.join(', ') : '') : 'joined ' + ((ST[v.e] || {}).n || v.by || '');
     return g + `<button class="st ${selV === v.i ? 'on' : ''}" data-a="visit" data-k="${esc(v.i)}"><i>${n}</i><span>${v.t.slice(11)}</span><span>${esc(v.n)}<small>${esc(v.p)}${v.d != null ? ` · <span class="${v.d > 400 ? 'or' : ''}">${v.d > 999 ? (v.d / 1000).toFixed(1) + ' km' : v.d + ' m'} from dealer</span>` : ''}${w ? ' · ' + esc(w) : ''}${v.l ? '<span class="tag">Late entry</span>' : ''}${v.q ? '<span class="tag">Not approved yet</span>' : ''}${(q => !q.length ? '' : q.some(a => a.st === 'Waiting') ? '<span class="tag">Waiting</span>' : '<span class="tag ok">Answered</span>')(asksOf(v.i))}</small></span></button>` + (selV === v.i ? detail(v) : ''); }).join('');
-  el.innerHTML = `<div class="hd who"><button class="bk" data-a="home" title="Back to overview" aria-label="Back to overview"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8H2.5M8 2.5L2.5 8 8 13.5"/></svg></button><h2>${esc(p.n)}</h2><span class="mut">${p.r === 'S' ? 'Team ' + esc(p.t) : esc(RN[p.r])} · ${vs.length} visit${vs.length === 1 ? '' : 's'}${p.mp ? ' · ' + p.mp + ' mapping' : ''}${!isDay() && p.r === 'S' && !p.x && p.miss ? ' · ' + p.miss + ' day' + (p.miss === 1 ? '' : 's') + ' missed' : ''}</span></div>` + (h || `<p class="${p.k === 'z' ? 'red' : 'mut'}" style="padding:0 18px">No check-in ${isDay() ? 'on this day' : 'in this period'}.${p.mp ? ' Did ' + p.mp + ' dealer mapping' + (isDay() ? ', last at ' + p.ml : '') + '.' : ''}</p>`);
+  el.innerHTML = `<div class="hd who">${BK}<h2>${esc(p.n)}</h2><span class="mut">${p.r === 'S' ? 'Team ' + esc(p.t) : esc(RN[p.r])} · ${vs.length} visit${vs.length === 1 ? '' : 's'}${p.mp ? ' · ' + p.mp + ' mapping' : ''}${!isDay() && p.r === 'S' && !p.x && p.miss ? ' · ' + p.miss + ' day' + (p.miss === 1 ? '' : 's') + ' missed' : ''}</span></div>` + (h || `<p class="${p.k === 'z' ? 'red' : 'mut'}" style="padding:0 18px">No check-in ${isDay() ? 'on this day' : 'in this period'}.${p.mp ? ' Did ' + p.mp + ' dealer mapping' + (isDay() ? ', last at ' + p.ml : '') + '.' : ''}</p>`);
   const inf = el.querySelector('.who .mut'); inf.textContent = inf.textContent.replace(/([^·]) /g, '$1\u00a0');   // 只在「·」後面換行
   el.scrollTop = y;
 }
@@ -1928,7 +1947,7 @@ const QS = { v: ['What is the next step?', 'When will the customer apply?', 'How
 function target() { const p = ST[selE]; if (p) { const v = selV && mine().find(x => x.i === selV); return { emp: p.e, name: p.n, team: p.t, vid: v ? v.i : '', label: v ? `${v.n} · ${dl(v.t.slice(0, 10))} ${v.t.slice(11)} · ${v.p}` : '', q: v ? QS.v : p.v.length || p.r !== 'S' && p.j.length ? QS.e.slice(1) : QS.e }; } return selT ? { team: selT, name: 'Team ' + selT, vid: '', label: '', q: QS.t } : null; }
 function clearPv() { PV = null; pvErr = ''; }
 function ask() {
-  const a = $('ask'); a.hidden = !D || !D.admin; $('side').classList.toggle('noask', a.hidden); if (a.hidden) return;
+  const a = $('ask'); a.hidden = !D || !D.admin || (innerWidth > 900 && !ST[selE] && !selT); $('side').classList.toggle('noask', a.hidden); if (a.hidden) return;
   const t = target(); $('askT').textContent = t ? 'Ask ' + t.name : 'Ask in the Telegram group';
   const th = t ? (D.asks || []).filter(x => t.vid ? x.v === t.vid : t.emp ? x.e === t.emp : x.k === 'team' && x.tm === t.team) : [], g = {}; th.forEach(x => (g[x.v || ''] = g[x.v || ''] || []).push(x));
   $('thread').innerHTML = t ? (t.label ? `<p class="mut" style="font-size:12px">About ${esc(t.label)}</p>` : '') + (t.vid || !t.emp ? th.map(x => thr(x)).join('') : Object.keys(g).map(k => `<div class="dg">${k ? esc(g[k][0].lb) : 'Not about a visit'}</div>` + g[k].map(x => thr(x)).join('')).join('')) : '<p class="mut" style="font-size:13px">Choose a person, a visit or a team first.</p>';
@@ -1962,7 +1981,8 @@ document.addEventListener('click', async e => {
   if (a === 'emp') { selE = selE === k && tab === 'team' && innerWidth > 900 ? '' : k; selT = selE ? selT : ''; selV = ''; clearPv(); if (innerWidth <= 900) tab = 'map'; render(); $('stops').scrollTop = 0; const v = mine(); if (v.length) pics((isDay() ? v.slice(0, 5) : v.slice(-5)).map(x => x.i), true); return; }
   if (a === 'team') { selT = selT === k && !selE ? '' : k; selE = selV = ''; clearPv(); if (innerWidth <= 900) tab = 'map'; return render(); }
   if (a === 'askf') { askF = k; return render(); }
-  if (a === 'home') { selE = selV = ''; clearPv(); return render(); }
+  if (a === 'ht') { homeT = k; stops(); $('stops').scrollTop = 0; return; }
+  if (a === 'home') { if (!selE) selT = ''; selE = selV = ''; clearPv(); return render(); }
   if (a === 'goask') {   // 跳到那次拜訪；不在目前日期就換日期
     const q = (D.asks || []).find(x => x.id === k); if (!q) return; clearPv(); sec = '';
     if (q.k === 'team') { selT = q.tm; selE = selV = ''; tab = 'ask'; return render(); }
