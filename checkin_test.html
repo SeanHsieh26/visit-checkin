@@ -59,6 +59,7 @@ button,input,textarea{font:inherit;color:inherit}
 .pb.out{border:2px solid var(--navy);background:#fff;color:var(--navy)}
 .tag{font-size:14px;font-weight:700;color:#0F6E56;margin:0}
 .row .tag{font-size:13px;display:block}
+.nct{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:6px;background:#DCE6F5;color:#13294B;font-size:12.5px;font-weight:700;vertical-align:2px;white-space:nowrap}
 .warn{background:var(--red);color:#fff;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600}
 .static{font-size:15px;color:var(--mut);padding:6px 2px}
 .sbtn{flex:none;width:104px;min-height:44px;padding:0 8px;border-radius:10px;border:0;background:#F1E8CF;color:#4A3D17;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -168,13 +169,13 @@ let gps = { lat: null, lng: null, acc: null, state: 'locating' }, watchId = null
 let st, bind = { loc: null, cam: null, err: '', busy: false };
 
 function resetForm() {
-  st = { mode: 'now', type: 'Dealer', dealer: null, src: '', q: '', results: [], nearby: [], manual: false, mname: '', purp: '',
+  st = { mode: 'now', type: 'Dealer', dealer: null, src: '', q: '', results: [], nearby: [], manual: false, mname: '', mnc: null, purp: '',
     comp: [], cq: '', cname: '', mOk: false, sOpen: false, nearAll: false, resAll: false, photo: null, photoTime: null, photoGps: null, cards: [], note: '', vtime: '', why: '', farWhy: '', err: '', rid: newId(), sending: false, far: 0, farOk: false };
 }
 resetForm();
 let PRE = ''; try { PRE = sessionStorage.getItem('ckPre') || ''; sessionStorage.removeItem('ckPre'); } catch (e) {}   // Portal 車商頁「Check in here」帶來的車商代號
 function applyPre() { if (!PRE || !DEALERS) return; const d = DEALERS.find(x => x.code === PRE); if (!d) return; PRE = ''; if (st.dealer) return;
-  st.type = d.nc ? 'New car sales' : 'Dealer'; st.dealer = d; st.src = 'search'; st.sOpen = false; st.manual = false; }
+  st.type = 'Dealer'; st.dealer = d; st.src = 'search'; st.sOpen = false; st.manual = false; }
 
 async function api(action, body) {
   const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -254,6 +255,7 @@ function updateGpsBadge() { const b = document.getElementById('gpsb'); if (b) b.
 function setDealers(list) {
   DEALERS = list.map(d => ({ code: d[0], name: d[1], nc: d[2] === 1, la: d[3], lo: d[4], gtype: d[5], full: d[6] || '', key: norm(d[0] + ' ' + d[1] + ' ' + (d[6] || '')),
     words: String(d[1] + ' ' + (d[6] || '')).toLowerCase().split(/[\s()_,.]+/).map(norm) }));
+  if (['review', 'far', 'sending', 'done'].indexOf(view) < 0 && st.dealer && !DEALERS.some(d => d.code === st.dealer.code)) st.dealer = null;   // 名單更新後已不能選的車商
   applyPre(); lastNearbyAt = null; loadNearby();
   if (st.q.trim()) runSearch();
   if (view === 'form') rerenderKeepFocus();
@@ -269,21 +271,27 @@ async function loadDealers(tries = 0) {
     setDealers(r.dealers);
   } catch (e) { if (tries < 2 && !DEALERS) setTimeout(() => loadDealers(tries + 1), 2000); else if (!DEALERS) { DEALERS = []; st.dealerErr = true; if (view === 'form') rerenderKeepFocus(); } }
 }
-function kindList() { if (st.type === 'Customer') return []; const nc = st.type !== 'Dealer'; return (DEALERS || []).filter(d => d.nc === nc); }
+// 12-23：Visit type 只剩 Dealer／Customer，二手車商和新車展間在同一份名單；送出的類型由選到的車商決定（手動輸入時自己選）
+function kindList() { return st.type === 'Customer' ? [] : DEALERS || []; }
+const isNew = () => st.dealer ? !!st.dealer.nc : st.manual && st.mnc === true;
+const sendType = () => st.type === 'Customer' ? 'Customer' : isNew() ? 'New car sales' : 'Dealer';
+const typeLabel = () => st.type === 'Customer' ? 'Customer' : isNew() ? 'New car dealer' : 'Dealer';
+const NC_TAG = '<span class="nct">New car</span>';
 function loadNearby() {
   if (gps.state !== 'ok' || !DEALERS) return;
   lastNearbyAt = { lat: gps.lat, lng: gps.lng };
   const R = Number(SETTINGS.nearbyRadius || 150), N = Number(SETTINGS.nearbyLimit || 12);
-  st.nearby = kindList().filter(d => d.la != null && d.lo != null)
-    .map(d => ({ code: d.code, name: d.name, gtype: d.gtype, dist: Math.round(moved({ lat: gps.lat, lng: gps.lng }, { lat: d.la, lng: d.lo })) }))
-    .filter(d => d.dist <= R).sort((a, b) => a.dist - b.dist).slice(0, N);
+  const near = kindList().filter(d => d.la != null && d.lo != null)
+    .map(d => ({ code: d.code, name: d.name, gtype: d.gtype, nc: d.nc, dist: Math.round(moved({ lat: gps.lat, lng: gps.lng }, { lat: d.la, lng: d.lo })) }))
+    .filter(d => d.dist <= R).sort((a, b) => a.dist - b.dist);
+  st.nearby = near.filter(d => !d.nc).slice(0, N).concat(near.filter(d => d.nc).slice(0, N)).sort((a, b) => a.dist - b.dist);
   if (view === 'form') rerenderKeepFocus();
 }
 function runSearch() {
   const nq = norm(st.q);
   if (!nq || !DEALERS) { st.results = []; return; }
   st.results = kindList().filter(d => d.key.includes(nq)).map(d => ({ d, rank: d.words.includes(nq) || norm(d.code) === nq ? 0 : d.words.some(w => w.startsWith(nq)) ? 1 : 2 }))
-    .sort((a, b) => a.rank - b.rank || a.d.name.localeCompare(b.d.name)).slice(0, 10).map(x => ({ code: x.d.code, name: x.d.name, gtype: x.d.gtype }));
+    .sort((a, b) => a.rank - b.rank || a.d.name.localeCompare(b.d.name)).slice(0, 20).map(x => ({ code: x.d.code, name: x.d.name, gtype: x.d.gtype, nc: x.d.nc }));
 }
 function rerenderKeepFocus() {
   const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart;
@@ -316,30 +324,30 @@ function render() {
 
 function rowsHtml(a, dist) {
   return a.map(d => { const on = st.dealer && st.dealer.code === d.code;
-    return `<button class="row ${on ? 'on' : ''}" data-d="${esc(d.code)}" data-src="${dist ? 'nearby' : 'search'}"><span class="ic">${on ? ICON_OK : ICON_PIN}</span><span class="nm">${on ? `<span class="tag">✓ ${chose()}</span>` : ''}<b>${esc(d.name)}</b><span class="t">${esc(d.code)}${d.gtype ? ' · ' + esc(d.gtype) : ''}</span></span>${dist ? `<span class="d">${d.dist} m</span>` : ''}</button>`; }).join('');
+    return `<button class="row ${on ? 'on' : ''}" data-d="${esc(d.code)}" data-src="${dist ? 'nearby' : 'search'}"><span class="ic">${on ? ICON_OK : ICON_PIN}</span><span class="nm">${on ? `<span class="tag">✓ ${chose()}</span>` : ''}<b>${esc(d.name)}${d.nc ? NC_TAG : ''}</b><span class="t">${esc(d.code)}${d.gtype ? ' · ' + esc(d.gtype) : ''}</span></span>${dist ? `<span class="d">${d.dist} m</span>` : ''}</button>`; }).join('');
 }
 
 function lateOpen() { return hhmm(new Date()) < String(SETTINGS.lateCutoff || '20:00'); }
 
-function chose() { return st.type === 'Dealer' ? 'You chose this dealer' : 'You chose this showroom'; }
-function dealerBox(nw) {
-  const noun = nw ? 'New car dealer' : 'Dealer';
+function chose() { return isNew() ? 'You chose this showroom' : 'You chose this dealer'; }
+function dealerBox() {
+  const noun = 'Dealer';
   const loading = !DEALERS ? '<div class="static">Loading dealer list…</div>' : '';
   const noNearby = gps.state === 'ok' && DEALERS && !st.nearby.length;
   let body = '', right = '';
   if (st.manual && st.mOk) {
     right = `<button class="sbtn" data-act="manchange">Change</button>`;
-    body = `<p class="tag">✓ ${nw ? 'You added a new showroom' : 'You added a new dealer'}</p><div class="pick"><div class="pv">New: ${esc(st.mname.trim())}</div></div>`;
+    body = `<p class="tag">✓ ${st.mnc ? 'You added a new showroom' : 'You added a new dealer'}</p><div class="pick"><div class="pv">New: ${esc(st.mname.trim())}${st.mnc ? NC_TAG : ''}</div></div>`;
   } else if (st.manual) {
     right = `<button class="sbtn plain" data-act="mancancel">Cancel</button>`;
-    body = `<label class="hint" for="mn">${nw ? 'Brand and branch, e.g. OMODA_Sensok' : 'Dealer or garage name'}</label><div class="pick"><input id="mn" class="inp focus" value="${esc(st.mname)}" autocomplete="off"><button class="pb solid" id="mok" data-act="manok" ${st.mname.trim() ? '' : 'disabled'}>Confirm</button></div>`;
+    body = `<p class="hint">What does this dealer sell?</p><div class="seg"><button data-nc="0" class="${st.mnc === false ? 'on' : ''}">Used car</button><button data-nc="1" class="${st.mnc === true ? 'on' : ''}">New car</button></div><label class="hint" for="mn">${st.mnc ? 'Brand and branch, e.g. OMODA_Sensok' : 'Dealer or garage name'}</label><div class="pick"><input id="mn" class="inp focus" value="${esc(st.mname)}" autocomplete="off"><button class="pb solid" id="mok" data-act="manok" ${st.mname.trim() && st.mnc !== null ? '' : 'disabled'}>Confirm</button></div>`;
   } else {
     const shownNear = st.nearAll ? st.nearby : st.nearby.slice(0, 5);
-    const sel = st.dealer && !shownNear.find(d => d.code === st.dealer.code) ? `<p class="tag">✓ ${chose()}</p><div class="pick"><div class="pv">${esc(st.dealer.name)}<small>${esc(st.dealer.code)}</small></div></div>` : '';
+    const sel = st.dealer && !shownNear.find(d => d.code === st.dealer.code) ? `<p class="tag">✓ ${chose()}</p><div class="pick"><div class="pv">${esc(st.dealer.name)}${st.dealer.nc ? NC_TAG : ''}<small>${esc(st.dealer.code)}</small></div></div>` : '';
     let near = '';
     if (gps.state !== 'ok') near = `<div class="static">${gps.state === 'bad' ? 'Location is off. Please allow location for Telegram.' + (tlDenied() ? ' <button class="chip" id="tlset">Open settings</button>' : '') : 'Finding your location…'}</div>`;
     else if (loading) near = loading;
-    else if (noNearby) near = `<div class="warn">No saved ${nw ? 'showroom' : 'dealer'} nearby. Please search below.</div>`;
+    else if (noNearby) near = `<div class="warn">No saved dealer nearby. Please search below.</div>`;
     else { const shown = st.nearAll ? st.nearby : st.nearby.slice(0, 5);
       near = `<div class="list">${rowsHtml(shown, true)}</div>${st.nearby.length > 5 && !st.nearAll ? `<button class="more" data-act="nearmore">+ ${st.nearby.length - 5} more nearby</button>` : ''}`; }
     const open = st.sOpen || (noNearby && !sel);
@@ -349,11 +357,11 @@ function dealerBox(nw) {
       if (st.q.trim()) {
         if (loading) res = loading;
         else if (st.dealerErr && !DEALERS.length) res = '<div class="warn">Could not load the dealer list. Please close and open this page again.</div>';
-        else if (!st.results.length) res = `<div class="warn">No ${nw ? 'showroom' : 'dealer'} found. Check the spelling or enter it yourself.</div>`;
+        else if (!st.results.length) res = `<div class="warn">No dealer found. Check the spelling or enter it yourself.</div>`;
         else { const shown = st.resAll ? st.results : st.results.slice(0, 5);
           res = `<div class="list">${rowsHtml(shown, false)}</div>${st.results.length > 5 && !st.resAll ? `<button class="more" data-act="resmore">+ ${st.results.length - 5} more results</button>` : ''}`; }
       }
-      body = `${noNearby ? near : ''}<label class="hint" for="q">${nw ? 'Search by brand or branch' : 'Search by name or code'}</label><input id="q" class="inp focus" value="${esc(st.q)}" placeholder="${nw ? 'Toyota or 60M' : 'S-Auto or V012230256'}" autocomplete="off">${res ? `<div id="res" style="display:flex;flex-direction:column;gap:8px">${res}</div>` : ''}`;
+      body = `${noNearby ? near : ''}<label class="hint" for="q">Search by name, brand, branch or code</label><input id="q" class="inp focus" value="${esc(st.q)}" placeholder="S-Auto or Toyota 60M" autocomplete="off">${res ? `<div id="res" style="display:flex;flex-direction:column;gap:8px">${res}</div>` : ''}`;
     } else {
       right = sel ? `<button class="sbtn" data-act="dchange">Change</button>` : `<button class="sbtn" data-act="search">${ICON_SEARCH}Search</button>`;
       body = sel && noNearby ? sel : `${sel}${near}`;
@@ -365,7 +373,7 @@ function dealerBox(nw) {
 }
 
 function renderForm() {
-  const nw = st.type === 'New car sales', cu = st.type === 'Customer';
+  const cu = st.type === 'Customer';
   const cq = norm(st.cq);
   const cands = COMPANIONS.filter(p => !st.comp.includes(p.empId) && (!cq || norm(p.name + ' ' + p.tgName + ' ' + p.username).includes(cq)));
   const roleLabel = p => p.role === '組長' ? 'Team leader' : p.role === 'Section主管' ? 'Section manager' : 'Team ' + p.team;
@@ -375,8 +383,8 @@ function renderForm() {
 <div class="sec"><p class="lab">Where are you?</p><div class="seg"><button data-m="now" class="${st.mode === 'now' ? 'on' : ''}">Visiting now</button><button data-m="late" class="${st.mode === 'late' ? 'on' : ''}" ${lateOpen() ? '' : 'disabled'}>Earlier visit</button></div>
 ${!lateOpen() ? `<p class="hint">Earlier visits can be recorded until ${cut} each day.</p>` : ''}
 ${st.mode === 'late' ? `<div class="late">Earlier visits can be recorded until <b>${cut} today</b>. Use a photo taken during the visit.${SUP() ? '<span class="supl">Your earlier visit counts only after Sean Hsieh approves it.</span>' : ''}<label for="vt">Visit time</label><input id="vt" class="inp" type="time" value="${esc(st.vtime)}"><label for="why">Why are you recording it later?</label><input id="why" class="inp" value="${esc(st.why)}" placeholder="No signal at the dealer"></div>` : ''}</div>
-<div class="sec"><p class="lab">Visit type</p><div class="seg three"><button data-t="Dealer" class="${st.type === 'Dealer' ? 'on' : ''}">Dealer</button><button data-t="New car sales" class="${nw ? 'on' : ''}">New car sales</button><button data-t="Customer" class="${cu ? 'on' : ''}">Customer</button></div></div>
-${cu ? `<div class="sec"><label class="lab" for="cn">Customer name <span class="req">*</span></label><input id="cn" class="inp" value="${esc(st.cname)}" placeholder="Customer's full name" autocomplete="off"></div>` : dealerBox(nw)}
+<div class="sec"><p class="lab">Visit type</p><div class="seg"><button data-t="Dealer" class="${st.type === 'Dealer' ? 'on' : ''}">Dealer</button><button data-t="Customer" class="${cu ? 'on' : ''}">Customer</button></div></div>
+${cu ? `<div class="sec"><label class="lab" for="cn">Customer name <span class="req">*</span></label><input id="cn" class="inp" value="${esc(st.cname)}" placeholder="Customer's full name" autocomplete="off"></div>` : dealerBox()}
 <div class="sec"><p class="lab">Purpose of visit <span class="req">*</span></p><div class="pgrid">${purposeList().map(p => `<button class="${st.purp === p ? 'on' : ''}" data-p="${p}">${p}</button>`).join('')}</div></div>
 ${SUP() ? `<div class="sec"><p class="lab">Who is with you?</p><p class="supnote">If a salesperson is with you, the salesperson checks in and adds you. Then this visit counts as your <b>join</b>, not your own visit.</p></div>` : `<div class="sec"><div class="hrow"><p class="lab">Who is with you?</p><span class="cnt">${st.comp.length}/6</span></div>
 ${compChips ? `<div class="chips">${compChips}</div>` : ''}
@@ -408,7 +416,7 @@ function check() {
     if (!st.why.trim()) return 'Please tell us why you are recording it later.';
   }
   if (st.type === 'Customer') { if (!st.cname.trim()) return 'Please enter the customer name.'; }
-  else if (st.manual && !st.mOk) return st.mname.trim() ? 'Please tap Confirm to save the dealer name.' : 'Please enter the dealer name and tap Confirm.';
+  else if (st.manual && !st.mOk) return st.mnc === null ? 'Please choose Used car or New car.' : st.mname.trim() ? 'Please tap Confirm to save the dealer name.' : 'Please enter the dealer name and tap Confirm.';
   else if (!st.dealer && !(st.manual && st.mname.trim())) return 'Please choose the dealer.';
   if (!st.purp) return 'Please choose the purpose of the visit.';
   if (st.purp === 'Other' && !st.note.trim()) return 'Please write what the visit was about in Visit notes.';
@@ -419,7 +427,7 @@ function check() {
 function renderReview() {
   const names = st.comp.map(e => (COMPANIONS.find(x => x.empId === e) || {}).name || e);
   root.innerHTML = `${header()}<div class="main"><div class="mid" style="padding:16px 4px"><p class="lab" style="text-align:left;margin-bottom:8px">Please check before sending</p>
-${st.farOk ? '<p class="farnote">You are far from this dealer. This visit goes to Sean Hsieh for review.</p>' : ''}<div class="sum"><div><span>Mode</span>${st.mode === 'now' ? 'Visiting now' : 'Earlier visit at ' + esc(st.vtime)}</div><div><span>Type</span>${esc(st.type)}</div><div><span>${st.type === 'Customer' ? 'Customer' : 'Dealer'}</span>${esc(dealerLabel())}</div><div><span>Purpose</span>${esc(st.purp)}</div><div><span>With</span>${esc(names.join(', ') || 'Nobody')}</div>${st.cards.length ? `<div><span>Name cards</span>${st.cards.length}</div>` : ''}${st.note ? `<div><span>Notes</span>${esc(st.note)}</div>` : ''}</div>
+${st.farOk ? '<p class="farnote">You are far from this dealer. This visit goes to Sean Hsieh for review.</p>' : ''}<div class="sum"><div><span>Mode</span>${st.mode === 'now' ? 'Visiting now' : 'Earlier visit at ' + esc(st.vtime)}</div><div><span>Type</span>${esc(typeLabel())}</div><div><span>${st.type === 'Customer' ? 'Customer' : 'Dealer'}</span>${esc(dealerLabel())}</div><div><span>Purpose</span>${esc(st.purp)}</div><div><span>With</span>${esc(names.join(', ') || 'Nobody')}</div>${st.cards.length ? `<div><span>Name cards</span>${st.cards.length}</div>` : ''}${st.note ? `<div><span>Notes</span>${esc(st.note)}</div>` : ''}</div>
 ${st.photo ? `<p class="lab" style="text-align:left;margin:14px 0 8px">Your photo</p><div class="shot"><img src="${st.photo}" alt="Your visit photo"></div>` : ''}
 ${st.cards.length && st.type !== 'Customer' ? `<p class="lab" style="text-align:left;margin:14px 0 8px">Name cards</p><div class="thumbs">${st.cards.map((u, i) => `<div><img src="${u}" alt="Name card ${i + 1}"></div>`).join('')}</div>` : ''}</div></div>
 <div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="send">Send</button><button class="btn2" id="back">Go back and edit</button></div>`;
@@ -586,7 +594,7 @@ document.getElementById('fileCards').addEventListener('change', async e => {
 async function send() {
   if (st.sending) return;
   st.sending = true; view = 'sending'; render();
-  const body = { requestId: st.rid, mode: st.mode, type: st.type, dealerCode: st.dealer ? st.dealer.code : '', dealerSource: st.src,
+  const body = { requestId: st.rid, mode: st.mode, type: sendType(), dealerCode: st.dealer ? st.dealer.code : '', dealerSource: st.src,
     manualName: st.type === 'Customer' || st.dealer ? '' : st.mname.trim(), customerName: st.type === 'Customer' ? st.cname.trim() : '', purpose: st.purp, companions: st.comp, note: st.note.trim(),
     lat: gps.lat, lng: gps.lng, accuracy: gps.acc, phoneTime: Date.now(), photo: st.photo, photoTime: st.photoTime, photoGps: st.photoGps,
     cards: st.type === 'Customer' ? [] : st.cards, visitTime: st.vtime, lateReason: st.why.trim(), farConfirm: !!st.farOk, farNote: st.farOk ? String(st.farWhy || '').trim() : '' };
@@ -615,16 +623,17 @@ root.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const k = b.dataset;
   if (b.id === 'toPortal') { askLeave(); return; }
   if (k.m) { st.mode = k.m; st.photo = null; st.photoTime = null; st.photoGps = null; }
-  else if (k.t) { st.type = k.t; st.dealer = null; st.q = ''; st.results = []; st.manual = false; st.mOk = false; st.mname = ''; st.sOpen = false; st.nearAll = false; st.resAll = false; st.nearby = []; lastNearbyAt = null; if (purposeList().indexOf(st.purp) < 0) st.purp = ''; loadNearby(); }
-  else if (k.d) { st.dealer = st.nearby.concat(st.results).find(x => x.code === k.d) || st.dealer; st.src = k.src; st.manual = false; st.mOk = false; st.mname = ''; if (k.src === 'search') { st.sOpen = false; st.q = ''; st.results = []; st.resAll = false; } }
+  else if (k.t) { st.type = k.t; st.dealer = null; st.q = ''; st.results = []; st.manual = false; st.mOk = false; st.mname = ''; st.mnc = null; st.sOpen = false; st.nearAll = false; st.resAll = false; st.nearby = []; lastNearbyAt = null; if (purposeList().indexOf(st.purp) < 0) st.purp = ''; loadNearby(); }
+  else if (k.d) { st.dealer = st.nearby.concat(st.results).find(x => x.code === k.d) || st.dealer; st.src = k.src; st.manual = false; st.mOk = false; st.mname = ''; st.mnc = null; if (k.src === 'search') { st.sOpen = false; st.q = ''; st.results = []; st.resAll = false; } }
   else if (k.act === 'dchange') { st.dealer = null; st.sOpen = true; st.q = ''; st.results = []; render(); const n = document.getElementById('q'); if (n) n.focus(); return; }
-  else if (k.act === 'manok') { if (!st.mname.trim()) return; st.mOk = true; st.err = ''; }
+  else if (k.nc !== undefined) st.mnc = k.nc === '1';
+  else if (k.act === 'manok') { if (!st.mname.trim() || st.mnc === null) return; st.mOk = true; st.err = ''; }
   else if (k.act === 'manchange') { st.mOk = false; render(); const n = document.getElementById('mn'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } return; }
   else if (k.act === 'search') { st.sOpen = !st.sOpen; if (st.sOpen) { st.q = ''; st.results = []; st.resAll = false; } render(); const n = document.getElementById('q'); if (n) n.focus(); return; }
   else if (k.act === 'nearmore') st.nearAll = true;
   else if (k.act === 'resmore') st.resAll = true;
   else if (k.act === 'man') { st.manual = true; st.dealer = null; if (!st.mname.trim()) st.mname = st.q.trim(); render(); const n = document.getElementById('mn'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } return; }
-  else if (k.act === 'mancancel') { st.manual = false; st.mOk = false; st.mname = ''; }
+  else if (k.act === 'mancancel') { st.manual = false; st.mOk = false; st.mname = ''; st.mnc = null; }
   else if (k.p) st.purp = k.p;
   else if (k.c) { if (st.comp.length < 6 && !st.comp.includes(k.c)) st.comp.push(k.c); st.cq = ''; }
   else if (k.rc) st.comp = st.comp.filter(x => x !== k.rc);
@@ -664,7 +673,7 @@ root.addEventListener('input', e => {
     st.q = t.value; st.resAll = false; runSearch();
     const p = t.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(p, p); return;
   }
-  if (id === 'eid') bind.eid = t.value; if (id === 'mn') { st.mname = t.value; const ok = document.getElementById('mok'); if (ok) ok.disabled = !t.value.trim(); } if (id === 'note') st.note = t.value; if (id === 'cn') st.cname = t.value; if (id === 'vt') st.vtime = t.value; if (id === 'why') st.why = t.value; if (id === 'farwhy') st.farWhy = t.value;
+  if (id === 'eid') bind.eid = t.value; if (id === 'mn') { st.mname = t.value; const ok = document.getElementById('mok'); if (ok) ok.disabled = !t.value.trim() || st.mnc === null; } if (id === 'note') st.note = t.value; if (id === 'cn') st.cname = t.value; if (id === 'vt') st.vtime = t.value; if (id === 'why') st.why = t.value; if (id === 'farwhy') st.farWhy = t.value;
 });
 
 start();
