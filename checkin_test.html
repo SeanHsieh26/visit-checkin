@@ -59,7 +59,7 @@ button,input,textarea{font:inherit;color:inherit}
 .pb.out{border:2px solid var(--navy);background:#fff;color:var(--navy)}
 .tag{font-size:14px;font-weight:700;color:#0F6E56;margin:0}
 .row .tag{font-size:13px;display:block}
-.nct{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:6px;background:#DCE6F5;color:#13294B;font-size:12.5px;font-weight:700;vertical-align:2px;white-space:nowrap}
+.nct{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:6px;background:#DCE6F5;color:#13294B;font-size:12.5px;font-weight:700;vertical-align:2px;white-space:nowrap}
 .warn{background:var(--red);color:#fff;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600}
 .static{font-size:15px;color:var(--mut);padding:6px 2px}
 .sbtn{flex:none;width:104px;min-height:44px;padding:0 8px;border-radius:10px;border:0;background:#F1E8CF;color:#4A3D17;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -324,7 +324,7 @@ function render() {
 
 function rowsHtml(a, dist) {
   return a.map(d => { const on = st.dealer && st.dealer.code === d.code;
-    return `<button class="row ${on ? 'on' : ''}" data-d="${esc(d.code)}" data-src="${dist ? 'nearby' : 'search'}"><span class="ic">${on ? ICON_OK : ICON_PIN}</span><span class="nm">${on ? `<span class="tag">✓ ${chose()}</span>` : ''}<b>${esc(d.name)}${d.nc ? NC_TAG : ''}</b><span class="t">${esc(d.code)}${d.gtype ? ' · ' + esc(d.gtype) : ''}</span></span>${dist ? `<span class="d">${d.dist} m</span>` : ''}</button>`; }).join('');
+    return `<button class="row ${on ? 'on' : ''}" data-d="${esc(d.code)}" data-src="${dist ? 'nearby' : 'search'}"><span class="ic">${on ? ICON_OK : ICON_PIN}</span><span class="nm">${on ? `<span class="tag">✓ ${chose()}</span>` : ''}<b>${d.nc ? NC_TAG : ''}${esc(d.name)}</b><span class="t">${esc(d.code)}${d.gtype ? ' · ' + esc(d.gtype) : ''}</span></span>${dist ? `<span class="d">${d.dist} m</span>` : ''}</button>`; }).join('');
 }
 
 function lateOpen() { return hhmm(new Date()) < String(SETTINGS.lateCutoff || '20:00'); }
@@ -337,13 +337,13 @@ function dealerBox() {
   let body = '', right = '';
   if (st.manual && st.mOk) {
     right = `<button class="sbtn" data-act="manchange">Change</button>`;
-    body = `<p class="tag">✓ ${st.mnc ? 'You added a new showroom' : 'You added a new dealer'}</p><div class="pick"><div class="pv">New: ${esc(st.mname.trim())}${st.mnc ? NC_TAG : ''}</div></div>`;
+    body = `<p class="tag">✓ ${st.mnc ? 'You added a new showroom' : 'You added a new dealer'}</p><div class="pick"><div class="pv"><span>${st.mnc ? NC_TAG : ''}New: ${esc(st.mname.trim())}</span></div></div>`;
   } else if (st.manual) {
     right = `<button class="sbtn plain" data-act="mancancel">Cancel</button>`;
     body = `<p class="hint">What does this dealer sell?</p><div class="seg"><button data-nc="0" class="${st.mnc === false ? 'on' : ''}">Used car</button><button data-nc="1" class="${st.mnc === true ? 'on' : ''}">New car</button></div><label class="hint" for="mn">${st.mnc ? 'Brand and branch, e.g. OMODA_Sensok' : 'Dealer or garage name'}</label><div class="pick"><input id="mn" class="inp focus" value="${esc(st.mname)}" autocomplete="off"><button class="pb solid" id="mok" data-act="manok" ${st.mname.trim() && st.mnc !== null ? '' : 'disabled'}>Confirm</button></div>`;
   } else {
     const shownNear = st.nearAll ? st.nearby : st.nearby.slice(0, 5);
-    const sel = st.dealer && !shownNear.find(d => d.code === st.dealer.code) ? `<p class="tag">✓ ${chose()}</p><div class="pick"><div class="pv">${esc(st.dealer.name)}${st.dealer.nc ? NC_TAG : ''}<small>${esc(st.dealer.code)}</small></div></div>` : '';
+    const sel = st.dealer && !shownNear.find(d => d.code === st.dealer.code) ? `<p class="tag">✓ ${chose()}</p><div class="pick"><div class="pv"><span>${st.dealer.nc ? NC_TAG : ''}${esc(st.dealer.name)}</span><small>${esc(st.dealer.code)}</small></div></div>` : '';
     let near = '';
     if (gps.state !== 'ok') near = `<div class="static">${gps.state === 'bad' ? 'Location is off. Please allow location for Telegram.' + (tlDenied() ? ' <button class="chip" id="tlset">Open settings</button>' : '') : 'Finding your location…'}</div>`;
     else if (loading) near = loading;
