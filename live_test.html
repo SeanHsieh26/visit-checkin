@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <title>Live board (TEST)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="leaflet-1.9.4.css" media="print" onload="this.media='all'">
+<script async src="leaflet-1.9.4.js" onload="window.mapReady&&mapReady()" onerror="window.mapFail=1;window.mapReady&&mapReady()"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--navy:#13294B;--ink:#1B2433;--mut:#5E6878;--line:#D5DBE6;--soft:#EDF0F5;--bg:#EEF1F6;--gold:#D4BE84;--sand:#F1E8CF;--red:#B42318;--orange:#C2560C;--green:#1F6E3A;--blue:#1D4ED8}
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -1824,7 +1824,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '3.0', POLL = 10000;
+const BOARD_VERSION = '3.0.1', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -1834,11 +1834,14 @@ const dl = s => { const d = new Date(s + 'T00:00:00Z'); return WD[d.getUTCDay()]
 let session = initData ? '' : ls.get('session') || '', D = null, ver = '', preset = 'today', from = '', to = '', sec = '', selE = '', selT = '', selV = '', tab = innerWidth <= 900 ? 'home' : 'team', askF = 'mine', homeT = 'no', selD = '', mode = 'live', pgN = 0, liveSet = null, busy = false, last = 0, offline = false, timer = 0, PV = null, pvErr = '', PICS = {}, picErr = {};
 let map = null, layer = null, fitKey = '';
 async function api(action, body) {
-  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, initData ? { initData } : { session }, body || {})) });
+  const ac = /^lb_(data|dealers|pics)$/.test(action) ? new AbortController() : null, tm = ac && setTimeout(() => ac.abort(), 30000);
+  try {
+  const r = await fetch(API_URL, { signal: ac ? ac.signal : undefined, method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, initData ? { initData } : { session }, body || {})) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const j = await r.json();
   if (!j.ok && j.error === 'login' && !/^lb_qr/.test(action)) { signOut(); throw new Error('login'); }
   return j;
+  } finally { clearTimeout(tm); }
 }
 function signOut() { session = ''; ls.del('session'); ls.del('last'); D = null; ver = ''; STO = []; ASKS = []; tdAt = askAt = 0; af = ''; clearTimeout(timer); if (initData) return fatal('Please close this page and open it again from Telegram.'); showLogin(); }
 function fatal(t) { $('app').hidden = true; $('login').hidden = false; $('login').innerHTML = `<div class="lg"><h1>Live board</h1><p>${esc(t)}</p></div>`; }
@@ -2310,9 +2313,11 @@ document.addEventListener('keydown', e => { if (mode !== 'rep' || $('app').hidde
 
 // ===== 地圖 =====
 const DAYC = ['#5E6878', '#1B64BE', '#D9600F', '#6A4CE2', '#007A3D', '#D6409F', '#8A6400'], dayC = d => !byDay() ? '#13294B' : DAYC[new Date(d + 'T00:00:00Z').getUTCDay()], byDay = () => D.days.length <= 7;   // 顏色跟著星期幾，日～六
+window.mapReady = () => { if (!$('app').hidden && mode !== 'rep') drawMap(); };   // 地圖程式晚一點載好再畫
 function drawMap() {
-  if (!window.L) { $('map').innerHTML = '<p class="mut" style="padding:20px">The map could not load. Check the connection and refresh.</p>'; return; }
-  if (!map) { map = L.map('map', { zoomControl: true, preferCanvas: true }).setView([11.5564, 104.9282], 12); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map); layer = L.layerGroup().addTo(map); }
+  if (small() && !$('map').offsetWidth) return;   // 手機沒在看地圖就先不載
+  if (!window.L) { $('map').innerHTML = `<p class="mut" style="padding:20px">${window.mapFail ? 'The map could not load. Check the connection and refresh.' : 'Loading map…'}</p>`; return; }
+  if (!map) { $('map').innerHTML = ''; map = L.map('map', { zoomControl: true, preferCanvas: true }).setView([11.5564, 104.9282], 12); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map); layer = L.layerGroup().addTo(map); }
   map.invalidateSize(); layer.clearLayers(); if (!D) return;
   const ok = v => v.la != null && v.ln != null && Math.abs(v.la) > 1, vs = mine(), has = !!ST[selE], pts = [];
   const pool = D.visits.filter(v => ok(v) && (!ST[v.e] || inSec(ST[v.e])) && (!selT || has || (ST[v.e] || {}).t === selT));
