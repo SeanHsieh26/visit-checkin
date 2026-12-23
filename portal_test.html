@@ -392,6 +392,7 @@ function render() {
 // ===== 啟動 =====
 async function start() {
   if (tg) { tg.ready(); tg.expand(); }
+  if (initData && /^lb-[0-9a-f]{32}$/.test((tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '')) { let used = ''; try { used = sessionStorage.getItem('lbq') || ''; } catch (e) {} if (used !== tg.initDataUnsafe.start_param.slice(3)) { location.replace('live_test.html' + location.hash); return; } }   // 電腦版 Live board 的 QR code 登入
   if (!initData) { root.innerHTML = '<div class="mid"><h2>Please open this page from Telegram</h2></div>'; return; }
   await loadHome();
 }
@@ -438,6 +439,7 @@ function renderHome() {
   if (h.dealers) tiles.push(`<button class="tile" data-act="openDealers">${I.store}<b>Dealers</b><small>Search · Nearby</small></button>`);
   if (h.board) tiles.push(`<button class="tile" data-act="openBoard">${I.board}<b>Team board</b><small>Visits · Follow-ups</small></button>`);
   if (h.isAdmin) tiles.push(`<button class="tile" data-act="openApprovals">${h.approvals ? `<span class="badge b-overdue">${h.approvals}</span>` : ''}${I.shield}<b>Approvals</b><small>${h.approvals ? h.approvals + ' waiting for you' : 'Nothing waiting'}</small></button>`);
+  if (h.board && h.isAdmin) tiles.push(`<button class="tile" data-act="openLive">${I.board}<b>Live board</b><small>Map · Ask the group</small></button>`);
   if (h.checkin) tiles.push(`<button class="tile" data-act="openCheckin">${I.pin}<b>Check in</b><small>Record a visit</small></button>`);
   page('Sales Vehicle Portal (TEST)', `<p class="hint">${hi}. Choose a task.</p><div class="tiles">${tiles.join('')}</div>
 ${open ? '<p class="hint card">Badge colour: blue = to do, orange = due within 2 days, red = overdue.</p>' : ''}`);
@@ -1523,6 +1525,7 @@ root.addEventListener('click', async ev => {
   if (act === 'infoApprove') return infoDecide({ decision: 'approve' });
   if (act === 'infoReject') return infoDecide({ decision: 'reject', reason: el.dataset.r });
   if (act === 'infoRejectOther') { if (!otherReason.trim()) return; return infoDecide({ decision: 'reject', reason: otherReason.trim() }); }
+  if (act === 'openLive') { const sm = el.querySelector('small'); if (sm) sm.textContent = 'Opening…'; location.href = 'live_test.html' + location.hash; return; }
   if (act === 'openCheckin') { if (el.dataset.busy) return; el.dataset.busy = '1'; el.style.opacity = '.6'; const sm = el.querySelector('small'); if (sm) sm.textContent = 'Opening…'; location.href = 'checkin_test.html' + location.hash; return; }   // 同一視窗換頁到打卡頁（Telegram 登入資料會帶過去）
   if (act === 'openDealer') { if (view === 'tasks' && !(await camGate('tasks'))) return; return openDealer(Number(el.dataset.i)); }
   if (act === 'shoot') return shoot(Number(el.dataset.k));
