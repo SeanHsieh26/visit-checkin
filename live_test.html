@@ -1797,7 +1797,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '2.9', POLL = 10000;
+const BOARD_VERSION = '2.9.1', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2136,7 +2136,7 @@ function people(R) {   // 數字按鈕和名單
 }
 const chp = (q, n) => `<span class="chp ${q}" title="${esc(n)}">${esc(n)}</span>`, frac = z => (z.main.length ? `<span class="${z.go ? '' : 're'}">${z.go} of ${z.main.length}</span>` : '<span class="mu">–</span>');
 let plF = { S: 'A', L: 'T' };   // 右邊的類型按鈕，換人時保留
-function detail(z, R, full) {
+function pDetail(z, R, full) {
   if (!z) return '<p class="nt">Nobody.</p>'; plE = z.p.e;
   const band = (sub, k) => `<div class="band">${full ? '' : '<button class="bk0" data-a="pb">‹ Back</button>'}<div class="b0n"><h3>${esc(z.p.n)}</h3><p>${sub}</p></div>${k.map(x => `<div class="bnum"><b class="${x[2] || ''}">${x[1]}</b><small>${x[0]}</small></div>`).join('')}</div>`;
   if (plW === 'L') return band('Leads ' + tmN(z.p), [['Days out', `${z.d.size} of ${R.work.length}`], ['Own visits', z.own.length], ['Joint visits', z.jn.length], ['Sales coached', z.sl]]) + leadSheet(z, full);
@@ -2191,8 +2191,8 @@ function peopleHtml(R, print) {
   const cols = S ? [who(), { h: 'Team', v: x => x.p.t }, { h: 'Days', g: 'Check-in', k: 'n', v: x => x.d.size, t: x => re0(x.d.size) }, { h: 'Total', g: 'Visits', k: 'n', v: x => x.T, t: x => re0(x.T) }, { h: 'Main', g: 'Visits', k: 'n', v: x => x.M }, { h: 'Other', g: 'Visits', k: 'n', v: x => x.O }, { h: 'New', g: 'Visits', k: 'n', v: x => x.N }, { h: 'Visited', g: 'Main dealers', k: 'n', v: x => (x.main.length ? x.go / x.main.length : null), t: frac }]
     : [who(), { h: 'Leads', v: x => tmN(x.p) }, { h: 'Days out', k: 'n', gs: 1, v: x => x.d.size, t: x => re0(x.d.size) }, { h: 'Total', k: 'n', gs: 1, v: x => x.T, t: x => re0(x.T) }, { h: 'Own visits', k: 'n', v: x => x.own.length }, { h: 'Joint visits', k: 'n', v: x => x.jn.length }, { h: 'Sales coached', k: 'n', gs: 1, v: x => x.sl }];
   const list = grid('w' + plW, cols, P.l, [-1, 1], { c: 'pb', row: x => `class="go ${x === P.sel && !print && !phone ? 'op' : ''}" data-a="ps" data-k="${esc(x.p.e)}"` });
-  if (phone) return one ? `<section class="pn2">${detail(P.sel, R, false)}</section>` + ft : top + `<section class="lst">${bar}${list}</section>` + ft;
-  return top + `<div class="pw"><section class="lst">${bar}${list}</section><section class="pn2">${detail(P.sel, R, print)}</section></div>` + ft;
+  if (phone) return one ? `<section class="pn2">${pDetail(P.sel, R, false)}</section>` + ft : top + `<section class="lst">${bar}${list}</section>` + ft;
+  return top + `<div class="pw"><section class="lst">${bar}${list}</section><section class="pn2">${pDetail(P.sel, R, print)}</section></div>` + ft;
 }
 const repNote = R => `Working days ${span2(R.work[0], R.work[R.work.length - 1])} (${R.work.length}). Complete days only, so today is not included. Sales only. Leave is not recorded yet, so it counts as no check-in.`;
 const topL = () => { $('rep').scrollTop = 0; document.querySelectorAll('#rep .lst .sx,#rep .pn2').forEach(x => { x.scrollTop = 0; }); };
