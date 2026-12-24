@@ -5,26 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Live board (TEST)</title>
-<script>(function(){ // 手機檢查列（暫時）：只在手機寬度出現；不顯示也不記錄登入資料
-if(innerWidth>900)return;var t0=Date.now(),K='lbt_diag',d={b:0,gap:0,ts:0,te:0,ck:0,lt:'-',er:[],st:[],rz:0,rd:0},prev='';
-try{prev=localStorage.getItem(K)||''}catch(e){}
-var s=function(){return ((Date.now()-t0)/1000).toFixed(1)},el=null,lastB=Date.now();
-function txt(){return 'CHECK '+Math.round((Date.now()-t0)/1000)+'s | stop '+(d.gap/1000).toFixed(1)+'s | touch '+d.ts+'/'+d.te+' click '+d.ck+' '+d.lt+' | draw '+d.rd+' | size '+innerWidth+'x'+innerHeight+' chg '+d.rz+(document.hidden?' HIDDEN':'')+'\n'+d.st.slice(-4).join(' > ')+(d.er.length?'\nERR '+d.er.slice(-2).join(' || '):'')}
-function show(){if(el)el.textContent=txt()+(prev?'\nLAST TIME: '+prev.slice(0,230):'')}
-function save(){try{localStorage.setItem(K,txt().replace(/\n/g,' / ').slice(0,400))}catch(e){}}
-window.__dg=function(x){if(x.indexOf('drawn')===0)d.rd++;d.st.push(s()+' '+x);if(d.st.length>12)d.st.shift();save();show()};
-addEventListener('error',function(e){d.er.push(String(e.message||('load '+((e.target||{}).src||(e.target||{}).href||'?').split('/').pop().slice(0,30))).slice(0,140)+(e.lineno?' @'+e.lineno:''));save();show()},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason||{};d.er.push('rej '+String(r.message||r).slice(0,140));save();show()});
-function nm(e){var x=e.target;x=x&&x.closest&&(x.closest('[data-a]')||x);return x?(x.dataset&&x.dataset.a?x.dataset.a+':'+(x.dataset.a==='nv'?x.dataset.k:''):x.tagName+'#'+(x.id||'')):'?'}
-document.addEventListener('touchstart',function(e){d.ts++;d.lt=nm(e);show()},{capture:true,passive:true});
-document.addEventListener('touchend',function(){d.te++;show()},{capture:true,passive:true});
-document.addEventListener('click',function(e){d.ck++;d.lt=nm(e);__dg('tap '+d.lt)},true);
-addEventListener('resize',function(){d.rz++});
-var f0=window.fetch;window.fetch=function(u,o){var a='';try{a=JSON.parse(o.body).action}catch(e){}if(!a)return f0.apply(this,arguments);var t=Date.now();__dg('ask '+a);return f0.apply(this,arguments).then(function(r){__dg('got '+a+' '+((Date.now()-t)/1000).toFixed(1)+'s '+r.status);return r},function(e){__dg('fail '+a+' '+((Date.now()-t)/1000).toFixed(1)+'s '+e.name);throw e})};
-setInterval(function(){var n=Date.now();if(!document.hidden&&n-lastB-500>d.gap)d.gap=n-lastB-500;lastB=n;if(++d.b%4===0)save();show()},500);
-document.addEventListener('visibilitychange',function(){lastB=Date.now()});
-document.addEventListener('DOMContentLoaded',function(){var c=document.createElement('style');c.textContent='#dgb{position:fixed;left:0;right:0;bottom:0;height:118px;overflow:hidden;box-sizing:border-box;padding:6px 14px;background:#FFF3C4;color:#3A2E00;font:11px/1.35 Menlo,monospace;white-space:pre-wrap;word-break:break-word;pointer-events:none;z-index:99}@media (max-width:900px){#app{height:calc(100dvh - 118px)!important}}@media (min-width:901px){#dgb{display:none}}';document.head.appendChild(c);el=document.createElement('div');el.id='dgb';document.body.appendChild(el);show()});
-__dg('open')})();</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="leaflet-1.9.4.css" media="print" onload="this.media='all'">
 <script async src="leaflet-1.9.4.js" onload="window.mapReady&&mapReady()" onerror="window.mapFail=1;window.mapReady&&mapReady()"></script>
@@ -1977,7 +1957,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.6.1', POLL = 10000;
+const BOARD_VERSION = '4.6.2', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2103,13 +2083,13 @@ function want(force) {
   return S ? grab(a, b, force || !big ? '' : big.ver) : grab(f, t, force || !big ? '' : big.ver);
 }
 async function load(force) {
-  clearTimeout(timer); const td = ymd(kh()), quiet = p => p && p.catch(e => { if (e.message !== 'login') { offline = true; head(); } });
-  if (force) head();
+  clearTimeout(timer); const td = ymd(kh()), quiet = p => p && p.catch(e => { if (e.message !== 'login') { offline = true; drawHead(); } });
+  if (force) drawHead();
   if (stale() || force === 'all') quiet(want(force === 'all'));
   if (busy) { again = again || !!force; return; }
   busy = true;
-  try { const r = await grab(td, td, force ? '' : ver); if (r.same) head(); }
-  catch (e) { if (e.message === 'login') { busy = false; return; } offline = true; head(); }
+  try { const r = await grab(td, td, force ? '' : ver); if (r.same) drawHead(); }
+  catch (e) { if (e.message === 'login') { busy = false; return; } offline = true; drawHead(); }
   busy = false; if ($('app').hidden) return;
   if (again) { again = false; return load(true); }
   if (!offline) quiet(want());
@@ -2126,7 +2106,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !$
 function setRange(p, d) {
   preset = p; if (d) from = to = d; selV = ''; const [f, t] = range(); from = f; to = t;
   if (view()) return render();
-  render(); const w = want(); if (w) w.catch(e => { if (e.message !== 'login') { offline = true; head(); } }); else if (!busy) load(true);
+  render(); const w = want(); if (w) w.catch(e => { if (e.message !== 'login') { offline = true; drawHead(); } }); else if (!busy) load(true);
 }
 
 // ===== 統計 =====
@@ -2160,7 +2140,7 @@ function mKpi() {   // 電腦版上方那一排數字
   const S = Object.values(ST).filter(p => p.r === 'S' && inSec(p) && !p.x), B = Object.values(ST).filter(p => (p.r === 'L' || p.r === 'M') && inSec(p) && !p.x);
   return `<div class="mk3"><span><b>${S.reduce((a, p) => a + p.v.length, 0)}</b>sales visits</span><span><b>${S.filter(p => p.v.length).length}<small> of ${S.length}</small></b>sales checked in</span><span><b>${B.filter(p => p.v.length || p.j.length).length}<small> of ${B.length}</small></b>leaders checked in</span></div>`;
 }
-function head() {
+function drawHead() {
   if (small()) return mHead();
   return NX.status();
 }
@@ -2178,7 +2158,7 @@ function render() {
   const dk = selE + D?.from + D?.to; if (dk !== dayKey) { dayKey = dk; selD = ''; }
   if (D) ST = stats();
   $('app').classList.toggle('old', !!D && stale());
-  head(); if (!$('filters').contains(document.activeElement) || !/INPUT|SELECT/.test(document.activeElement.tagName)) filters();
+  drawHead(); if (!$('filters').contains(document.activeElement) || !/INPUT|SELECT/.test(document.activeElement.tagName)) filters();
   $('tabs').innerHTML = [['team', 'Team'], ['map', 'Map'], ['ask', 'Ask']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-a="tab" data-k="${k}">${l}</button>`).join('');
   if (small()) mTabs(); $('app').dataset.tab = small() ? mView() : tab;
   list(); stops(); ask(); drawMap();
@@ -2848,7 +2828,6 @@ function dragger(id, key, size, real) {
 dragger('dv', 'dw', e => innerWidth - e.clientX, () => $('side').offsetWidth);
 dragger('dh', 'ah', e => $('side').getBoundingClientRect().bottom - e.clientY - 5, () => $('ask').offsetHeight);
 sizes();
-if (window.__dg) { const r0 = render; let n = 0; render = function () { __dg('draw ' + (++n)); const r = r0.apply(this, arguments); __dg('drawn ' + n); return r; }; }
 (function boot() {
   if (tg && initData) { try { tg.ready(); tg.expand(); } catch (e) {} const sp = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '', m = /^lb-([0-9a-f]{32})$/.exec(sp); let used = ''; try { used = sessionStorage.getItem('lbq'); } catch (e) {} if (m && used !== m[1]) { try { sessionStorage.setItem('lbq', m[1]); } catch (e) {} return confirmLogin(m[1]); } return start(); }
   if (session) start(); else showLogin();
