@@ -307,6 +307,10 @@ button:disabled{opacity:.5;cursor:default}
 .gx{display:flex;align-items:center;gap:10px;width:100%;padding:10px 18px;border:0;border-top:1px solid var(--ln);background:none;font-size:13px;color:var(--t2);text-align:left}.gx b{margin-left:auto;font-weight:600}.gx i{width:7px;height:7px;border:solid var(--t2);border-width:0 1.6px 1.6px 0;transform:rotate(-45deg)}.gx[aria-expanded=true] i{transform:rotate(45deg) translate(-2px,-2px)}.gx:hover{background:#F7F8FA}.gxl{background:#FAFBFC}.mpg>b{min-width:42px}
 .cc{display:flex;align-items:center;gap:10px;padding:0 0 14px;font-size:14px}.cc button{border:0;background:none;color:#2563EB;font:500 14px Inter,sans-serif;cursor:pointer;padding:0}.cc .b{border:1px solid #D7DAE1;background:#FFFFFF;border-radius:8px;padding:7px 12px;margin-right:12px}.cc i{font-style:normal;color:#858C99}.cc b{font-weight:600}
 
+.tt{font-weight:600}html.nx{overflow-y:scroll}
+
+.pi{position:relative}.phx .pi{width:100%;height:100%}.ro{position:absolute;right:8px;top:8px;width:32px;height:32px;padding:7px;border:0;border-radius:8px;background:#000A;cursor:pointer;display:block}.ro svg{width:18px;height:18px;display:block;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ro:hover{background:#000D}.nzo .ro{right:24px;top:24px;width:44px;height:44px;padding:11px}.nzo .ro svg{width:22px;height:22px}.phx img:not([src]),.phs img:not([src]){visibility:hidden}
+
 </style>
 </head>
 <body>
@@ -1942,7 +1946,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.2', POLL = 10000;
+const BOARD_VERSION = '4.3', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2302,7 +2306,7 @@ const NX = (() => {
     const S = document.getElementById('sc'); if (!S || tb === 'V') return; if (!B) { S.innerHTML = load0(); return; }
     S.className = 'scr' + (vw === 'L' && (tb === 'D' ? ds.open : path.length) ? (tb === 'D' ? ' open' : ' op1') : '');
     S.innerHTML = vw === 'C' ? (tb === 'S' ? calSales(KEY) : calDealers(KEY)) : tb === 'S' ? salesList(KEY) : dealerList(KEY);
-    if (vw === 'L') { const R = S.querySelectorAll(':scope>table>tbody>tr'); if (R.length) R[R.length - 1].classList.add('z'); }
+    preload(); if (vw === 'L') { const R = S.querySelectorAll(':scope>table>tbody>tr'); if (R.length) R[R.length - 1].classList.add('z'); }
     fillPh();
   }
   // 點開時捲到表頭貼齊篩選列；縮回時回到原來的位置
@@ -2332,10 +2336,10 @@ const NX = (() => {
     const mk = (k, o) => {
       const d = DR[k], l = d[3], T = d[4], A = (l ? [l] : []).concat(T), hot = {}; A.forEach(t => { if (LD.has(t)) hot[t] = late(one(k, t)); });
       const ql = me ? side(k, t => us.has(t), r) : LD.has(l) ? side(k, t => t === l, r) : null, qt = me ? undefined : T.length ? side(k, t => T.includes(t), r) : null, qo = me ? side(k, t => !us.has(t), r) : side(k, t => t !== l && !T.includes(t), r);
-      const nv = A.filter(t => hot[t] && (!me || ts.has(t))).length, tl = T.filter(t => ts.has(t)).map(t => hot[t]), dn = s => +s.replace(/-/g, '');
+      const tot = side(k, () => true, r).n, nv = A.filter(t => hot[t] && (!me || ts.has(t))).length, tl = T.filter(t => ts.has(t)).map(t => hot[t]), dn = s => +s.replace(/-/g, '');
       const val = (q, w) => (!q ? [null, null, null] : w ? [q.n, q.last ? dn(q.last) : 0, q.ago === null ? 9999 : q.ago] : [q.n, q.last ? dn(q.last) : null, q.ago]);
       const f = o ? ['ot'] : [ts.has(l) ? (hot[l] ? 'ln' : 'lv') : '', tl.length ? (tl.some(Boolean) ? 'tn' : 'tv') : '', A.length > 2 ? 'mt' : ''];
-      return { k, d, o, A, hot, ql, qt, qo, f, nv, up: d[0].toUpperCase(), v: [d[0].toUpperCase(), d[2] || null, 0, nv].concat(val(ql, 1), me ? [] : val(qt, 1), val(qo, 0)) };
+      return { k, d, o, A, hot, ql, qt, qo, f, nv, up: d[0].toUpperCase(), v: [d[0].toUpperCase(), d[2] || null, 0, nv].concat(val(ql, 1), me ? [] : val(qt, 1), val(qo, 0), tot), tot };
     };
     const srt = (a, b) => 'ABCN'.indexOf(a.d[1]) - 'ABCN'.indexOf(b.d[1]) || b.nv - a.nv || (a.up < b.up ? -1 : 1), L = base.map(k => mk(k, 0)).sort(srt).concat(ot.map(k => mk(k, 1)).sort(srt));
     L.forEach((x, i) => { x.v[2] = i; }); return L;
@@ -2349,12 +2353,12 @@ const NX = (() => {
     const cards = `<div class="st6"><div class="v"><small>Lead dealers, last 5 days</small>${fl('ln', 're', 'not visited')}${fl('lv', 'gn', 'visited')}${bar(cnt('ln'), cnt('lv'))}</div><div class="v"><small>Target dealers, last 5 days</small>${fl('tn', 're', 'not visited')}${fl('tv', 'gn', 'visited')}${bar(cnt('tn'), cnt('tv'))}</div><div class="v"><small>3+ teams</small>${fl('mt', '', 'dealers')}</div><div class="v"><small>Other dealers visited, ${perL()}</small>${fl('ot', '', 'dealers')}</div></div>`;
     const chips = x => { const c = (t, e, h) => chip(t, (t === x.d[3] ? 'l ' : '') + e + (h ? ' d' : '')); if (!me) return x.A.map(t => c(t, '', x.hot[t])).join(''); const a = x.A.filter(t => ts.has(t)), b = x.A.filter(t => !ts.has(t)); return a.map(t => c(t, '', x.hot[t])).join('') + (a.length && b.length ? '<i class="dv"></i>' : '') + b.map(t => c(t, 'x2', 0)).join(''); };
     const g = (q, red) => `<td class="n vi bl">${q ? z0(q.n) : MU}</td>${two(q, red)}`;
-    const row = x => `<tr class="dl ${op ? 'pick' : ''}" data-d="${esc(x.k)}" tabindex="0"><td class="nm">${esc(x.d[0])}</td><td>${TYN(x.d[2]) || MU}</td><td>${GR(x.d[1])}</td><td class="cs">${chips(x)}</td>${g(x.ql, !x.o)}${me ? '' : g(x.qt, 1)}${g(x.qo, 0)}</tr>`;
+    const row = x => `<tr class="dl ${op ? 'pick' : ''}" data-d="${esc(x.k)}" tabindex="0"><td class="nm">${esc(x.d[0])}</td><td>${TYN(x.d[2]) || MU}</td><td>${GR(x.d[1])}</td><td class="cs">${chips(x)}</td>${g(x.ql, !x.o)}${me ? '' : g(x.qt, 1)}${g(x.qo, 0)}<td class="n q tt bl">${z0(x.tot)}</td></tr>`;
     const head = op ? `<button data-up="0">${ds.fk ? NAME[ds.fk] : 'All dealers'}</button><i>›</i><span>${esc(op.d[0])}</span>` : ds.fk ? `${NAME[ds.fk]}: ${pl(L.length, 'dealer')}<button data-fk="${ds.fk}">${ds.fk === 'ot' ? 'Back to lead and target dealers' : 'Show all'}</button>` : pl(L.length, 'dealer');
     const h4 = th('Dealer', 0, o, 1) + th('Product', 1, o, 1) + th('Grade', 2, o, 1) + th('Teams', 3, o, 1), [u] = ts, lg = me ? `${chip(u, 'l')} Our team, lead &nbsp; ${chip(u)} Our team, target &nbsp; ${chip(u, 'd')}&nbsp; Red dot: our team, not visited in the last 5 days &nbsp;&nbsp;&nbsp; ${chip('D-1', 'l x2')} Another team, lead &nbsp; ${chip('D-1', 'x2')} Another team` : `${chip('A-1', 'l')} Lead team &nbsp; ${chip('A-1')} Target team &nbsp; ${chip('A-1', 'o')} Other team &nbsp; ${chip('A-1', 'd')}&nbsp; Red dot: not visited in the last 5 days`;
-    return (op ? '' : cards) + (me ? `<table class="svw">${cols([0, 90, 76, 466, 106, 136, 112, 106, 136, 112])}<thead><tr class="g"><th colspan="4" id="cnt" class="${op ? 'bc' : ''}">${head}</th><th class="bl gL" colspan="3">Our team${ts.size > 1 ? 's' : ''} visits</th><th class="bl gO" colspan="3">Other teams visits</th></tr><tr>${h4}${VH(o, 4, 'bl')}${VH(o, 7, 'bl')}</tr></thead>`
-      : `<table>${cols([0, 90, 76, 440, 78, 92, 74, 78, 92, 74, 78, 92, 74])}<thead><tr class="g"><th colspan="4" id="cnt" class="${op ? 'bc' : ''}">${head}</th><th class="bl gL" colspan="3">Lead team</th><th class="bl gT" colspan="3">Target teams</th><th class="bl gO" colspan="3">Other teams</th></tr><tr>${h4}${VH(o, 4, 'bl')}${VH(o, 7, 'bl')}${VH(o, 10, 'bl')}</tr></thead>`)
-      + `<tbody>${L.map(row).join('')}${op ? `<tr class="exp"><td colspan="${me ? 10 : 13}">${dealerOpen(op, X)}</td></tr>` : L.length ? '' : `<tr><td colspan="${me ? 10 : 13}">${MU}</td></tr>`}</tbody></table>${op ? '' : `<p class="lg">${lg}</p>`}`;
+    return (op ? '' : cards) + (me ? `<table class="svw">${cols([0, 90, 76, 376, 106, 136, 112, 106, 136, 112, 100])}<thead><tr class="g"><th colspan="4" id="cnt" class="${op ? 'bc' : ''}">${head}</th><th class="bl gL" colspan="3">Our team${ts.size > 1 ? 's' : ''} visits</th><th class="bl gO" colspan="3">Other teams visits</th><th class="bl gO">Total</th></tr><tr>${h4}${VH(o, 4, 'bl')}${VH(o, 7, 'bl')}${th('Visits', 10, o, 0, 'bl')}</tr></thead>`
+      : `<table>${cols([0, 90, 76, 340, 78, 92, 74, 78, 92, 74, 78, 92, 74, 100])}<thead><tr class="g"><th colspan="4" id="cnt" class="${op ? 'bc' : ''}">${head}</th><th class="bl gL" colspan="3">Lead team</th><th class="bl gT" colspan="3">Target teams</th><th class="bl gO" colspan="3">Other teams</th><th class="bl gO">Total</th></tr><tr>${h4}${VH(o, 4, 'bl')}${VH(o, 7, 'bl')}${VH(o, 10, 'bl')}${th('Visits', 13, o, 0, 'bl')}</tr></thead>`)
+      + `<tbody>${L.map(row).join('')}${op ? `<tr class="exp"><td colspan="${me ? 11 : 14}">${dealerOpen(op, X)}</td></tr>` : L.length ? '' : `<tr><td colspan="${me ? 11 : 14}">${MU}</td></tr>`}</tbody></table>${op ? '' : `<p class="lg">${lg}</p>`}`;
   }
   const photo = k => (/^V\d{9}$/.test(k) ? `<div class="phx" data-ph="F:${k}" data-day="" data-one="1"></div>` : '<div class="phx"><p class="none">No photos</p></div>');   // 建檔時拍的 Front
   function dealerOpen(o, X) {   // 一列一位業務員：期間內去過的人；主責、目標組沒人去也列出
@@ -2375,7 +2379,7 @@ const NX = (() => {
     o.d = o.days.size; return o;
   };
   const add = l => l.reduce((a, o) => { a.v += o.v; a.d += o.d; a.c += o.c; for (const g in a.g) a.g[g] += o.g[g]; for (const r in a.r) a.r[r] += o.r[r]; if (!o.d) a.no++; return a; }, { v: 0, d: 0, c: 0, no: 0, g: { A: 0, B: 0, C: 0, N: 0 }, r: { L: 0, T: 0, O: 0 } });
-  const p1 = (a, b) => (a && b ? (a / b).toFixed(1) : MU), mid = o => ['A', 'B', 'C', 'N'].map((g, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.g[g])}</td>`).join('') + ['L', 'T', 'O'].map((r, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.r[r])}</td>`).join('');
+  const p1 = (a, b) => (a && b ? (a / b).toFixed(1) : MU), mid = o => ['A', 'B', 'C', 'N'].map((g, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.g[g])}</td>`).join('') + ['L', 'T', 'O'].map((r, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.r[r])}</td>`).join('') + `<td class="n q tt bl">${z0(o.v)}</td>`;
   function dealersOf(e, r) {   // 一個人去過的車商
     const t = P[e][1], m = new Map(); for (const x of V) if (x.e === e && inR(x.t, r)) { const k = x.k + '|' + x.j + '|' + x.w, o = m.get(k) || { k: x.k, j: x.j, w: x.w, n: 0, l: '' }; o.n++; if (x.t > o.l) { o.l = x.t; o.x = x; } m.set(k, o); }
     const gi = o => (o.k === 'CUST' ? 9 : 'ABCN'.indexOf(DR[o.k][1])), L = [...m.values()].sort((p, q) => gi(p) - gi(q) || (p.l < q.l ? 1 : -1)); if (!L.length) return '<p class="none">No visits in this period</p>';
@@ -2385,7 +2389,7 @@ const NX = (() => {
   let ord = {}, path = [], sf = ''; const ok0 = () => who + (sf ? 'f' : '');
   function salesList(K) {   // Section／Team／業務員各一列，展開的列接在同一張表下面
     const r = rg(), lead = who === 'L', tree = !sf && (who === 'X' || who === 'T'), E = E0().filter(e => inScope(P[e][1], K)), ST1 = {}; for (const e of E) ST1[e] = stat(e, r);
-    const S = E.filter(e => (P[e][2] !== 'S') === lead).map(e => ST1[e]), A = add(S), mv = o => [...Object.values(o.g), ...Object.values(o.r)], teamsOf = [...new Set(E.map(e => P[e][1]).filter(isT))].sort();
+    const S = E.filter(e => (P[e][2] !== 'S') === lead).map(e => ST1[e]), A = add(S), mv = o => [...Object.values(o.g), ...Object.values(o.r), o.v], teamsOf = [...new Set(E.map(e => P[e][1]).filter(isT))].sort();
     const o = ord[ok0()] = ord[ok0()] || { c: tree || lead || sf ? 0 : 3, a: tree || lead || !!sf };
     const sb = (i, n, t) => `<button class="fl ${o.c === i && !o.a ? 'on' : ''}" data-sc="${i}"><b>${n}</b> ${t}</button>`, card = (t, h) => `<div class="v"><small>${t}</small>${h}</div>`, vis = S.length - A.no;
     const cards = `<div class="st6">${card((lead ? 'Leaders, ' : 'Sales, ') + perL(), `<button class="fl ${sf === 'no' ? 'on' : ''}" data-sf="no"><b class="re">${A.no}</b> no visit</button><button class="fl ${sf === 'in' ? 'on' : ''}" data-sf="in"><b class="gn">${vis}</b> visited</button><div class="pb"><i style="width:${100 * A.no / (S.length || 1)}%"></i><i></i></div>`)}${card(lead ? 'Own dealer visits' : 'Dealer visits', sb(3, num(A.v), 'visits'))}${lead ? card('Joint visits', sb(4, S.reduce((a, x) => a + x.j, 0), 'visits')) : card('Visits per day out', sb(4, p1(A.v, A.d), 'visits'))}${card('Visits by team role', [['L', 'lead'], ['T', 'target'], ['O', 'other']].map(([k, t], i) => sb((lead ? 10 : 9) + i, num(A.r[k]), t)).join(''))}</div>`;
@@ -2401,12 +2405,12 @@ const NX = (() => {
     let h = ''; const crumb = [], deep = path.length, emit = (l, lv, inn) => { for (const x of srt(l, lv > 0)) {
       const op = path[lv] === x.id && inn; if (op) crumb.push([lv, x.leaf ? x.name : x.id.length > 2 ? x.id.slice(1) : 'Section ' + x.id.slice(1)]); if (deep && !op && !(inn && lv >= deep)) continue;
       h += `<tr class="dl ${x.cl} v${lv} ${op ? 'pick' : ''}" data-id="${esc(x.id)}" data-l="${lv}" tabindex="0">${x.c}</tr>`;
-      if (op) { if (x.kids) emit(x.kids(), lv + 1, true); else h += `<tr class="exp"><td colspan="${lead ? 13 : 12}">${dealersOf(x.leaf, r)}</td></tr>`; } } };
+      if (op) { if (x.kids) emit(x.kids(), lv + 1, true); else h += `<tr class="exp"><td colspan="${lead ? 14 : 13}">${dealersOf(x.leaf, r)}</td></tr>`; } } };
     emit(top, 0, true); const n = top.length;
     const cnt = sf ? `${sf === 'no' ? 'No visit' : 'Visited'}: ${lead ? pl(n, 'leader') : n + ' sales'}<button data-sf="${sf}">Show all</button>` : who === 'X' ? pl(n, 'section') : who === 'T' ? pl(n, 'team') : lead ? pl(n, 'leader') : n + ' sales';
     const root = sf ? (sf === 'no' ? 'No visit' : 'Visited') : { X: 'All sections', T: 'All teams', S: 'All sales', L: 'All leaders' }[who], bc = crumb.length ? `<button data-up="0">${root}</button>` + crumb.map(([l, t], i) => '<i>›</i>' + (i === crumb.length - 1 ? `<span>${esc(t)}</span>` : `<button data-up="${l + 1}">${esc(t)}</button>`)).join('') : cnt;
-    const hs = (lead ? ['Team', 'Leader', 'Days out', 'Own visits', 'Joint visits', 'Sales joined'] : [who === 'X' && !sf ? 'Section' : 'Team', 'Sales', 'Days out', 'Visits', 'Per day']), n1 = hs.length, H = hs.concat(['A', 'B', 'C', 'N', 'Lead', 'Target', 'Other']).map((t, i) => th(t, i, o, i < 2, i === 2 || i === n1 || i === n1 + 4 ? 'bl' : '')).join('');
-    return (crumb.length ? '' : cards) + `<table class="sl">${cols(lead ? [84, 280, 100, 110, 110, 110, 86, 86, 86, 86, 96, 96, 96] : [84, 320, 120, 110, 110, 96, 96, 96, 96, 106, 106, 106])}<thead><tr class="g"><th colspan="2" id="cnt" class="bc">${bc}</th><th class="bl gL" colspan="${lead ? 4 : 3}">Activity</th><th class="bl gO" colspan="4">Visits by dealer grade</th><th class="bl gT" colspan="3">Visits by team role</th></tr><tr>${H}</tr></thead><tbody>${h}</tbody></table>`
+    const hs = (lead ? ['Team', 'Leader', 'Days out', 'Own visits', 'Joint visits', 'Sales joined'] : [who === 'X' && !sf ? 'Section' : 'Team', 'Sales', 'Days out', 'Visits', 'Per day']), n1 = hs.length, H = hs.concat(['A', 'B', 'C', 'N', 'Lead', 'Target', 'Other', 'Visits']).map((t, i) => th(t, i, o, i < 2, i === 2 || i === n1 || i === n1 + 4 || i === n1 + 7 ? 'bl' : '')).join('');
+    return (crumb.length ? '' : cards) + `<table class="sl">${cols(lead ? [84, 280, 100, 110, 110, 110, 86, 86, 86, 86, 96, 96, 96, 100] : [84, 280, 120, 110, 110, 96, 96, 96, 96, 106, 106, 106, 110])}<thead><tr class="g"><th colspan="2" id="cnt" class="bc">${bc}</th><th class="bl gL" colspan="${lead ? 4 : 3}">Activity</th><th class="bl gO" colspan="4">Visits by dealer grade</th><th class="bl gT" colspan="3">Visits by team role</th><th class="bl gO">Total</th></tr><tr>${H}</tr></thead><tbody>${h}</tbody></table>`
       + (crumb.length ? '' : `<p class="lg">Check-in started 11 Dec. &nbsp; Days out: days with at least one visit${tree ? ' (section and team rows: average per sales)' : ''}. &nbsp; Visits: dealers only, customers and joint visits are listed when you open a person. &nbsp; ${tree ? 'Section and team totals count sales only, not leaders. &nbsp; ' : ''}Team role: Lead or Target when the person's own team is lead or target team of the dealer, Other when it is neither.</p>`);
   }
 
@@ -2432,12 +2436,29 @@ const NX = (() => {
 
   // ===== 照片：一次最多 2 批、每批 3 筆；PICS 跟手機版共用 =====
   const fly1 = {}, DAY = {}; let lanes1 = 0, que = [];
-  const phHtml = (id, one) => { const p = PICS[id]; if (picErr[id]) return `<p class="none">${esc('Photos could not load.')} <button class="lk" data-rt="${esc(id)}">Try again</button></p>`; if (!p) return '<p class="none">Loading photos…</p>'; if (!p.pics.length) return `<p class="none">${one ? 'No photos' : 'No photo'}</p>`; return (one ? p.pics.slice(0, 1) : p.pics).map((q, i) => `<figure><img src="${esc(q.data)}" alt="${esc(q.label)}" data-zo="${esc(id)}" data-i="${i}"><figcaption>${one ? 'Front photo, ' + dd(p.t) : esc(q.label)}</figcaption></figure>`).join(''); };
+  let TN = {}; try { TN = JSON.parse(ls.get('turn') || '{}') || {}; } catch (e) {}
+  const RO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.640-6.360L21 8M21 3v5h-5"/></svg>', roB = (id, i) => `<button class="ro" data-ro="${esc(id)}" data-i="${i}" aria-label="Rotate photo" title="Rotate">${RO}</button>`;
+  function turned(p, full) {   // 轉好的圖；還沒轉好先回空白，轉好會重畫
+    const n = TN[p.id] || 0, src = full || p.data; if (!n) return src; p.rt = p.rt || {}; const k = n + (full ? 'f' : ''); if (p.rt[k]) return p.rt[k] === 1 ? '' : p.rt[k]; p.rt[k] = 1;
+    const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), w = im.naturalWidth, h = im.naturalHeight; c.width = n % 2 ? h : w; c.height = n % 2 ? w : h; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(n * Math.PI / 2); x.drawImage(im, -w / 2, -h / 2); try { p.rt[k] = c.toDataURL('image/jpeg', .9); } catch (e) { p.rt[k] = src; } fillPh(); if (zNow) zNow(); }; im.onerror = () => { p.rt[k] = src; fillPh(); }; im.src = src; return '';
+  }
+  function turn(id, i) { const p = PICS[id] && PICS[id].pics[i]; if (!p) return; const n = ((TN[p.id] || 0) + 1) % 4; delete TN[p.id]; if (n) TN[p.id] = n; const k = Object.keys(TN); if (k.length > 800) delete TN[k[0]]; ls.set('turn', JSON.stringify(TN)); fillPh(id); if (zNow) zNow(); }
+  let zNow = null;
+  const phHtml = (id, one) => { const p = PICS[id]; if (picErr[id]) return `<p class="none">${esc('Photos could not load.')} <button class="lk" data-rt="${esc(id)}">Try again</button></p>`; if (!p) return '<p class="none">Loading photos…</p>'; if (!p.pics.length) return `<p class="none">${one ? 'No photos' : 'No photo'}</p>`; return (one ? p.pics.slice(0, 1) : p.pics).map((q, i) => `<figure><div class="pi"><img ${(u => (u ? `src="${esc(u)}"` : ''))(turned(q))} alt="${esc(q.label)}" data-zo="${esc(id)}" data-i="${i}">${roB(id, i)}</div><figcaption>${one ? 'Front photo, ' + dd(p.t) : esc(q.label)}</figcaption></figure>`).join(''); };
   function fillPh(id) { ROOT.querySelectorAll('[data-ph]').forEach(x => { const i = x.dataset.ph; if (id && id !== i) return; DAY[i] = x.dataset.day; const h = phHtml(i, x.dataset.one); if (x._h !== h) { x._h = h; x.innerHTML = h; } if (!PICS[i] && !picErr[i]) getPics([[i, DAY[i]]], true); }); }
   function getPics(l, first) {
     l.filter(([i]) => i[1] === ':' && !PICS[i] && !fly1[i] && !picErr[i]).forEach(([i]) => { fly1[i] = 1; front(i).then(r => { PICS[i] = { pics: r.pics, t: r.t }; }).catch(() => { picErr[i] = 1; }).then(() => { delete fly1[i]; fillPh(i); }); });
     l = l.filter(([i]) => i[1] !== ':'); l = l.filter(([i]) => !PICS[i] && !fly1[i] && !picErr[i]); l.forEach(([i, d]) => { DAY[i] = d; }); que = first ? l.concat(que.filter(q => !l.some(z => z[0] === q[0]))) : que.concat(l.filter(z => !que.some(q => q[0] === z[0]))); pump1(first); }
   const front = (k, full) => api('lb_front', Object.assign({ k: k.slice(2) }, full ? { full } : {})).then(r => { if (!r.ok) throw new Error(r.error); return r; });
+  let preT = 0, preOn = false;
+  function preload() { clearTimeout(preT); if (tb !== 'D' || vw !== 'L' || ds.open || !B) return; preT = setTimeout(preGo, 700); }
+  async function preGo() {
+    if (preOn) return; preOn = true; try { for (let n = 0; n < 3 && tb === 'D' && !document.hidden; n++) {
+      const l = [...document.querySelectorAll('#sc tr.dl')].slice(0, 12).map(x => 'F:' + x.dataset.d).filter(i => /^F:V\d{9}$/.test(i) && !PICS[i] && !fly1[i] && !picErr[i]).slice(0, 4); if (!l.length) break; l.forEach(i => { fly1[i] = 1; });
+      try { const r = await api('lb_front', { ks: l.map(i => i.slice(2)) }); if (r.ok && r.list) r.list.forEach(x => { if (x.ok) PICS['F:' + x.k] = { pics: x.pics, t: x.t }; }); else break; } finally { l.forEach(i => { delete fly1[i]; fillPh(i); }); }
+    } } catch (e) {} preOn = false;
+  }
+  let hovT = 0; ROOT.addEventListener('mouseover', e => { const x = e.target.closest('#sc tr.dl[data-d],[data-dl]'); clearTimeout(hovT); if (!x) return; const k = x.dataset.d || x.dataset.dl; if (/^V\d{9}$/.test(k)) hovT = setTimeout(() => getPics([['F:' + k, '']], true), 180); });
   function pump1(first) {
     while (que.length && lanes1 < (first ? 3 : 2)) {
       const b = que.splice(0, first ? 1 : 3).filter(([i]) => !PICS[i] && !fly1[i]); if (!b.length) continue; first = false; lanes1++; b.forEach(([i]) => { fly1[i] = 1; }); const ds1 = b.map(x => x[1]).sort();
@@ -2445,8 +2466,8 @@ const NX = (() => {
     }
   }
   async function zoomP(id, i) {
-    const p = PICS[id].pics[i], z = document.createElement('div'); z.className = 'nzo'; z.innerHTML = '<img alt="">'; z.firstChild.src = p.full || p.data; z.onclick = () => z.remove(); ROOT.appendChild(z); if (p.full || !p.thumb) return;
-    try { const F = id[1] === ':', r = F ? await front(id, p.id) : await api('lb_pics', { ids: [id], day: DAY[id], full: p.id }), g = F ? r.pics[0] : r.ok && r.visits[0] && r.visits[0].pics[0]; if (g) { p.full = g.data; z.firstChild.src = g.data; } } catch (e) {}
+    const p = PICS[id].pics[i], z = document.createElement('div'); z.className = 'nzo'; z.innerHTML = '<img alt="">' + roB(id, i); const im = z.firstChild, show = () => { if (!z.isConnected) { zNow = null; return; } const u = turned(p, p.full); if (u) im.src = u; }; z.onclick = e => { e.stopPropagation(); if (e.target.closest('[data-ro]')) return turn(id, i); z.remove(); zNow = null; }; ROOT.appendChild(z); zNow = show; show(); if (p.full || !p.thumb) return;
+    try { const F = id[1] === ':', r = F ? await front(id, p.id) : await api('lb_pics', { ids: [id], day: DAY[id], full: p.id }), g = F ? r.pics[0] : r.ok && r.visits[0] && r.visits[0].pics[0]; if (g) { p.full = g.data; show(); } } catch (e) {}
   }
 
   // ===== 右邊滑出的車商資料 =====
@@ -2592,7 +2613,7 @@ const NX = (() => {
   function goAsk(id) { const q = (D.asks || []).find(x => x.id === id); if (!q) return; clr(); if (q.k === 'team') { Q.team = q.tm; return drawL(); } Q.emp = q.e; Q.v = q.v; const m = /^V(\d{4})(\d\d)(\d\d)/.exec(q.v); if (m && !D.visits.some(v => v.i === q.v)) return setRange('custom', m.slice(1).join('-')); drawL(); }
   ROOT.addEventListener('click', async e => {
     const t = e.target, g = s => { const x = t.closest(s); return x && ROOT.contains(x) ? x : null; }; let x;
-    if ((x = g('[data-n]'))) return nav(x.dataset.n); if ((x = g('[data-zo]'))) return zoomP(x.dataset.zo, +x.dataset.i); if ((x = g('[data-rt]'))) { delete picErr[x.dataset.rt]; return fillPh(x.dataset.rt); }
+    if ((x = g('[data-n]'))) return nav(x.dataset.n); if ((x = g('[data-ro]'))) return turn(x.dataset.ro, +x.dataset.i); if ((x = g('[data-zo]'))) return zoomP(x.dataset.zo, +x.dataset.i); if ((x = g('[data-rt]'))) { delete picErr[x.dataset.rt]; return fillPh(x.dataset.rt); }
     if ((x = g('[data-v]'))) return openV(x.dataset.v); if ((x = g('[data-dl]'))) return openD(x.dataset.dl);
     if (!DW.hidden) { if (t === DW || g('.xx')) DW.hidden = true; return; }
     if ((x = g('[data-key]'))) { if (x.dataset.key === KEY) return; KEY = x.dataset.key; cp = null; path = []; ds.open = ''; sec = KEY.split('|')[1] === 'All' ? '' : KEY.split('|')[1]; if (tb === 'V') { clr(); Q.team = ''; Q.lf = ''; return drawL(); } page(); return top0(); }
