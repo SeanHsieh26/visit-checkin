@@ -186,7 +186,7 @@ textarea{width:100%;border:1px solid #B9C3D3;border-radius:8px;padding:9px;resiz
 #app[data-tab=home] #list,#app[data-tab=home] #map,#app[data-tab=home] #mlg,#app[data-tab=home] #ask,#app[data-tab=map] #side,#app[data-tab=map] #list,#app[data-tab=map] #mlg,#app[data-tab=pers] #list,#app[data-tab=pers] #ask{display:none}#app[data-tab=pers] #mlg{grid-area:m;margin:0 0 6px 6px;font-size:12px;padding:4px 8px}
 .mk3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px 4px}.mk3 span{background:#EEF2F8;border-radius:8px;padding:7px 8px;font-size:12px;letter-spacing:-.01em;white-space:nowrap;color:#47577A;line-height:1.25}.mk3 b{display:block;font-size:20px;color:#13294B}.mk3 small{font-size:13px;font-weight:500}
 .mak{position:sticky;bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff 30%);padding:14px 12px 10px}.mak .btn{width:100%;padding:12px;font-size:15.5px}
-#stops{padding-bottom:0}.st .ty{display:inline-block;height:20px;line-height:20px;border-radius:5px;box-sizing:border-box;width:62px;padding:0!important;text-align:center;letter-spacing:0;font-weight:600;font-size:12px;margin-right:7px;vertical-align:1px}.st .tD{background:#E6E8EB;color:#111418}.st .tK{background:#111418;color:#FFFFFF;font-size:11px}.st{font-size:15px}.st small{font-size:13px}#askT{display:flex;align-items:center;gap:12px}#askT .bk{font-size:15px;font-weight:600;border:1px solid #B9C5D6;border-radius:8px;padding:7px 12px;background:#fff;width:auto;height:auto}#ask textarea{font-size:16px}
+#stops{padding-bottom:0}#stops .dg.dy{position:sticky;top:var(--who,0px);z-index:1}.st .ty{display:inline-block;height:20px;line-height:20px;border-radius:5px;box-sizing:border-box;width:62px;padding:0!important;text-align:center;letter-spacing:0;font-weight:600;font-size:12px;margin-right:7px;vertical-align:1px}.st .tD{background:#E6E8EB;color:#111418}.st .tK{background:#111418;color:#FFFFFF;font-size:11px}.st{font-size:15px}.st small{font-size:13px}#askT{display:flex;align-items:center;gap:12px}#askT .bk{font-size:15px;font-weight:600;border:1px solid #B9C5D6;border-radius:8px;padding:7px 12px;background:#fff;width:auto;height:auto}#ask textarea{font-size:16px}
 #app[data-tab=map]:not([data-mode=rep]) #map{grid-area:x}#list .p b,#list .ld b{font-size:15px}.hd.who{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center}.hd.who .bk{grid-row:1/3}.hd.who h2{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd.who .mut{grid-column:2;text-align:left;font-size:13px;margin:0;justify-self:start}#ask{padding-top:12px}#askT{margin-bottom:10px}
 }
 </style>
@@ -312,6 +312,11 @@ button:disabled{opacity:.5;cursor:default}
 .pi{position:relative}.phx .pi{width:100%;height:100%}.ro{position:absolute;right:8px;top:8px;width:32px;height:32px;padding:7px;border:0;border-radius:8px;background:#000A;cursor:pointer;display:block}.ro svg{width:18px;height:18px;display:block;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ro:hover{background:#000D}.nzo .ro{right:24px;top:24px;width:44px;height:44px;padding:11px}.nzo .ro svg{width:22px;height:22px}.phx img:not([src]),.phs img:not([src]){visibility:hidden}
 
 .ty.tD,.ty.tK{box-sizing:border-box;width:62px;padding:0;text-align:center;font-size:12px}.ty.tD{background:#E6E8EB;color:#111418}.ty.tK{background:#111418;color:#FFFFFF;font-size:11px}.gn2 .ty{flex:none}.ev .ty{height:20px;line-height:20px}
+
+.wk{position:sticky;top:var(--fh,82px);z-index:16;margin:0;padding:0 0 12px;background:var(--bg)}.scr>table.cal>thead{top:calc(var(--fh,82px) + var(--wh,0px))}
+.scr>table.cal tr.tb td{position:sticky;top:calc(var(--fh,82px) + var(--wh,0px) + var(--hh,0px));z-index:14}
+.cal td.nm,.cal td.ap,.scr>table>tbody>tr.exp>td{overflow:clip}.cal .sk{display:block;position:sticky;top:calc(var(--fh,82px) + var(--wh,0px) + var(--hh,0px) + var(--gh,0px) + 8px)}
+.exp table.sm>thead{position:sticky;top:calc(var(--fh,82px) + var(--hh,0px));z-index:13}.exp table.sm>thead th{box-shadow:inset 0 -1px 0 var(--ln)}
 
 </style>
 </head>
@@ -1948,7 +1953,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.4', POLL = 10000;
+const BOARD_VERSION = '4.5', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2227,7 +2232,7 @@ function stops() {
   el.innerHTML = `<div class="hd who">${BK}<h2>${esc(p.n)}</h2><span class="mut">${p.r === 'S' ? 'Team ' + esc(p.t) : esc(RN[p.r])} · ${vs.length} visit${vs.length === 1 ? '' : 's'}${p.mp ? ' · ' + p.mp + ' mapping' : ''}${!isDay() && p.r === 'S' && !p.x && p.miss ? ' · ' + p.miss + ' day' + (p.miss === 1 ? '' : 's') + ' missed' : ''}</span></div>` + (vs.length ? '' : `<p class="${p.k === 'z' ? 'red' : 'mut'}" style="padding:12px 18px">No check-in ${one ? 'on this day' : 'in this period'}.</p>`) + h;
   if (small() && D.admin) el.insertAdjacentHTML('beforeend', `<div class="mak"><button class="btn" data-a="tab" data-k="ask">Ask ${esc(p.n)}${(n => (n ? ` · ${pls(n, 'question')}` : ''))((D.asks || []).filter(x => x.e === p.e).length)}</button></div>`);
   const inf = el.querySelector('.who .mut'); inf.textContent = inf.textContent.replace(/([^·]) /g, '$1\u00a0');   // 只在「·」後面換行
-  el.scrollTop = y; near();
+  el.style.setProperty('--who', el.querySelector('.who').offsetHeight - 1 + 'px'); el.scrollTop = y; near();
 }
 
 // ===== 新版 Live board（電腦，寬 901px 以上）：Live／Dealers／Sales =====
@@ -2304,13 +2309,15 @@ const NX = (() => {
     if (!week) week = monday(NOW());
     W.innerHTML = `<div id="m">${fbar()}<div class="scr" id="sc"></div></div><div id="pad"></div>`; size(); draw(); loadB();
   }
-  const size = () => { const m = document.getElementById('m'); if (!m) return; m.style.zoom = scale(); document.getElementById('sc').style.setProperty('--fh', m.firstChild.offsetHeight + 'px'); };
+  const size = () => { const m = document.getElementById('m'); if (!m) return; m.style.zoom = scale(); document.getElementById('sc').style.setProperty('--fh', m.firstChild.offsetHeight + 'px'); stk(); };
+  // 固定在上面的每一層高度：--wh 換週列、--hh 表頭、--gh 組別列
+  const stk = () => { const S = document.getElementById('sc'); if (!S) return; const h = q => { const e = S.querySelector(q); return (e ? e.offsetHeight : 0) + 'px'; }; S.style.setProperty('--wh', h('.wk')); S.style.setProperty('--hh', h(':scope>table>thead')); S.style.setProperty('--gh', h('tr.tb')); };
   function draw() {
     const S = document.getElementById('sc'); if (!S || tb === 'V') return; if (!B) { S.innerHTML = load0(); return; }
     S.className = 'scr' + (vw === 'L' && (tb === 'D' ? ds.open : path.length) ? (tb === 'D' ? ' open' : ' op1') : '');
     S.innerHTML = vw === 'C' ? (tb === 'S' ? calSales(KEY) : calDealers(KEY)) : tb === 'S' ? salesList(KEY) : dealerList(KEY);
     preload(); if (vw === 'L') { const R = S.querySelectorAll(':scope>table>tbody>tr'); if (R.length) R[R.length - 1].classList.add('z'); }
-    fillPh();
+    stk(); fillPh();
   }
   // 點開時捲到表頭貼齊篩選列；縮回時回到原來的位置
   let back = 0;
@@ -2425,7 +2432,7 @@ const NX = (() => {
     const DS = DOW.map((_, i) => addD(week, i)), now = NOW(), am = kh().getUTCHours() < 12, E = E0().filter(e => inScope(P[e][1], K) && (P[e][2] === 'S') === (who !== 'L') && (!cp || e === cp.e)).sort((a, b) => (P[a][1] < P[b][1] ? -1 : P[a][1] > P[b][1] ? 1 : P[a][0] < P[b][0] ? -1 : 1)), X = {};
     for (const x of V) { const d = x.t.slice(0, 10); if (d >= DS[0] && d <= DS[6] && P[x.e][3]) { const k = x.e + d + (x.t.slice(11, 13) < '12' ? 'A' : 'P'); (X[k] = X[k] || []).push(x); } }
     let h = '', lt = ''; for (const e of E) { const [n, t] = P[e]; if (t !== lt) { h += `<tr class="tb"><td colspan="9">${esc(isT(t) ? 'Team ' + t : 'Section ' + t)}</td></tr>`; lt = t; }
-      for (const ap of 'AP') h += `<tr class="${ap === 'A' ? 'am1' : 'pm1'}">${ap === 'A' ? `<td rowspan="2" class="nm">${esc(n)}</td>` : ''}<td class="ap">${ap}M</td>` + DS.map((d, i) => {
+      for (const ap of 'AP') h += `<tr class="${ap === 'A' ? 'am1' : 'pm1'}">${ap === 'A' ? `<td rowspan="2" class="nm"><span class="sk">${esc(n)}</span></td>` : ''}<td class="ap"><span class="sk">${ap}M</span></td>` + DS.map((d, i) => {
         let s = (X[e + d + ap] || []).map(x => ev(x, x.k === 'CUST' ? 'C' : role(x.k, t), (x.j ? `<em>with ${esc((P[x.w] || ['–'])[0])}</em>` : '') + (x.k === 'CUST' ? `<span class="gn2">${KD(1)}</span>` : gn(x.k)))).join('');
         if (!s && i < 5 && !HD.has(d) && d >= B.from && (d < now || (d === now && ap === 'A' && !am))) s = MP.has(`${e}|${d}|${ap}`) ? '<div class="ev M">Mapping only</div>' : who !== 'L' ? '<div class="ev X">No visit</div>' : '';
         return `<td class="bl ${d === now ? 'tdy' : ''}">${s}</td>`; }).join('') + '</tr>'; }
@@ -2434,7 +2441,7 @@ const NX = (() => {
   function calDealers(K) {
     const DS = DOW.map((_, i) => addD(week, i)), al = K.split('|')[1] === 'All', X = {}, now = NOW(); for (const x of V) { const d = x.t.slice(0, 10); if (!x.j && d >= DS[0] && d <= DS[6]) (X[x.k + d] = X[x.k + d] || []).push(x); }
     const L = Object.keys(DR).filter(k => (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
-    return bar() + `<table class="cal">${cols([320, ...DS.map(() => 0)])}${calHead(`<th>${pl(L.length, 'dealer')}</th>`, DS)}<tbody>${L.map(k => `<tr class="dr"><td class="nm">${gn(k)}</td>${DS.map(d => `<td class="bl ${d === now ? 'tdy' : ''}">${(X[k + d] || []).map(x => ev(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    return bar() + `<table class="cal">${cols([320, ...DS.map(() => 0)])}${calHead(`<th>${pl(L.length, 'dealer')}</th>`, DS)}<tbody>${L.map(k => `<tr class="dr"><td class="nm"><span class="sk">${gn(k)}</span></td>${DS.map(d => `<td class="bl ${d === now ? 'tdy' : ''}">${(X[k + d] || []).map(x => ev(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 
   // ===== 照片：一次最多 2 批、每批 3 筆；PICS 跟手機版共用 =====
