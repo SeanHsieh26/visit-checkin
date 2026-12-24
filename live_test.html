@@ -1824,7 +1824,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '3.0.1', POLL = 10000;
+const BOARD_VERSION = '3.0.2', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -1834,16 +1834,30 @@ const dl = s => { const d = new Date(s + 'T00:00:00Z'); return WD[d.getUTCDay()]
 let session = initData ? '' : ls.get('session') || '', D = null, ver = '', preset = 'today', from = '', to = '', sec = '', selE = '', selT = '', selV = '', tab = innerWidth <= 900 ? 'home' : 'team', askF = 'mine', homeT = 'no', selD = '', mode = 'live', pgN = 0, liveSet = null, busy = false, last = 0, offline = false, timer = 0, PV = null, pvErr = '', PICS = {}, picErr = {};
 let map = null, layer = null, fitKey = '';
 async function api(action, body) {
-  const ac = /^lb_(data|dealers|pics)$/.test(action) ? new AbortController() : null, tm = ac && setTimeout(() => ac.abort(), 30000);
-  try {
-  const r = await fetch(API_URL, { signal: ac ? ac.signal : undefined, method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, initData ? { initData } : { session }, body || {})) });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  const j = await r.json();
+  const data = JSON.stringify(Object.assign({ action }, initData ? { initData } : { session }, body || {})), read = /^lb_(data|dealers|pics)$/.test(action), acs = [];
+  const once = async () => {
+    const ac = new AbortController(); acs.push(ac);
+    const r = await fetch(API_URL, { signal: ac.signal, method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: data });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  };
+  let j;
+  if (!read) j = await once();
+  else {   // 只讀的請求：9 秒沒回應就再送一次，先回來的先用；最多等 30 秒
+    let t2 = 0, t3 = 0;
+    try {
+      j = await new Promise((ok, no) => {
+        let open = 1, two = false; const bad = e => { if (!--open && two) no(e); else if (!two) { clearTimeout(t2); again2(); } };
+        const again2 = () => { two = true; open++; once().then(ok, bad); };
+        once().then(ok, bad); t2 = setTimeout(again2, 9000); t3 = setTimeout(() => no(new Error('timeout')), 30000);
+      });
+    } finally { clearTimeout(t2); clearTimeout(t3); acs.forEach(a => a.abort()); }
+  }
   if (!j.ok && j.error === 'login' && !/^lb_qr/.test(action)) { signOut(); throw new Error('login'); }
   return j;
-  } finally { clearTimeout(tm); }
 }
-function signOut() { session = ''; ls.del('session'); ls.del('last'); D = null; ver = ''; STO = []; ASKS = []; tdAt = askAt = 0; af = ''; clearTimeout(timer); if (initData) return fatal('Please close this page and open it again from Telegram.'); showLogin(); }
+const LAST = 'last' + (initData ? '_' + ((tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || '') : '');   // 上次的今天資料，每個帳號分開存
+function signOut() { session = ''; ls.del('session'); ls.del(LAST); D = null; ver = ''; STO = []; ASKS = []; tdAt = askAt = 0; af = ''; clearTimeout(timer); if (initData) return fatal('Please close this page and open it again from Telegram.'); showLogin(); }
 function fatal(t) { $('app').hidden = true; $('login').hidden = false; $('login').innerHTML = `<div class="lg"><h1>Live board</h1><p>${esc(t)}</p></div>`; }
 
 // ===== 登入（電腦顯示 QR code；手機在 Telegram 裡確認） =====
@@ -1907,17 +1921,18 @@ async function grab(f, t, v) {   // 同一段期間同時只抓一次
   return fly[k] = (async () => {
     try {
       const r = await api('lb_data', { from: f, to: t, v: v || '', af: af });
-      if (!r.ok) { if (r.error === 'scope') { fatal(r.message); throw new Error('login'); } throw new Error(r.message || r.error); }
-      offline = false; last = Date.now();
+      if (!r.ok) { if (r.error === 'scope') { ls.del(LAST); fatal(r.message); throw new Error('login'); } throw new Error(r.message || r.error); }
+      offline = false; old = false; last = Date.now();
       if (r.same) { const o = STO.find(x => x.from === f && x.to === t); if (o) o.at = at; return r; }
-      keep(r, at); if (f === t && t === r.today && !initData) ls.set('last', JSON.stringify(Object.assign({}, r, { asks: [] })));
+      keep(r, at); if (f === t && t === r.today) ls.set(LAST, JSON.stringify(Object.assign({}, r, { asks: [], at: Date.now() })));
       if (view()) render(); return r;
     } finally { delete fly[k]; }
   })();
 }
 async function start() {
   $('login').hidden = true; $('app').hidden = false;
-  if (!D && !initData) { try { const c = JSON.parse(ls.get('last') || 'null'); if (c && c.today === ymd(kh())) { keep(c, 0); ver = ''; offline = true; view(); } } catch (e) {} }
+  if (!D) { try { const c = JSON.parse(ls.get(LAST) || 'null'); if (c && c.today === ymd(kh())) { keep(c, 0); ver = ''; old = true; last = c.at || 0; view(); } } catch (e) {} }
+  t0 = Date.now(); waiting();
   render(); load(true);
 }
 // 目前要看的期間：沒抓過就抓；本月的等背景那一次；過去日子每 5 分鐘更新
@@ -1941,7 +1956,12 @@ async function load(force) {
   if (!offline) quiet(want());
   if (!document.hidden) timer = setTimeout(load, POLL);
 }
-let again = false;
+let again = false, old = false, t0 = 0;   // old＝畫面是上次存的資料，正在更新
+function waiting() {   // 第一次還沒有資料時，寫出等了幾秒
+  if (D || $('app').hidden) return;
+  const n = Math.round((Date.now() - t0) / 1000), h = `Loading… ${n ? n + ' s' : ''}${n > 9 ? '<br>The server is slow. Trying again.' : ''}${offline ? '<br>No answer yet. Check the internet connection.' : ''}<br><small style="display:inline">Version ${BOARD_VERSION}</small>`;
+  document.querySelectorAll('.wt').forEach(x => { x.innerHTML = h; }); setTimeout(waiting, 1000);
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden && Date.now() - last > 3000) load(); });
 function setRange(p, d) {
   preset = p; if (d) from = to = d; selV = ''; const [f, t] = range(); from = f; to = t;
@@ -1969,7 +1989,7 @@ let mFrom = 'home', mLY = 0;   // 手機版：從哪一頁點進來、名單位�
 const mView = () => (tab === 'ask' ? 'ask' : tab === 'map' && (ST[selE] || selT) ? 'pers' : tab);
 function mHead() {
   const d = new Date((last || Date.now()) + 25200000).toISOString().slice(11, 16);
-  $('hd').innerHTML = `<h1>Live board${D && D.test ? ' <small style="color:var(--gold)">TEST</small>' : ''}</h1><span class="r"><span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Reconnecting…' : !D || stale() ? 'Loading…' : 'Updated ' + d}</span><button data-a="refresh">Refresh</button>${initData ? '' : '<button data-a="logout">Log out</button>'}</span>`;
+  $('hd').innerHTML = `<h1>Live board${D && D.test ? ' <small style="color:var(--gold)">TEST</small>' : ''}</h1><span class="r"><span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Reconnecting…' : !D || stale() ? 'Loading…' : old ? 'Updating…' : 'Updated ' + d}</span><button data-a="refresh">Refresh</button>${initData ? '' : '<button data-a="logout">Log out</button>'}</span>`;
 }
 const MI = { home: 'M4 12l5 5L20 6', team: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.3 3.3 0 0 1 0 6.3M18 14.4c2.2.8 3.5 2.8 3.5 5.6', map: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', rep: 'M5 20V11M12 20V4M19 20v-6' };
 function mTabs() {
@@ -1990,7 +2010,7 @@ function head() {
   const S = Object.values(ST).filter(p => p.r === 'S' && inSec(p) && !p.x), n = S.reduce((a, p) => a + p.v.length, 0), c = S.filter(p => p.v.length).length, o = S.filter(p => p.k === 'o').length, z = S.filter(p => p.k === 'z').length, B = Object.values(ST).filter(p => (p.r === 'L' || p.r === 'M') && inSec(p) && !p.x), bc = B.filter(p => p.v.length || p.j.length).length;   // 主管：自己拜訪或陪訪都算
   const d = new Date((last || Date.now()) + 25200000).toISOString().slice(11, 19);
   $('hd').innerHTML = `<h1>Live board${D.test ? ' <small style="color:var(--gold)">TEST</small>' : ''}</h1>${modes()}<span class="k"><b>${n}</b>sales visits</span><span class="k"><b>${c}/${S.length}</b>sales checked in</span><span class="k"><b>${z}</b>no visit</span><span class="k"><b>${o}</b>mapping only</span>${B.length ? `<span class="k kb"><b>${bc}/${B.length}</b>leaders checked in</span>` : ''}
-<span class="r"><span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Reconnecting…' : stale() ? 'Loading ' + rn() + '…' : 'Updated ' + d}</span><button data-a="refresh">Refresh</button>${initData ? '' : '<button data-a="logout">Log out</button>'}</span>`;
+<span class="r"><span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Reconnecting…' : stale() ? 'Loading ' + rn() + '…' : old ? 'Updating…' : 'Updated ' + d}</span><button data-a="refresh">Refresh</button>${initData ? '' : '<button data-a="logout">Log out</button>'}</span>`;
 }
 function filters() {
   const secs = D ? [...new Set(D.people.filter(p => p.r === 'S').map(p => p.s))].sort() : [], [f, t] = range(), td = ymd(kh());
@@ -2010,7 +2030,7 @@ function render() {
   list(); stops(); ask(); drawMap();
 }
 function list() {
-  if (!D) { $('list').innerHTML = '<p class="mut" style="padding:20px">Loading…</p>'; return; }
+  if (!D) { $('list').innerHTML = '<p class="mut wt" style="padding:20px">Loading…</p>'; return; }
   const day = isDay(), rk = { z: 0, o: 1, '': 2, g: 3 }, P = Object.values(ST).filter(inSec), T = {};
   P.filter(p => p.r !== 'M').forEach(p => { const k = p.s + '|' + p.t; T[k] = T[k] || []; if (p.r === 'S') T[k].push(p); });
   const boss = p => { const own = p.v.length, j = p.j.length;   // 主管：自己拜訪 0 次標紅
@@ -2069,7 +2089,7 @@ function home(el) {
     + cap + (body || `<p class="mut" style="padding:14px 18px">${{ no: 'Nobody. Everyone has a visit or mapping.', map: 'Nobody.', far: 'No check-in is over 400 m from the dealer.', rep: 'No questions waiting and no new replies.' }[homeT]}</p>`);
 }
 function stops() {
-  const el = $('stops'), y = el.scrollTop; if (!D) { el.innerHTML = small() ? '<p class="mut" style="padding:20px">Loading…</p>' : ''; return; }
+  const el = $('stops'), y = el.scrollTop; if (!D) { el.innerHTML = small() ? '<p class="mut wt" style="padding:20px">Loading…</p>' : ''; return; }
   if (!ST[selE]) {
     home(el); if (small() && selT && D.admin) el.innerHTML += `<div class="mak"><button class="btn" data-a="tab" data-k="ask">Ask Team ${esc(selT)}</button></div>`;
     el.scrollTop = y; return;
