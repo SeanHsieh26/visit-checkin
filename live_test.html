@@ -8,8 +8,8 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="leaflet-1.9.4.css" media="print" onload="this.media='all'">
 <script async src="leaflet-1.9.4.js" onload="window.mapReady&&mapReady()" onerror="window.mapFail=1;window.mapReady&&mapReady()"></script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
-<style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style id="ocss">
 :root{--navy:#13294B;--ink:#1B2433;--mut:#5E6878;--line:#D5DBE6;--soft:#EDF0F5;--bg:#EEF1F6;--gold:#D4BE84;--sand:#F1E8CF;--red:#B42318;--orange:#C2560C;--green:#1F6E3A;--blue:#1D4ED8}
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{height:100%}
@@ -189,6 +189,118 @@ textarea{width:100%;border:1px solid #B9C3D3;border-radius:8px;padding:9px;resiz
 #stops{padding-bottom:0}.st{font-size:15px}.st small{font-size:13px}#askT{display:flex;align-items:center;gap:12px}#askT .bk{font-size:15px;font-weight:600;border:1px solid #B9C5D6;border-radius:8px;padding:7px 12px;background:#fff;width:auto;height:auto}#ask textarea{font-size:16px}
 #app[data-tab=map]:not([data-mode=rep]) #map{grid-area:x}#list .p b,#list .ld b{font-size:15px}.hd.who{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center}.hd.who .bk{grid-row:1/3}.hd.who h2{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd.who .mut{grid-column:2;text-align:left;font-size:13px;margin:0;justify-self:start}#ask{padding-top:12px}#askT{margin-bottom:10px}
 }
+</style>
+<style id="ncss" media="not all">
+*{box-sizing:border-box}body{margin:0;background:#FFFFFF;font:14px Inter,sans-serif;color:#15181D;width:1720px}
+.scr{padding:22px 26px 30px}.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}.top h1{font-size:22px;margin:0 14px 0 0}.pill{border:1px solid #E7E9ED;border-radius:8px;padding:7px 13px;font-weight:600}.pill.on{background:#15181D;color:#FFFFFF}.sp{flex:1}
+.tl{display:flex;gap:14px;margin-bottom:18px}.k{flex:1;border:1px solid #EBECF0;border-radius:10px;padding:12px 16px}.k.on{border:2px solid #B3261E;background:#FFF6F5}.k small{display:block;color:#656D7A;font-size:13px}.k b{font-size:25px}.k span{font-size:15px;margin-left:6px}
+.cols{display:flex;gap:22px}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{padding:7px 8px;text-align:left;border-bottom:1px solid #EBECF0;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+th{color:#656D7A;font-size:12.5px;vertical-align:bottom;white-space:normal}tr.g th{border-bottom:0;font-weight:600;color:#15181D;padding-bottom:0}.n{text-align:right}.bl{border-left:1px solid #EBECF0}thead tr:last-child th{border-bottom:2px solid #E1E3E8}
+.gr{display:inline-block;width:24px;height:22px;line-height:22px;border-radius:5px;text-align:center;font-weight:700;font-size:13px}.gA{background:#15181D;color:#FFFFFF}.gB{background:#727E94;color:#FFFFFF}.gC{background:#E8EAEF;color:#15181D}.gN{background:#F9F9FA;color:#656D7A}
+.ty{display:inline-block;height:22px;line-height:22px;border-radius:11px;padding:0 10px;font-weight:600;font-size:12.5px;vertical-align:middle}.tN{background:#CBEDEF;color:#0B5561}.tU{background:#F3E3C3;color:#6B4A0B}.tC{background:#E6DDF5;color:#51308A}.tS{background:#E3E6C8;color:#4C520F}.tH{background:#F9DCE8;color:#8A2453}
+.sec td{background:#FBFBFC;padding:7px 8px;font-weight:600}.st{display:inline-block;border-radius:5px;padding:2px 9px;font-weight:600;font-size:13px}.red{background:#FBD9D6;color:#A3201A}.grn{background:#D5EEDD;color:#0B5E2C}.gry{background:#F3F4F7;color:#515761}.re{color:#B3261E;font-weight:700}.mu{color:#818996}
+tr.sel td{background:#FFF3D6}.pn{border:1px solid #EBECF0;border-radius:10px;overflow:hidden}.band{background:#F6EEDD;border-bottom:2px solid #D9BE86;padding:14px 18px;display:flex;align-items:center;gap:26px}.band h3{margin:0;font-size:19px}.band p{margin:3px 0 0;color:#656D7A}.bn{text-align:right}.bn b{display:block;font-size:20px}.bn small{color:#656D7A}
+.pn .in{padding:6px 12px 14px}.ask{background:#15181D;color:#FFFFFF;border-radius:6px;padding:4px 12px;font-weight:600;font-size:12.5px}.ft{color:#656D7A;font-size:13px;margin:14px 0 0;line-height:1.5}
+.me{display:block;background:#2F66F0;color:#FFFFFF;border-radius:5px;padding:3px 7px;font-size:11px;margin:2px 0;white-space:normal;line-height:1.25}.ot{display:inline-block;color:#656D7A;background:#F9F9FA;border-radius:5px;padding:2px 7px;font-size:12px;margin:2px 0}
+.cal td{vertical-align:middle;height:46px}.cal td.d{border-left:1px solid #EBECF0}.big{font-size:22px;font-weight:700;display:inline-block;width:30px}.zero{background:#FDECEA}.vv{display:flex;gap:6px;align-items:center;font-size:12.5px;padding:3px 0}.vv i{font-style:normal;color:#656D7A;width:36px;flex:none}.vv span:last-child{overflow:hidden;text-overflow:ellipsis}.vv .gr,.mx .gr{width:20px;height:19px;line-height:19px;font-size:12px;flex:none}.mx{font-size:13px;margin-right:7px;white-space:nowrap}.exp td{background:#FFFBEF;vertical-align:top}
+.nb{background:#15181D;display:flex;align-items:flex-end;padding:0 26px;height:60px}.nb b{font-size:19px;color:#FFFFFF;align-self:center;margin-right:34px}.nb .t{padding:0 30px;height:42px;line-height:42px;font-size:15.5px;color:#D4D7DB;background:#15181D;border-radius:9px 9px 0 0;margin-right:5px}.nb .t.on{background:#FFFFFF;color:#15181D;font-weight:700;height:48px;line-height:48px;box-shadow:inset 0 4px #D9BE86}.nb .bt{border:1px solid #6A7488;border-radius:7px;padding:7px 14px;font-size:13.5px;color:#FFFFFF;align-self:center;margin-left:10px}
+.fb{display:flex;gap:26px;align-items:flex-end;padding:11px 26px 13px;border-bottom:1px solid #E1E3E8;box-shadow:0 3px 8px #13294b1c;background:#FFFFFF}.fg small{display:block;color:#656D7A;font-size:12.5px;margin-bottom:5px}.sg{display:inline-flex;border:1px solid #E1E3E8;border-radius:8px;overflow:hidden}.sg span{padding:8px 14px;border-right:1px solid #EBECF0;font-weight:500}.sg span:last-child{border-right:0}.sg .on{background:#15181D;color:#FFFFFF;font-weight:700}.dt{border:1px solid #E1E3E8;border-radius:8px;padding:8px 12px;display:inline-block}
+.tm{display:inline-block;border-radius:5px;height:22px;line-height:20px;padding:0 7px;font-size:12.5px;font-weight:700;margin-right:4px;border:1px solid #2F66F0;background:#2F66F0;color:#FFFFFF}.tm.o{background:#F9F9FA;border-color:#E1E3E8;color:#515761}.tm.g{background:#FFF3DC;border-color:#D59A2B;color:#7A4B00}
+.tO{background:#F9F9FA;color:#515761}.tT{background:#F9DCE8;color:#8A2453}.ph{display:inline-block;border:1px solid #C9CED6;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:600;color:#2F66F0;background:#FFFFFF}.scr{padding:16px 26px 26px}
+.rl{display:flex;align-items:center;gap:26px;background:#FBFBFC;border:1px solid #EBECF0;border-radius:10px 10px 0 0;padding:11px 16px;margin-top:18px}.rl h3{margin:0;font-size:17px;flex:1}.rl div{text-align:right}.rl b{display:block;font-size:19px}.rl small{color:#656D7A;font-size:12.5px}.pop{border:2px solid #292D35;border-radius:12px;overflow:hidden}
+.cal td.d{white-space:normal}.rl h3 small{font-weight:400;margin-left:8px}.asof{text-align:right;color:#656D7A;font-size:12.5px;padding:9px 26px 0}.scr{padding-top:9px!important}.tl{margin-bottom:12px}.k{padding:9px 16px}.k b{font-size:30px}
+i{font-style:normal}body{font-size:15px}td{padding:6px 8px;font-size:15px}th{font-size:13.5px;color:#515761;padding:5px 8px;font-weight:600;white-space:nowrap}.ty{font-size:13px;height:22px;line-height:22px}
+.c{display:inline-block;border-radius:5px;height:23px;line-height:23px;padding:0 6px;font-size:13px;font-weight:700;margin-right:4px;background:#D5EEDD;color:#0B5E2C}.c.x{background:#C8322A;color:#FFFFFF}.c.p{background:#F3F4F7;color:#42474F}.gn{color:#0B6B32;font-weight:700}.scr{padding-top:14px!important}
+.st6{display:flex;border:1px solid #EBECF0;border-radius:10px;margin-bottom:16px}.st6>div{padding:7px 18px;border-left:1px solid #EBECF0}.st6>div:first-child{border-left:0}.st6 small{display:block;font-size:13.5px;color:#515761}.st6 b{font-size:21px;line-height:1.25}.st6 .v{background:#FBFBFC;flex:1.7}.st6 .v b{margin-right:4px}.st6 .v em{font-style:normal;margin-right:18px}
+tr.s1 td{background:#F9F9FA;font-weight:700}tr.s0 td{background:#15181D;color:#FFFFFF;font-weight:700}tr.s0 .re,tr.s0 .gn{color:#FFFFFF}tr.tr td:first-child{padding-left:24px}tr.pick td{background:#FFF3D6}
+.tabs{display:flex;gap:7px;margin:0 0 8px;align-items:center}.tabs span{border:1px solid #E1E3E8;border-radius:7px;padding:5px 13px;font-weight:600;font-size:14px}.tabs .on{background:#15181D;color:#FFFFFF}.tabs h3{margin:0 10px 0 0;font-size:17px}.lg{font-size:13.5px;color:#515761;margin:10px 0 0}td{font-size:14.5px}.c{position:relative;background:#FFF3DC;color:#7A4B00;border:1px solid #D59A2B;line-height:21px;overflow:visible}.c.l{background:#2F66F0;border-color:#2F66F0;color:#FFFFFF}.c.o{background:#F9F9FA;border-color:#E1E3E8;color:#515761}.c.d:after{content:"";position:absolute;right:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#D3281E;border:1.5px solid #EBECF0}
+td.cs{overflow:visible}.st6 .v{flex:1.5}.sm td{font-size:14px}.sec td{font-size:14.5px}.nm{white-space:normal;line-height:1.2}.sh{color:#2F66F0;font-weight:600}.dt2{display:inline-block;width:60px}td{font-variant-numeric:tabular-nums}.cs{white-space:normal!important;line-height:27px}.cs .c{margin-right:3px;font-variant-numeric:normal}.cam{display:inline-block;width:26px;height:22px;border:1px solid #C9CED6;border-radius:5px;position:relative;vertical-align:middle}.cam:before{content:"";position:absolute;left:5px;right:5px;top:6px;bottom:4px;border:1.6px solid #2F66F0;border-radius:3px}.cam:after{content:"";position:absolute;left:10px;top:9px;width:4px;height:4px;border-radius:50%;background:#2F66F0}
+th{white-space:normal;line-height:1.2}.exp .sm th{border-bottom:1px solid #C9B98F}.exp .sm td{background:none;vertical-align:middle}.vs td{color:#42474F;border-bottom:0!important;padding-top:3px;padding-bottom:3px}td{height:42px;padding:4px 8px}th{padding:6px 8px}.sec td{height:38px}.cs{line-height:0;padding-top:6px!important;padding-bottom:3px!important}.cs .c,.mc .c{width:41px;text-align:center;padding:0;margin:0 6px 4px 0;font-variant-numeric:normal}.mc .c{margin:0 6px 0 0}
+.pr{padding-right:12px!important}.pl{padding-left:22px!important}.gL{background:#F2F3F6}.gT{background:#FFF1D2}.gO{background:#F9F9FA}.gR{background:#E4F1EA}tr.g th{padding:6px 10px!important;font-size:14px}.nm{font-weight:600}
+.exp .sm td{height:36px;border-bottom:1px solid #EBE2C8}.exp .sm tr.q td{border-bottom:1px dashed #EBE2C8}.exp .sm td.nb0{border-bottom:1px solid #EBE2C8!important}tr.g th.bl,th.ct{text-align:center!important}th.ct{padding-left:3px!important;padding-right:3px!important}td.vi{padding-right:22px!important}td.lv{padding-left:13px!important}td.da{padding-right:21px!important}td.su{padding-right:34px!important}td.di{padding-right:34px!important}td.am{padding-right:14px!important}td.ms{padding-left:10px!important}td.ls{padding-left:21px!important}.sm td.vi{padding-right:49px!important}.sm td.lv{padding-left:47px!important}.sm td.da{padding-right:53px!important}.sm td.su,.sm td.di{padding-right:54px!important}.sm td.am{padding-right:36px!important}.sm td.ls{padding-left:43px!important}.ct5{text-align:center}.op{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C1C6D0}
+tr.dl{cursor:pointer}tr.dl:hover td{background:#FBFBFC}.st6,tbody>tr,.lg{transition:opacity .15s}
+.open .st6,.open .lg,.open table:not(.sm)>tbody>tr:not(.pick):not(.exp){opacity:.22}.open tr.exp>td{border-bottom:2px solid #B2B8C5!important}.open tr.pick td{border-top:2px solid #B2B8C5!important}
+td.lv.l0,.sm td.lv.l0{padding-left:0!important;padding-right:0!important;text-align:center!important}
+tr.pick td{background:#E4E7EC!important;border-color:#D9DCE3!important}tr.exp>td{background:#FAFBFC!important;padding:14px!important}
+table.sm{border-collapse:collapse!important;background:#FFFFFF}.exp table.sm th{background:#D2D6DF!important;color:#15181D!important;border:1px solid #C5CAD3!important;padding:8px 6px!important}.exp table.sm td,.exp table.sm tr.q td,.exp table.sm td.nb0{background:#FFFFFF!important;border:1px solid #E4E6EB!important}
+.fl{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:7px;padding:0 8px;margin:0 6px 0 -8px;cursor:pointer}.fl:hover{background:#F9FAFB}.fl.on{background:#EFF0F3;border-color:#ADB4C1}
+.scr>table{border-collapse:separate!important;border-spacing:0}.scr>table>thead>tr>th:first-child,.scr>table>tbody>tr>td:first-child{border-left:1px solid #D7DAE1!important}.scr>table>thead>tr>th:last-child,.scr>table>tbody>tr>td:last-child{border-right:1px solid #D7DAE1!important}.scr>table>thead>tr.g>th{border-bottom:1px solid #D7DAE1!important}.scr>table>thead tr.g th{border-top:1px solid #D7DAE1!important}.scr>table>thead tr.g th:first-child{border-top-left-radius:10px}.scr>table>thead tr.g th:last-child{border-top-right-radius:10px}.scr>table>tbody>tr.z>td{border-bottom:1px solid #D7DAE1!important}.scr>table>tbody>tr.z>td:first-child{border-bottom-left-radius:10px}.scr>table>tbody>tr.z>td:last-child{border-bottom-right-radius:10px}.scr>table>tbody>tr.dl>td:first-child,.scr>table>thead tr:last-child th:first-child,#cnt{padding-left:12px!important}.scr>table>tbody>tr.dl>td:first-child{padding-right:2px!important}.scr>table>tbody>tr.dl>td:last-child{padding-right:10px}.lg{margin-top:12px}
+.svw td.vi{padding-right:33px!important}.svw td.lv{padding-left:27px!important}.svw td.da{padding-right:31px!important}.svw td.lv.l0{padding-left:0!important}.svw .sm td.vi{padding-right:49px!important}.svw .sm td.lv{padding-left:47px!important}.svw .sm td.lv.l0{padding-left:0!important}.svw .sm td.da{padding-right:53px!important}.exp table.sm td.hid{background:#F6F6F8!important}
+.scr>table td.vi{padding-right:30px!important}.scr>table td.lv{padding-left:21px!important}.scr>table td.da{padding-right:28px!important}.scr>table.svw td.vi{padding-right:46px!important}.scr>table.svw td.lv{padding-left:45px!important}.scr>table.svw td.da{padding-right:48px!important}.scr>table .sm td.vi{padding-right:90px!important}.scr>table .sm td.lv{padding-left:100px!important}.scr>table .sm td.da{padding-right:92px!important}.scr>table td.lv.l0,.scr>table .sm td.lv.l0{padding-left:0!important;padding-right:0!important}
+.c.x2,.c.l.x2{background:#FFFFFF;color:#646B78;border-color:#D6DAE0}.c.l.x2{color:#2F66F0;border-color:#2F66F0}.dv{display:inline-block;width:1px;height:22px;background:#9BA4B3;margin:0 8px 4px 2px;vertical-align:top}
+.sg.eq span{min-width:96px;box-sizing:border-box;text-align:center}.exp .st{min-width:104px;box-sizing:border-box;text-align:center}.go{cursor:pointer}.go:not(.on):hover{background:#F9FAFB}
+.st6>.v{flex:1!important}
+td.ly{padding:0 2px!important;white-space:nowrap}
+td.l0c{text-align:center!important}
+#cnt{font-size:14px;font-weight:600;color:#15181D;text-align:left}#cnt button{font:inherit;color:#2F66F0;background:none;border:0;cursor:pointer;padding:0 0 0 10px;text-decoration:underline;text-underline-offset:3px}
+th.so{cursor:pointer;position:relative;user-select:none;padding-bottom:15px!important}th.so:hover{color:#15181D;background:#FBFBFC!important}th.so.on{color:#15181D;background:#EFF0F3!important}th.so::after{content:"";position:absolute;left:50%;bottom:4px;margin-left:-6px;border:6px solid transparent;border-top-width:7px;border-bottom-width:7px}th.so.l::after{left:12px}th.so:first-child::after{left:18px}th.so.on.dn::after{border-top-color:#2F66F0;border-bottom:0}th.so.on.as::after{border-bottom-color:#2F66F0;border-top:0}th.so:focus-visible,.fl:focus-visible{outline:2px solid #2F66F0;outline-offset:-2px}body{width:auto!important;background:#FFFFFF}#m{width:1720px}#m>.fb{position:sticky;top:0;z-index:20;background:#FFFFFF}.scr>table>thead{position:sticky;top:var(--fh,82px);z-index:15}.scr>table>thead th:not(.gL):not(.gT):not(.gO):not(.gR){background:#FFFFFF}.scr>table>thead tr:last-child th{border-bottom:0!important;box-shadow:inset 0 -2px 0 #E1E3E8}.scr>table>thead tr.g th:first-child{box-shadow:none}#pad{height:0}.vw{display:flex;gap:8px;align-items:center;padding:7px 26px;font:500 14px Inter,sans-serif;color:#5B2A86;background:#F3ECF9}.vw button{font:inherit;color:#5B2A86;background:#FFFFFF;border:1px solid #CDB6E0;border-radius:7px;padding:4px 12px;cursor:pointer}.vw button[aria-pressed=true]{background:#5B2A86;color:#FFFFFF}tr.up,tr.fx{display:none}[hidden]{display:none!important}.q{text-align:center!important}td.n.q{padding-left:0!important;padding-right:0!important}.zr{color:#B3261E!important;font-weight:700}.c.pl0{background:#FBFBFC;border-color:#D6DAE0;color:#15181D;width:41px;text-align:center;padding:0;margin:0}
+.exp .dl2 td:first-child{white-space:normal!important;overflow-wrap:anywhere}.sl td{white-space:nowrap}.lg{color:#515761}.none{margin:4px 0;color:#515761}
+.fb{gap:18px!important}.fb .fg,.fb .sg span,.fb .dt{white-space:nowrap}.fb .fg{flex:none}.fb .sg span{padding-left:11px;padding-right:11px}.sg.eq.shw span{min-width:78px}.d0{visibility:hidden;font-style:normal}.tag{margin-left:10px;font-size:12px;font-weight:500;color:#515761;background:#F3F4F7;border-radius:5px;padding:2px 7px}
+#cnt.bc i{font-style:normal;color:#858C99;margin:0 8px}#cnt.bc button{padding:0}.sl tr.ld>td{background:#FBFBFC}.sl tr.no>td{background:#FDF1F0}.sl tr.no>td.nm{color:#B3261E}.sl tr.pick.v0>td{background:#DDE0E6!important;border-top:2px solid #B2B8C5!important}.sl tr.pick.v1>td{background:#EFF0F3!important}.sl tr.pick.v2>td{background:#F7F8F9!important}.sl tr.gp>td{font-weight:600}.sl tr.v1>td,.sl tr.v2>td{border-bottom:1px solid #EBECF0}.sl tr.v2>td:first-child{padding-left:26px!important}.sl tr.dl:focus-visible{outline:2px solid #2F66F0;outline-offset:-2px}
+.open .st6,.open .lg,.open>table:not(.sm)>tbody>tr:not(.pick):not(.exp){display:none!important}.gr.gA,.gr.gB,.gr.gC,.gr.gN{color:#FFFFFF!important;border-color:transparent!important}.gr.gA{background:#CC2229!important}.gr.gB{background:#1B8A47!important}.gr.gC{background:#C98500!important}.gr.gN{background:#15181D!important}.ev .gn2,.gn2{display:flex!important;gap:7px;align-items:flex-start}.gn2 i{font-style:normal;min-width:0}.gn2 .gr{flex:none;margin:0}.ev .gn2{margin-top:3px}.ev .gn2 .gr{height:18px;min-width:18px;width:18px;line-height:18px;font-size:11.5px;padding:0;text-align:center;border-radius:4px}.ev .gn2 i{padding-top:1px}.rz{display:inline-block;min-width:60px;border-radius:5px;font-size:12.5px;font-weight:600;line-height:21px;text-align:center;border:1px solid}.rz.r1{background:#2F66F0;border-color:#2F66F0;color:#FFFFFF}.rz.r2{background:#FFF3DC;border-color:#D59A2B;color:#7A4B00}
+.lk{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C1C6D0}.lk:hover{color:#2F66F0;text-decoration-color:#2F66F0}td.lv[data-v]{cursor:pointer}.ev[data-v]{cursor:pointer}.ev[data-v]:hover{box-shadow:0 0 0 1px #292D35}.lk:focus-visible,.ev:focus-visible,#lv button:focus-visible,#dw button:focus-visible{outline:2px solid #2F66F0;outline-offset:1px}
+.inf{display:grid;grid-template-columns:120px 1fr;gap:9px 10px;margin:14px 0 0;font-size:14px;color:#15181D;align-items:center}.inf dt{color:#515761}.inf dd{margin:0;min-width:0}.inf .c{margin:2px 5px 2px 0}
+#lv,#dw{font-family:Inter,sans-serif;color:#15181D}#m2{width:1720px}#lv button,#dw button{font-family:inherit;color:inherit;cursor:pointer}.lb{display:flex;align-items:center;gap:14px;padding:14px 26px;font-size:15.5px}.bk{font-size:14px;font-weight:600;border:1px solid #D7DAE1;border-radius:7px;background:#FFFFFF;padding:7px 14px;margin-right:10px}
+.l3{display:grid;grid-template-columns:360px 1fr 430px;gap:18px;padding:0 26px 26px}.l3>div{border:1px solid #D7DAE1;border-radius:10px;height:700px;overflow:auto;position:relative}.ls h4{margin:0;padding:12px 14px;font-size:14px;border-bottom:1px solid #E1E3E8}.vi1{display:grid;grid-template-columns:26px 48px 1fr;gap:8px;width:100%;text-align:left;align-items:start;background:#FFFFFF;border:0;border-bottom:1px solid #EBECF0;padding:11px 14px;font-size:14px;line-height:22px}.vi1>i{font-style:normal;font-weight:600;font-size:12px;width:22px;height:22px;text-align:center;border-radius:50%;background:#F3F4F7}.vi1>b{font-weight:600}.vi1.on{background:#EFF0F3;box-shadow:inset 4px 0 #292D35}.vi1.on>i{background:#15181D;color:#FFFFFF}
+.mp{background:#F7F8F9 linear-gradient(#FFFFFF 0 0) 0 38%/100% 9px no-repeat;background-image:linear-gradient(#FFFFFF,#FFFFFF),linear-gradient(#FFFFFF,#FFFFFF),linear-gradient(#FFFFFF,#FFFFFF);background-size:100% 9px,9px 100%,9px 100%;background-position:0 40%,28% 0,71% 0;background-repeat:no-repeat}.mp svg{position:absolute;inset:0;width:100%;height:100%}.mp polyline{fill:none;stroke:#2F66F0;stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:7 5}.pn{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px solid #EBECF0;background:#68748A;color:#FFFFFF!important;font-weight:700;font-size:13px;padding:0;box-shadow:0 1px 4px #0005}.pn.on{background:#CC2229;width:40px;height:40px;margin:-20px;font-size:16px;z-index:2}.mp em{position:absolute;left:12px;bottom:10px;font-style:normal;font-size:13px;color:#515761}
+.vd{padding:16px}.vd .im,.pnl .im{aspect-ratio:4/3;height:auto!important}.vd h3,.pnl h3{font-size:17px;margin:14px 0 0;line-height:24px}
+#dw{position:fixed;inset:0;background:#13294B55;z-index:50}.pnl{position:absolute;right:0;top:0;bottom:0;width:440px;background:#FFFFFF;padding:18px 22px;overflow:auto;box-sizing:border-box}.pnl h3{margin:4px 40px 14px 0}.pnl h4{font-size:14px;margin:20px 0 6px}.xx{position:absolute;right:16px;top:14px;width:34px;height:34px;border:1px solid #D7DAE1;border-radius:7px;background:#FFFFFF;font-size:20px;line-height:1}.lvs{width:100%;border-collapse:collapse;font-size:14px}.lvs td{padding:8px 6px 8px 0;border-top:1px solid #EBECF0}
+.pp{display:grid;grid-template-columns:1fr auto;gap:3px 10px;width:100%;text-align:left;background:#FFFFFF;border:0;border-bottom:1px solid #EBECF0;padding:12px 18px;font-size:14px;line-height:20px}.pp b{font-weight:600}.pp .c{justify-self:end}.pp span:not(.c),.pp em{font-style:normal;color:#515761;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pp em{text-align:right}.pp span.re{font-weight:600;color:#B3261E}.pp.on{background:#EFF0F3;box-shadow:inset 4px 0 #292D35}.pp[disabled]{cursor:default!important}.ls h4 span{float:right;font-weight:500;color:#515761}.vd h2{font-size:18px;margin:2px 0 14px;display:flex;justify-content:space-between;align-items:center}.vd h4{font-size:14px;margin:20px 0 6px}.vd .vi1{padding-left:8px;padding-right:8px}.lb:empty{display:none}
+.mp{background:#F7F8F9!important}.mp svg.st{padding:0;border-radius:0}.ls h4{position:sticky;top:0;z-index:1;background:var(--sf,#FFFFFF)}.mp .st path{fill:none;stroke:var(--r1,#FFFFFF);stroke-width:1.6}.mp .st .r2{stroke:var(--r2,#FFFFFF);stroke-width:5}.mp .st .wt{fill:var(--wt,#DCDEE1);stroke:none}.mp .st .pk{fill:var(--pk,#DDE9DC);stroke:none}.pb{display:none}
+#rail{display:none;position:fixed;left:0;top:0;bottom:0;width:84px;z-index:40;flex-direction:column;align-items:center;gap:8px;padding:16px 0;background:var(--sf);border-right:1px solid var(--ln);font-family:Inter,sans-serif}#rail button{font:500 12px Inter,sans-serif;color:var(--t2);background:none;border:0;border-radius:13px;width:66px;height:60px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}#rail svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#rail button:hover{background:var(--hv);color:var(--tx)}#rail button[aria-current=true]{background:var(--a1);color:var(--bl);font-weight:600}#rail .lo{width:44px;height:44px;border-radius:13px;background:var(--bl);color:#FFFFFF;display:flex;align-items:center;justify-content:center;margin-bottom:12px}#rail .bb{margin-top:auto}#rail button:focus-visible{outline:2px solid var(--bl)}
+.wk{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;color:#15181D}.wk button{font:600 18px Inter,sans-serif;width:34px;height:32px;border:1px solid #D7DAE1;border-radius:7px;background:#FFFFFF;color:#15181D;cursor:pointer}.wk button:disabled{opacity:.35;cursor:default}.wk b{min-width:130px;text-align:center}.lg2{margin-left:auto;font-size:13.5px;color:#515761}.k{display:inline-block;width:13px;height:13px;border-radius:3px;margin:0 6px 0 18px;vertical-align:-2px;border:1px solid}
+.k.L,.ev.L{background:#A9C5FF;border-color:#2F66F0}.k.T,.ev.T{background:#FFF1D2;border-color:#D9AE5B}.k.O,.ev.O{background:#FBFBFC;border-color:#E1E3E8}.k.C,.ev.C{background:#E4F1EA;border-color:#9CC5AE}
+.cal td{white-space:normal!important;vertical-align:top;height:auto!important;padding:5px 5px!important;border-bottom:1px solid #E1E3E8!important}.cal td.bl,.cal th.bl{border-left:1px solid #E1E3E8!important}.cal td.nm,.cal td.ap,.cal td.q{padding:9px 6px 6px 12px!important}.cal td.q{padding-left:6px!important}.cal td.ap{font-size:12.5px;color:#515761;padding-left:6px!important}.cal tr.am1 td:not(.nm){border-bottom:1px dashed #EBECF0!important}.cal tr.tb td{background:#F3F4F7;font-weight:700;color:#15181D;padding:6px 12px!important}
+.scr>table.cal>thead>tr>th{border-top:1px solid #D7DAE1!important;padding:9px 6px!important}.scr>table.cal>thead>tr>th:first-child{border-top-left-radius:10px;padding-left:12px!important}.scr>table.cal>thead>tr>th:last-child{border-top-right-radius:10px}.scr>table.cal>thead>tr>th.tdy{background:#EFF0F3!important}
+.scr>table.cal>tbody>tr.pm1>td:first-child{border-left:0!important}
+.ev{border:1px solid;border-radius:6px;padding:3px 7px 4px;margin:0 0 4px;font-size:12.5px;line-height:17px;color:#15181D;overflow-wrap:anywhere}.ev:last-child{margin-bottom:0}.ev b{font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}.ev .g{transform:scale(.8);transform-origin:left center;vertical-align:-1px;margin:0}.ev span:last-child{display:block}.ev em{font-style:normal;color:#515761}.ev u{text-decoration:none;font-weight:600;color:#515761}.ev.X{background:#FCE3E1;border-color:#E9A8A3;color:#A3201A;font-weight:600;text-align:center}.ev.M{background:#FFFFFF;border-color:#E1E3E8;color:#515761;text-align:center}body{--bg:#F3F4F6;--gl:#F3F4F6EB;--sf:#FFFFFF;--pn:#FFFFFFF2;--ln:#E3E6EA;--l2:#EEF0F3;--tx:#15181D;--t2:#5F6772;--t3:#AEB5BF;--sg:#E7E9ED;--on:#15181D;--ont:#fff;--hv:#F6F8FA;--a1:#EAF1FF;--th:#F1F3F6;--ex:#F7F8FA;--bl:#2F66F0;--yl:#E2A42B;--rd:#E0453C;--gn:#27A35B;--xb:#FDE9E7;--xt:#B3261E;--sh:0 1px 2px #15181D0D,0 4px 14px #15181D0A;--s2:0 8px 30px #15181D22;--eo:#EFF1F4;--mp:#F1F2F3;--r1:#DDE0E4;--r2:#CDD2D8;--wt:#D9E6F0;--pk:#E6EDE3}
+body{padding-left:60px;background:var(--bg)!important;color:var(--tx)}.vw{margin-left:0}
+#rail{display:flex}#m .nb,#m2 .nb{display:none}
+#m>.fb{background:var(--gl);backdrop-filter:blur(14px);border:0;box-shadow:none;padding:16px 26px 12px}.fg small{font-size:12.5px;color:var(--t2)}
+.sg{border:0;background:var(--sg);border-radius:10px;padding:3px;gap:2px;overflow:visible}.sg span{border:0!important;border-radius:8px;padding-top:7px;padding-bottom:7px;color:var(--t2)}.sg .on{background:var(--on);color:var(--ont);font-weight:600;box-shadow:0 1px 3px #0002}.go:not(.on):hover{background:var(--hv);color:var(--tx)}.dt{border:0;background:var(--sg);border-radius:10px;padding:10px 14px}
+.scr{padding:6px 26px 30px!important}
+.st6{border:0;gap:14px;background:none}.st6>.v{background:var(--sf);border:1px solid var(--ln)!important;border-radius:14px;padding:13px 18px 14px;box-shadow:var(--sh)}.st6 small{color:var(--t2);font-size:13px;margin-bottom:3px}.st6 b{font-weight:600;letter-spacing:-.01em}.pb{display:flex;gap:4px;height:5px;margin-top:10px}.pb i{border-radius:3px;background:var(--rd)}.pb i+i{background:var(--gn);flex:1}.fl{border-radius:9px}
+.scr>table{border-radius:14px;box-shadow:var(--sh)}.scr>table>tbody>tr>td{background:var(--sf);border-bottom-color:var(--l2)}.scr>table>thead th:not(.gL):not(.gT):not(.gO):not(.gR){background:var(--sf)}.scr>table>thead th{color:var(--t2)}.scr>table>thead tr.g th{color:var(--tx)}#cnt{color:var(--tx)}
+.scr>table>thead tr.g th.gL,.scr>table>thead tr.g th.gT,.scr>table>thead tr.g th.gO,.scr>table>thead tr.g th.gR{background:var(--sf);box-shadow:inset 0 3px var(--o)}.scr>table>thead tr.g th.gL{--o:var(--bl)}.scr>table>thead tr.g th.gT{--o:var(--yl)}
+.scr>table>thead>tr:first-child>th:first-child,.scr>table>thead>tr.g>th:first-child{border-top-left-radius:14px!important}.scr>table>thead>tr:first-child>th:last-child{border-top-right-radius:14px!important}.scr>table>tbody>tr.z>td:first-child{border-bottom-left-radius:14px!important}.scr>table>tbody>tr.z>td:last-child{border-bottom-right-radius:14px!important}
+.scr>table>thead tr:last-child th{box-shadow:inset 0 -1px 0 var(--ln)}th.so.on{background:var(--a1)!important;color:var(--tx)!important}th.so.on.dn::after{border-top-color:var(--bl)!important}th.so.on.as::after{border-bottom-color:var(--bl)!important}th.so:hover{background:var(--hv)!important;color:var(--tx)!important}tr.dl:hover>td{background:var(--hv)!important}
+.gr{border-radius:7px}.c,.ty,.st,.rz{border-radius:7px}.ty{padding:0 9px}
+.exp table.sm{border-radius:10px}.exp table.sm th{background:var(--th)!important;border-color:var(--ln)!important;color:var(--tx)!important}.exp table.sm td{background:var(--sf)!important;border-color:var(--ln)!important}tr.exp>td{background:var(--ex)!important}tr.pick>td,.sl tr.pick.v0>td,.sl tr.pick.v1>td,.sl tr.pick.v2>td{background:var(--a1)!important;border-top-color:var(--bl)!important;border-bottom-color:var(--ln)!important}.open tr.exp>td{border-bottom-color:var(--bl)!important}
+.ev{border-radius:9px;border-color:transparent;border-left:3px solid;padding:4px 8px 5px}.ev.L{border-left-color:var(--bl)}.ev.T{border-left-color:var(--yl)}.ev.O{border-left-color:var(--t3);background:var(--eo)}.k.O{background:var(--eo);border-color:var(--t3)}.ev.C{border-left-color:var(--gn)}.ev.X{border:1px solid transparent;background:var(--xb);color:var(--xt)}.ev.M{border:1px solid var(--ln)}.cal tr.tb td{background:var(--th)!important}.wk button{border-radius:10px;background:var(--sf);border-color:var(--ln)}
+#m2 .lb{position:absolute;z-index:4;left:430px;top:18px;padding:0}.lb>*{box-shadow:var(--sh)}.lb .bk{background:var(--sf);border-color:var(--ln);border-radius:11px;padding:11px 16px;color:var(--tx)}
+#m2{position:relative;height:var(--h);overflow:hidden}.l3{display:block;padding:0}.l3>div{position:absolute!important;border-radius:16px;background:var(--pn);border:1px solid var(--ln);box-shadow:var(--s2);backdrop-filter:blur(16px)}.l3>.mp{inset:0;height:auto;border:0;border-radius:0;box-shadow:none;background:var(--mp)}.l3>.ls{left:18px;top:18px;bottom:18px;width:392px;height:auto;z-index:3}.l3>.vd{right:18px;top:18px;bottom:18px;width:440px;height:auto;z-index:3}.mp:after{display:none}.mp .rt{stroke:var(--bl);stroke-width:4;stroke-dasharray:none}.mp em{left:430px;bottom:20px}
+.ls h4{border-color:var(--ln);padding:16px 18px}.pp,.vi1{background:none;border-color:var(--l2)}.pp:hover,.vi1:hover{background:var(--hv)}.pp.on,.vi1.on{background:var(--a1);box-shadow:inset 3px 0 var(--bl)}.pn{background:var(--t2);border-color:var(--sf)}.pn.on{background:var(--bl);box-shadow:0 0 0 9px color-mix(in srgb,var(--bl) 25%,transparent)}.vi1>i{background:var(--sg)}.vi1.on>i{background:var(--bl);color:#fff}
+.pnl{background:var(--sf);border-radius:18px 0 0 18px}.xx{border-radius:10px;background:var(--sf);border-color:var(--ln)}
+
+#m2{display:flex;flex-direction:column}#m2>.fb{display:flex;align-items:flex-end;padding:16px 26px 12px;background:none;border:0;box-shadow:none}#m2 .bk{border-radius:10px;background:var(--sf);border:1px solid var(--ln);padding:10px 15px;margin:0;white-space:nowrap}.up1{font-size:13px;color:var(--t2);white-space:nowrap;padding-bottom:10px}.up1 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gn);margin-right:7px}
+.sl6{margin:4px 26px 14px!important}.sl6>.v{padding:9px 12px!important}.sl6 .fl{margin:0;width:100%;text-align:left;color:var(--t2);font-size:14px}.sl6 b{color:var(--tx);margin-right:5px}.sl6 b.gn{color:#0B6B32}.sl6 b.re{color:#B3261E}.or,.sl6 b.or{color:#B45309!important}
+#m2 .l3{position:relative;flex:1;min-height:0;overflow:hidden;border-top:1px solid var(--ln)}.l3>.ls,.l3>.vd{top:14px;bottom:14px}.l3>.ls{left:26px;width:404px}.l3>.vd{right:26px;width:440px;padding:0;display:flex;flex-direction:column;overflow:hidden}.mp em{left:446px}
+.tm1,.pr1,.hr1{display:grid;width:100%;text-align:left;border:0;background:none;align-items:center;font-size:14px;border-bottom:1px solid var(--l2)}.tm1{grid-template-columns:1fr auto 34px;gap:8px;padding:9px 18px;background:var(--th);position:sticky;top:0;z-index:1}.tm1 b,.pr1 b,.hr1 b{font-weight:600}.tm1 span,.pr1 span{color:var(--t2);font-size:13px}.tm1 em,.pr1 em{font-style:normal;font-weight:600;text-align:right}.tm1.on{background:#DCE7FF}.pr1{grid-template-columns:10px 1fr auto 26px;gap:10px;padding:10px 18px}.pr1 b,.pr1 span{white-space:nowrap}.pr1 b{overflow:hidden;text-overflow:ellipsis}.pr1 small,.hr1 small{font-weight:400;color:var(--t2);font-size:12.5px;margin-left:7px}.pr1 u{width:9px;height:9px;border-radius:50%;background:var(--gn)}.pr1 u.z{background:var(--rd)}.pr1 u.o{background:var(--yl)}.pr1 u.ld{border-radius:2px;transform:rotate(45deg);background:var(--tx)}button.tm1:hover,.pr1:hover,.hr1:hover{background:var(--hv)}.pr1.on{background:var(--a1);box-shadow:inset 3px 0 var(--bl)}.pr1 .re{color:#B3261E!important}
+.dt1{position:absolute;width:15px;height:15px;margin:-7px;padding:0;border-radius:50%;background:var(--bl);border:2.5px solid #fff;box-shadow:0 1px 4px #0004}.dt1:hover{transform:scale(1.5);z-index:3}
+.vh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--ln)}.vh h2{margin:0!important;font-size:17px!important;display:block!important}.vh>span:last-child{margin-left:auto;color:var(--t2);font-size:13px;white-space:nowrap}.ho{width:32px;height:32px;border:1px solid var(--ln);border-radius:9px;background:var(--sf);font-size:19px;line-height:1;padding:0;flex:none}
+.t4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 18px}.t4 button{border:1px solid var(--ln);border-radius:11px;background:var(--sf);padding:8px 2px;font-size:12.5px;color:var(--t2)!important}.t4 b{display:block;font-size:20px;font-weight:600;color:var(--tx)}.t4 b.re{color:#B3261E}.t4 b.gn{color:#0B6B32}.t4 .on{background:var(--on);border-color:var(--on);color:#fff!important}.t4 .on b{color:#fff!important}.t4.c5{grid-template-columns:repeat(5,1fr);gap:7px}.t4 button{line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.cp{margin:0;padding:0 18px 10px;font-size:13px;color:var(--t2);border-bottom:1px solid var(--l2)}
+.vb{flex:1;overflow:auto;min-height:0}.vb .none{padding:14px 18px;margin:0}.hr1{grid-template-columns:40px 1fr auto;gap:2px 8px;padding:10px 18px}.hr1 i{color:var(--t2);font-size:13px}.hr1 span,.hr1 em{font-style:normal;font-size:13px;color:var(--t2)}.hr1 p{grid-column:2/4;margin:0;color:var(--t2);font-size:13px}
+.vb .vi1{padding:10px 18px!important}.vi1 small{display:block;color:var(--t2);font-size:13px;line-height:19px}.de{padding:4px 18px 16px;background:var(--a1);border-bottom:1px solid var(--l2)}.de .im{aspect-ratio:16/10!important}.de .lk{margin-top:12px;font-size:14px;color:var(--bl)!important}.vb h5{margin:0;padding:9px 18px;font-size:13px;background:var(--th);display:flex;justify-content:space-between}.vb h5 span{font-weight:500;color:var(--t2)}.mpg{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:9px 18px;font-size:14px;border-bottom:1px solid var(--l2)}
+.ak{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--ln)}.ak textarea{flex:1;min-width:0;font:14px Inter,sans-serif;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;resize:none;color:var(--tx);background:var(--sf)}.ak button{border:0;border-radius:10px;background:var(--on);color:#fff!important;font-weight:600;padding:0 16px}
+#cnt.bc button[data-sf]{margin-left:12px}.l3>.mp{overflow:hidden;cursor:grab;touch-action:none}.l3>.mp:active{cursor:grabbing}.lay{position:absolute;left:0;top:0;width:1720px;height:900px;transform-origin:0 0;background-size:100% 100%}.lay .dt1,.lay .pn{transform:scale(var(--k,1))}.lay .dt1:hover{transform:scale(calc(var(--k,1)*1.5))}.lay .rt{stroke-width:calc(4px*var(--k,1))}.zm{position:absolute;left:446px;top:14px;z-index:2;display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:10px;overflow:hidden;box-shadow:var(--sh)}.zm button{width:36px;height:34px;border:0;background:var(--sf);font-size:19px;line-height:1}.zm button+button{border-top:1px solid var(--ln)}.zm button:hover{background:var(--hv)}.l3 .mp em{background:#FFFC;border-radius:6px;padding:3px 8px;font-size:12px}#rail{width:60px;gap:4px;padding:10px 0}#rail button{width:52px;height:46px;border-radius:9px;gap:4px;font-size:10.5px;font-weight:500}#rail svg{width:17px;height:17px;stroke-width:1.6}#rail .bb~button,#rail .bb{height:42px}
+.lh{display:flex;justify-content:space-between;padding:12px 18px;font-size:14px;position:sticky;top:0;z-index:2;background:var(--sf);border-bottom:1px solid var(--ln)}.lh b{font-weight:600}.lh span{color:var(--t2);font-size:13px}.l3 .tm1{top:42px}.vb h5{position:sticky;top:0;z-index:1}
+
+#nx[hidden],#nx [hidden]{display:none!important}html.nx #app,html.nx #login{display:none!important}
+#rail .tst{font-size:10px;font-weight:700;color:#8A5A00;background:#FCEFCB;border-radius:5px;padding:3px 6px;margin:0 auto 4px}
+button.lk{border:0;background:none;padding:0;font:inherit;cursor:pointer}
+.phx{border-radius:12px;overflow:hidden;background:#EEF0F3;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}.phx figure{margin:0;width:100%;height:100%;position:relative}.phx img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}.phx figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;color:#fff;background:#000A;border-radius:6px;padding:3px 8px}
+.phs{display:flex;gap:10px;margin:4px 0 10px}.phs figure{margin:0;flex:1;min-width:0;max-width:220px}.phs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}.phs figcaption{font-size:12px;color:var(--t2);padding-top:4px}
+.nzo{position:fixed;inset:0;z-index:60;background:#000C;display:flex;align-items:center;justify-content:center;cursor:zoom-out}.nzo img{max-width:94vw;max-height:94vh;object-fit:contain}
+.mpg{display:flex;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ln);background:none;padding:10px 18px;font:inherit;cursor:pointer}.mpg:hover,.mpg.on{background:var(--hv)}.mpg b{font-weight:600}.mpg small{display:block;color:var(--t2);font-size:13px}
+.lks{display:flex;gap:18px;padding:6px 0}.nt1{margin:0 0 8px}.none.wt2{padding:60px 26px;text-align:center}.none.pad{padding:20px 18px}
+.up1 .off{background:#C98500!important}
+.qa{padding:10px 18px;border-bottom:1px solid var(--ln)}.qa p{margin:0 0 6px}.qa small{display:block;color:var(--t2);font-size:12.5px}.qa .yo{padding-left:14px;border-left:2px solid var(--ln)}
+.gh1{border:1px solid var(--ln);background:var(--sf);border-radius:8px;font:inherit;padding:5px 12px;margin-left:8px;cursor:pointer}.pvw{padding:12px 18px}.pvw p{margin:6px 0}.pvw .pri{border:0;border-radius:10px;background:var(--on);color:#fff;font:inherit;font-weight:600;padding:8px 18px;cursor:pointer}
+.qs{display:none;flex-wrap:wrap;gap:6px;padding:8px 18px 0}.akw:focus-within .qs{display:flex}.qs button{border:1px solid var(--ln);background:var(--sf);border-radius:14px;font:inherit;font-size:13px;padding:4px 10px;cursor:pointer}.pe{margin:6px 18px 0}
+.mal{padding:10px 18px}.vb q{quotes:none}
+.mp #gl{position:absolute;inset:0}.mp .maplibregl-canvas{outline:none}
+button:disabled{opacity:.5;cursor:default}
+
 </style>
 </head>
 <body>
@@ -1824,7 +1936,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '3.0.2', POLL = 10000;
+const BOARD_VERSION = '4.0', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -1857,12 +1969,13 @@ async function api(action, body) {
   return j;
 }
 const LAST = 'last' + (initData ? '_' + ((tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || '') : '');   // 上次的今天資料，每個帳號分開存
-function signOut() { session = ''; ls.del('session'); ls.del(LAST); D = null; ver = ''; STO = []; ASKS = []; tdAt = askAt = 0; af = ''; clearTimeout(timer); if (initData) return fatal('Please close this page and open it again from Telegram.'); showLogin(); }
-function fatal(t) { $('app').hidden = true; $('login').hidden = false; $('login').innerHTML = `<div class="lg"><h1>Live board</h1><p>${esc(t)}</p></div>`; }
+function signOut() { NX.clear(); session = ''; ls.del('session'); ls.del(LAST); D = null; ver = ''; STO = []; ASKS = []; tdAt = askAt = 0; af = ''; clearTimeout(timer); if (initData) return fatal('Please close this page and open it again from Telegram.'); showLogin(); }
+function fatal(t) { NX.off(); $('app').hidden = true; $('login').hidden = false; $('login').innerHTML = `<div class="lg"><h1>Live board</h1><p>${esc(t)}</p></div>`; }
 
 // ===== 登入（電腦顯示 QR code；手機在 Telegram 裡確認） =====
 let qr = null, qrRound = 0, qrT = 0;
 async function showLogin() {
+  NX.off();
   $('app').hidden = true; $('login').hidden = false; clearTimeout(qrT); qrRound++;
   $('login').innerHTML = '<div class="lg"><h1>Live board</h1><p class="mut">Loading…</p></div>';
   try { qr = await api('lb_qr_new'); if (!qr.ok) throw new Error(); } catch (e) { $('login').innerHTML = '<div class="lg"><h1>Live board</h1><p>No connection.</p><button class="btn" data-a="qrNew">Try again</button></div>'; return; }
@@ -1993,8 +2106,8 @@ function mHead() {
 }
 const MI = { home: 'M4 12l5 5L20 6', team: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.3 3.3 0 0 1 0 6.3M18 14.4c2.2.8 3.5 2.8 3.5 5.6', map: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', rep: 'M5 20V11M12 20V4M19 20v-6' };
 function mTabs() {
-  const v = mode === 'rep' ? 'rep' : tab === 'team' || tab === 'home' ? tab : ST[selE] || selT ? mFrom : 'map';
-  $('tabs').innerHTML = [['home', 'Check'], ['team', 'Team'], ['map', 'Map'], ['rep', 'Report']].map(([k, l]) => `<button class="${v === k ? 'on' : ''}" data-a="nv" data-k="${k}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${MI[k]}"/></svg>${l}</button>`).join('');
+  const v = tab === 'team' || tab === 'home' ? tab : ST[selE] || selT ? mFrom : 'map';
+  $('tabs').innerHTML = [['home', 'Check'], ['team', 'Team'], ['map', 'Map']].map(([k, l]) => `<button class="${v === k ? 'on' : ''}" data-a="nv" data-k="${k}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${MI[k]}"/></svg>${l}</button>`).join('');
 }
 function mKpi() {   // 電腦版上方那一排數字
   const S = Object.values(ST).filter(p => p.r === 'S' && inSec(p) && !p.x), B = Object.values(ST).filter(p => (p.r === 'L' || p.r === 'M') && inSec(p) && !p.x);
@@ -2002,15 +2115,7 @@ function mKpi() {   // 電腦版上方那一排數字
 }
 function head() {
   if (small()) return mHead();
-  if (mode === 'rep') {
-    const big = !initData && innerWidth > 900;
-    $('hd').innerHTML = `<h1>Live board${D && D.test ? ' <small style="color:var(--gold)">TEST</small>' : ''}</h1>${modes()}<span class="r">${offline || stale() ? `<span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Reconnecting…' : 'Loading ' + rn() + '…'}</span>` : ''}${big ? `<button data-a="full">${document.fullscreenElement ? 'Exit full screen' : 'Full screen'}</button><button data-a="pdf">Save as PDF</button>` : ''}</span>`; return;
-  }
-  if (!D) { $('hd').innerHTML = `<h1>Live board</h1><span class="k">Loading…</span><span class="r">${initData ? '' : '<button data-a="logout">Log out</button>'}</span>`; return; }
-  const S = Object.values(ST).filter(p => p.r === 'S' && inSec(p) && !p.x), n = S.reduce((a, p) => a + p.v.length, 0), c = S.filter(p => p.v.length).length, o = S.filter(p => p.k === 'o').length, z = S.filter(p => p.k === 'z').length, B = Object.values(ST).filter(p => (p.r === 'L' || p.r === 'M') && inSec(p) && !p.x), bc = B.filter(p => p.v.length || p.j.length).length;   // 主管：自己拜訪或陪訪都算
-  const d = new Date((last || Date.now()) + 25200000).toISOString().slice(11, 19);
-  $('hd').innerHTML = `<h1>Live board${D.test ? ' <small style="color:var(--gold)">TEST</small>' : ''}</h1>${modes()}<span class="k"><b>${n}</b>sales visits</span><span class="k"><b>${c}/${S.length}</b>sales checked in</span><span class="k"><b>${z}</b>no visit</span><span class="k"><b>${o}</b>mapping only</span>${B.length ? `<span class="k kb"><b>${bc}/${B.length}</b>leaders checked in</span>` : ''}
-<span class="r"><span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Reconnecting…' : stale() ? 'Loading ' + rn() + '…' : old ? 'Updating…' : 'Updated ' + d}</span><button data-a="refresh">Refresh</button>${initData ? '' : '<button data-a="logout">Log out</button>'}</span>`;
+  return NX.status();
 }
 function filters() {
   const secs = D ? [...new Set(D.people.filter(p => p.r === 'S').map(p => p.s))].sort() : [], [f, t] = range(), td = ymd(kh());
@@ -2020,13 +2125,15 @@ function filters() {
 <div class="dates"><input type="date" id="df" aria-label="From" value="${f}" max="${td}"><span>–</span><input type="date" id="dt" aria-label="To" value="${t}" max="${td}">${mode === 'rep' ? '' : '<span class="mut" style="font-size:12px;white-space:nowrap">max 31 days</span>'}</div>` + (mode === 'rep' ? `<div class="seg pgs">${PG.map((l, i) => `<button class="${pgN === i ? 'on' : ''}" data-a="pg" data-k="${i}">${i + 1} ${l}</button>`).join('')}</div>` : '');
 }
 function render() {
+  if ($('app').hidden) return;
+  if (!small()) return NX.render();
+  NX.off();
   const dk = selE + D?.from + D?.to; if (dk !== dayKey) { dayKey = dk; selD = ''; }
   if (D) ST = stats();
   $('app').classList.toggle('old', !!D && stale());
   head(); if (!$('filters').contains(document.activeElement) || !/INPUT|SELECT/.test(document.activeElement.tagName)) filters();
   $('tabs').innerHTML = [['team', 'Team'], ['map', 'Map'], ['ask', 'Ask']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-a="tab" data-k="${k}">${l}</button>`).join('');
   if (small()) mTabs(); $('app').dataset.tab = small() ? mView() : tab;
-  $('app').dataset.mode = mode; $('rep').hidden = mode !== 'rep'; if (mode === 'rep') return rep();
   list(); stops(); ask(); drawMap();
 }
 function list() {
@@ -2104,236 +2211,414 @@ function stops() {
   el.scrollTop = y; near();
 }
 
-// ===== 開會報表（Report） =====
-const PG = ['Dealers', 'People'];
-const RAMP = ['#EAF1FA', '#C9DCF2', '#9DBFE6', '#5E91CC', '#2A5F9E', '#13294B'], pct = x => Math.round(x * 100);
+// ===== 新版 Live board（電腦，寬 901px 以上）：Live／Dealers／Sales =====
+// Live 用 lb_data（跟手機版同一份 D、STO）；Dealers／Sales 用 lb_board（開始打卡到今天的全部拜訪＋車商標籤）
+const NX = (() => {
+  const RW = () => document.documentElement.clientWidth - 60, scale = () => Math.max(.7, RW() / 1720), DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const NOW = () => ymd(kh()), dd = s => s.slice(8, 10) + ' ' + MON[+s.slice(5, 7) - 1], ago = s => Math.round((Date.parse(NOW()) - Date.parse(s.slice(0, 10))) / 864e5), dow = d => (new Date(d + 'T00:00Z').getUTCDay() + 6) % 7, monday = d => addD(d, -dow(d));
+  const MU = '<span class="mu">–</span>', num = n => n.toLocaleString('en-US'), z0 = n => (n ? num(n) : MU), pl = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`, LIM = 5;
+  const GR = g => `<span class="gr g${g}">${g}</span>`, TY = { New: 'N', Used: 'U', CV: 'C', TukTuk: 'T', Others: 'O' }, TYN = t => (TY[t] ? `<span class="ty t${TY[t]}">${t}</span>` : ''), chip = (t, c = '') => `<span class="c ${c}">${esc(t)}</span>`;
+  const cols = a => '<colgroup>' + a.map(w => `<col${w ? ` style="width:${w}px"` : ''}>`).join('') + '</colgroup>';
+  let on = false, tb = 'V', vw = 'L', KEY = '', per = 'This month', cus = null, week = '', who = 'T';
+
+  // ----- 資料：lb_board -----
+  let B = null, P = {}, V = [], DR = {}, GT = {}, VS = {}, MP = new Set(), HD = new Set(), bAt = 0, bErr = '', bBusy = false;
+  function setB(r) {
+    const e = r.P.map(p => p[0]), k = r.D.map(d => d[0]); B = r; P = {}; DR = {}; GT = {}; VS = {};
+    r.P.forEach(p => { P[p[0]] = [p[1], p[2], p[3], p[4]]; }); r.D.forEach(d => { DR[d[0]] = [d[1], d[2], d[3], d[4], d[5]]; GT[d[0]] = d[6]; });
+    V = r.V.map(x => ({ id: x[0], k: x[1] < 0 ? 'CUST' : k[x[1]], e: e[x[2]], t: x[3], j: x.length > 4 ? 1 : 0, w: x.length > 4 ? e[x[4]] || '' : '' }));
+    V.forEach(x => { if (!x.j && x.k !== 'CUST') (VS[x.k] = VS[x.k] || []).push(x); });
+    MP = new Set(r.M.map(m => { const q = m.split('|'); return e[q[0]] + '|' + q[1] + '|' + q[2]; })); HD = new Set(r.H || []);
+  }
+  async function loadB(force) {
+    if (bBusy || !D || (B && !force && (B.ver === ver || Date.now() - bAt < (tb === 'V' ? 300000 : 60000)))) return;
+    if (bErr && !force && Date.now() - bAt < 20000) return;
+    bBusy = true; const had = B; if (!B) bErr = '';
+    try { const r = await api('lb_board', { v: B && B.today === NOW() ? B.ver : '' }); if (!r.ok) throw new Error(r.message || r.error); bErr = ''; if (!r.same) setB(r); if (!r.same || !had) { if (tb === 'V') drawL(); else if (had) draw(); else page(); } }
+    catch (e) { if (e.message !== 'login') { bErr = 'Could not load.'; if (!B && tb !== 'V') page(); } }
+    bAt = Date.now(); bBusy = false;
+  }
+  function clear() { B = null; P = {}; V = []; DR = {}; GT = {}; VS = {}; KEY = ''; bAt = 0; tb = 'V'; Object.assign(Q, { team: '', emp: '', v: '', ht: 'no', lf: '', back: null }); path = []; ds.open = ''; drafts = {}; pv = null; }
+
+  // ----- 範圍：H＝全部、M＝自己的 Section、S＝自己的 Team -----
+  const tOf = p => p.t || p.s, isT = t => /^[A-Z]-\d/.test(t);
+  function initKey() { const l = String(D.scope || ''), ro = D.all ? 'H|All|All' : /^Section /.test(l) ? `M|${l.slice(8)}|All` : `S|${l.slice(5, 6)}|${l.slice(5)}`; if (!KEY || KEY[0] !== ro[0]) KEY = ro; }
+  const inScope = (t, K) => { const [, s, m] = K.split('|'); return s === 'All' || (m === 'All' ? t[0] === s : t === m); };
+  const myTeams = () => [...new Set(D.people.map(tOf).filter(isT))].sort();
+  const role = (k, t) => { const d = DR[k]; if (!d) return 'O'; const f = x => isT(x) && (t.length === 1 ? x[0] === t : x === t); return f(d[3]) ? 'L' : d[4].some(f) ? 'T' : 'O'; };
+  const PR = { Today: 'today', Yesterday: 'yest', 'This week': 'week', 'Last week': 'lweek', 'This month': 'month' };
+  const PER = p => { const t = NOW(), m = monday(t); return { Today: [t, t], Yesterday: [addD(t, -1), addD(t, -1)], 'This week': [m, t], 'Last week': [addD(m, -7), addD(m, -1)], 'This month': [t.slice(0, 8) + '01', t] }[p]; };
+  const rg = () => (per === 'Custom' ? cus : PER(per)), inR = (t, r) => t.slice(0, 10) >= r[0] && t.slice(0, 10) <= r[1], perL = () => (per === 'Custom' ? (cus[0] === cus[1] ? dd(cus[0]) : dd(cus[0]) + ' – ' + dd(cus[1])) : per.toLowerCase());
+
+  // ----- 最上面一排：Section、Team、Period、日期、Show、View -----
+  const seg = (l, cur, a, c = '') => `<span class="sg ${c}">${l.map(([v, t]) => `<span class="${v === cur ? 'on' : 'go'}" role="button" tabindex="0" aria-pressed="${v === cur}" data-${a}="${esc(v)}">${esc(t)}</span>`).join('')}</span>`, fg = (t, h) => `<div class="fg"><small>${t}</small>${h}</div>`;
+  const MODES = ro => [['X', 'Section'], ['T', 'Team'], ['S', 'Sales'], ['L', 'Leaders']].filter(([k]) => (vw === 'C' ? 'SL'.includes(k) : ro === 'H' || (ro === 'M' ? k !== 'X' : 'SL'.includes(k))));
+  function fbar() {
+    const [ro, se, tm] = KEY.split('|'), T = myTeams(), S = [...new Set(T.map(t => t[0]))], live = tb === 'V', r = live ? range() : rg(), cal = !live && vw === 'C', cur = live ? Object.keys(PR).find(k => PR[k] === preset) || '' : per;
+    return `<div class="fb">` + fg('Section', seg(ro === 'H' ? [['H|All|All', 'All']].concat(S.map(s => [`H|${s}|All`, s])) : [[`${ro}|${se}|${tm}`, se]], `${ro}|${se}|${ro === 'H' ? 'All' : tm}`, 'key'))
+      + fg('Team', seg(se === 'All' ? [[KEY, 'All teams']] : ro === 'S' ? [[KEY, tm]] : [[`${ro}|${se}|All`, 'All']].concat(T.filter(t => t[0] === se).map(t => [`${ro}|${se}|${t}`, t])), KEY, 'key'))
+      + (cal ? '' : fg('Period', seg(Object.keys(PR).map(k => [k, k]), cur, 'per')) + fg('From – to', [0, 1].map(i => `<input type="date" class="dt" data-dt="${i}" value="${r[i]}" max="${NOW()}"${live ? '' : ` min="${B ? B.from : LB1}"`} aria-label="${i ? 'To' : 'From'}">`).join(' – ')))
+      + (live ? (Q.back ? `<button class="bk" data-back="1">‹ Back to ${Q.back.tb === 'D' ? 'Dealers' : 'Sales'}${Q.back.vw === 'C' ? ' calendar' : ''}</button>` : '') + '<span class="sp"></span><div class="up1"></div>'
+        : '<span class="sp"></span>' + (tb === 'S' ? fg('Show', seg(MODES(ro), who, 'who', 'eq shw')) : '') + fg('View', seg([['L', 'List'], ['C', 'Calendar']], vw, 'view', 'eq'))) + '</div>';
+  }
+  const LB1 = '2026-12-11';
+
+  // ----- 外框 -----
+  const W = document.createElement('div'), LV = document.createElement('div'), DW = document.createElement('div'), RL = document.createElement('nav'), ROOT = document.createElement('div');
+  const IC = { V: ['Live', '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'], D: ['Dealers', '<path d="m2 7 4.410-4.410A2 2 0 0 1 7.830 2h8.340a2 2 0 0 1 1.420.590L22 7M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4M2 7h20M22 7v3a2 2 0 0 1-2 2 2.700 2.700 0 0 1-2-.800 2.700 2.700 0 0 1-4 0 2.700 2.700 0 0 1-4 0 2.700 2.700 0 0 1-4 0A2.700 2.700 0 0 1 4 12a2 2 0 0 1-2-2V7"/>'],
+    S: ['Sales', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/><circle cx="9" cy="7" r="4"/>'], R: ['Refresh', '<path d="M3 12a9 9 0 0 1 9-9 9.750 9.750 0 0 1 6.740 2.740L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.750 9.750 0 0 1-6.740-2.740L3 16M8 16H3v5"/>'],
+    F: ['Full', '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'], O: ['Log out', '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'] };
+  ROOT.id = 'nx'; ROOT.hidden = true; W.id = 'm0'; LV.id = 'lv'; DW.id = 'dw'; RL.id = 'rail'; RL.setAttribute('aria-label', 'Live board'); DW.hidden = true;
+  RL.innerHTML = '<b class="tst">TEST</b>' + ['V', 'D', 'S', 'R', 'F'].concat(initData ? [] : ['O']).map(k => `<button data-n="${k}"${k === 'R' ? ' class="bb"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k][1]}</svg>${IC[k][0]}</button>`).join('');
+  ROOT.append(W, RL, LV, DW); document.body.appendChild(ROOT);
+  const rail = () => RL.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.n === tb));
+  function show(v) {   // 開／關新版；手機寬度和登入畫面用原本的
+    if (on === v) return; on = v; ROOT.hidden = !v; document.documentElement.classList.toggle('nx', v);
+    document.getElementById('ocss').media = v ? 'not all' : 'all'; document.getElementById('ncss').media = v ? 'all' : 'not all';
+    if (v) { scrollTo(0, 0); rail(); }
+  }
+  const load0 = () => `<p class="none wt2">${bErr ? `${esc(bErr)} <button class="lk" data-n="R">Try again</button>` : 'Loading…'}</p>`;
+  let keepY = 0;
+  function page() {   // 重畫 Dealers／Sales 整頁
+    LV.hidden = true; W.hidden = false; rail();
+    if (tb === 'S' && !MODES(KEY[0]).some(([k]) => k === who)) who = KEY[0] === 'S' || vw === 'C' ? 'S' : 'T';
+    if (!week) week = monday(NOW());
+    W.innerHTML = `<div id="m">${fbar()}<div class="scr" id="sc"></div></div><div id="pad"></div>`; size(); draw(); loadB();
+  }
+  const size = () => { const m = document.getElementById('m'); if (!m) return; m.style.zoom = scale(); document.getElementById('sc').style.setProperty('--fh', m.firstChild.offsetHeight + 'px'); };
+  function draw() {
+    const S = document.getElementById('sc'); if (!S || tb === 'V') return; if (!B) { S.innerHTML = load0(); return; }
+    S.className = 'scr' + (vw === 'L' && (tb === 'D' ? ds.open : path.length) ? (tb === 'D' ? ' open' : ' op1') : '');
+    S.innerHTML = vw === 'C' ? (tb === 'S' ? calSales(KEY) : calDealers(KEY)) : tb === 'S' ? salesList(KEY) : dealerList(KEY);
+    if (vw === 'L') { const R = S.querySelectorAll(':scope>table>tbody>tr'); if (R.length) R[R.length - 1].classList.add('z'); }
+    fillPh();
+  }
+  // 點開時捲到表頭貼齊篩選列；縮回時回到原來的位置
+  let back = 0;
+  function openTo(was, now) {
+    const S = document.getElementById('sc'), pad = document.getElementById('pad'); if (!was && now) back = scrollY; draw(); pad.style.height = '0';
+    if (!now) return scrollTo(0, back); if (was) return;
+    const T = S.querySelector(':scope>table'), F = document.querySelector('#m>.fb'), t = T.getBoundingClientRect().top + scrollY - F.getBoundingClientRect().height;
+    if (back > t) { const mx = document.documentElement.scrollHeight - innerHeight; if (t > mx) pad.style.height = Math.ceil(t - mx) + 2 + 'px'; scrollTo(0, t); }
+  }
+  const top0 = () => scrollTo(0, 0), th = (t, i, o, l, c = '') => `<th class="so ${l ? 'l' : 'ct'} ${c} ${o.c === i ? 'on ' + (o.a ? 'as' : 'dn') : ''}" tabindex="0" data-so="${i}" aria-sort="${o.c !== i ? 'none' : o.a ? 'ascending' : 'descending'}">${t}</th>`;
+  const vr = x => (x && x.id ? ` data-v="${esc(x.id)}~${x.e}~${x.t.slice(0, 10)}"` : '');
+
+  // ===== Dealers 清單 =====
+  const ds = { fk: '', c: 2, a: true, open: '' }, late = a => a === null || a > LIM;
+  const NAME = { ln: 'Lead team not visited', lv: 'Lead team visited', tn: 'Target team not visited', tv: 'Target teams visited', mt: '3+ teams', ot: 'Other dealers visited' };
+  const side = (k, f, r) => { const l = (VS[k] || []).filter(x => f(P[x.e][1], x)), z = l[l.length - 1]; return { n: l.filter(x => inR(x.t, r)).length, z: z, last: z ? z.t.slice(0, 10) : '', ago: z ? ago(z.t) : null }; };
+  const two = (q, red) => (!q || q.ago === null ? `<td class="lv l0">${MU}</td><td class="n da">${MU}</td>` : (c => `<td class="lv"><span class="${c}">${q.z.id ? `<button class="lk"${vr(q.z)}>${dd(q.last)}</button>` : dd(q.last)}</span></td><td class="n da"><span class="${c}">${q.ago}</span></td>`)(red && late(q.ago) ? 're' : ''));
+  function dealerCtx(K) {
+    const [ro, se, tm] = K.split('|'), LD = new Set(B.T), ts = new Set(B.T.filter(t => inScope(t, K))), al = se === 'All', me = ro !== 'H', r = rg();
+    const us = new Set(ts); for (const s of new Set(B.T.map(t => t[0]))) if (B.T.filter(t => t[0] === s).every(t => ts.has(t))) us.add(s);   // Section 主管本人算在自己的 Section
+    return { LD, ts, al, me, r, us, one: (k, t) => side(k, x => x === t, r).ago };
+  }
+  function dealerRows(X) {
+    const { LD, ts, al, me, us, r, one } = X, base = Object.keys(DR).filter(k => (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : ts.has(DR[k][3]) || DR[k][4].some(t => ts.has(t)))), bs = new Set(base);
+    const ot = Object.keys(VS).filter(k => !bs.has(k) && VS[k].some(x => inR(x.t, r) && (al || us.has(P[x.e][1]))));
+    const mk = (k, o) => {
+      const d = DR[k], l = d[3], T = d[4], A = (l ? [l] : []).concat(T), hot = {}; A.forEach(t => { if (LD.has(t)) hot[t] = late(one(k, t)); });
+      const ql = me ? side(k, t => us.has(t), r) : LD.has(l) ? side(k, t => t === l, r) : null, qt = me ? undefined : T.length ? side(k, t => T.includes(t), r) : null, qo = me ? side(k, t => !us.has(t), r) : side(k, t => t !== l && !T.includes(t), r);
+      const nv = A.filter(t => hot[t] && (!me || ts.has(t))).length, tl = T.filter(t => ts.has(t)).map(t => hot[t]), dn = s => +s.replace(/-/g, '');
+      const val = (q, w) => (!q ? [null, null, null] : w ? [q.n, q.last ? dn(q.last) : 0, q.ago === null ? 9999 : q.ago] : [q.n || null, q.last ? dn(q.last) : null, q.ago]);
+      const f = o ? ['ot'] : [ts.has(l) ? (hot[l] ? 'ln' : 'lv') : '', tl.length ? (tl.some(Boolean) ? 'tn' : 'tv') : '', A.length > 2 ? 'mt' : ''];
+      return { k, d, o, A, hot, ql, qt, qo, f, nv, up: d[0].toUpperCase(), v: [d[0].toUpperCase(), d[2] || null, 0, nv].concat(val(ql, 1), me ? [] : val(qt, 1), val(qo, 0)) };
+    };
+    const srt = (a, b) => 'ABCN'.indexOf(a.d[1]) - 'ABCN'.indexOf(b.d[1]) || b.nv - a.nv || (a.up < b.up ? -1 : 1), L = base.map(k => mk(k, 0)).sort(srt).concat(ot.map(k => mk(k, 1)).sort(srt));
+    L.forEach((x, i) => { x.v[2] = i; }); return L;
+  }
+  const VH = (o, i, c) => th('Visits', i, o, 0, c) + th('Last visit', i + 1, o, 0) + th('Days ago', i + 2, o, 0);
+  function dealerList(K) {
+    const X = dealerCtx(K), { me, ts, LD } = X, all = dealerRows(X), cnt = f => all.filter(x => x.f.includes(f)).length, o = ds, op = ds.open && all.find(x => x.k === ds.open);
+    if (ds.open && !op) { ds.open = ''; document.getElementById('sc').classList.remove('open'); }
+    const L = op ? [op] : all.filter(x => (ds.fk ? x.f.includes(ds.fk) : !x.o)).sort((a, b) => { const p = a.v[o.c], q = b.v[o.c]; if (p === null || q === null) return (p === null) - (q === null) || a.v[2] - b.v[2]; return (p < q ? -1 : p > q ? 1 : 0) * (o.a ? 1 : -1) || a.v[2] - b.v[2]; });
+    const fl = (k, c, t) => `<button class="fl ${ds.fk === k ? 'on' : ''}" data-fk="${k}" aria-pressed="${ds.fk === k}"><b class="${c}">${num(cnt(k))}</b> ${t}</button>`, bar = (a, b) => `<div class="pb"${a + b ? '' : ' style="visibility:hidden"'}><i style="width:${100 * a / (a + b || 1)}%"></i><i></i></div>`;
+    const cards = `<div class="st6"><div class="v"><small>Lead dealers, last 5 days</small>${fl('ln', 're', 'not visited')}${fl('lv', 'gn', 'visited')}${bar(cnt('ln'), cnt('lv'))}</div><div class="v"><small>Target dealers, last 5 days</small>${fl('tn', 're', 'not visited')}${fl('tv', 'gn', 'visited')}${bar(cnt('tn'), cnt('tv'))}</div><div class="v"><small>3+ teams</small>${fl('mt', '', 'dealers')}</div><div class="v"><small>Other dealers visited, ${perL()}</small>${fl('ot', '', 'dealers')}</div></div>`;
+    const chips = x => { const c = (t, e, h) => chip(t, (t === x.d[3] ? 'l ' : '') + e + (h ? ' d' : '')); if (!me) return x.A.map(t => c(t, '', x.hot[t])).join(''); const a = x.A.filter(t => ts.has(t)), b = x.A.filter(t => !ts.has(t)); return a.map(t => c(t, '', x.hot[t])).join('') + (a.length && b.length ? '<i class="dv"></i>' : '') + b.map(t => c(t, 'x2', 0)).join(''); };
+    const g = (q, red) => `<td class="n vi bl">${q ? z0(q.n) : MU}</td>${two(q, red)}`;
+    const row = x => `<tr class="dl ${op ? 'pick' : ''}" data-d="${esc(x.k)}" tabindex="0"><td class="nm">${esc(x.d[0])}</td><td>${TYN(x.d[2]) || MU}</td><td>${GR(x.d[1])}</td><td class="cs">${chips(x)}</td>${g(x.ql, !x.o)}${me ? '' : g(x.qt, 1)}${g(x.qo, 0)}</tr>`;
+    const head = op ? `<button data-up="0">${ds.fk ? NAME[ds.fk] : 'All dealers'}</button><i>›</i><span>${esc(op.d[0])}</span>` : ds.fk ? `${NAME[ds.fk]}: ${pl(L.length, 'dealer')}<button data-fk="${ds.fk}">${ds.fk === 'ot' ? 'Back to lead and target dealers' : 'Show all'}</button>` : pl(L.length, 'dealer');
+    const h4 = th('Dealer', 0, o, 1) + th('Product', 1, o, 1) + th('Grade', 2, o, 1) + th('Teams', 3, o, 1), [u] = ts, lg = me ? `${chip(u, 'l')} Our team, lead &nbsp; ${chip(u)} Our team, target &nbsp; ${chip(u, 'd')}&nbsp; Red dot: our team, not visited in the last 5 days &nbsp;&nbsp;&nbsp; ${chip('D-1', 'l x2')} Another team, lead &nbsp; ${chip('D-1', 'x2')} Another team` : `${chip('A-1', 'l')} Lead team &nbsp; ${chip('A-1')} Target team &nbsp; ${chip('A-1', 'o')} Other team &nbsp; ${chip('A-1', 'd')}&nbsp; Red dot: not visited in the last 5 days`;
+    return (op ? '' : cards) + (me ? `<table class="svw">${cols([0, 90, 76, 466, 106, 136, 112, 106, 136, 112])}<thead><tr class="g"><th colspan="4" id="cnt" class="${op ? 'bc' : ''}">${head}</th><th class="bl gL" colspan="3">Our team${ts.size > 1 ? 's' : ''} visits</th><th class="bl gO" colspan="3">Other teams visits</th></tr><tr>${h4}${VH(o, 4, 'bl')}${VH(o, 7, 'bl')}</tr></thead>`
+      : `<table>${cols([0, 90, 76, 440, 78, 92, 74, 78, 92, 74, 78, 92, 74])}<thead><tr class="g"><th colspan="4" id="cnt" class="${op ? 'bc' : ''}">${head}</th><th class="bl gL" colspan="3">Lead team</th><th class="bl gT" colspan="3">Target teams</th><th class="bl gO" colspan="3">Other teams</th></tr><tr>${h4}${VH(o, 4, 'bl')}${VH(o, 7, 'bl')}${VH(o, 10, 'bl')}</tr></thead>`)
+      + `<tbody>${L.map(row).join('')}${op ? `<tr class="exp"><td colspan="${me ? 10 : 13}">${dealerOpen(op, X)}</td></tr>` : L.length ? '' : `<tr><td colspan="${me ? 10 : 13}">${MU}</td></tr>`}</tbody></table>${op ? '' : `<p class="lg">${lg}</p>`}`;
+  }
+  const newest = k => (VS[k] || []).filter(x => x.id).slice(-1)[0];
+  const photo = x => (x ? `<div class="phx" data-ph="${esc(x.id)}" data-day="${x.t.slice(0, 10)}" data-one="1"></div>` : '<div class="phx"><p class="none">No photo yet</p></div>');
+  function dealerOpen(o, X) {   // 一列一位業務員：期間內去過的人；主責、目標組沒人去也列出
+    const { LD, me, us, r } = X, k = o.k, l = o.d[3], T0 = o.d[4], L = VS[k] || [], act = [...new Set(L.filter(x => inR(x.t, r)).map(x => P[x.e][1]))].filter(t => t !== l && !T0.includes(t)).sort(), T = o.A.concat(act); if (me) T.sort((a, b) => us.has(b) - us.has(a));
+    let h = ''; for (const t of T) {
+      const oth = t !== l && !T0.includes(t), mine = !me || us.has(t), c = (t === l ? 'l' : oth && mine ? 'o' : '') + (mine ? '' : ' x2'), es = [...new Set(L.filter(x => P[x.e][1] === t && inR(x.t, r)).map(x => x.e))];
+      const R = es.map(e => [P[e][0], side(k, (a, x) => x.e === e, r)]).sort((a, b) => a[1].ago - b[1].ago || (a[0] < b[0] ? -1 : 1));
+      (R.length ? R : oth || !mine ? [] : [['', side(k, x => x === t, r)]]).forEach(([n, q]) => { const bd = late(q.ago), off = oth || !mine; h += `<tr><td>${chip(t, c)}</td><td>${n ? esc(n) : MU}</td><td class="ct5">${bd && (off || !LD.has(t)) ? MU : `<span class="st ${bd ? 'red' : 'grn'}">${bd ? 'Not visited' : 'Visited'}</span>`}</td><td class="n vi">${z0(q.n)}</td>${two(q, !off)}</tr>`; });
+    }
+    return `<div style="display:flex;gap:24px"><div style="width:27%;max-width:420px;flex:none">${photo(newest(k))}<dl class="inf"><dt>Garage type</dt><dd>${esc(GT[k] || '–')}</dd></dl></div><div style="flex:1;min-width:0"><table class="sm">${cols([55, 136, 105, 95, 125, 100])}<thead><tr><th>Team</th><th>Sales</th><th class="ct">Last 5 days</th><th class="ct">Visits</th><th class="ct">Last visit</th><th class="ct">Days ago</th></tr></thead><tbody>${h || `<tr><td colspan="6">${MU}</td></tr>`}</tbody></table></div></div>`;
+  }
+
+  // ===== Sales 清單 =====
+  const E0 = () => Object.keys(P).filter(e => P[e][3]);
+  const stat = (e, r) => {
+    const t = P[e][1], o = { e, n: P[e][0], t, v: 0, c: 0, j: 0, g: { A: 0, B: 0, C: 0, N: 0 }, r: { L: 0, T: 0, O: 0 }, days: new Set(), co: new Set() };
+    for (const x of V) if (x.e === e && inR(x.t, r)) { o.days.add(x.t.slice(0, 10)); if (x.j) { o.j++; if (x.w) o.co.add(x.w); } else if (x.k === 'CUST') o.c++; else { o.v++; o.g[DR[x.k][1]]++; o.r[role(x.k, t)]++; } }
+    o.d = o.days.size; return o;
+  };
+  const add = l => l.reduce((a, o) => { a.v += o.v; a.d += o.d; a.c += o.c; for (const g in a.g) a.g[g] += o.g[g]; for (const r in a.r) a.r[r] += o.r[r]; if (!o.d) a.no++; return a; }, { v: 0, d: 0, c: 0, no: 0, g: { A: 0, B: 0, C: 0, N: 0 }, r: { L: 0, T: 0, O: 0 } });
+  const p1 = (a, b) => (a && b ? (a / b).toFixed(1) : MU), mid = o => ['A', 'B', 'C', 'N'].map((g, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.g[g])}</td>`).join('') + ['L', 'T', 'O'].map((r, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.r[r])}</td>`).join('');
+  function dealersOf(e, r) {   // 一個人去過的車商
+    const t = P[e][1], m = new Map(); for (const x of V) if (x.e === e && inR(x.t, r)) { const k = x.k + '|' + x.j + '|' + x.w, o = m.get(k) || { k: x.k, j: x.j, w: x.w, n: 0, l: '' }; o.n++; if (x.t > o.l) { o.l = x.t; o.x = x; } m.set(k, o); }
+    const gi = o => (o.k === 'CUST' ? 9 : 'ABCN'.indexOf(DR[o.k][1])), L = [...m.values()].sort((p, q) => gi(p) - gi(q) || (p.l < q.l ? 1 : -1)); if (!L.length) return '<p class="none">No visits in this period</p>';
+    const jt = L.some(o => o.j);
+    return `<table class="sm dl2">${cols([jt ? 400 : 560, 100, 90, 110].concat(jt ? [230] : [], [100, 130, 110]))}<thead><tr><th>Dealer</th><th>Product</th><th class="ct">Grade</th><th class="ct">Team role</th>${jt ? '<th>Joint visit with</th>' : ''}<th class="ct">Visits</th><th class="ct">Last visit</th><th class="ct">Days ago</th></tr></thead><tbody>` + L.map(o => { const c = o.k === 'CUST', d = DR[o.k], q = c ? '' : role(o.k, t); return `<tr><td>${c ? 'Customers' : `<button class="lk" data-dl="${esc(o.k)}">${esc(d[0])}</button>`}</td><td>${c ? MU : TYN(d[2]) || MU}</td><td class="q">${c ? MU : GR(d[1])}</td><td class="q">${q === 'L' ? '<span class="rz r1">Lead</span>' : q === 'T' ? '<span class="rz r2">Target</span>' : MU}</td>${jt ? `<td>${o.j ? esc((P[o.w] || ['–'])[0]) : MU}</td>` : ''}<td class="q">${o.n}</td><td class="q"><button class="lk"${vr(o.x)}>${dd(o.l)}</button></td><td class="q">${ago(o.l)}</td></tr>`; }).join('') + '</tbody></table>';
+  }
+  let ord = {}, path = [], sf = ''; const ok0 = () => who + (sf ? 'f' : '');
+  function salesList(K) {   // Section／Team／業務員各一列，展開的列接在同一張表下面
+    const r = rg(), lead = who === 'L', tree = !sf && (who === 'X' || who === 'T'), E = E0().filter(e => inScope(P[e][1], K)), ST1 = {}; for (const e of E) ST1[e] = stat(e, r);
+    const S = E.filter(e => (P[e][2] !== 'S') === lead).map(e => ST1[e]), A = add(S), mv = o => [...Object.values(o.g), ...Object.values(o.r)], teamsOf = [...new Set(E.map(e => P[e][1]).filter(isT))].sort();
+    const o = ord[ok0()] = ord[ok0()] || { c: tree || lead || sf ? 0 : 3, a: tree || lead || !!sf };
+    const sb = (i, n, t) => `<button class="fl ${o.c === i && !o.a ? 'on' : ''}" data-sc="${i}"><b>${n}</b> ${t}</button>`, card = (t, h) => `<div class="v"><small>${t}</small>${h}</div>`, vis = S.length - A.no;
+    const cards = `<div class="st6">${card((lead ? 'Leaders, ' : 'Sales, ') + perL(), `<button class="fl ${sf === 'no' ? 'on' : ''}" data-sf="no"><b class="re">${A.no}</b> no visit</button><button class="fl ${sf === 'in' ? 'on' : ''}" data-sf="in"><b class="gn">${vis}</b> visited</button><div class="pb"><i style="width:${100 * A.no / (S.length || 1)}%"></i><i></i></div>`)}${card(lead ? 'Own dealer visits' : 'Dealer visits', sb(3, num(A.v), 'visits'))}${lead ? card('Joint visits', sb(4, S.reduce((a, x) => a + x.j, 0), 'visits')) : card('Visits per day out', sb(4, p1(A.v, A.d), 'visits'))}${card('Visits to lead and target dealers', sb(lead ? 10 : 9, num(A.r.L), 'lead') + sb(lead ? 11 : 10, num(A.r.T), 'target'))}</div>`;
+    const days = n => (tree ? n + '<i class="d0">.0</i>' : n);
+    const person = (x, tag = '') => ({ id: 'e' + x.e, top: !!tag, v: lead ? [x.t, x.n, x.d, x.v, x.j, x.co.size, ...mv(x)] : [x.t, x.n, x.d, x.v, x.v && x.d ? x.v / x.d : null, ...mv(x)], cl: (tag ? 'ld ' : '') + (x.d || tag ? '' : 'no'), leaf: x.e, name: x.n,
+      c: `<td>${chip(x.t, 'pl0')}</td><td class="nm">${esc(x.n)}${tag ? `<span class="tag">${tag}</span>` : ''}</td><td class="n q bl ${x.d ? '' : 'zr'}">${days(x.d)}</td><td class="n q">${z0(x.v)}</td>` + (lead ? `<td class="n q">${z0(x.j)}</td><td class="n q">${z0(x.co.size)}</td>` : `<td class="n q">${p1(x.v, x.d)}</td>`) + mid(x) });
+    const group = (t, l, kids) => { const a = add(l), n = l.length || 1; return { id: 'g' + t, v: [t, l.length, a.d / n, a.v, a.v && a.d ? a.v / a.d : null, ...mv(a)], cl: 'gp', c: `<td>${chip(t, 'pl0')}</td><td>${l.length} sales</td><td class="n q bl">${(a.d / n).toFixed(1)}</td><td class="n q">${z0(a.v)}</td><td class="n q">${p1(a.v, a.d)}</td>${mid(a)}`, kids }; };
+    const team = t => group(t, S.filter(x => x.t === t), () => [...E.filter(e => P[e][1] === t && P[e][2] !== 'S').map(e => person(ST1[e], P[e][2] === 'M' ? 'Section manager' : 'Supervisor')), ...S.filter(x => x.t === t).map(x => person(x))]);
+    const sct = s => group(s, S.filter(x => x.t[0] === s), () => [...E.filter(e => P[e][1] === s && P[e][2] === 'M').map(e => person(ST1[e], 'Section manager')), ...teamsOf.filter(t => t[0] === s).map(team)]);
+    const top = tree && who === 'X' ? [...new Set(teamsOf.map(t => t[0]))].map(sct) : tree ? teamsOf.map(team) : S.filter(x => !sf || (x.d > 0) === (sf === 'in')).map(x => person(x));
+    const cmp = (p, q, c, a) => { const x = p.v[c], y = q.v[c]; return x === null || y === null ? (x === null) - (y === null) : (x < y ? -1 : x > y ? 1 : 0) * (a ? 1 : -1); }, srt = (l, sub) => l.sort((p, q) => (q.top || 0) - (p.top || 0) || (sub && o.c === 0 && p.leaf ? cmp(p, q, 3, false) : cmp(p, q, o.c, o.a)) || (p.v[1] < q.v[1] ? -1 : 1));
+    if (tree && top.length === 1 && !path.length) path = [top[0].id];
+    let h = ''; const crumb = [], deep = path.length, emit = (l, lv, inn) => { for (const x of srt(l, lv > 0)) {
+      const op = path[lv] === x.id && inn; if (op) crumb.push([lv, x.leaf ? x.name : x.id.length > 2 ? x.id.slice(1) : 'Section ' + x.id.slice(1)]); if (deep && !op && !(inn && lv >= deep)) continue;
+      h += `<tr class="dl ${x.cl} v${lv} ${op ? 'pick' : ''}" data-id="${esc(x.id)}" data-l="${lv}" tabindex="0">${x.c}</tr>`;
+      if (op) { if (x.kids) emit(x.kids(), lv + 1, true); else h += `<tr class="exp"><td colspan="${lead ? 13 : 12}">${dealersOf(x.leaf, r)}</td></tr>`; } } };
+    emit(top, 0, true); const n = top.length;
+    const cnt = sf ? `${sf === 'no' ? 'No visit' : 'Visited'}: ${lead ? pl(n, 'leader') : n + ' sales'}<button data-sf="${sf}">Show all</button>` : who === 'X' ? pl(n, 'section') : who === 'T' ? pl(n, 'team') : lead ? pl(n, 'leader') : n + ' sales';
+    const root = sf ? (sf === 'no' ? 'No visit' : 'Visited') : { X: 'All sections', T: 'All teams', S: 'All sales', L: 'All leaders' }[who], bc = crumb.length ? `<button data-up="0">${root}</button>` + crumb.map(([l, t], i) => '<i>›</i>' + (i === crumb.length - 1 ? `<span>${esc(t)}</span>` : `<button data-up="${l + 1}">${esc(t)}</button>`)).join('') : cnt;
+    const hs = (lead ? ['Team', 'Leader', 'Days out', 'Own visits', 'Joint visits', 'Sales joined'] : [who === 'X' && !sf ? 'Section' : 'Team', 'Sales', 'Days out', 'Visits', 'Per day']), n1 = hs.length, H = hs.concat(['A', 'B', 'C', 'N', 'Lead', 'Target', 'Other']).map((t, i) => th(t, i, o, i < 2, i === 2 || i === n1 || i === n1 + 4 ? 'bl' : '')).join('');
+    return (crumb.length ? '' : cards) + `<table class="sl">${cols(lead ? [84, 280, 100, 110, 110, 110, 86, 86, 86, 86, 96, 96, 96] : [84, 320, 120, 110, 110, 96, 96, 96, 96, 106, 106, 106])}<thead><tr class="g"><th colspan="2" id="cnt" class="bc">${bc}</th><th class="bl gL" colspan="${lead ? 4 : 3}">Activity</th><th class="bl gO" colspan="4">Visits by dealer grade</th><th class="bl gT" colspan="3">Visits by team role</th></tr><tr>${H}</tr></thead><tbody>${h}</tbody></table>`
+      + (crumb.length ? '' : `<p class="lg">Check-in started 11 Dec. &nbsp; Days out: days with at least one visit${tree ? ' (section and team rows: average per sales)' : ''}. &nbsp; Visits: dealers only, customers and joint visits are listed when you open a person. &nbsp; ${tree ? 'Section and team totals count sales only, not leaders. &nbsp; ' : ''}Team role: Lead or Target when the person's own team is lead or target team of the dealer, Other when it is neither.</p>`);
+  }
+
+  // ===== Calendar =====
+  const calHead = (first, DS) => `<thead><tr>${first}${DS.map((d, i) => `<th class="ct bl ${d === NOW() ? 'tdy' : ''}">${DOW[i]} ${dd(d)}</th>`).join('')}</tr></thead>`;
+  const bar = () => `<div class="wk"><button data-wk="-7" ${week <= monday(B.from) ? 'disabled' : ''} aria-label="Previous week">‹</button><b>${dd(week)} – ${dd(addD(week, 6))}</b><button data-wk="7" ${week >= monday(NOW()) ? 'disabled' : ''} aria-label="Next week">›</button>${tb === 'S' ? '<span class="lg2"><i class="k L"></i>Lead dealer<i class="k T"></i>Target dealer<i class="k O"></i>Other dealer<i class="k C"></i>Customer</span>' : '<span class="lg2"><i class="k L"></i>Lead team<i class="k T"></i>Target team<i class="k O"></i>Other team</span>'}</div>`;
+  const ev = (x, c, h) => `<div class="ev ${c}"${x.id ? vr(x) + ' tabindex="0" role="button"' : ''}><b>${x.t.slice(11)}</b>${h}</div>`, gn = (k, n) => `<span class="gn2">${GR(DR[k][1])}<i>${esc(n || DR[k][0])}</i></span>`;
+  function calSales(K) {
+    const DS = DOW.map((_, i) => addD(week, i)), now = NOW(), am = kh().getUTCHours() < 12, E = E0().filter(e => inScope(P[e][1], K) && (P[e][2] === 'S') === (who !== 'L')).sort((a, b) => (P[a][1] < P[b][1] ? -1 : P[a][1] > P[b][1] ? 1 : P[a][0] < P[b][0] ? -1 : 1)), X = {};
+    for (const x of V) { const d = x.t.slice(0, 10); if (d >= DS[0] && d <= DS[6] && P[x.e][3]) { const k = x.e + d + (x.t.slice(11, 13) < '12' ? 'A' : 'P'); (X[k] = X[k] || []).push(x); } }
+    let h = '', lt = ''; for (const e of E) { const [n, t] = P[e]; if (t !== lt) { h += `<tr class="tb"><td colspan="9">${esc(isT(t) ? 'Team ' + t : 'Section ' + t)}</td></tr>`; lt = t; }
+      for (const ap of 'AP') h += `<tr class="${ap === 'A' ? 'am1' : 'pm1'}">${ap === 'A' ? `<td rowspan="2" class="nm">${esc(n)}</td>` : ''}<td class="ap">${ap}M</td>` + DS.map((d, i) => {
+        let s = (X[e + d + ap] || []).map(x => ev(x, x.k === 'CUST' ? 'C' : role(x.k, t), (x.j ? `<em>with ${esc((P[x.w] || ['–'])[0])}</em>` : '') + (x.k === 'CUST' ? '<span class="gn2">Customer</span>' : gn(x.k)))).join('');
+        if (!s && i < 5 && !HD.has(d) && d >= B.from && (d < now || (d === now && ap === 'A' && !am))) s = MP.has(`${e}|${d}|${ap}`) ? '<div class="ev M">Mapping only</div>' : who !== 'L' ? '<div class="ev X">No visit</div>' : '';
+        return `<td class="bl ${d === now ? 'tdy' : ''}">${s}</td>`; }).join('') + '</tr>'; }
+    return bar() + `<table class="cal">${cols([196, 46, ...DS.map(() => 0)])}${calHead(`<th>${who === 'L' ? 'Leader' : 'Sales'}</th><th></th>`, DS)}<tbody>${h}</tbody></table>`;
+  }
+  function calDealers(K) {
+    const DS = DOW.map((_, i) => addD(week, i)), al = K.split('|')[1] === 'All', X = {}, now = NOW(); for (const x of V) { const d = x.t.slice(0, 10); if (!x.j && d >= DS[0] && d <= DS[6]) (X[x.k + d] = X[x.k + d] || []).push(x); }
+    const L = Object.keys(DR).filter(k => (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
+    return bar() + `<table class="cal">${cols([320, ...DS.map(() => 0)])}${calHead(`<th>${pl(L.length, 'dealer')}</th>`, DS)}<tbody>${L.map(k => `<tr class="dr"><td class="nm">${gn(k)}</td>${DS.map(d => `<td class="bl ${d === now ? 'tdy' : ''}">${(X[k + d] || []).map(x => ev(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+
+  // ===== 照片：一次最多 2 批、每批 3 筆；PICS 跟手機版共用 =====
+  const fly1 = {}, DAY = {}; let lanes1 = 0, que = [];
+  const phHtml = (id, one) => { const p = PICS[id]; if (picErr[id]) return `<p class="none">${esc('Photos could not load.')} <button class="lk" data-rt="${esc(id)}">Try again</button></p>`; if (!p) return '<p class="none">Loading photos…</p>'; if (!p.pics.length) return '<p class="none">No photo</p>'; return (one ? p.pics.slice(0, 1) : p.pics).map((q, i) => `<figure><img src="${esc(q.data)}" alt="${esc(q.label)}" data-zo="${esc(id)}" data-i="${i}"><figcaption>${one ? 'Visit photo, ' + dd(DAY[id]) : esc(q.label)}</figcaption></figure>`).join(''); };
+  function fillPh(id) { ROOT.querySelectorAll('[data-ph]').forEach(x => { const i = x.dataset.ph; if (id && id !== i) return; DAY[i] = x.dataset.day; const h = phHtml(i, x.dataset.one); if (x._h !== h) { x._h = h; x.innerHTML = h; } if (!PICS[i] && !picErr[i]) getPics([[i, DAY[i]]], true); }); }
+  function getPics(l, first) { l = l.filter(([i]) => !PICS[i] && !fly1[i] && !picErr[i]); l.forEach(([i, d]) => { DAY[i] = d; }); que = first ? l.concat(que.filter(q => !l.some(z => z[0] === q[0]))) : que.concat(l.filter(z => !que.some(q => q[0] === z[0]))); pump1(first); }
+  function pump1(first) {
+    while (que.length && lanes1 < (first ? 3 : 2)) {
+      const b = que.splice(0, first ? 1 : 3).filter(([i]) => !PICS[i] && !fly1[i]); if (!b.length) continue; first = false; lanes1++; b.forEach(([i]) => { fly1[i] = 1; }); const ds1 = b.map(x => x[1]).sort();
+      api('lb_pics', { ids: b.map(x => x[0]), day: ds1[0], day2: ds1[ds1.length - 1] }).then(r => { if (!r.ok) throw new Error(r.error); b.forEach(([i]) => { PICS[i] = r.visits.find(v => v.id === i) || { pics: [] }; }); }).catch(() => { b.forEach(([i]) => { picErr[i] = 1; }); }).then(() => { lanes1--; b.forEach(([i]) => { delete fly1[i]; fillPh(i); }); pump1(); });
+    }
+  }
+  async function zoomP(id, i) {
+    const p = PICS[id].pics[i], z = document.createElement('div'); z.className = 'nzo'; z.innerHTML = '<img alt="">'; z.firstChild.src = p.full || p.data; z.onclick = () => z.remove(); ROOT.appendChild(z); if (p.full || !p.thumb) return;
+    try { const r = await api('lb_pics', { ids: [id], day: DAY[id], full: p.id }), g = r.ok && r.visits[0] && r.visits[0].pics[0]; if (g) { p.full = g.data; z.firstChild.src = g.data; } } catch (e) {}
+  }
+
+  // ===== 右邊滑出的車商資料 =====
+  const info = k => { const d = DR[k]; return `<dl class="inf">${[['Product', TYN(d[2]) || MU], ['Grade', GR(d[1])], ['Garage type', esc(GT[k] || '–')], ['Lead team', d[3] ? chip(d[3], 'l') : MU], ['Target teams', d[4].length ? d[4].map(t => chip(t)).join('') : MU]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`; };
+  function openD(k) {
+    if (!DR[k]) return; const L = (VS[k] || []).slice(-5).reverse();
+    DW.innerHTML = `<div class="pnl" role="dialog" aria-label="Dealer"><button class="xx" aria-label="Close">×</button><h3>${esc(DR[k][0])}</h3>${photo(newest(k))}${info(k)}<h4>Last visits</h4>${L.length ? `<table class="lvs">${L.map(x => `<tr><td>${x.id ? `<button class="lk"${vr(x)}>${dd(x.t)}</button>` : dd(x.t)}</td><td>${chip(P[x.e][1], 'pl0')}</td><td>${esc(P[x.e][0])}</td></tr>`).join('')}</table>` : '<p class="none">No visits yet</p>'}</div>`;
+    DW.firstChild.style.zoom = Math.max(.8, RW() / 1720); DW.hidden = false; DW.querySelector('.xx').focus(); fillPh();
+  }
+
+  // ===== Live =====
+  const Q = { team: '', emp: '', v: '', ht: 'no', lf: '', back: null };
+  const key = v => { const c = String(v.c || '').trim(); if (/^(CUSTOMER|V999230001)$/.test(c)) return 'CUST'; let k = c; if (c === 'MANUAL' || !c) { const m = /V\d{9}/.exec(v.n); if (!m) return 'M:' + String(v.n).trim(); k = m[0]; } return (B && B.E[k]) || k; };
+  const nm = v => { const k = key(v); return k === 'CUST' ? 'Customer' : DR[k] ? DR[k][0] : v.n; }, gb = v => { const d = DR[key(v)]; return d ? GR(d[1]) : ''; };
+  const km = m => (m > 999 ? (m / 1000).toFixed(1) + ' km' : m + ' m'), wd = d => DOW[dow(d)] + ' ' + dd(d), RNN = { L: 'Supervisor', M: 'Manager' };
+  let shell = false, htm = {}; const put = (s, h) => { if (htm[s] === h) return false; htm[s] = h; LV.querySelector(s).innerHTML = h; return true; };
+  function shellL() {
+    LV.innerHTML = '<div id="m2"><div class="fbw"></div><div class="st6 sl6"></div><div class="l3"><div class="ls"></div><div class="mp"><div id="gl"></div><div class="zm"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button></div><em>OpenFreeMap © OpenMapTiles, data from OpenStreetMap</em></div><div class="vd"><div class="vt"></div><div class="vb"></div><div class="akw"></div></div></div></div>'; shell = true; htm = {}; fitV();
+  }
+  const fitV = () => { const z = scale(), m = LV.firstChild; if (!m) return; m.style.zoom = z; m.style.setProperty('--h', Math.max(620, innerHeight / z) + 'px'); const g = document.getElementById('gl'); g.style.zoom = 1 / z; if (gl) gl.resize(); };
+  function status() { const u = LV.querySelector('.up1'); if (u) u.innerHTML = offline ? '<i class="off"></i>Reconnecting…' : !D || stale() ? '<i class="off"></i>Loading…' : old ? '<i class="off"></i>Updating…' : `<i></i>Updated ${new Date((last || Date.now()) + 25200000).toISOString().slice(11, 16)}`; }
+  function drawL() {
+    if (tb !== 'V') return; W.hidden = true; LV.hidden = false; rail(); if (!shell) shellL(); if (!D) { LV.querySelector('.ls').innerHTML = '<p class="none wt">Loading…</p>'; htm['.ls'] = 0; return; }
+    const ae = document.activeElement; if (!(ae && ae.matches('.dt') && LV.contains(ae))) put('.fbw', fbar()); status(); fitV();
+    if (stale()) { const w = '<p class="none pad">Loading…</p>'; put('.sl6', '<div class="v">&nbsp;</div>'.repeat(5)); put('.ls', w); put('.vt', ''); put('.vb', w); askBox(null); return; }
+    const one = isDay(), A = Object.values(ST).filter(p => p.r !== 'H' && inScope(tOf(p), KEY)), S = A.filter(p => p.r === 'S' && !p.x), Ld = A.filter(p => p.r !== 'S' && !p.x), act = p => p.v.length + p.j.length, k = p => ({ '': 'g', g: 'g', o: 'o', z: 'z' })[p.k], zero = A.filter(p => p.k === 'z'), mo = A.filter(p => p.k === 'o'), inT = p => !Q.team || tOf(p) === Q.team;
+    const st1 = (a, n, t, c = '', o) => `<div class="v"><button class="fl ${o ? 'on' : ''}" data-q="${a}"><b class="${c}">${n}</b> ${t}</button></div>`;
+    put('.sl6', st1('all', num(S.reduce((a, p) => a + p.v.length, 0)), 'sales visits') + st1('in', `${S.filter(p => p.v.length).length}/${S.length}`, 'sales checked in', 'gn', Q.lf === 'in') + st1('no', S.filter(p => p.k === 'z').length, 'no visit sales', 're', Q.lf === 'no') + st1('map', S.filter(p => p.k === 'o').length, 'mapping only', 'or', Q.lf === 'map') + st1('ld', `${Ld.filter(act).length}/${Ld.length}`, 'leaders checked in', '', Q.lf === 'ld'));
+    // 左邊：依組
+    const show1 = p => !Q.lf || (Q.lf === 'ld' ? p.r !== 'S' : p.r === 'S' && (Q.lf === 'in' ? p.v.length : Q.lf === 'no' ? p.k === 'z' : p.k === 'o')), mtx = n => `${n} mapping`;
+    const row = p => { const bs = p.r !== 'S', tx = bs ? `<span class="${p.v.length || p.x ? '' : 're'}">${p.v.length} own</span>, <span class="${act(p) || p.x ? '' : 're'}">${p.j.length} joined</span>` : p.x ? 'Not counted' : p.v.length ? (one ? 'Last ' + p.lv.slice(11) : p.miss ? pl(p.miss, 'day') + ' missed' : 'Every day') : p.mp ? mtx(p.mp) : p.k === 'z' ? '<span class="re">No visit</span>' : 'Holiday'; return `<button class="pr1 ${Q.emp === p.e ? 'on' : ''}" data-q="e:${esc(p.e)}"><u class="${bs ? 'ld' : k(p)}"></u><b>${esc(p.n)}${bs ? `<small>${RNN[p.r] || ''}</small>` : ''}</b><span>${tx}</span><em>${act(p) || ''}</em></button>`; };
+    let h = ''; for (const t of [...new Set(A.map(tOf))].sort()) { const l = A.filter(p => tOf(p) === t && show1(p)).sort((a, b) => (a.r === 'S') - (b.r === 'S') || 'zog'.indexOf(k(a)) - 'zog'.indexOf(k(b)) || b.v.length - a.v.length || (a.n < b.n ? -1 : 1)); if (!l.length) continue; const s = S.filter(p => tOf(p) === t);
+      h += s.length ? `<button class="tm1 ${Q.team === t ? 'on' : ''}" data-q="t:${esc(t)}"><b>Team ${esc(t)}</b>${Q.lf === 'no' || Q.lf === 'map' ? `<span>${l.length} of ${s.length} sales</span><em></em>` : `<span>${s.filter(p => p.v.length).length} of ${s.length} visited</span><em>${s.reduce((a, p) => a + p.v.length, 0)}</em>`}</button>` : `<div class="tm1"><b>${isT(t) ? 'Team ' : 'Section '}${esc(t)}</b></div>`; h += l.map(row).join(''); }
+    const L2 = LV.querySelector('.ls'), y = L2.scrollTop; if (put('.ls', `<div class="lh"><b>${{ '': 'All people', in: 'Sales checked in', no: 'Sales with no visit', map: 'Sales with mapping only', ld: 'Leaders' }[Q.lf]}</b><span>${Q.lf === 'no' || Q.lf === 'map' ? '' : 'Visits'}</span></div>${h || '<p class="none pad">Nobody</p>'}`)) { L2.scrollTop = y; const o = L2.querySelector('.pr1.on'); if (o && (o.offsetTop < y + 50 || o.offsetTop > y + L2.clientHeight - 60)) L2.scrollTop = o.offsetTop - L2.clientHeight / 2; }
+    // 右邊
+    const E = Q.emp && ST[Q.emp], mine1 = E ? E.v.map(v => ({ v, j: 0 })).concat(E.j.map(v => ({ v, j: 1 }))).sort((a, b) => (a.v.t < b.v.t ? -1 : 1)) : [], sel = mine1.find(x => x.v.i === Q.v), [f, t2] = [D.from, D.to], per2 = one ? wd(f) : `${dd(f)} – ${dd(t2)}`;
+    const VB = LV.querySelector('.vb'), vy = VB.scrollTop, ho = '<button class="ho" data-q="home" aria-label="Back to overview">‹</button>'; let moved = false, why = Q.emp + '|' + Q.v + '|' + Q.team + '|' + Q.ht + f + t2;
+    if (E) {
+      const more = v => `<div class="de"><div class="phs" data-ph="${esc(v.i)}" data-day="${v.t.slice(0, 10)}"></div>${v.nt ? `<p class="nt1">${esc(v.nt)}</p>` : ''}`, gm = v => (v.la != null ? `<a class="lk" href="https://www.google.com/maps/search/?api=1&query=${v.la},${v.ln}" target="_blank" rel="noopener">Open in Google Maps</a>` : '');
+      const det = v => { const q = key(v), d = DR[q]; return more(v) + `<dl class="inf"><dt>Purpose</dt><dd>${esc(v.p || '–')}</dd>${d ? `<dt>Product</dt><dd>${TYN(d[2]) || MU}</dd><dt>Garage type</dt><dd>${esc(GT[q] || '–')}</dd><dt>Lead team</dt><dd>${d[3] ? chip(d[3], 'l') : MU}</dd>` : ''}</dl><div class="lks">${d ? `<button class="lk" data-dl="${esc(q)}">Dealer details</button>` : ''}${gm(v)}</div></div>`; };
+      const vrow = ({ v, j }, n) => { const s = [j ? 'joined ' + esc((ST[v.e] || {}).n || v.by || '–') : v.w ? 'with ' + esc(v.w.join(', ')) : '', v.d == null ? '' : v.d > 400 ? `<span class="or">${km(v.d)} from dealer</span>` : km(v.d) + ' from dealer', v.l ? 'late entry' : '', v.q ? '<span class="or">not approved yet</span>' : '', (q => (!q.length ? '' : q.some(a => a.st === 'Waiting') ? 'question waiting' : 'question answered'))(asksOf(v.i))].filter(Boolean).join(', '), o = sel && sel.v === v; return `<button class="vi1 ${o ? 'on' : ''}" data-v="${esc(v.i)}~${esc(E.e)}~${v.t.slice(0, 10)}"><i>${n + 1}</i><b>${v.t.slice(11)}</b><span><span class="gn2">${gb(v)}<i>${esc(nm(v))}</i></span>${s ? `<small>${s}</small>` : ''}</span></button>${o ? det(v) : ''}`; };
+      const grow = g => `<button class="mpg ${Q.v === g.i ? 'on' : ''}" data-g="${esc(g.i)}"><b>${g.t.slice(11)}</b><span>${esc(g.n)}<small class="${(LS[g.s] || LS.w)[0]}">${(LS[g.s] || LS.w)[1]}</small></span></button>${Q.v === g.i ? more(g) + `<div class="lks">${gm(g)}</div></div>` : ''}`;
+      const days = one ? [f] : [...new Set(mine1.map(x => x.v.t).concat(E.g.map(l => l.t)).map(t => t.slice(0, 10)))].sort().reverse(), qa = (D.asks || []).filter(a => a.e === E.e);
+      put('.vt', `<div class="vh">${ho}<h2>${esc(E.n)}</h2>${chip(tOf(E), 'pl0')}<span>${per2}, ${pl(mine1.length, 'visit')}</span></div>`);
+      moved = put('.vb', `${mine1.length ? '' : `<p class="none ${E.k === 'z' ? 're' : ''}">No visit ${one ? 'on this day' : 'in this period'}</p>`}${days.map(d => { const l = mine1.filter(x => x.v.t.startsWith(d)), g = E.g.filter(m => m.t.startsWith(d)); return (one ? '' : `<h5>${wd(d)}<span>${pl(l.length, 'visit')}</span></h5>`) + l.map(vrow).join('') + (g.length ? `<h5>Dealer mapping<span>${g.length}</span></h5>${g.map(grow).join('')}` : ''); }).join('')}${qa.length ? `<h5>Questions<span>${qa.length}</span></h5>${qa.map(thr1).join('')}` : ''}`);
+      askBox(D.admin ? (sel ? { emp: E.e, name: E.n, team: E.t, vid: sel.v.i, label: `${sel.v.n} · ${dl(sel.v.t.slice(0, 10))} ${sel.v.t.slice(11)} · ${sel.v.p}`, sh: nm(sel.v), q: QS.v } : { emp: E.e, name: E.n, team: E.t, vid: '', label: '', q: act(E) ? QS.e.slice(1) : QS.e }) : null);
+      getPics(mine1.slice().reverse().slice(0, 9).map(x => [x.v.i, x.v.t.slice(0, 10)]));
+    } else {
+      const by = (a, b) => (tOf(a) < tOf(b) ? -1 : tOf(a) > tOf(b) ? 1 : (a.r === 'S') - (b.r === 'S') || (a.n < b.n ? -1 : 1)), srt = l => l.filter(inT).sort(by), Z = srt(zero.filter(p => p.r === 'S')), NL = srt(Ld.filter(p => !act(p) && p.k !== 'g')), O = srt(mo.filter(p => p.r === 'S')), far = A.filter(inT).flatMap(p => p.v.filter(v => v.d > 400)).sort((a, b) => by(ST[a.e], ST[b.e]) || (a.t < b.t ? -1 : 1));
+      const okA = a => (!Q.team || a.tm === Q.team) && inScope(a.tm, KEY), nr = newRp('').filter(okA), wt = homeAsks().filter(a => a.st === 'Waiting' && okA(a)), T = [['no', 'No visit sales', Z.length, 're'], ['nl', 'No visit leader', NL.length, 're'], ['map', 'Mapping only', O.length, 'or'], ['far', 'Over 400&nbsp;m', far.length, 'or']].concat(D.admin ? [['rep', 'Replies', nr.length + wt.length, 'gn']] : []); if (!T.some(x => x[0] === Q.ht)) Q.ht = 'no';
+      let lt = ''; const hr = (t, n, q, r = '', s = '') => { const x = `<button class="hr1" ${q}><i>${t === lt ? '' : esc(t)}</i><b>${n}</b><span>${r}</span>${s ? `<p>${s}</p>` : ''}</button>`; lt = t; return x; }, pn = p => esc(p.n) + (p.r === 'S' ? '' : `<small>${RNN[p.r] || ''}</small>`), pp = (l, t) => (l.length ? `<h5>${t}<span>${l.length}</span></h5>` : '') + l.map(p => hr(tOf(p), pn(p), `data-q="e:${esc(p.e)}"`, p.mp ? mtx(p.mp) : '')).join('');
+      const ar = (a, r, s) => hr(a.tm, esc(a.k === 'team' ? 'Whole team' : (ST[a.e] || {}).n || a.e), `data-ga="${esc(a.id)}"`, r, `${s}${a.m ? 'You' : esc(a.by)} asked: ${esc(a.en)}${a.lb ? '<br>' + esc(a.lb) : ''}`), tw = t => (t.slice(0, 10) === D.today ? t.slice(11) : dd(t) + ' ' + t.slice(11));
+      const mineAll = D.all && (D.asks || []).length ? `<div class="mal">${seg([['mine', 'Mine'], ['all', 'All']], askF, 'af')}</div>` : '';
+      const body = Q.ht === 'far' ? far.map(v => hr(tOf(ST[v.e]), pn(ST[v.e]), `data-v="${esc(v.i)}~${esc(v.e)}~${v.t.slice(0, 10)}"`, `<em class="or">${km(v.d)}</em>`, `${esc(nm(v))}, ${one ? '' : dd(v.t) + ' '}${v.t.slice(11)}`)).join('') : Q.ht === 'rep' ? mineAll + nr.map(a => { const x = a.rp[a.rp.length - 1]; return ar(a, tw(x.t), `<q>${esc(x.en || x.o)}</q>${x.maybe ? ' (maybe a reply)' : ''}<br>`); }).join('') + wt.map(a => ar(a, '<em class="or">Waiting</em>', '')).join('') : Q.ht === 'nl' ? pp(NL, 'Leaders') : pp(Q.ht === 'no' ? Z : O, 'Sales');
+      const qa = Q.team ? (D.asks || []).filter(a => a.k === 'team' && a.tm === Q.team) : [];
+      put('.vt', `<div class="vh">${Q.team ? ho : ''}<h2>${Q.team ? 'Team ' + esc(Q.team) : 'To check'}</h2><span>${per2}</span></div><div class="t4 c${T.length}">${T.map(([a, t, n, c]) => `<button class="${Q.ht === a ? 'on' : ''}" data-q="h:${a}"><b class="${n ? c : ''}">${n}</b>${t}</button>`).join('')}</div>`);
+      moved = put('.vb', (body || '<p class="none">Nobody</p>') + (qa.length ? `<h5>Questions<span>${qa.length}</span></h5>${qa.map(thr1).join('')}` : ''));
+      askBox(D.admin && Q.team ? { emp: '', name: 'Team ' + Q.team, team: Q.team, vid: '', label: '', q: QS.t } : null);
+    }
+    if (moved) { VB.querySelectorAll('[data-ph]').forEach(x => { x._h = ''; }); fillPh(); const o = VB.querySelector('.vi1.on,.mpg.on'); VB.scrollTop = why === lastWhy ? vy : o ? Math.max(0, o.offsetTop - VB.offsetTop - 50) : 0; } lastWhy = why;
+    // 地圖
+    const dy = one ? f : sel ? sel.v.t.slice(0, 10) : '', rt = E && dy ? mine1.filter(x => x.v.t.startsWith(dy)) : [], seen = new Set(), pt = (E ? mine1.map(x => [x.v, E.e]) : A.filter(inT).flatMap(p => p.v.map(v => [v, p.e]))).filter(([v]) => { const q = key(v); if (v.la == null || (q !== 'CUST' && seen.has(q))) return false; seen.add(q); return true; });
+    G = { key: [KEY, f, t2, Q.team, Q.emp, dy].join(), route: rt.map((x, n) => ({ n: n + 1, v: x.v, e: E.e, on: sel && sel.v === x.v })).filter(x => x.v.la != null), dots: rt.length ? [] : pt, home: !E && !Q.team }; paint();
+  }
+  let lastWhy = '';
+
+  // ----- 地圖：MapLibre＋OpenFreeMap bright（程式放在自己的網站，用到才載） -----
+  let gl = null, glS = 0, G = null, gKey = '', pins = [], ready = false;
+  const mapErr = () => { const g = document.getElementById('gl'); if (g && !ready) g.innerHTML = '<p class="none pad" style="text-align:center;padding-top:200px">Map could not load</p>'; };
+  function paint() {
+    if (!gl) { if (glS) return; glS = 1; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'maplibre-gl-4.7.1.css'; document.head.appendChild(l); const s = document.createElement('script'); s.src = 'maplibre-gl-4.7.1.js'; s.onload = mk; s.onerror = mapErr; document.head.appendChild(s); return; }
+    if (!ready || !G) return;
+    const fc = l => ({ type: 'FeatureCollection', features: l });
+    gl.getSource('d').setData(fc(G.dots.map(([v, e]) => ({ type: 'Feature', properties: { r: `${v.i}~${e}~${v.t.slice(0, 10)}`, n: nm(v) }, geometry: { type: 'Point', coordinates: [v.ln, v.la] } }))));
+    gl.getSource('r').setData(fc(G.route.length > 1 ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: G.route.map(x => [x.v.ln, x.v.la]) } }] : []));
+    pins.forEach(p => p.remove()); pins = G.route.map(x => { const b = document.createElement('button'); b.className = 'pn' + (x.on ? ' on' : ''); b.textContent = x.n; b.title = nm(x.v); b.dataset.v = `${x.v.i}~${x.e}~${x.v.t.slice(0, 10)}`; const m = new maplibregl.Marker({ element: b }).setLngLat([x.v.ln, x.v.la]).addTo(gl); if (x.on) b.style.zIndex = 3; return m; });
+    if (gKey === G.key) return; const first = !gKey; gKey = G.key;
+    const all = (G.route.length ? G.route.map(x => x.v) : G.dots.map(d => d[0])), z = scale(), pad = { left: 470 * z, right: 505 * z, top: 60, bottom: 60 }, o = { padding: pad, maxZoom: 15, duration: first ? 0 : 600 };
+    if (G.home || !all.length) return gl.easeTo({ center: [104.9, 11.565], zoom: 11.6, padding: pad, duration: o.duration });
+    const X = all.map(v => v.ln), Y = all.map(v => v.la); gl.setPadding({ left: 0, right: 0, top: 0, bottom: 0 }); gl.fitBounds([[Math.min(...X), Math.min(...Y)], [Math.max(...X), Math.max(...Y)]], o);
+  }
+  function mk() {
+    try { gl = new maplibregl.Map({ container: 'gl', style: 'https://tiles.openfreemap.org/styles/bright', center: [104.9, 11.565], zoom: 11.6, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false }); } catch (e) { return mapErr(); }
+    gl.on('error', () => { if (!ready) mapErr(); });
+    gl.on('load', () => {
+      gl.addSource('r', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }); gl.addSource('d', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      gl.addLayer({ id: 'r', type: 'line', source: 'r', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#2F66F0', 'line-width': 4 } });
+      gl.addLayer({ id: 'd', type: 'circle', source: 'd', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 4, 13, 7], 'circle-color': '#2F66F0', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
+      gl.on('click', 'd', e => openV(e.features[0].properties.r)); gl.on('mousemove', 'd', e => { gl.getCanvas().style.cursor = 'pointer'; gl.getCanvas().title = e.features[0].properties.n; }); gl.on('mouseleave', 'd', () => { gl.getCanvas().style.cursor = ''; gl.getCanvas().title = ''; });
+      ready = true; paint();
+    });
+  }
+
+  // ----- 提問：先預覽英文和高棉文，再送到 Telegram 群組 -----
+  let pv = null, perr = '', drafts = {}, akT = null, busyP = false;
+  const akK = t => (t ? [t.emp, t.team, t.vid].join('~') : '');
+  const thr1 = a => `<div class="qa"><p><b>${a.m ? 'You' : esc(a.by)}</b> ${esc(a.en)}<small>${dd(a.t)} ${a.t.slice(11)}${a.lb ? ', ' + esc(a.lb) : ''}</small></p>${a.rp.map(r => `<p class="yo"><b>${esc(r.by)}</b> ${esc(r.en || r.o)}${r.en && r.o !== r.en ? `<small>${esc(r.o)}</small>` : ''}<small>${dd(r.t)} ${r.t.slice(11)}${r.maybe ? ', maybe a reply' : ''}</small></p>`).join('')}${a.st === 'Waiting' ? `<p class="or">Waiting for a reply${a.rm ? `, reminded ${a.rm}×` : ''}${a.rm < 3 && D.admin ? `<button class="gh1" data-rm="${esc(a.id)}">Remind</button>` : ''}</p>` : ''}</div>`;
+  function askBox(t) {
+    if (akK(t) !== akK(akT)) { pv = null; perr = ''; } akT = t; const el = LV.querySelector('.akw'), had = el.contains(document.activeElement);
+    if (!put('.akw', !t ? '' : pv ? `<div class="pvw"><small>To ${esc(pv.to)}, ${esc(pv.group)}${t.sh ? ', ' + esc(t.sh) : ''}</small><p>${esc(pv.en)}</p><p>${esc(pv.km)}</p>${perr ? `<p class="re">${esc(perr)}</p>` : ''}<button class="pri" data-ak="send" ${pv.busy ? 'disabled' : ''}>${pv.busy ? 'Sending…' : 'Send'}</button><button class="gh1" data-ak="edit" ${pv.busy ? 'disabled' : ''}>Edit</button></div>`
+      : `<div class="qs">${t.q.map(q => `<button data-qs="1">${esc(q)}</button>`).join('')}</div>${perr ? `<p class="re pe">${esc(perr)}</p>` : ''}<div class="ak"><textarea rows="1" placeholder="Ask ${esc(t.name)}${t.sh ? ' about this visit' : ''}"></textarea><button data-ak="pre" ${busyP ? 'disabled' : ''}>${busyP ? 'Translating…' : 'Preview'}</button></div>`)) return;
+    const x = el.querySelector('textarea'); if (x) { x.value = drafts[akK(t)] || ''; if (had) x.focus(); }
+  }
+  async function doAsk(a) {
+    const t = akT, k = akK(t), text = (drafts[k] || '').trim(); perr = '';
+    if (a === 'edit') { pv = null; return askBox(t); }
+    if (a === 'pre') {
+      if (busyP) return; if (!text) { perr = 'Type a question first.'; return askBox(t); } busyP = true; askBox(t);
+      try { const r = await api('lb_preview', { emp: t.emp, team: t.team, text }); if (!r.ok) throw new Error(r.message || r.error); if (akK(akT) === k) pv = Object.assign(r, { text, rid: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) }); } catch (e) { perr = e.message === 'Failed to fetch' ? 'No connection. Please try again.' : e.message; }
+      busyP = false; return askBox(akT);
+    }
+    const p = pv; if (!p || p.busy) return; p.busy = true; askBox(t);
+    try { const r = await api('lb_ask', { emp: t.emp, team: t.team, vid: t.vid, label: t.label, text: p.text, en: p.en, km: p.km, rid: p.rid }); if (!r.ok) throw new Error(r.message || r.error); if (pv === p) pv = null; delete drafts[k]; ver = ''; load(true); } catch (e) { p.busy = false; perr = e.message === 'Failed to fetch' ? 'No connection. Tap Send again. It will not be sent twice.' : e.message; }
+    askBox(akT);
+  }
+
+  // ----- 換頁 -----
+  const clr = () => { Q.emp = ''; Q.v = ''; };
+  function openV(ref) { const [id, e, d] = ref.split('~'); DW.hidden = true; if (tb !== 'V') { Q.back = { tb, vw, KEY }; keepY = scrollY; tb = 'V'; Q.team = ''; Q.lf = ''; Q.emp = e; Q.v = id; scrollTo(0, 0); return setRange('custom', d); } if (Q.v === id && Q.emp === e) Q.v = ''; else { Q.emp = e; Q.v = id; } drawL(); }
+  function live() { clr(); Object.assign(Q, { team: '', ht: 'no', lf: '', back: null }); tb = 'V'; DW.hidden = true; scrollTo(0, 0); setRange('today'); }
+  function backV() { const b = Q.back; Q.back = null; const same = b.KEY === KEY; tb = b.tb; vw = b.vw; if (same && document.getElementById('sc')) { LV.hidden = true; W.hidden = false; rail(); size(); draw(); } else page(); scrollTo(0, keepY); loadB(); }
+  function nav(n) {
+    if (n === 'R') { bErr = ''; load('all'); if (tb !== 'V' || B) loadB(true); if (tb !== 'V' && !B) draw(); return; }
+    if (n === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} return; }
+    if (n === 'O') { const s = session; signOut(); if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); return; }
+    DW.hidden = true; if (n === 'V') return live(); if (Q.back && Q.back.tb === n && tb === 'V') return backV(); if (n === tb) { path = []; ds.open = ''; return openTo(0, 0); } if (tb === 'V' && !D) return;
+    tb = n; Q.back = null; path = []; ds.open = ''; page(); top0();
+  }
+  function act1(q) {
+    const i = q.indexOf(':'), a = i < 0 ? q : q.slice(0, i), v = i < 0 ? '' : q.slice(i + 1);
+    if (a === 'e') { const off = Q.emp === v; clr(); if (!off) { Q.emp = v; const p = ST[v], l = p ? p.v.concat(p.j).sort((x, y) => (x.t < y.t ? 1 : -1)) : []; if (l.length) Q.v = l[0].i; } }
+    else if (a === 't') { clr(); Q.team = Q.team === v ? '' : v; } else if (a === 'h') Q.ht = v; else if (a === 'home') { if (Q.emp) clr(); else Q.team = ''; }
+    else { clr(); Q.team = ''; Q.lf = a === 'all' || Q.lf === a ? '' : a; if (a === 'no' || a === 'map') Q.ht = a; }
+    drawL();
+  }
+  function goAsk(id) { const q = (D.asks || []).find(x => x.id === id); if (!q) return; clr(); if (q.k === 'team') { Q.team = q.tm; return drawL(); } Q.emp = q.e; Q.v = q.v; const m = /^V(\d{4})(\d\d)(\d\d)/.exec(q.v); if (m && !D.visits.some(v => v.i === q.v)) return setRange('custom', m.slice(1).join('-')); drawL(); }
+  ROOT.addEventListener('click', async e => {
+    const t = e.target, g = s => { const x = t.closest(s); return x && ROOT.contains(x) ? x : null; }; let x;
+    if ((x = g('[data-n]'))) return nav(x.dataset.n); if ((x = g('[data-zo]'))) return zoomP(x.dataset.zo, +x.dataset.i); if ((x = g('[data-rt]'))) { delete picErr[x.dataset.rt]; return fillPh(x.dataset.rt); }
+    if ((x = g('[data-v]'))) return openV(x.dataset.v); if ((x = g('[data-dl]'))) return openD(x.dataset.dl);
+    if (!DW.hidden) { if (t === DW || g('.xx')) DW.hidden = true; return; }
+    if ((x = g('[data-key]'))) { if (x.dataset.key === KEY) return; KEY = x.dataset.key; path = []; ds.open = ''; sec = KEY.split('|')[1] === 'All' ? '' : KEY.split('|')[1]; if (tb === 'V') { clr(); Q.team = ''; Q.lf = ''; return drawL(); } page(); return top0(); }
+    if ((x = g('[data-per]'))) { if (tb === 'V') { Q.v = ''; return setRange(PR[x.dataset.per]); } per = x.dataset.per; page(); return top0(); }
+    if (tb === 'V') {
+      if (g('[data-back]')) return backV(); if ((x = g('[data-z]'))) return gl && (x.dataset.z > 0 ? gl.zoomIn() : gl.zoomOut()); if ((x = g('[data-q]'))) return act1(x.dataset.q); if ((x = g('[data-g]'))) { Q.v = Q.v === x.dataset.g ? '' : x.dataset.g; return drawL(); }
+      if ((x = g('[data-ga]'))) return goAsk(x.dataset.ga); if ((x = g('[data-af]'))) { askF = x.dataset.af; return drawL(); } if ((x = g('[data-ak]'))) return doAsk(x.dataset.ak); if ((x = g('[data-qs]'))) { drafts[akK(akT)] = x.textContent; const a = LV.querySelector('.ak textarea'); a.value = x.textContent; a.focus(); return; }
+      if ((x = g('[data-rm]'))) { x.disabled = true; x.textContent = 'Sending…'; try { const r = await api('lb_remind', { id: x.dataset.rm }); if (!r.ok) throw new Error(); ver = ''; load(true); } catch (er) { x.disabled = false; x.textContent = 'Try again'; } } return;
+    }
+    if ((x = g('[data-view]'))) { vw = x.dataset.view; path = []; ds.open = ''; page(); return top0(); } if ((x = g('[data-who]'))) { who = x.dataset.who; path = []; sf = ''; page(); return top0(); }
+    if ((x = g('[data-wk]'))) { week = addD(week, +x.dataset.wk); return draw(); }
+    const was = tb === 'D' ? !!ds.open : path.length;
+    if ((x = g('[data-fk]'))) { ds.fk = ds.fk === x.dataset.fk ? '' : x.dataset.fk; draw(); return top0(); } if ((x = g('[data-sf]'))) { sf = sf === x.dataset.sf ? '' : x.dataset.sf; path = []; draw(); return top0(); } if ((x = g('[data-sc]'))) { Object.assign(ord[ok0()], { c: +x.dataset.sc, a: false }); return draw(); }
+    if ((x = g('[data-so]'))) { const i = +x.dataset.so, o = tb === 'D' ? ds : ord[ok0()], up = tb === 'D' ? i < 3 : i < 2; if (o.c === i) o.a = !o.a; else { o.c = i; o.a = up; } return draw(); }
+    if ((x = g('[data-up]'))) { if (tb === 'D') ds.open = ''; else path = path.slice(0, +x.dataset.up); return openTo(was, tb === 'D' ? 0 : path.length); }
+    if (g('tr.exp') || g('.fb') || g('thead')) return; x = g('tr.dl');
+    if (!x) { if (!was) return; if (tb === 'D') ds.open = ''; else path = path.slice(0, -1); return openTo(was, tb === 'D' ? 0 : path.length); }
+    if (tb === 'D') ds.open = ds.open === x.dataset.d ? '' : x.dataset.d; else { const l = +x.dataset.l, id = x.dataset.id; path = path[l] === id ? path.slice(0, l) : path.slice(0, l).concat(id); } openTo(was, tb === 'D' ? !!ds.open : path.length);
+  });
+  ROOT.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') drafts[akK(akT)] = e.target.value; });
+  ROOT.addEventListener('change', e => {   // 日期欄
+    const x = e.target; if (!x.matches('.dt') || !x.value) return; const [a, b] = [...x.parentElement.querySelectorAll('.dt')].map(i => i.value), now = NOW(); if (!a || !b || a > now || b > now) return; let r = a <= b ? [a, b] : x.dataset.dt === '0' ? [a, a] : [b, b];
+    if (tb !== 'V') { per = 'Custom'; cus = r; page(); return; } if ((Date.parse(r[1]) - Date.parse(r[0])) / 864e5 > 30) r = x.dataset.dt === '0' ? [r[0], addD(r[0], 30)] : [addD(r[1], -30), r[1]]; Q.v = ''; x.blur(); from = r[0]; to = r[1]; setRange('custom');
+  });
+  document.addEventListener('keydown', e => {
+    if (!on) return; const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('.sg span,th.so,tr.dl,.ev[data-v]')) { e.preventDefault(); return t.click(); }
+    if (e.key !== 'Escape') return; const z = ROOT.querySelector('.nzo'); if (z) return z.remove(); if (!DW.hidden) { DW.hidden = true; return; } if (tb === 'V') { if (Q.back) backV(); else if (Q.emp || Q.team) act1('home'); } else if (tb === 'D' && ds.open) { ds.open = ''; openTo(1, 0); } else if (path.length) { path = path.slice(0, -1); openTo(1, path.length); }
+  });
+  addEventListener('resize', () => { if (!on) return; size(); if (shell) fitV(); });
+  document.addEventListener('fullscreenchange', () => { const b = RL.querySelector('[data-n=F]'); b.lastChild.textContent = document.fullscreenElement ? 'Exit' : 'Full'; });
+  return { off: () => show(false), clear, status, render() { show(true); if (D) { ST = stats(); initKey(); } if (tb === 'V') drawL(); loadB(); } };
+})();
+
 const span2 = (a, b) => (a === b ? +a.slice(8) + ' ' + MON[+a.slice(5, 7) - 1] : (a.slice(5, 7) === b.slice(5, 7) ? +a.slice(8) : +a.slice(8) + ' ' + MON[+a.slice(5, 7) - 1]) + '–' + +b.slice(8) + ' ' + MON[+b.slice(5, 7) - 1]);
-// 只算業務員、只算完整的日子（到昨天）；免打卡的人不列入
-function model(o, f, t) {
-  const y = addD(ymd(kh()), -1), e = t > y ? y : t, work = o.days.filter(d => d[1] && d[0] >= f && d[0] <= e).map(d => d[0]); if (!work.length) return null;
-  const P = o.people.filter(p => p.r === 'S' && !p.x && inSec(p)), by = {}; P.forEach(p => { by[p.e] = { p: p, n: 0, w: 0, d: new Set(), m: new Set() }; });
-  const V = o.visits.filter(v => by[v.e] && v.t.slice(0, 10) >= f && v.t.slice(0, 10) <= e), W = new Set(work);
-  V.forEach(v => { const x = by[v.e], d = v.t.slice(0, 10); x.n++; if (W.has(d)) { x.w++; x.d.add(d); } }); o.maps.forEach(m => { if (by[m[0]] && W.has(m[1])) by[m[0]].m.add(m[1]); });
-  const A = Object.values(by), rate = (l, ds) => (l.length ? l.reduce((a, x) => a + (ds || work).filter(d => x.d.has(d)).length, 0) / l.length / (ds || work).length : 0), sum = (l, k) => l.reduce((a, x) => a + x[k], 0);
-  // 欄位：一週內每天一格，再長就每週一格
-  const cols = []; if (work.length <= 7) work.forEach(d => cols.push({ l: WD[new Date(d + 'T00:00:00Z').getUTCDay()], s: span2(d, d), d: [d] }));
-  else { const g = {}; work.forEach(d => { const k = addD(d, -((new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7)); (g[k] = g[k] || []).push(d); }); Object.values(g).forEach(ds => cols.push({ l: span2(ds[0], ds[ds.length - 1]), s: '', d: ds })); }
-  const need = Math.floor(work.length / 2) + 1; A.forEach(x => { x.miss = work.length - x.d.size; });
-  return { f: f, e: e, work: work, A: A, V: V, cols: cols, rate: rate, sum: sum, need: need, wv: sum(A, 'w'), bad: A.filter(x => x.miss >= need).sort((a, b) => b.miss - a.miss || a.p.t.localeCompare(b.p.t) || a.p.n.localeCompare(b.p.n)) };
-}
-const heat = (x, tip) => { const i = Math.min(5, x >= 1 ? 5 : Math.floor(x * 100 / 17)); return `<td class="h" style="background:${RAMP[i]};color:${i >= 4 ? '#fff' : '#13294B'}" title="${esc(tip)}">${pct(x)}</td>`; };
-const brandOf = x => { const n = {}; x.s.forEach(q => { const b = q[1].split(' ')[0]; n[b] = (n[b] || 0) + 1; }); return Object.keys(n).sort((a, b) => n[b] - n[a]); };   // 展間最多的品牌排前面
-const chip = l => (l.length ? `<span class="bd" title="${esc(l.join(', '))}">${esc(l[0])}${l.length > 1 ? ' +' + (l.length - 1) : ''}</span>` : ''), coName = x => (x.s.length && x.n.indexOf(' · ') > 0 ? x.n.split(' · ')[1] : x.n);
-const SO = {};
-function grid(id, cols, rows, def, o) {   // cols：h 表頭、g 群組、v 排序值、t 內容、k 樣式（n＝數字）、cell 自己畫整格
-  o = o || {}; const [ci, dir] = SO[id] || def, val = (cols[ci] || {}).v, empty = x => x == null || x === '';
-  const S = rows.map((x, i) => [x, i]).sort((a, b) => { if (!cols[ci]) return a[1] - b[1]; const p = val(a[0]), q = val(b[0]); return empty(p) || empty(q) ? empty(p) - empty(q) || a[1] - b[1] : (typeof p === 'string' ? p.localeCompare(q) : p - q) * dir || a[1] - b[1]; }).map(x => x[0]).slice(0, o.max || 1e9);
-  const st = cols.map((c, i) => !!c.g && (!i || cols[i - 1].g !== c.g) || !!c.gs), cl = (c, i) => (c.k || 'l') + (st[i] ? ' gs' : ''), gr = [];
-  cols.forEach((c, i) => { const p = gr[gr.length - 1]; if (p && c.g && p.g === c.g) p.n++; else gr.push({ g: c.g || '', n: 1, s: st[i] }); });
-  const body = x => cols.map((c, i) => c.cell ? c.cell(x) : `<td class="${cl(c, i)}${c.x ? ' ' + c.x(x) : ''}"${c.rs ? ' rowspan="2"' : ''}>${c.t ? c.t(x) : esc(c.v(x))}</td>`).join('');
-  const kid = (k, z) => `<tr class="ch ${k.c || ''} ${k.a ? 'go' : ''} ${z ? 'z' : ''}" ${k.a || ''}>${cols.map((c, i) => c.rs ? '' : `<td class="${cl(c, i)} ${i ? '' : 'sh1'}${k.x && k.x[c.id] ? ' ' + k.x[c.id] : ''}">${k[c.id] == null ? '' : k[c.id]}</td>`).join('')}</tr>`;
-  return `<div class="sx"><table class="gt ${o.c || ''}"><thead>${cols.some(c => c.g) ? `<tr class="g">${gr.map(x => `<td colspan="${x.n}" class="${x.s ? 'gs' : ''}">${x.g}</td>`).join('')}</tr>` : ''}<tr>${cols.map((c, i) => `<td class="${cl(c, i).replace(/^nm/, 'l')}">${c.v ? `<button class="so ${i === ci ? 'on' : ''}" data-a="so" data-k="${id}|${i}|${i === ci ? -dir : c.k === 'n' || c.k === 'c' || c.d ? -1 : 1}">${i === ci && c.k === 'n' ? `<i>${dir < 0 ? '▼' : '▲'}</i>` : ''}${c.h}${i === ci && c.k !== 'n' ? `<i>${dir < 0 ? '▼' : '▲'}</i>` : ''}</button>` : c.h || ''}</td>`).join('')}</tr></thead><tbody>${S.map(x => { const ks = o.kids ? o.kids(x) : []; return `<tr ${o.row ? o.row(x) : ''}>${body(x)}</tr>` + ks.map((k, i) => kid(k, i === ks.length - 1)).join(''); }).join('')}${o.all || ''}</tbody></table></div>`;
-}
-// ----- 車商頁：重要車商、賣目標產品的車商、新車展間 -----
-let DL = {}, dlG = 'K', dlS = 'all', dlO = {};
-const DG = { K: ['Key dealers', 'Top 100 by loans in 12 months'], T: ['Target products', 'Used-car dealers, 3+ target cars in 12 months'], N: ['New car showrooms', 'All showrooms on our list'] };
-function dealers() {   // 排名資料每月才變，開一次抓一次
-  if (DL.rows || DL.on || DL.err) return; const me = DL; me.on = 1;
-  api('lb_dealers').then(r => { if (!r.ok) throw new Error(r.message || ''); me.rows = r.rows; me.span = r.span; me.pp = r.pp || {}; me.al = r.al || {}; }).catch(e => { me.err = 1; }).then(() => { me.on = 0; if (DL === me && mode === 'rep') rep(); });
-}
-const falling = x => x.b >= 6 && x.a <= x.b / 2, away = x => x.v.length && x.t && !x.v.some(v => (ST[v.e] || {}).t === x.t);   // 撥款少一半以上；別組有去、主力組沒去
-function dealerRows() {   // 含主管自己的拜訪、含今天
-  const at = {}, by = {}, secOf = {}; D.people.forEach(p => { if (p.t && !secOf[p.t]) secOf[p.t] = p.s; });
-  DL.rows.forEach(x => { by[x.k] = Object.assign({}, x, { v: [], m: {} }); x.c.forEach(c => { at[c] = by[x.k]; }); });
-  D.visits.forEach(v => { const x = at[v.c]; if (x && ST[v.e]) { x.v.push(v); x.m[v.e] = (x.m[v.e] || 0) + 1; } });
-  return Object.values(by).filter(x => !sec || secOf[x.t] === sec).map(x => { x.v.sort((a, b) => (a.t < b.t ? 1 : -1)); x.p = Object.keys(x.m).length; return x; });
-}
-const dday = t => +t.slice(8, 10) + ' ' + MON[+t.slice(5, 7) - 1], who = e => (ST[e] ? `${esc(ST[e].n)} <s>${esc(ST[e].t || 'Section ' + ST[e].s)}</s>` : '');
-function dealerHtml(print) {
-  if (!DL.rows) { dealers(); return DL.err ? '<h2>The dealer list could not load</h2><p class="nt"><button class="btn" data-a="dlre">Try again</button></p>' : '<p class="nt">Loading dealers…</p>'; }
-  if (!DL.rows.length) return '<h2>No dealer ranking yet</h2>';
-  const A = dealerRows(), inG = k => A.filter(x => x.f.indexOf(k) >= 0), G = inG(dlG), nw = dlG === 'N', shops = l => l.reduce((a, x) => a.concat(x.s.map(s => ({ c: s[0], n: s[1], v: x.v.filter(v => v.c === s[0]) }))), []);
-  const tile = k => { const l = k === 'N' ? shops(inG(k)) : inG(k); return `<button class="k ${dlG === k ? 'on' : ''}" data-a="dg" data-k="${k}"><small>${DG[k][0]}</small><span class="big"><b>${l.filter(x => x.v.length).length} of ${l.length}</b> visited</span><small>${DG[k][1]}</small></button>`; };
-  const F = { all: ['All', () => true], none: [nw ? 'Has unvisited showrooms' : 'Not visited', x => (nw && x.s.length ? shops([x]).some(s => !s.v.length) : !x.v.length)], down: ['Loans falling', falling], away: ['Main team did not go', away] };
-  const S = G.filter(F[dlS][1]).sort((a, b) => b.l - a.l), main = x => x.v.filter(v => (ST[v.e] || {}).t === x.t).length, uniq = l => new Set(l.map(v => v.e)).size, num = (k, c) => `<span class="${c || ''}">${k}</span>`;
-  const tally = l => { const m = {}; l.forEach(v => { m[v.e] = (m[v.e] || 0) + 1; }); return m; }, isN = x => x.f.indexOf('N') >= 0;
-  const top1 = x => { const e = Object.keys(x.m).sort((a, b) => x.m[b] - x.m[a]); return e.length ? { n: x.m[e[0]], e: e[0], tie: e[1] && x.m[e[1]] === x.m[e[0]] } : { n: 0 }; }, tm = e => (ST[e] ? esc(ST[e].t || ST[e].s) : ''), at = v => `<span title="${v.t.slice(11, 16)} · ${esc(v.p)}">${dday(v.t)}</span>`;
-  const visit = v => (v ? { dealer: `<span class="ph">${dday(v.t)} ${esc(ST[v.e].n)} ${tm(v.e)}</span>`, d: at(v), p: `<span class="pn">${esc(ST[v.e].n)}</span>`, t: `<span class="mu">${tm(v.e)}</span>` } : { p: '<span class="re">Not visited</span>' });
-  if (print === 'data') return { inG, G, F, S, main, uniq, shops, top1, tally, tm, isN };
-  const L1 = 'Loans, by months', L2 = 'Team with most loans', L3 = 'Visits', L4 = 'Last visit', L5 = 'Goes most often', mark = x => (x.s.length || x.v.length > 1 ? (dlO[x.k] ? '▼' : '▶') : '');
-  const cols = [dlG !== 'T' && { h: 'Brand', k: 'b0', id: 'br', v: x => brandOf(x)[0] || (isN(x) ? 'New' : 'Used'), t: x => `<i class="cv">${mark(x)}</i>${x.s.length ? chip(brandOf(x)) : isN(x) ? '<span class="bd nb">New</span>' : '<span class="mu us">Used</span>'}` }, { h: 'Dealer', k: 'nm', id: 'dealer', v: x => coName(x), t: x => `${dlG === 'T' ? `<i>${mark(x)}</i>` : ''}<b>${esc(coName(x))}</b>` }, dlG === 'T' && { h: 'Target', g: L1, k: 'n', v: x => x.g, t: x => `<b>${x.g}</b>` }, { h: 'Last 12', g: L1, k: 'n', v: x => x.l, t: x => `<b>${x.l}</b>` }, { h: 'Prev. 3', g: L1, k: 'n', v: x => x.b }, { h: 'Last 3', g: L1, k: 'n', v: x => x.a, t: x => num(x.a, falling(x) ? 'or' : '') },
-    { h: 'Team', g: L2, v: x => x.t, t: x => `<b>${esc(x.t || '')}</b>` }, { h: 'Loans', g: L2, k: 'n', v: x => x.tn || 0 }, { h: 'Visits', g: L2, k: 'n', v: main, t: x => num(main(x), away(x) ? 'or' : '') },
-    { h: 'Total', g: L3, k: 'n', id: 'v', v: x => x.v.length, t: x => (x.v.length ? `<b>${x.v.length}</b>` : '<span class="re">0</span>') }, { h: 'People', g: L3, k: 'n', id: 'u', v: x => x.p },
-    nw && { h: 'Showrooms', g: L3, k: 'n', v: x => x.s.filter(s => x.v.some(v => v.c === s[0])).length / (x.s.length || 1), t: x => !x.s.length ? '<span class="mu">–</span>' : `${x.s.filter(s => x.v.some(v => v.c === s[0])).length} of ${x.s.length}` },
-    { h: 'Date', g: L4, id: 'd', d: 1, v: x => (x.v[0] || {}).t, t: x => visit(x.v[0]).d || '' }, { h: 'Name', g: L4, id: 'p', v: x => (x.v[0] ? ST[x.v[0].e].n : ''), t: x => visit(x.v[0]).p }, { h: 'Team', g: L4, id: 't', v: x => (x.v[0] ? ST[x.v[0].e].t : ''), t: x => visit(x.v[0]).t || '' },
-    { h: 'Name', g: L5, id: 'on', v: x => (top1(x).e && !top1(x).tie ? ST[top1(x).e].n : ''), t: x => { const o = top1(x); return !o.n ? '' : o.tie ? '<span class="mu">Tie</span>' : esc(ST[o.e].n); } }, { h: 'Team', g: L5, id: 'ot', v: x => (top1(x).e && !top1(x).tie ? ST[top1(x).e].t : ''), t: x => `<span class="mu">${top1(x).tie ? '' : tm(top1(x).e)}</span>` }, { h: 'Times', g: L5, k: 'n', id: 'ox', v: x => top1(x).n, t: x => top1(x).n || '' }].filter(Boolean);
-  const kids = x => { if (!dlO[x.k]) return [];
-    if (!x.s.length) return x.v.slice(1).map(v => Object.assign(visit(v), { a: `data-a="remp" data-k="${esc(v.e)}"` }));
-    const old = x.v.filter(v => !x.s.some(s => s[0] === v.c)); return shops([x]).sort((a, b) => b.v.length - a.v.length).concat(old.length ? [{ n: 'Not recorded', v: old }] : []).reduce((a, s) => { const o = top1({ m: tally(s.v) }), one = s.n.split(' ');
-      a.push(Object.assign({ br: `<i class="cv"></i>${s.c ? chip([one[0]]) : ''}`, v: s.v.length || '<span class="re">0</span>', u: uniq(s.v), on: !o.n ? '' : o.tie ? '<span class="mu">Tie</span>' : esc(ST[o.e].n), ot: `<span class="mu">${o.tie || !o.n ? '' : tm(o.e)}</span>`, ox: o.n || '', c: 'gw', a: s.v.length ? `data-a="remp" data-k="${esc(s.v[0].e)}"` : '' }, visit(s.v[0]), { dealer: esc(s.c ? one.slice(1).join(' ') : s.n) }));
-      return a.concat(s.v.slice(1).map(v => Object.assign(visit(v), { a: `data-a="remp" data-k="${esc(v.e)}"`, c: 'g3' }))); }, []); };
-  const can = S.filter(x => mark(x)), un = can.some(x => !dlO[x.k]);
-  return `<div class="t3">${tile('K')}${tile('T')}${tile('N')}</div><section><div class="hh"><h3>${DG[dlG][0]}${sec ? ` · main team in Section ${esc(sec)}` : ''}${print || !can.length ? '' : `<button class="oa" data-a="dall" data-k="${un ? can.map(x => esc(x.k)).join(',') : ''}">${un ? 'Open all' : 'Close all'}</button>`}</h3>${print ? `<span>${F[dlS][0]}</span>` : `<div class="seg">${Object.keys(F).map(k => `<button class="${dlS === k ? 'on' : ''}" data-a="ds" data-k="${k}">${F[k][0]} ${G.filter(F[k][1]).length}</button>`).join('')}</div>`}</div>
-${S.length ? grid('d' + dlG, cols, S, [dlG === 'T' ? 1 : 2, -1], { c: nw ? 'nn' : '', row: x => `class="go ${dlO[x.k] ? 'op' : ''}" data-a="dr" data-k="${esc(x.k)}"`, kids: kids }) : '<p class="nt">None.</p>'}</section>
-<p class="ft">Visits: ${span2(D.from, D.to)}, by sales and leaders, today included. Loans: disbursed cases ${esc(DL.span.replace('~', ' to '))}, updated monthly. ${dlG === 'T' ? 'Target = target cars in the last 12 months. ' : ''}Orange = loans down by half or more, or other teams went but the main team did not.${nw ? ' Old and new dealer codes of one company are added together. New = no showroom list yet.' : ''}</p>`;
-}
-// ----- 看人頁：有沒有出去、有沒有去自己的主力車商、撥款有沒有掉 -----
-const LG = { S: '<p class="lg3"><span class="ty q1">Main</span>own loans 5 or more<span class="ty q3">Other</span>own loans 1 to 4, or a customer<span class="ty q2">New</span>no own loan in 12 months</p>', L: '<p class="lg3"><span class="ty q1">Own</span>own visit<span class="ty q5">Joint</span>visit together with sales</p>' };
-let plW = 'S', plV = 'P', plQ = 'all', plE = '';   // 業務員或主管、看人或看每天、上面的按鈕、選到的人
-let KO = null, KF = null;
-function kOf(c) { if (KF !== DL) { KF = DL; KO = {}; DL.rows.forEach(x => x.c.forEach(z => { KO[z] = x.k; })); } return KO[c] || c; }   // 新車的展間和舊代號併成公司
-const agoN = t => Math.round((Date.parse(ymd(kh())) - Date.parse(t.slice(0, 10))) / 864e5), re0 = n => (n ? `<b>${n}</b>` : '<span class="re">0</span>'), tmN = p => (/-/.test(p.t) ? p.t : 'Section ' + p.s), up = (a, b) => (a.t < b.t ? -1 : 1), pls = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-function shortN(v) { const s = String(v.n).replace(/\s+/g, ' ').trim(), m = /\(([^)]*)\)/.exec(s), g = m ? m[1].trim() : ''; return g.length > 5 && !/^car seller$/i.test(g) && /auto|garage|car|lan/i.test(g) && !/owner|cambodia/i.test(g) ? g : s.replace(/_/g, ' '); }
-function saleInfo(x, R) {   // 一位業務員：每次拜訪分 Main／Other／New，三類加起來＝Total
-  const e = x.p.e, q = (DL.pp || {})[e] || { l: 0, a: 0, b: 0, m: [], o: {} }, own = Object.assign({}, q.o); q.m.forEach(z => { own[z[0]] = z[2]; });
-  const V = R.V.filter(v => v.e === e).map(v => { const m = v.c === 'MANUAL' && /V\d{9}/.exec(v.n), c = m ? m[0] : v.c, hand = v.c === 'MANUAL' && !m, k = hand ? v.n : kOf(c), n = own[k] || 0, cu = /^(CUSTOMER|V999230001)$/.test(c); return { v: v, t: v.t, k: k, n: cu ? null : n, ty: cu ? 'C' : n >= 5 ? 'M' : n ? 'O' : 'N', al: cu ? null : (DL.al || {})[k] || 0 }; }).sort(up);
-  const main = q.m.map(z => { const w = V.filter(y => y.k === z[0]), t = w[w.length - 1], b = t ? null : R.V.filter(y => kOf(y.c) === z[0] && y.e !== e && (ST[y.e] || {}).t === x.p.t).sort(up).pop(); return { k: z[0], n: z[1].indexOf(' · ') > 0 ? z[1].split(' · ')[1] : z[1], l: z[2], t: t ? t.t : '', by: b ? ST[b.e].n : '', bt: b ? b.t : '' }; }).sort((a, b) => !!a.t - !!b.t || b.l - a.l);
-  const tm = k => { const b = R.V.filter(y => y.e !== e && (ST[y.e] || {}).t === x.p.t && kOf(y.c) === k).sort(up).pop(); return b ? { bt: b.t, by: ST[b.e].n } : { bt: '', by: '' }; };
-  const c = k => V.filter(y => y.ty === k).length; return { tm: tm, x: x, p: x.p, q: q, V: V, main: main, go: main.filter(y => y.t).length, M: c('M'), N: c('N'), O: c('O') + c('C'), T: V.length, d: x.d, mp: x.m };
-}
-function leadInfo(p, R) {
-  const ok = v => v.t.slice(0, 10) >= R.f && v.t.slice(0, 10) <= R.e, own = D.visits.filter(v => v.e === p.e && ok(v)).sort(up), jn = D.visits.filter(v => (v.we || []).indexOf(p.e) >= 0 && ok(v)).sort(up), w = new Set(R.work);
-  const tm = D.people.filter(x => x.r === 'S' && !x.x && (p.r === 'L' ? x.t === p.t : x.s === p.s)), ids = new Set(tm.map(x => x.e)); jn.forEach(v => { if (!ids.has(v.e) && ST[v.e]) { ids.add(v.e); tm.push(ST[v.e]); } });
-  const team = tm.map(x => { const l = jn.filter(v => v.e === x.e); return { n: x.n, t: x.t, c: l.length, d: l.length ? l[l.length - 1].t : '' }; }).sort((a, b) => b.c - a.c || a.n.localeCompare(b.n));
-  return { p: p, own: own, jn: jn, d: new Set(own.concat(jn).map(v => v.t.slice(0, 10)).filter(z => w.has(z))), mp: new Set(D.maps.filter(z => z[0] === p.e && w.has(z[1])).map(z => z[1])), team: team, sl: team.filter(x => x.c).length, T: own.length + jn.length };
-}
-function people(R) {   // 數字按鈕和名單
-  const S = R.A.map(x => saleInfo(x, R)), L = D.people.filter(p => p.r !== 'S' && p.r !== 'H' && !p.x && inSec(p)).map(p => leadInfo(p, R)), hm = S.filter(z => z.main.length), max = R.work.length > R.need ? `On ${R.work.length - R.need} of ${R.work.length} days or fewer` : `On none of the ${R.work.length} days`;
-  const T = plW === 'S' ? [['all', 'All sales', S, 'In the teams below'], ['few', 'Few check-ins', S.filter(z => z.x.miss >= R.need), max], ['none', 'No main dealer visited', hm.filter(z => !z.go), `of ${hm.length} with main dealers`], ['nonew', 'No new dealer visited', S.filter(z => !z.N), `of ${S.length} sales`], ['down', 'Loans falling', S.filter(z => falling(z.q)), 'Last 3 months at half or less']]
-    : [['all', 'All leaders', L, 'Section managers and team leaders'], ['out', 'Did not go out', L.filter(z => !z.T), 'No own or joint visit'], ['nojo', 'No joint visit', L.filter(z => !z.jn.length), 'Did not go with any sales'], ['few', 'Few days out', L.filter(z => R.work.length - z.d.size >= R.need), max]];
-  const cur = T.find(t => t[0] === plQ) || T[0], l = cur[2].slice().sort((a, b) => (a.p.t || a.p.s).localeCompare(b.p.t || b.p.s) || a.p.n.localeCompare(b.p.n)); return { S: S, L: L, T: T, cur: cur, l: l, sel: l.find(z => z.p.e === plE) || l[0] };
-}
-const chp = (q, n) => `<span class="chp ${q}" title="${esc(n)}">${esc(n)}</span>`, frac = z => (z.main.length ? `<span class="${z.go ? '' : 're'}">${z.go} of ${z.main.length}</span>` : '<span class="mu">–</span>');
-let plF = { S: 'A', L: 'T' };   // 右邊的類型按鈕，換人時保留
-function pDetail(z, R, full) {
-  if (!z) return '<p class="nt">Nobody.</p>'; plE = z.p.e;
-  const band = (sub, k) => `<div class="band">${full ? '' : '<button class="bk0" data-a="pb">‹ Back</button>'}<div class="b0n"><h3>${esc(z.p.n)}</h3><p>${sub}</p></div>${k.map(x => `<div class="bnum"><b class="${x[2] || ''}">${x[1]}</b><small>${x[0]}</small></div>`).join('')}</div>`;
-  if (plW === 'L') return band('Leads ' + tmN(z.p), [['Days out', `${z.d.size} of ${R.work.length}`], ['Own visits', z.own.length], ['Joint visits', z.jn.length], ['Sales coached', z.sl]]) + leadSheet(z, full);
-  const ld = D.people.find(q => q.r === 'L' && q.t === z.p.t && !q.x), nw = z.V.filter(x => x.ty === 'N'), ot = z.V.filter(x => x.ty === 'O' || x.ty === 'C');
-  return band(z.p.t + (ld ? ' · ' + esc(ld.n) : ''), [['Days checked in', `${z.d.size} of ${R.work.length}`], ['Visits', z.T], ['12-month loans', z.q.l], ['Previous 3 months', z.q.b], ['Last 3 months', z.q.a, falling(z.q) ? 'or' : '']])
-    + sheet(z, nw, ot, full);
-}
-// 三類共用同一組欄位，一家車商一列；次數加起來＝Total
-const colW = l => `<colgroup>${l.map(w => `<col style="width:${w}px">`).join('')}</colgroup><thead>`, tabs = (l, f, note) => `<div class="fl">${l.map(k => `<button class="${f === k[0] ? 'on' : ''}" data-a="pf" data-k="${k[0]}">${k[1]} <b>${k[2]}</b></button>`).join('')}<span>${note}</span></div>`;
-function leadSheet(z, full) {
-  const pack = (l, w) => { const m = {}; l.forEach(v => { const k = shortN(v) + '|' + (w ? v.e : ''), y = m[k] = m[k] || { n: shortN(v), t: w ? (ST[v.e] || {}).n || '' : '', c: 0, d: '' }; y.c++; if (v.t > y.d) y.d = v.t; }); return Object.values(m).sort((a, b) => (a.d < b.d ? 1 : -1)); };
-  const S = [['T', 'Sales', z.team, 'their team, and others they joined', 'Sales', 'Team'], ['J', 'Joint visits', pack(z.jn, 1), 'dealers visited together with sales', 'Dealer', 'With'], ['W', 'Own visits', pack(z.own), 'dealers visited without sales', 'Dealer', '']];
-  const tb = k => grid('bl' + k[0], [{ h: k[4], k: 'l el', v: x => x.n }, k[5] ? { h: k[5], v: x => x.t } : { t: () => '' }, { h: 'Times', g: 'Visits', k: 'n', v: x => x.c, t: x => x.c || '<span class="re">0</span>' }, { h: 'Last date', g: 'Visits', d: 1, v: x => x.d, t: x => (x.d ? dday(x.d) : '<span class="re">Not joined</span>') }, { h: 'Days ago', g: 'Visits', k: 'n', v: x => (x.d ? agoN(x.d) : null), t: x => (x.d ? agoN(x.d) || 'Today' : '') }], k[2], [-1, 1], { c: 'in sh', row: () => `class="go" data-a="remp" data-k="${esc(plE)}"` }).replace('<thead>', colW([230, 200, 70, 110, 90]));
-  const n = { T: `${z.sl} of ${z.team.length}`, J: z.jn.length, W: z.own.length }, f = plF.L;
-  return full ? S.map(k => `<h4 class="ph4">${k[1]} ${n[k[0]]}</h4>${k[2].length ? tb(k) : '<p class="nt">None.</p>'}`).join('') : tabs(S.map(k => [k[0], k[1], n[k[0]]]), f, S.find(k => k[0] === f)[3]) + (S.find(k => k[0] === f)[2].length ? tb(S.find(k => k[0] === f)) : '<p class="nt">None.</p>');
-}
-function sheet(z, nw, ot, full) {
-  const pack = (l, q) => { const m = {}; l.forEach(x => { const k = x.n == null ? shortN(x.v) : x.k, y = m[k] = m[k] || { ...(x.n == null ? {} : z.tm(x.k)), q: q, n: shortN(x.v), l: x.n, al: x.al, c: 0, t: '' }; y.c++; if (x.t > y.t) { y.t = x.t; y.n = shortN(x.v); } }); return Object.values(m).sort((a, b) => (a.t < b.t ? 1 : -1)); };
-  const cnt = {}; z.V.forEach(x => { cnt[x.k] = (cnt[x.k] || 0) + 1; });
-  const mn = z.main.map(x => ({ q: 'M', n: x.n, l: x.l, al: (DL.al || {})[x.k], c: x.t ? cnt[x.k] : 0, t: x.t, ...z.tm(x.k) })), NM = { M: ['q1', 'Main'], N: ['q2', 'New'], O: ['q3', 'Other'] };
-  const cols = [{ h: 'Dealer', k: 'l el', v: x => x.n, t: x => `<span title="${esc(x.n)}">${esc(x.n)}</span>` }, { h: 'Own', g: 'Loans', k: 'n', v: x => x.l, t: x => (x.l == null ? '' : x.l) }, { h: 'All', g: 'Loans', k: 'n', v: x => x.al, t: x => (x.al == null ? '' : x.al) }, { h: 'Status', g: 'Visits', gs: 1, v: x => (x.t ? 2 : x.bt ? 1 : 0), t: x => (x.t ? '<span class="stt s2">Visited</span>' : x.bt ? '<span class="stt s1">Teammate went</span>' : '<span class="stt s0">Nobody went</span>') }, { h: 'Times', g: 'Visits', k: 'n', v: x => x.c || null, t: x => x.c || '' }, { h: 'Last date', g: 'Visits', d: 1, v: x => x.t || x.bt, t: x => (x.t || x.bt ? dday(x.t || x.bt) : '') }, { h: 'Days ago', g: 'Visits', k: 'n', v: x => (x.t || x.bt ? agoN(x.t || x.bt) : null), t: x => (x.t || x.bt ? agoN(x.t || x.bt) || 'Today' : '') }, { h: 'Teammate', g: 'Visits', v: x => (x.t ? '' : x.by || '') }];
-  const N = pack(nw, 'N'), O = pack(ot, 'O'); if (full === 'data') return mn.concat(N, O);
-  const row = () => `class="go" data-a="remp" data-k="${esc(plE)}"`;
-  const S = [['M', mn, 'own loans 5 or more'], ['N', N, 'no own loan in 12 months'], ['O', O, 'own loans 1 to 4, or a customer']];
-  cols.unshift({ h: 'Type', v: x => 'MNO'.indexOf(x.q), t: x => `<span class="ty ${NM[x.q][0]}">${NM[x.q][1]}</span>` });
-  const all = mn.concat(N, O), f = full ? 'A' : plF.S, l = f === 'A' ? all : all.filter(x => x.q === f);
-  return (full ? '' : tabs([['A', 'All', all.length]].concat(S.map(k => [k[0], NM[k[0]][1], k[1].length])), f, f === 'A' ? 'dealers, one row each' : S.find(k => k[0] === f)[2])) + (l.length ? grid('bx', cols, l, [-1, 1], { c: 'in sh', row: row }).replace('<thead>', colW([57, 107, 47, 39, 109, 48, 73, 66, 168])) : '<p class="nt">None.</p>');
-}
-function dayGrid(P, R) {   // 一週內：每人上午、下午兩列，週一到週五＋週末欄寬固定；期間更長時每週一格，只寫各類次數
-  const S = plW === 'S', mon = d => addD(d, -((new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7)), wk = mon(R.work[0]), day = R.work.length <= 5 && R.work.every(d => mon(d) === wk), QC = { M: 'q1', N: 'q2', O: 'q3', C: 'q3' }, today = ymd(kh());
-  const X = P.l.map((z, i) => ({ z: z, i: i, it: (S ? z.V.map(x => ({ t: x.t, q: QC[x.ty], n: shortN(x.v) })) : z.own.map(v => ({ t: v.t, q: 'q1', n: shortN(v) })).concat(z.jn.map(v => ({ t: v.t, q: 'q5', n: shortN(v) + ' · ' + ((ST[v.e] || {}).n || '') })))).sort(up) }));
-  const D5 = day ? [0, 1, 2, 3, 4].map(i => addD(wk, i)) : [], on = (l, d) => l.filter(y => (d ? y.t.slice(0, 10) === d : D5.indexOf(y.t.slice(0, 10)) < 0)), half = (l, pm) => l.filter(y => (y.t.slice(11, 13) >= '12') === pm), item = y => `<span class="chp ${y.q}" title="${y.t.slice(11, 16)} ${esc(y.n)}"><i>${y.t.slice(11, 16)}</i>${esc(y.n)}</span>`;
-  const sumC = l => [['q1', S ? 'Main' : 'Own'], ['q2', 'New'], ['q3', 'Other'], ['q5', 'Joint']].map(k => { const n = l.filter(x => x.q === k[0]).length; return n ? chp(k[0], `${k[1]} ${n}`) : ''; }).join('');
-  // 一格的樣子：blank 還沒到、none 工作天的這半天沒有拜訪也沒有建檔、mapo 這半天只有建檔
-  const HM = new Set(D.logs.map(g => `${g.e}|${g.t.slice(0, 10)}|${g.t.slice(11, 13) >= '12'}`)), st = (x, d, pm) => ((d || addD(wk, 5)) > R.e ? 'blank' : !d || R.work.indexOf(d) < 0 || half(on(x.it, d), pm).length ? '' : HM.has(`${x.z.p.e}|${d}|${pm}`) ? 'mapo' : 'none');
-  const lab = { none: '<span class="re">No visit</span>', mapo: '<span class="mu">Mapping only</span>', blank: '', '': '' };
-  const left = S ? x => x.z.main.filter(q => !q.t) : x => x.z.team.filter(q => q.c);
-  const cols = [{ h: 'Name', k: 'l nm2', rs: day, v: x => x.z.p.n, t: x => `<b>${esc(x.z.p.n)}</b><br><span class="mu">${tmN(x.z.p)}</span>` }, { h: 'Total', k: 'n', rs: day, v: x => x.z.T, t: x => re0(x.z.T) }].concat(S ? [{ h: 'New', k: 'n', rs: day, v: x => x.z.N }, { h: 'Main', k: 'n', rs: day, v: x => (x.z.main.length ? x.z.go / x.z.main.length : null), t: x => frac(x.z) }] : [{ h: 'Joint', k: 'n', rs: day, v: x => x.z.jn.length }, { h: 'Own', k: 'n', rs: day, v: x => x.z.own.length }],
-    day ? [{ h: '', id: 'ap', gs: 1, k: 'l ap', t: () => 'AM' }].concat(D5.concat('').map((d, i) => ({ id: 'd' + i, gs: 1, k: 'l dyc', h: d ? `<b class="${d > R.e ? 'fu' : ''}">${WD[new Date(d + 'T00:00:00Z').getUTCDay()]}</b> ${dday(d + 'T')}${d === today ? ' · today' : ''}` : `<b class="${addD(wk, 5) > R.e ? 'fu' : ''}">Weekend</b>`, x: x => st(x, d, false), t: x => half(on(x.it, d), false).map(item).join('') || lab[st(x, d, false)] })))
-      : R.cols.map(c => ({ h: esc(c.l), gs: 1, k: 'l dyc', t: x => sumC(x.it.filter(y => mon(y.t.slice(0, 10)) === mon(c.d[0]))) || (c.d.some(d => x.z.mp.has(d)) ? lab.mapo : lab.none) })),
-    { h: S ? 'Main, not visited' : 'Sales coached', gs: 1, rs: day, k: 'l dyc', t: x => { const l = left(x), m = day ? 4 : 3; return l.slice(0, m).map(q => (S ? chp('q4', q.n) : `<span class="sc1" title="${esc(q.n)}">${q.c} · ${esc(q.n)}</span>`)).join('') + (l.length > m ? `<span class="mu">+ ${l.length - m} more</span>` : ''); } });
-  const act = x => `data-a="pd" data-k="${esc(x.z.p.e)}"`, pm = x => { const k = { ap: 'PM', c: 'pm', a: act(x), x: {} }; D5.concat('').forEach((d, i) => { k.x['d' + i] = st(x, d, true); k['d' + i] = half(on(x.it, d), true).map(item).join('') || lab[k.x['d' + i]]; }); return [k]; };
-  return grid('y' + plW + cols.length, cols, X, [-1, 1], { c: day ? 'pc wk v1' : 'pc', kids: day ? pm : null, row: x => `class="go am" ${act(x)}` });
-}
-function peopleHtml(R, print) {
-  if (!DL.rows) { dealers(); return DL.err ? '<h2>The loan numbers could not load</h2><p class="nt"><button class="btn" data-a="dlre">Try again</button></p>' : '<p class="nt">Loading people…</p>'; }
-  const S = plW === 'S', P = people(R), day = plV === 'D', phone = !print && innerWidth <= 900, one = plE && P.l.some(z => z.p.e === plE), who = z => ({ h: 'Name', v: x => x.p.n, t: x => `<b>${esc(x.p.n)}</b>` });
-  const top = `<div class="t3 ${S ? 't5' : 't4'}">${P.T.map(t => `<button class="k ${t === P.cur ? 'on' : ''}" data-a="pq" data-k="${t[0]}"><small>${t[1]}</small><span class="big"><b>${t[2].length}</b></span><small>${t[3]}</small></button>`).join('')}</div>`;
-  const bar = `<div class="hw"><div class="wt">${[['S', 'Sales', P.S], ['L', 'Leaders', P.L]].map(w => `<button class="${plW === w[0] ? 'on' : ''}" data-a="pw" data-k="${w[0]}">${w[1]} <b>${w[2].length}</b></button>`).join('')}</div>${day ? LG[plW] : ''}<div class="swp">${[['P', 'By person'], ['D', 'By day']].map(w => `<button class="${plV === w[0] ? 'on' : ''}" data-a="pv" data-k="${w[0]}">${w[1]}</button>`).join('')}</div></div>`;
-  const ft = `<p class="ft">${S ? repNote(R) + ` Main, Other and New count this person's own loans; All = everybody's loans. One row per dealer. Visited = this person went. Teammate went = only a colleague in the same team went. Nobody went = no one in the team went. Times = this person's visits. Loans: disbursed cases ${esc((DL.span || '').replace('~', ' to '))}, updated monthly. Orange = last 3 months at half or less of the 3 months before.` : repNote(R).replace(' Sales only.', '') + ' Days out = working days with an own or joint visit. Joint visits = visits together with sales. Sales coached = how many different sales they joined.'}${print ? '' : day ? ' Click a person to see the details.' : ' Click a visit to see the person on Live.'}</p>`;
-  if (!P.l.length) return top + `<section class="plone">${bar}<p class="nt">Nobody.</p></section>` + ft;
-  if (day) return top + `<div class="pw"><section class="lst">${bar}${dayGrid(P, R)}</section></div>` + ft;
-  const cols = S ? [who(), { h: 'Team', v: x => x.p.t }, { h: 'Days', g: 'Check-in', k: 'n', v: x => x.d.size, t: x => re0(x.d.size) }, { h: 'Total', g: 'Visits', k: 'n', v: x => x.T, t: x => re0(x.T) }, { h: 'Main', g: 'Visits', k: 'n', v: x => x.M }, { h: 'Other', g: 'Visits', k: 'n', v: x => x.O }, { h: 'New', g: 'Visits', k: 'n', v: x => x.N }, { h: 'Visited', g: 'Main dealers', k: 'n', v: x => (x.main.length ? x.go / x.main.length : null), t: frac }]
-    : [who(), { h: 'Leads', v: x => tmN(x.p) }, { h: 'Days out', k: 'n', gs: 1, v: x => x.d.size, t: x => re0(x.d.size) }, { h: 'Total', k: 'n', gs: 1, v: x => x.T, t: x => re0(x.T) }, { h: 'Own visits', k: 'n', v: x => x.own.length }, { h: 'Joint visits', k: 'n', v: x => x.jn.length }, { h: 'Sales coached', k: 'n', gs: 1, v: x => x.sl }];
-  const list = grid('w' + plW, cols, P.l, [-1, 1], { c: 'pb', row: x => `class="go ${x === P.sel && !print && !phone ? 'op' : ''}" data-a="ps" data-k="${esc(x.p.e)}"` });
-  if (phone) return one ? `<section class="pn2">${pDetail(P.sel, R, false)}</section>` + ft : top + `<section class="lst">${bar}${list}</section>` + ft;
-  return top + `<div class="pw"><section class="lst">${bar}${list}</section><section class="pn2">${pDetail(P.sel, R, print)}</section></div>` + ft;
-}
-const repNote = R => `Working days ${span2(R.work[0], R.work[R.work.length - 1])} (${R.work.length}). Complete days only, so today is not included. Sales only. Leave is not recorded yet, so it counts as no check-in.`;
-const topL = () => { $('rep').scrollTop = 0; document.querySelectorAll('#rep .lst .sx,#rep .pn2').forEach(x => { x.scrollTop = 0; }); };
+const pls = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 // ----- 手機版：同一份資料，改成一塊一塊往下看，不用左右滑 -----
 const small = () => innerWidth <= 900;
-let mT = 'D', mS = { P: 'team', D: 'loan' }, mY = 0;   // 個人頁的頁籤、排序、回名單時的位置
 const mSel = (k, l, v) => `<select data-m="${k}" aria-label="${k}">${l.map(x => `<option value="${esc(x[0])}" ${x[0] === v ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select>`;
 function mFilters(secs, f, t, td) {
-  const P = (mode === 'rep' ? [['week', 'This week'], ['lweek', 'Last week']] : [['today', 'Today'], ['yest', 'Yesterday'], ['week', 'This week']].concat(preset === 'lweek' ? [['lweek', 'Last week']] : [])).concat([['month', 'This month'], ['custom', 'Choose dates']]).map(x => [x[0], x[0] === preset ? `${x[1]}, ${span2(f, t)}` : x[1]]);
-  return `${mode === 'rep' ? `<div class="mseg">${PG.map((l, i) => `<button class="${pgN === i ? 'on' : ''}" data-a="pg" data-k="${i}">${l}</button>`).join('')}</div>` : ''}<div class="msl">${secs.length > 1 ? mSel('sec', [['', 'All sections']].concat(secs.map(x => [x, 'Section ' + x])), sec) : ''}${mSel('pre', P, preset)}</div>${preset === 'custom' ? `<div class="dates"><input type="date" id="df" aria-label="From" value="${f}" max="${td}"><span>–</span><input type="date" id="dt" aria-label="To" value="${t}" max="${td}"></div>` : ''}`;
+  const P = ([['today', 'Today'], ['yest', 'Yesterday'], ['week', 'This week']].concat(preset === 'lweek' ? [['lweek', 'Last week']] : [])).concat([['month', 'This month'], ['custom', 'Choose dates']]).map(x => [x[0], x[0] === preset ? `${x[1]}, ${span2(f, t)}` : x[1]]);
+  return `<div class="msl">${secs.length > 1 ? mSel('sec', [['', 'All sections']].concat(secs.map(x => [x, 'Section ' + x])), sec) : ''}${mSel('pre', P, preset)}</div>${preset === 'custom' ? `<div class="dates"><input type="date" id="df" aria-label="From" value="${f}" max="${td}"><span>–</span><input type="date" id="dt" aria-label="To" value="${t}" max="${td}"></div>` : ''}`;
 }
-function mDays(R) { const mon = d => addD(d, -((new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7)), wk = mon(R.work[0]); return { wk: R.work.length <= 5 && R.work.every(d => mon(d) === wk) ? wk : '', mon: mon }; }
-const mItems = z => (z.V ? z.V.map(x => ({ t: x.t, q: { M: 'q1', N: 'q2', O: 'q3', C: 'q3' }[x.ty], n: shortN(x.v) })) : z.own.map(v => ({ t: v.t, q: 'q1', n: shortN(v) })).concat(z.jn.map(v => ({ t: v.t, q: 'q5', n: shortN(v), w: (ST[v.e] || {}).n || '' })))).sort(up);
-function mPeople(R) {
-  const P = people(R), S = plW === 'S', one = plE && P.l.find(z => z.p.e === plE); if (one) return mPerson(one, R, P);
-  const l = P.l.slice(); if (mS.P !== 'team') l.sort((a, b) => (a.T - b.T) * (mS.P === 'few' ? 1 : -1));
-  const { wk, mon } = mDays(R), HM = new Set(D.logs.map(g => `${g.e}|${g.t.slice(0, 10)}|${g.t.slice(11, 13) >= '12'}`)), work = new Set(R.work);
-  const cell = (n, map, d) => (d > R.e ? '<i class="z"></i>' : n ? `<i class="v">${n}</i>` : !work.has(d) ? '<i></i>' : map ? '<i class="m">Map</i>' : '<i class="x">0</i>');
-  const cols = wk ? [0, 1, 2, 3, 4, 5].map(i => addD(wk, i)) : R.cols, n = cols.length + (wk ? 1 : 0), gs = `style="grid-template-columns:${wk ? '30px ' : ''}repeat(${cols.length},1fr)"`;
-  const hd = `<div class="mwk mhd" ${gs}>${wk ? '<i></i>' + cols.map((d, i) => `<i class="${d > R.e ? 'f' : ''}">${i < 5 ? `${WD[i + 1]} ${+d.slice(8)}` : 'Sat–Sun'}</i>`).join('') : cols.map(c => `<i>${esc(c.l)}</i>`).join('')}</div>`;
-  const wg = z => { const it = mItems(z); if (!wk) return `<div class="mwk" ${gs}>${cols.map(c => { const k = it.filter(y => mon(y.t.slice(0, 10)) === mon(c.d[0])).length; return k ? `<i class="v">${k}</i>` : c.d.some(d => z.mp.has(d)) ? '<i class="m">Map</i>' : '<i class="x">0</i>'; }).join('')}</div>`;
-    return `<div class="mwk" ${gs}>${[false, true].map(pm => `<i class="a">${pm ? 'PM' : 'AM'}</i>` + cols.map((d, i) => cell(it.filter(y => (i < 5 ? y.t.slice(0, 10) === d : y.t.slice(0, 10) >= d) && (y.t.slice(11, 13) >= '12') === pm).length, HM.has(`${z.p.e}|${d}|${pm}`), d)).join('')).join('')}</div>`; };
-  const sub = z => (S ? `Main ${z.main.length ? `<span class="${z.go ? '' : 're'}">${z.go} of ${z.main.length}</span>` : '–'}<u></u>New ${z.N}` : `Own ${z.own.length}<u></u>Joint ${z.jn.length}`);
-  return `<div class="mseg w">${[['S', 'Sales', P.S], ['L', 'Leaders', P.L]].map(w => `<button class="${plW === w[0] ? 'on' : ''}" data-a="pw" data-k="${w[0]}">${w[1]} ${w[2].length}</button>`).join('')}</div>
-<div class="mtl ${S ? 'o' : ''}">${P.T.map(t => `<button class="${t === P.cur ? 'on' : ''}" data-a="pq" data-k="${t[0]}"><b>${t[2].length}</b><span>${t[1]}</span></button>`).join('')}</div>
-<div class="mbar"><span>${P.cur[0] === 'all' ? 'Visits each ' + (wk ? 'half day' : 'week') : P.cur[3]}</span>${mSel('sortP', [['team', 'By team'], ['few', 'Fewest visits'], ['most', 'Most visits']], mS.P)}</div>
-<div class="mlg2"><i class="v">2</i>visits<i class="m">Map</i>mapping only<i class="x">0</i>no visit</div>
-<div class="mls">${hd}${l.map(z => `<div class="mc" role="button" tabindex="0" data-a="mp" data-k="${esc(z.p.e)}"><div class="mh"><b>${esc(z.p.n)}</b><span class="tv">${z.T ? z.T : '<em class="re">0</em>'}<small>${z.T === 1 ? 'visit' : 'visits'}</small></span></div><div class="ms">${esc(tmN(z.p))}<u></u>${sub(z)}</div>${wg(z)}</div>`).join('') || '<p class="nt">Nobody.</p>'}</div><p class="ft">${S ? repNote(R) : repNote(R).replace(' Sales only.', '')}</p>`;
-}
-function mPerson(z, R, P) {
-  const S = plW === 'S', i = P.l.indexOf(z), nx = P.l[(i + 1) % P.l.length], it = mItems(z), ld = D.people.find(q => q.r === 'L' && q.t === z.p.t && !q.x), k = S ? [['Days', `${z.d.size}/${R.work.length}`], ['Visits', z.T], ['Loans 12m', z.q.l], ['Prev. 3m', z.q.b], ['Last 3m', z.q.a, falling(z.q) ? 'or' : '']] : [['Days out', `${z.d.size}/${R.work.length}`], ['Own', z.own.length], ['Joint', z.jn.length], ['Coached', z.sl]];
-  const L = S ? sheet(z, z.V.filter(x => x.ty === 'N'), z.V.filter(x => x.ty === 'O' || x.ty === 'C'), 'data') : z.team, HM = pm => new Set(D.logs.filter(g => g.e === z.p.e && (g.t.slice(11, 13) >= '12') === pm).map(g => g.t.slice(0, 10)));
-  const hm = [HM(false), HM(true)], ds = [...new Set(R.work.concat(it.map(y => y.t.slice(0, 10))))].sort(), work = new Set(R.work), go = `data-a="remp" data-k="${esc(z.p.e)}"`;
-  const half = (d, pm) => { const h = it.filter(y => y.t.slice(0, 10) === d && (y.t.slice(11, 13) >= '12') === pm), w = work.has(d); if (!h.length && !w) return ''; return `<div class="mhf ${h.length ? '' : hm[+pm].has(d) ? 'mm' : 'no'}"><em>${pm ? 'PM' : 'AM'}</em><div>${h.length ? h.map(y => `<p class="${y.q}" ${go}><i>${y.t.slice(11, 16)}</i><span>${esc(y.n)}${y.w ? `<small>with ${esc(y.w)}</small>` : ''}</span></p>`).join('') : hm[+pm].has(d) ? 'Mapping only' : 'No visit'}</div></div>`; };
-  const day = `<div class="mlg2">${S ? '<i class="q1"></i>Main<i class="q2"></i>New<i class="q3"></i>Other' : '<i class="q1"></i>Own visit<i class="q5"></i>Joint visit'}</div>` + ds.map(d => { const n = it.filter(y => y.t.slice(0, 10) === d).length; return `<div class="mdy"><h4>${WD[new Date(d + 'T00:00:00Z').getUTCDay()]} ${dday(d + 'T')}<span>${n ? pls(n, 'visit') : ''}</span></h4>${half(d, false)}${half(d, true)}</div>`; }).join('');
-  const NM = { M: ['q1', 'Main'], N: ['q2', 'New'], O: ['q3', 'Other'] }, f = plF.S, ago = t => { const n = agoN(t); return n ? pls(n, 'day') + ' ago' : 'today'; };
-  const dl = S ? `<div class="mfl">${[['A', 'All', L.length]].concat(['M', 'N', 'O'].map(q => [q, NM[q][1], L.filter(x => x.q === q).length])).map(q => `<button class="${f === q[0] ? 'on' : ''}" data-a="pf" data-k="${q[0]}">${q[1]} ${q[2]}</button>`).join('')}</div>` + (L.filter(x => f === 'A' || x.q === f).map(x => `<div class="mrw" ${go}><div class="mh"><span class="ty ${NM[x.q][0]}">${NM[x.q][1]}</span><b>${esc(x.n)}</b><span class="stt ${x.t ? 's2' : x.bt ? 's1' : 's0'}">${x.t ? 'Visited' : x.bt ? 'Teammate went' : 'Nobody went'}</span></div><div class="ms2"><span>${x.l == null ? 'Customer' : `Loans: own ${x.l}, all ${x.al}`}</span><span>${x.t || x.bt ? `${dday(x.t || x.bt)}, ${ago(x.t || x.bt)}${x.t && x.c > 1 ? `, ${x.c} times` : ''}` : ''}</span></div>${!x.t && x.by ? `<div class="ms2"><span></span><span>${esc(x.by)}</span></div>` : ''}</div>`).join('') || '<p class="nt">None.</p>')
-    : L.map(x => `<div class="mrw"><div class="mh"><b>${esc(x.n)}</b><span class="stt ${x.c ? 's2' : 's0'}">${x.c ? pls(x.c, 'time') : 'Not joined'}</span></div><div class="ms2"><span>${esc(x.t)}</span><span>${x.d ? `${dday(x.d)}, ${ago(x.d)}` : ''}</span></div></div>`).join('');
-  return `<div class="mbk"><button data-a="pb">‹ List</button><span>${i + 1} of ${P.l.length}</span><button data-a="mp" data-k="${esc(nx.p.e)}">Next ›</button></div><div class="mbd"><h3>${esc(z.p.n)}</h3><p>${S ? esc(z.p.t) + (ld ? ' · ' + esc(ld.n) : '') : 'Leads ' + esc(tmN(z.p))}</p><div>${k.map(x => `<span><b class="${x[2] || ''}">${x[1]}</b><small>${x[0]}</small></span>`).join('')}</div></div>
-<div class="mseg w">${[['D', 'By day'], ['L', S ? `Dealers ${L.length}` : `Sales ${z.sl} of ${L.length}`]].map(w => `<button class="${mT === w[0] ? 'on' : ''}" data-a="mt" data-k="${w[0]}">${w[1]}</button>`).join('')}</div>${mT === 'D' ? day : `<div class="mls">${dl}</div>`}<p class="ft">${S ? repNote(R) : repNote(R).replace(' Sales only.', '')}</p>`;
-}
-function mDealers() {
-  const { inG, G, F, S, main, uniq, shops, isN } = dealerHtml('data'), l = S.slice(), nw = dlG === 'N'; if (mS.D === 'visit') l.sort((a, b) => b.v.length - a.v.length);
-  const cnt = k => { const q = k === 'N' ? shops(inG(k)) : inG(k); return `<b>${q.filter(x => x.v.length).length}<small> of ${q.length}</small></b>`; }, who = v => `${esc(ST[v.e].n)}<u></u>${esc(ST[v.e].t || ST[v.e].s)}`;
-  const vr = v => `<p data-a="remp" data-k="${esc(v.e)}"><i>${dday(v.t)}</i><span>${who(v)}</span></p>`;
-  const more = x => { if (!dlO[x.k]) return ''; if (!x.s.length) return `<div class="mex">${x.v.map(vr).join('') || '<p>No visit</p>'}</div>`; const old = x.v.filter(v => !x.s.some(q => q[0] === v.c)); return `<div class="mex">${shops([x]).sort((a, b) => b.v.length - a.v.length).concat(old.length ? [{ n: 'Showroom not recorded', v: old }] : []).map(q => `<h5>${esc(q.n)}<span class="${q.v.length ? '' : 're'}">${q.v.length ? pls(q.v.length, 'visit') : 'Not visited'}</span></h5>${q.v.map(vr).join('')}`).join('')}</div>`; };
-  return `<div class="mtl t">${['K', 'T', 'N'].map(k => `<button class="${dlG === k ? 'on' : ''}" data-a="dg" data-k="${k}">${cnt(k)}<span>${DG[k][0]}</span></button>`).join('')}</div><div class="mbar">${mSel('dls', Object.keys(F).map(k => [k, `${F[k][0]} ${G.filter(F[k][1]).length}`]), dlS)}${mSel('sortD', [['loan', 'Most loans'], ['visit', 'Most visits']], mS.D)}</div>
-<div class="mls">${l.map(x => { const v = x.v[0], a = away(x); return `<div class="mc ${dlO[x.k] ? 'op' : ''}"><div data-a="dr" data-k="${esc(x.k)}" role="button" tabindex="0"><div class="mh">${x.s.length ? chip(brandOf(x)) : ''}<b>${esc(coName(x))}</b><span class="tv">${dlG === 'T' ? x.g : x.l}<small>${dlG === 'T' ? 'target cars' : 'loans'}</small></span></div>
-<dl><dt>Visits</dt><dd>${x.v.length ? `${pls(x.v.length, 'visit')} by ${uniq(x.v)} ${uniq(x.v) === 1 ? 'person' : 'people'}` : '<span class="re">Not visited</span>'}</dd>${v ? `<dt>Last visit</dt><dd>${dday(v.t)}<u></u>${who(v)}</dd>` : ''}${x.t ? `<dt>Main team</dt><dd><span class="${a ? 'or' : ''}">${esc(x.t)}<u></u>${pls(x.tn || 0, 'loan')}<u></u>${pls(main(x), 'visit')}</span></dd>` : ''}<dt>Loans</dt><dd>Prev. 3 months ${x.b}<u></u><span class="${falling(x) ? 'or' : ''}">Last 3 months ${x.a}</span></dd></dl></div>${more(x)}</div>`; }).join('') || '<p class="nt">None.</p>'}</div><p class="ft">Visits: ${span2(D.from, D.to)}, by sales and leaders, today included. Loans: disbursed cases in 12 months, ${esc(DL.span.replace('~', ' to '))}, updated monthly. Orange = loans down by half or more, or the main team did not go.</p>`;
-}
-function rep() {
-  if (small() && document.activeElement && document.activeElement.tagName === 'SELECT' && $('rep').contains(document.activeElement)) return;
-  const el = $('rep'), y = el.scrollTop, IN = '.lst .sx,.pn2', ys = [...el.querySelectorAll(IN)].map(x => x.scrollTop); if (!D) { el.innerHTML = '<p class="nt" style="padding:30px">Loading…</p>'; return; }
-  const R = pgN ? model(D, D.from, D.to) : null;
-  el.innerHTML = `<div class="pg dl${pgN ? ' pp' : ''}${small() ? ' mo' : ''}">${!pgN ? (small() && DL.rows && DL.rows.length ? mDealers() : dealerHtml(false)) : R ? (small() && DL.rows ? mPeople(R) : peopleHtml(R, false)) : '<h2>No full working day in this period yet</h2><p class="nt">Choose Last week or other dates.</p>'}</div>`;
-  fit(); el.scrollTop = y; if (pgN) [...el.querySelectorAll(IN)].forEach((x, i) => { x.scrollTop = ys[i] || 0; });
-}
-function fit() { const p = document.querySelector('#rep .pg'); if (p) { const z = innerWidth > 900 ? Math.max(.6, Math.min($('rep').clientWidth / 1440, $('rep').clientHeight / 720)) : 1; p.style.zoom = z; p.style.width = innerWidth > 900 ? $('rep').clientWidth / z + 'px' : ''; } const w = document.querySelector('#rep .pw'); if (w) { const z = Number(p.style.zoom) || 1, t = (w.getBoundingClientRect().top - p.getBoundingClientRect().top) / z; w.style.height = Math.max(440, $('rep').clientHeight / z - t - 16) + 'px'; } }
-function pdf() {   // 每頁一次印；瀏覽器的列印視窗選「另存為 PDF」
-  const R = D && !stale() && model(D, D.from, D.to); if (!R || !DL.rows) return; const o = document.createElement('div'), old = document.title; o.id = 'prt';
-  const nm = `Visit report ${span2(R.f, R.e)} ${R.e.slice(0, 4)}${sec ? ' Section ' + sec : ''}`;
-  o.innerHTML = PG.map((l, i) => `<div class="pg dl${i ? ' pp' : ''}"><p class="th"><b>${esc(nm)}</b><span>${i + 1} ${l}</span></p>${i ? peopleHtml(R, true) : dealerHtml(true)}</div>`).join('');
-  document.body.appendChild(o); document.title = nm; const end = () => { o.remove(); document.title = old; window.removeEventListener('afterprint', end); }; window.addEventListener('afterprint', end); window.print();
-}
-let wasS = small(); window.addEventListener('resize', () => { if (small() !== wasS) { wasS = small(); if (D) return render(); } if (mode === 'rep') fit(); });
-document.addEventListener('fullscreenchange', () => { if (mode === 'rep') { head(); fit(); } });
-document.addEventListener('keydown', e => { if (mode !== 'rep' || $('app').hidden || /INPUT|TEXTAREA/.test(e.target.tagName) || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const n = Math.max(0, Math.min(PG.length - 1, pgN + (e.key === 'ArrowRight' ? 1 : -1))); if (n !== pgN) { pgN = n; render(); $('rep').scrollTop = 0; } });
+let wasS = small(); window.addEventListener('resize', () => { if (small() !== wasS) { wasS = small(); if (!$('app').hidden) return render(); } });
 
 // ===== 地圖 =====
 const DAYC = ['#5E6878', '#1B64BE', '#D9600F', '#6A4CE2', '#007A3D', '#D6409F', '#8A6400'], dayC = d => !byDay() ? '#13294B' : DAYC[new Date(d + 'T00:00:00Z').getUTCDay()], byDay = () => D.days.length <= 7;   // 顏色跟著星期幾，日～六
-window.mapReady = () => { if (!$('app').hidden && mode !== 'rep') drawMap(); };   // 地圖程式晚一點載好再畫
+window.mapReady = () => { if (!$('app').hidden && small()) drawMap(); };   // 地圖程式晚一點載好再畫
 function drawMap() {
   if (small() && !$('map').offsetWidth) return;   // 手機沒在看地圖就先不載
   if (!window.L) { $('map').innerHTML = `<p class="mut" style="padding:20px">${window.mapFail ? 'The map could not load. Check the connection and refresh.' : 'Loading map…'}</p>`; return; }
@@ -2423,8 +2708,8 @@ async function send() {
 }
 document.addEventListener('change', e => {   // 手機版的下拉選單
   const k = e.target.dataset && e.target.dataset.m, v = e.target.value; if (!k) return; e.target.blur();
-  if (k === 'sec') { sec = v; selE = selT = selV = plE = ''; clearPv(); } else if (k === 'pre') return setRange(v); else if (k === 'sortP') mS.P = v; else if (k === 'sortD') mS.D = v; else if (k === 'dls') { dlS = v; dlO = {}; }
-  render(); $('rep').scrollTop = 0;
+  if (k === 'sec') { sec = v; selE = selT = selV = ''; clearPv(); } else if (k === 'pre') return setRange(v);
+  render();
 });
 document.addEventListener('change', e => { if (e.target.id !== 'df' && e.target.id !== 'dt') return; let f = $('df').value, t = $('dt').value; if (!f || !t) return; const td = ymd(kh()); if (t > td) t = td; if (f > t) { if (e.target.id === 'df') t = f; else f = t; } if (f < addD(t, -30)) { if (e.target.id === 'df') t = addD(f, 30); else f = addD(t, -30); } if (t > td) t = td; from = f; to = t; e.target.blur(); setRange('custom'); from = f; to = t; });
 document.addEventListener('click', async e => {
@@ -2433,37 +2718,15 @@ document.addEventListener('click', async e => {
   if (a === 'qrNo') return start();
   if (a === 'qrOk') { el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; } $('login').innerHTML = `<div class="lg"><h1>${r.ok ? 'Done' : 'Live board'}</h1><p>${r.ok ? 'Your computer is logged in for 7 days.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Open Live board here</button></div>`; return; }
   if (a === 'logout') { const s = session; signOut(); if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); return; }
-  if (a === 'refresh') { DL = {}; return load('all'); }
+  if (a === 'refresh') return load('all');
   if (a === 'pre') return setRange(k);
-  if (a === 'mode') {   // Live／Report 各自記住日期
-    if (mode === k) return; const c = [preset, from, to]; mode = k; const n = k === 'rep' ? liveSet && liveSet.rep || ['lweek'] : liveSet && liveSet.live || ['today'];
-    liveSet = Object.assign({}, liveSet, { [k === 'rep' ? 'live' : 'rep']: c }); if (n[0] === 'custom') { from = n[1]; to = n[2]; } setRange(n[0]); return;
-  }
-  if (a === 'so') { const [id, i, d] = k.split('|'); SO[id] = [+i, +d]; render(); return; }
-  if (a === 'pq') { plQ = k; plE = ''; render(); topL(); return; }
-  if (a === 'pw') { plW = k; plQ = 'all'; plE = ''; render(); topL(); return; }
-  if (a === 'pv') { plV = k; plE = innerWidth > 900 ? plE : ''; render(); topL(); return; }
-  if (a === 'ps' || a === 'pd') { plE = k; plV = 'P'; render(); const n = document.querySelector('#rep .pn2'), q = document.querySelector('#rep .lst tr.op'); if (n) n.scrollTop = 0; if (innerWidth <= 900) $('rep').scrollTop = 0; else if (a === 'pd' && q) q.scrollIntoView({ block: 'center' }); return; }
-  if (a === 'pb') { plE = ''; render(); if (small()) $('rep').scrollTop = mY; return; }
-  if (a === 'mp') { if (!plE) mY = $('rep').scrollTop; plE = k; render(); $('rep').scrollTop = 0; return; }
-  if (a === 'mt') { mT = k; render(); return; }
-  if (a === 'pf') { plF[plW] = k; render(); return; }
-    
-  if (a === 'dg') { dlG = k; dlS = 'all'; dlO = {}; render(); $('rep').scrollTop = 0; return; }
-  if (a === 'ds') { dlS = k; dlO = {}; render(); return; }
-  if (a === 'dr') { if (dlO[k]) delete dlO[k]; else dlO[k] = 1; render(); return; }
-  if (a === 'dall') { dlO = {}; if (k) k.split(',').forEach(x => { dlO[x] = 1; }); render(); return; }
-  if (a === 'dlre') { DL = {}; render(); return; }
-  if (a === 'pg') { pgN = +k; render(); $('rep').scrollTop = 0; return; }
   if (a === 'nv') {   // 手機版下方按鈕
-    if ((k === 'rep') !== (mode === 'rep')) { const c = [preset, from, to], n = k === 'rep' ? liveSet && liveSet.rep || ['lweek'] : liveSet && liveSet.live || ['today']; liveSet = Object.assign({}, liveSet, { [k === 'rep' ? 'live' : 'rep']: c }); mode = k === 'rep' ? 'rep' : 'live'; if (k !== 'rep') tab = k; selE = selT = selV = ''; clearPv(); if (n[0] === 'custom') { from = n[1]; to = n[2]; } return setRange(n[0]); }
-    if (k === 'rep') { plE = ''; } else { tab = k; selE = selT = selV = ''; fitKey = ''; clearPv(); } return render();
+    tab = k; selE = selT = selV = ''; fitKey = ''; clearPv(); return render();
   }
-  if (small() && (a === 'emp' || a === 'team' || a === 'remp' || (a === 'visit' && !ST[selE])) && !(a !== 'remp' && ST[selE])) { mFrom = a === 'remp' ? 'rep' : tab === 'ask' ? 'home' : tab; mLY = $(a === 'remp' ? 'rep' : tab === 'team' ? 'list' : 'stops').scrollTop; }
+  if (small() && (a === 'emp' || a === 'team' || (a === 'visit' && !ST[selE])) && !ST[selE]) { mFrom = tab === 'ask' ? 'home' : tab; mLY = $(tab === 'team' ? 'list' : 'stops').scrollTop; }
   if (a === 'home' && small()) {   // 返回點進來的那一頁，位置不變
-    selE = selT = selV = ''; clearPv(); fitKey = ''; if (mFrom === 'rep') { mode = 'rep'; const n = liveSet && liveSet.rep || ['lweek']; if (n[0] === 'custom') { from = n[1]; to = n[2]; } setRange(n[0]); } else { tab = mFrom; render(); } $(mFrom === 'rep' ? 'rep' : mFrom === 'team' ? 'list' : 'stops').scrollTop = mLY; return;
+    selE = selT = selV = ''; clearPv(); fitKey = ''; tab = mFrom; render(); $(mFrom === 'team' ? 'list' : 'stops').scrollTop = mLY; return;
   }
-  if (a === 'rteam' || a === 'remp') { mode = 'live'; liveSet = Object.assign({}, liveSet, { rep: [preset, from, to] }); clearPv(); selV = ''; if (a === 'rteam') { selT = k; selE = ''; } else { selE = k; selT = ''; } tab = 'map'; render(); return; }
   if (a === 'full') { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch (x) {} return; }
   if (a === 'pdf') return pdf();
   if (a === 'sec') { sec = k; selE = selT = selV = ''; clearPv(); return render(); }
