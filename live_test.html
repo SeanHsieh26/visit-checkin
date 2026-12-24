@@ -318,6 +318,10 @@ button:disabled{opacity:.5;cursor:default}
 .cal td.nm,.cal td.ap,.scr>table>tbody>tr.exp>td{overflow:clip}.cal .sk{display:block;position:sticky;top:calc(var(--fh,82px) + var(--wh,0px) + var(--hh,0px) + var(--gh,0px) + 8px)}
 .exp table.sm>thead{position:sticky;top:calc(var(--fh,82px) + var(--hh,0px));z-index:13}.exp table.sm>thead th{box-shadow:inset 0 -1px 0 var(--ln)}
 
+.l3>.ls,.l3>.vd{top:10px;bottom:10px;scrollbar-width:thin}.l3>.ls{left:10px}.l3>.vd{right:10px;width:500px}.vb{scrollbar-width:thin}.zm{left:426px;top:10px}.sl6{margin:4px 10px 10px!important}
+.mp .pn,.mp .pn.on{margin:0}
+#m2 .fb{padding-left:10px!important;padding-right:10px!important}
+
 </style>
 </head>
 <body>
@@ -1953,7 +1957,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.5', POLL = 10000;
+const BOARD_VERSION = '4.6', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2557,7 +2561,7 @@ const NX = (() => {
     gl.getSource('r').setData(fc(G.route.length > 1 ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: G.route.map(x => [x.v.ln, x.v.la]) } }] : []));
     pins.forEach(p => p.remove()); pins = G.route.map(x => { const b = document.createElement('button'); b.className = 'pn' + (x.on ? ' on' : ''); b.textContent = x.n; b.title = nm(x.v); b.dataset.v = `${x.v.i}~${x.e}~${x.v.t.slice(0, 10)}`; const m = new maplibregl.Marker({ element: b }).setLngLat([x.v.ln, x.v.la]).addTo(gl); if (x.on) b.style.zIndex = 3; return m; });
     if (gKey === G.key) return; const first = !gKey; gKey = G.key;
-    const all = (G.route.length ? G.route.map(x => x.v) : G.dots.map(d => d[0])), z = scale(), pad = { left: 470 * z, right: 505 * z, top: 60, bottom: 60 }, o = { padding: pad, maxZoom: 15, duration: first ? 0 : 600 };
+    const all = (G.route.length ? G.route.map(x => x.v) : G.dots.map(d => d[0])), z = scale(), pad = { left: 454 * z, right: 544 * z, top: 60, bottom: 60 }, o = { padding: pad, maxZoom: 15, duration: first ? 0 : 600 };
     if (G.home || !all.length) return gl.easeTo({ center: [104.9, 11.565], zoom: 11.6, padding: pad, duration: o.duration });
     const X = all.map(v => v.ln), Y = all.map(v => v.la); gl.setPadding({ left: 0, right: 0, top: 0, bottom: 0 }); gl.fitBounds([[Math.min(...X), Math.min(...Y)], [Math.max(...X), Math.max(...Y)]], o);
   }
