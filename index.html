@@ -193,16 +193,20 @@ function applyMe(r) {
   else if (r.status === 'inactive') view = 'inactive';
   else { view = 'bind'; bind.needId = r.status === 'unregistered'; }
 }
+// 12-26：電腦版 Telegram 不能打卡
+const DESKTOP = ['tdesktop', 'macos', 'web', 'weba', 'webk', 'unigram'].indexOf(String(tg && tg.platform)) >= 0;
 async function start() {
   if (tg) { tg.ready(); tg.expand(); }
   if (!initData) { root.innerHTML = '<div class="mid"><h2>Please open this page from Telegram</h2><p>Use the 📍 Check in button in your team group.</p></div>'; return; }
-  const cached = store.get('me_' + UIDK);
-  loadDealers();                       // 與 me 同時下載
+  if (DESKTOP) { root.innerHTML = '<div class="mid"><h2>Please use your phone</h2><p>Check-in is not available in Telegram on a computer. Open Telegram on your phone to check in.</p></div>'; return; }
+  const cached = store.get('me_' + UIDK), ready = !!(cached && cached.status === 'ready');
+  if (ready) loadDealers();            // 用過的人：與 me 同時下載；第一次：確認在職後才下載
   if (cached && cached.status === 'ready') { applyMe(cached); startGps(); render(); }
   try {
     const r = await api('me');
     if (!r.ok) throw new Error(r.message || r.error);
     store.set('me_' + UIDK, r);
+    if (r.status !== 'ready') { DEALERS = null; store.set('dealers', null); } else if (!ready) loadDealers();
     if (r.status === 'ready' && ME && ['form', 'review', 'sending', 'done'].indexOf(view) >= 0) {
       SETTINGS = r.settings || {}; ME = r.profile || null; COMPANIONS = r.companions || [];
       if (view === 'form') rerenderKeepFocus();
@@ -395,7 +399,7 @@ ${st.cq ? `<div class="list">${cands.slice(0, 6).map(p => `<button class="row" d
 ${cu ? '' : `<div class="sec"><div class="hrow"><p class="lab">Seller's name card or FB page <span class="cnt">${st.cards.length}/5</span></p>${st.cards.length < 5 ? `<button class="ibtn" id="addcard" aria-label="Add name card or screenshot">${ICON_CARD_ADD}</button>` : ''}</div>
 ${st.cards.length ? `<div class="thumbs">${st.cards.map((u, i) => `<div><img src="${u}" alt="Name card ${i + 1}"><button data-rm="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>` : ''}</div>`}
 <div class="sec"><div class="hrow"><p class="lab">${cu ? 'Take a photo with the customer' : 'Take a photo of you at the dealer'} <span class="req">*</span></p><button class="ibtn" id="cam" aria-label="${st.photo ? 'Retake photo' : st.mode === 'now' ? 'Take photo' : 'Choose photo'}">${st.photo ? ICON_RETAKE : st.mode === 'now' ? ICON_CAM_BTN : ICON_GALLERY}</button></div>${st.photo ? `<div class="shot"><img src="${st.photo}" alt="Your visiting photo"></div>` : ''}</div>
-</div><div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="go">Review and send</button></div>`;
+</div><div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}${gpsBtns()}<button class="btn" id="go">Review and send</button></div>`;
 }
 
 function dealerLabel() { return st.type === 'Customer' ? st.cname.trim() : st.dealer ? `${st.dealer.name} (${st.dealer.code})` : `New: ${st.mname.trim()}`; }
@@ -421,7 +425,7 @@ function check() {
   if (!st.purp) return 'Please choose the purpose of the visit.';
   if (st.purp === 'Other' && !st.note.trim()) return 'Please write what the visit was about in Visit notes.';
   if (!st.photo) return st.type === 'Customer' ? 'Please add your photo with the customer.' : 'Please add your photo with the signboard.';
-  return photoTimeErr();
+  return gpsErr() || photoTimeErr();
 }
 
 function renderReview() {
@@ -430,9 +434,20 @@ function renderReview() {
 ${st.farOk ? '<p class="farnote">You are far from this dealer. This visit goes to Sean Hsieh for review.</p>' : ''}<div class="sum"><div><span>Mode</span>${st.mode === 'now' ? 'Visiting now' : 'Earlier visit at ' + esc(st.vtime)}</div><div><span>Type</span>${esc(typeLabel())}</div><div><span>${st.type === 'Customer' ? 'Customer' : 'Dealer'}</span>${esc(dealerLabel())}</div><div><span>Purpose</span>${esc(st.purp)}</div><div><span>With</span>${esc(names.join(', ') || 'Nobody')}</div>${st.cards.length ? `<div><span>Name cards</span>${st.cards.length}</div>` : ''}${st.note ? `<div><span>Notes</span>${esc(st.note)}</div>` : ''}</div>
 ${st.photo ? `<p class="lab" style="text-align:left;margin:14px 0 8px">Your photo</p><div class="shot"><img src="${st.photo}" alt="Your visit photo"></div>` : ''}
 ${st.cards.length && st.type !== 'Customer' ? `<p class="lab" style="text-align:left;margin:14px 0 8px">Name cards</p><div class="thumbs">${st.cards.map((u, i) => `<div><img src="${u}" alt="Name card ${i + 1}"></div>`).join('')}</div>` : ''}</div></div>
-<div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="send">Send</button><button class="btn2" id="back">Go back and edit</button></div>`;
+<div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}${gpsBtns()}<button class="btn" id="send">Send</button><button class="btn2" id="back">Go back and edit</button></div>`;
 }
 // v3.8：現場打卡離這家的座標太遠 → 先問是不是真的在這家
+// 12-25：現場打卡一定要有位置
+function gpsErr() {
+  if (st.mode !== 'now' || (gps.state === 'ok' && gps.lat != null)) return '';
+  return gps.state === 'bad' ? 'Location is off. Please turn on Location for Telegram in your phone settings, then tap Try again.' : 'Still finding your location. Please wait a few seconds, then tap again.';
+}
+function gpsBtns() { return st.err && st.err === gpsErr() && gps.state === 'bad' ? `<div style="display:flex;gap:8px;margin:0 0 8px">${tlDenied() ? '<button class="chip" id="tlset">Open settings</button>' : ''}<button class="chip" id="gpsre">Try again</button></div>` : ''; }
+function retryGps() {
+  if (watchId != null && watchId !== -1) { try { navigator.geolocation.clearWatch(watchId); } catch (e) {} }
+  if (TL.timer) { clearInterval(TL.timer); TL.timer = null; }
+  watchId = null; TL.ready = null; gps.state = 'locating'; startGps();
+}
 function farFrom() {
   if (st.mode !== 'now' || !st.dealer || gps.state !== 'ok' || !DEALERS) return 0;
   const d = DEALERS.find(x => x.code === st.dealer.code);
@@ -505,7 +520,7 @@ async function openCamera() {
     const sc = Math.min(1, MAX_SIDE / Math.max(w, h));
     const c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
     c.getContext('2d').drawImage(video, 0, 0, c.width, c.height);
-    st.photoTime = Date.now(); st.photoGps = null;
+    st.photoTime = Date.now(); st.photoGps = null; st.photoFp = ''; st.cam = 'page';
     st.photo = watermark(c, nowLines()); close(); st.err = ''; render();
   };
 }
@@ -521,11 +536,23 @@ function watermark(c, lines) {
   lines.forEach((t, i) => x.fillText(t, Math.round(fs * 0.7), c.height - hgt + fs * 0.6 + lh * (i + 0.8)));
   return c.toDataURL('image/jpeg', JPEG_Q);
 }
+// 12-26：照片指紋（16×16 相鄰亮度比較，256 位元）。壓浮水印前先算；只用在補登和手機內建相機
+function photoFp(c) {
+  try {
+    // 直接用原尺寸平均每一格（不靠瀏覽器縮圖，iPhone 和安卓算出來才會一樣）
+    const w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data, g = new Float64Array(17 * 16), n = new Float64Array(17 * 16);
+    for (let y = 0; y < h; y += 2) { const gy = Math.floor(y * 16 / h) * 17; for (let i = 0; i < w; i += 2) { const p = (y * w + i) * 4, q = gy + Math.floor(i * 17 / w); g[q] += d[p] * .299 + d[p + 1] * .587 + d[p + 2] * .114; n[q]++; } }
+    for (let q = 0; q < g.length; q++) g[q] /= n[q] || 1;
+    let out = '', ones = 0; for (let y = 0; y < 16; y++) for (let i = 0; i < 16; i += 4) { let v = 0; for (let k = 0; k < 4; k++) { const on = g[y * 17 + i + k] > g[y * 17 + i + k + 1] ? 1 : 0; v = v * 2 + on; ones += on; } out += v.toString(16); }
+    return ones < 40 || ones > 216 ? '' : out;   // 幾乎全黑或全白的照片不比對，避免誤判
+  } catch (e) { return ''; }
+}
+let pickAt = 0;
 let pickTarget = 'shot';
 function pickFile(useCamera) {
   const f = document.getElementById('fileShot');
   if (useCamera) f.setAttribute('capture', 'user'); else f.removeAttribute('capture');
-  f.value = ''; pickTarget = useCamera ? 'shot-cam' : 'shot-gallery'; f.click();
+  f.value = ''; pickAt = Date.now(); pickTarget = useCamera ? 'shot-cam' : 'shot-gallery'; f.click();
 }
 function loadImage(file) {
   return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = u; });
@@ -570,7 +597,13 @@ function parseTiff(v, t) {
 document.getElementById('fileShot').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
   const ex = await readExif(f), im = await loadImage(f), c = toCanvas(im);
-  if (pickTarget === 'shot-cam') { st.photoTime = Date.now(); st.photoGps = null; st.photo = watermark(c, nowLines()); }
+  if (pickTarget === 'shot-cam') {
+    // 12-26：頁面相機打不開才會到這裡；存檔或拍攝時間比打開相機早 2 分鐘以上＝舊照片
+    if ((f.lastModified && f.lastModified < pickAt - 120000) || (ex.time && ex.time < pickAt - 120000)) {
+      st.photo = null; st.photoTime = null; st.photoGps = null; st.err = 'Please take a new photo with the camera. Old photos are not accepted.'; render(); window.scrollTo(0, document.body.scrollHeight); return;
+    }
+    st.photoTime = Date.now(); st.photoGps = null; st.cam = 'phone'; st.photoFp = photoFp(c); st.photo = watermark(c, nowLines());
+  }
   else {
     if (!ex.time || ymd(new Date(ex.time)) !== ymd(new Date())) {
       st.photo = null; st.photoTime = null; st.photoGps = null;
@@ -581,6 +614,7 @@ document.getElementById('fileShot').addEventListener('change', async e => {
     const te = photoTimeErr();
     if (te) { st.photo = null; st.photoTime = null; st.photoGps = null; st.err = te; render(); window.scrollTo(0, document.body.scrollHeight); return; }
     const taken = ex.time ? hhmm(new Date(ex.time)) + (ymd(new Date(ex.time)) !== ymd(new Date()) ? ' ' + ymd(new Date(ex.time)) : '') : 'unknown';
+    st.cam = ''; st.photoFp = photoFp(c);
     st.photo = watermark(c, [`Late entry · photo taken ${taken} · submitted ${hhmm(new Date())}`, placeName(), `${ME.empId} ${ME.name}`]);
   }
   st.err = ''; render();
@@ -596,7 +630,7 @@ async function send() {
   st.sending = true; view = 'sending'; render();
   const body = { requestId: st.rid, mode: st.mode, type: sendType(), dealerCode: st.dealer ? st.dealer.code : '', dealerSource: st.src,
     manualName: st.type === 'Customer' || st.dealer ? '' : st.mname.trim(), customerName: st.type === 'Customer' ? st.cname.trim() : '', purpose: st.purp, companions: st.comp, note: st.note.trim(),
-    lat: gps.lat, lng: gps.lng, accuracy: gps.acc, phoneTime: Date.now(), photo: st.photo, photoTime: st.photoTime, photoGps: st.photoGps,
+    lat: gps.lat, lng: gps.lng, accuracy: gps.acc, phoneTime: Date.now(), photo: st.photo, photoTime: st.photoTime, photoGps: st.photoGps, photoFp: st.photoFp || '', cam: st.cam || '', platform: String((tg && tg.platform) || ''),
     cards: st.type === 'Customer' ? [] : st.cards, visitTime: st.vtime, lateReason: st.why.trim(), farConfirm: !!st.farOk, farNote: st.farOk ? String(st.farWhy || '').trim() : '' };
   try {
     const r = await api('submit', body);
@@ -638,13 +672,14 @@ root.addEventListener('click', async e => {
   else if (k.c) { if (st.comp.length < 6 && !st.comp.includes(k.c)) st.comp.push(k.c); st.cq = ''; }
   else if (k.rc) st.comp = st.comp.filter(x => x !== k.rc);
   else if (k.rm !== undefined) st.cards.splice(+k.rm, 1);
-  else if (b.id === 'cam') { if (st.mode === 'now') openCamera(); else pickFile(false); return; }
+  else if (b.id === 'cam') { if (st.mode === 'now') { st.err = gpsErr(); if (st.err) { render(); return; } openCamera(); } else pickFile(false); return; }
   else if (b.id === 'addcard') { document.getElementById('fileCards').click(); return; }
   else if (b.id === 'go') { st.err = check(); if (!st.err) { st.far = farFrom(); st.farOk = false; view = st.far ? 'far' : 'review'; } render(); window.scrollTo(0, st.err ? document.body.scrollHeight : 0); return; }
   else if (b.id === 'farYes') { st.farOk = true; view = 'review'; render(); window.scrollTo(0, 0); return; }
   else if (b.id === 'farNo') { st.dealer = null; st.farOk = false; st.sOpen = true; view = 'form'; render(); window.scrollTo(0, 0); return; }
   else if (b.id === 'back') { view = 'form'; st.err = ''; }
-  else if (b.id === 'send') { send(); return; }
+  else if (b.id === 'send') { st.err = gpsErr(); if (st.err) { render(); return; } send(); return; }
+  else if (b.id === 'gpsre') { st.err = ''; retryGps(); }
   else if (b.id === 'close') { goPortal(); return; }
   else if (b.id === 'board') { try { sessionStorage.setItem('openBoard', '1'); } catch (e) {} goPortal(); return; }
   else if (b.id === 'again') { resetForm(); view = 'form'; loadNearby(); }
