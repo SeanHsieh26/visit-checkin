@@ -373,6 +373,10 @@ html.nx:has(#nx.phn) body{width:auto;margin:0;padding:0}
 #nx.phn .st6 .fl{white-space:nowrap}#nx.phn .st6 .fl.fl b{font-size:17px}#nx.phn .st6>.v{padding:9px 10px!important}
 .pt1 .up1{display:flex;align-items:center;position:static!important;padding:0!important}#nx.phn .lg2{margin:8px 2px 4px}#nx.phn .lg2 span{display:flex;align-items:center}#nx.phn .lg2 .k{margin:0 6px 0 0}
 #nx.phn .ro3{display:flex;justify-content:space-between}#nx.phn .ro3 .fl{margin:0}#nx.phn .ro3 .fl b{display:block;margin:0}
+
+#nx:not(.phn) .fb{gap:14px!important}
+#nx:not(.phn) .fb .sg span{padding-left:8px;padding-right:8px}
+#nx:not(.phn) .fb .sg.eq span{min-width:72px}#nx:not(.phn) .fb .sg.eq.shw span{min-width:62px}
 </style>
 </head>
 <body>
@@ -2008,7 +2012,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.7', POLL = 10000;
+const BOARD_VERSION = '4.7.1', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
