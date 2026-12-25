@@ -422,6 +422,8 @@ html.nx body.top{padding-top:var(--bh,48px)}
 #nx.phn #rail{height:calc(64px + env(safe-area-inset-bottom));box-sizing:border-box;align-items:flex-start}
 #nx.phn .l3>.mp{height:calc(100vh - 292px - env(safe-area-inset-bottom))}
 #nx.phn #m0,#nx.phn #lv{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+
+#nx.phn .sl6>.v,#nx.phn .sl6>.v:nth-child(-n+2){grid-column:span 2}
 </style>
 </head>
 <body>
@@ -2057,7 +2059,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.9.2', POLL = 10000;
+const BOARD_VERSION = '4.9.3', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2676,10 +2678,10 @@ const NX = (() => {
   function drawL() {
     if (tb !== 'V') return; W.hidden = true; LV.hidden = false; rail(); if (!shell) shellL(); if (!D) { LV.querySelector('.ls').innerHTML = '<p class="none wt">Loading…</p>'; htm['.ls'] = 0; return; }
     const ae = document.activeElement; if (!(ae && ae.matches('.dt') && LV.contains(ae))) put('.fbw', fbar()); status(); fitV(); if (ph()) { LV.firstChild.className = 'v-' + (lt === 'm' ? 'm' : Q.emp ? 'p' : Q.team && lt === 't' ? 'p' : lt); LV.firstChild.style.setProperty('--fv', LV.querySelector('.fbw').offsetHeight + 'px'); }
-    if (stale()) { const w = '<p class="none pad">Loading…</p>'; put('.sl6', '<div class="v">&nbsp;</div>'.repeat(5)); put('.ls', w); put('.vt', ''); put('.vb', w); askBox(null); return; }
+    if (stale()) { const w = '<p class="none pad">Loading…</p>'; put('.sl6', '<div class="v">&nbsp;</div>'.repeat(3)); put('.ls', w); put('.vt', ''); put('.vb', w); askBox(null); return; }
     const one = isDay(), A = Object.values(ST).filter(p => p.r !== 'H' && inScope(tOf(p), KEY)), S = A.filter(p => p.r === 'S' && !p.x), Ld = A.filter(p => p.r !== 'S' && !p.x), act = p => p.v.length + p.j.length, k = p => ({ '': 'g', g: 'g', o: 'o', z: 'z' })[p.k], zero = A.filter(p => p.k === 'z'), mo = A.filter(p => p.k === 'o'), inT = p => !Q.team || tOf(p) === Q.team;
     const st1 = (a, n, t, c = '', o) => `<div class="v"><button class="fl ${o ? 'on' : ''}" data-q="${a}"><b class="${c}">${n}</b> ${t}</button></div>`;
-    put('.sl6', st1('all', num(S.reduce((a, p) => a + p.v.length, 0)), 'sales visits') + st1('in', `${S.filter(p => p.v.length).length}/${S.length}`, 'sales checked in', 'gn', Q.lf === 'in') + st1('no', S.filter(p => p.k === 'z').length, 'no visit sales', 're', Q.lf === 'no') + st1('map', S.filter(p => p.k === 'o').length, 'mapping only', 'or', Q.lf === 'map') + st1('ld', `${Ld.filter(act).length}/${Ld.length}`, 'leaders checked in', '', Q.lf === 'ld'));
+    put('.sl6', st1('all', num(S.reduce((a, p) => a + p.v.length, 0)), 'sales visits') + st1('in', `${S.filter(p => p.v.length).length}/${S.length}`, 'sales checked in', 'gn', Q.lf === 'in') + st1('ld', `${Ld.filter(act).length}/${Ld.length}`, 'leaders checked in', '', Q.lf === 'ld'));
     // 左邊：依組
     const show1 = p => !Q.lf || (Q.lf === 'ld' ? p.r !== 'S' : p.r === 'S' && (Q.lf === 'in' ? p.v.length : Q.lf === 'no' ? p.k === 'z' : p.k === 'o')), mtx = n => `${n} mapping`;
     const row = p => { const bs = p.r !== 'S', tx = bs ? `<span class="${p.v.length || p.x ? '' : 're'}">${p.v.length} own</span>, <span class="${act(p) || p.x ? '' : 're'}">${p.j.length} joined</span>` : p.x ? 'Not counted' : p.v.length ? (one ? 'Last ' + p.lv.slice(11) : p.miss ? pl(p.miss, 'day') + ' missed' : 'Every day') : p.mp ? mtx(p.mp) : p.k === 'z' ? '<span class="re">No visit</span>' : 'Holiday'; return `<button class="pr1 ${Q.emp === p.e ? 'on' : ''}" data-q="e:${esc(p.e)}"><u class="${bs ? 'ld' : k(p)}"></u><b>${esc(p.n)}${bs ? `<small>${RNN[p.r] || ''}</small>` : ''}</b><span>${tx}</span><em>${act(p) || ''}</em></button>`; };
