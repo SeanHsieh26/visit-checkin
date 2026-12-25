@@ -417,6 +417,11 @@ html.nx body.top{padding-top:var(--bh,48px)}
 #nx:not(.phn) .l3>.ls,#nx:not(.phn) .l3>.vd{zoom:.9;top:11px;bottom:11px}
 #nx:not(.phn) .l3>.ls{left:11px;width:449px}#nx:not(.phn) .l3>.vd{right:11px;width:556px}
 #nx:not(.phn) .t4.c5 button{white-space:nowrap}
+
+#nx.phn .sl6>.v{text-align:center}#nx.phn .sl6 .fl{display:block;width:100%;text-align:center}
+#nx.phn #rail{height:calc(64px + env(safe-area-inset-bottom));box-sizing:border-box;align-items:flex-start}
+#nx.phn .l3>.mp{height:calc(100vh - 292px - env(safe-area-inset-bottom))}
+#nx.phn #m0,#nx.phn #lv{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -2052,7 +2057,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.9.1', POLL = 10000;
+const BOARD_VERSION = '4.9.2', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
