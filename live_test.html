@@ -381,6 +381,28 @@ html.nx:has(#nx.phn) body{width:auto;margin:0;padding:0}
 .up1{text-align:right;line-height:18px}.up1 b{display:block;font:600 14px/20px Inter,sans-serif;color:var(--t1,#15181D)}
 #nx:not(.phn) .up1{padding-bottom:0;font-variant-numeric:tabular-nums}
 #nx.phn .up1{display:block!important;font-size:12px;line-height:15px;font-variant-numeric:tabular-nums}#nx.phn .up1 b{font-size:13px;line-height:17px;max-width:180px;overflow:hidden;text-overflow:ellipsis;margin-left:auto}
+
+#rail .br,#rail .rt1{display:none}
+html.nx body.top{padding:54px 0 0;margin:0}
+#nx:not(.phn) #rail{left:0;right:0;top:0;bottom:auto;width:auto;height:54px;flex-direction:row;align-items:center;padding:0 16px;gap:4px;background:linear-gradient(180deg,#1D222B,#11141A);border:0;box-shadow:inset 0 1px 0 #ffffff14,0 6px 18px #0b122926}
+#nx:not(.phn) #rail .br{display:flex;align-items:center;gap:10px;color:#FFFFFF;font:600 15px Inter,sans-serif;margin-right:26px;white-space:nowrap}
+#rail .br i{width:26px;height:26px;border-radius:8px;background:linear-gradient(150deg,#6B98FF,#2558E8);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #2f66f066,inset 0 1px 0 #ffffff66}#rail .br svg{width:15px;height:15px;color:#FFFFFF;stroke-width:2.1}
+#nx:not(.phn) #rail .tst{margin:0 0 0 2px;background:#FCEFCB24;color:#F5CF74}
+#nx:not(.phn) #rail button{flex-direction:row;width:auto;height:54px;margin:0;border-radius:0;padding:0 18px;gap:9px;font:500 14px Inter,sans-serif;color:#A3ADBD;position:relative;white-space:nowrap}
+#nx:not(.phn) #rail svg{width:18px;height:18px}#nx:not(.phn) #rail .br svg{width:15px;height:15px}
+#nx:not(.phn) #rail button:hover{background:#ffffff0d;color:#FFFFFF}
+#nx:not(.phn) #rail button[aria-current=true]{background:linear-gradient(180deg,#3B74FF00,#3B74FF33);color:#FFFFFF;font-weight:600}
+#nx:not(.phn) #rail button[aria-current=true]:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#5B8CFF;box-shadow:0 0 14px #5B8CFF}
+#nx:not(.phn) #rail button:focus-visible{outline:2px solid #8FB0FF;outline-offset:-3px}
+#nx:not(.phn) #rail .rt1{margin-left:auto;display:flex;align-items:center;gap:4px}
+#nx:not(.phn) #rail .rt1 .ib{width:36px;height:36px;padding:0;border-radius:10px;justify-content:center}
+#rail .up2{color:#A3ADBD;font:400 13px Inter,sans-serif;margin-right:8px;white-space:nowrap;font-variant-numeric:tabular-nums}#rail .up2 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 8px #3DDC84;margin-right:8px}#rail .up2 i.off{background:#F0A92B;box-shadow:0 0 8px #F0A92B}
+#rail .us{position:relative;display:flex;align-items:center;margin-left:10px;border-left:1px solid #ffffff1f;padding-left:6px}
+#nx:not(.phn) #rail .us .ub{height:42px;padding:0 6px 0 10px;border-radius:10px;gap:10px;color:#FFFFFF;font-weight:600}#rail .us .ub:disabled{cursor:default;opacity:1}#nx:not(.phn) #rail .us .ub:disabled:hover{background:none}
+#rail .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(150deg,#FFFFFF,#C3CFE6);color:#1B2333;font:700 13px/30px Inter,sans-serif;text-align:center}
+#rail .um{position:absolute;right:0;top:50px;background:#FFFFFF;border:1px solid var(--ln);border-radius:12px;box-shadow:0 14px 34px #0b122933;padding:6px}#rail .um[hidden]{display:none}
+#nx:not(.phn) #rail .um button{height:40px;width:150px;border-radius:8px;color:var(--tx);justify-content:flex-start;padding:0 12px}#nx:not(.phn) #rail .um button:hover{background:var(--hv);color:var(--tx)}
+#nx:not(.phn) #m>.fb{top:var(--tb,54px)}
 </style>
 </head>
 <body>
@@ -2016,7 +2038,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.8.1', POLL = 10000;
+const BOARD_VERSION = '4.9', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2301,7 +2323,7 @@ function stops() {
 // ===== 新版 Live board（電腦，寬 901px 以上）：Live／Dealers／Sales =====
 // Live 用 lb_data（跟手機版同一份 D、STO）；Dealers／Sales 用 lb_board（開始打卡到今天的全部拜訪＋車商標籤）
 const NX = (() => {
-  const RW = () => document.documentElement.clientWidth - 60, scale = () => (ph() ? 1 : Math.max(.7, RW() / 1720)), DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const BH = 54, RW = () => document.documentElement.clientWidth, scale = () => (ph() ? 1 : Math.max(.7, RW() / 1720)), DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const NOW = () => ymd(kh()), dd = s => s.slice(8, 10) + ' ' + MON[+s.slice(5, 7) - 1], ago = s => Math.round((Date.parse(NOW()) - Date.parse(s.slice(0, 10))) / 864e5), dow = d => (new Date(d + 'T00:00Z').getUTCDay() + 6) % 7, monday = d => addD(d, -dow(d));
   const MU = '<span class="mu">–</span>', num = n => n.toLocaleString('en-US'), z0 = n => (n ? num(n) : MU), pl = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`, LIM = 5;
   const GR = g => `<span class="gr g${g}">${g}</span>`, TY = { New: 'N', Used: 'U', CV: 'C', TukTuk: 'T', Others: 'O' }, TYN = t => (TY[t] ? `<span class="ty t${TY[t]}">${t}</span>` : ''), chip = (t, c = '') => `<span class="c ${c}">${esc(t)}</span>`;
@@ -2316,7 +2338,7 @@ const NX = (() => {
     const [ro, se, tm] = KEY.split('|'), T = myTeams(), S = [...new Set(T.map(t => t[0]))], live = tb === 'V', cal = !live && vw === 'C', r = live ? range() : rg(), cur = live ? Object.keys(PR).find(k => PR[k] === preset) || 'Custom' : per;
     const sc = ro === 'S' ? [[KEY, 'Team ' + tm]] : (ro === 'H' ? [['H|All|All', 'All teams']] : []).concat((ro === 'H' ? S : [se]).flatMap(s => [[`${ro}|${s}|All`, 'Section ' + s], ...T.filter(t => t[0] === s).map(t => [`${ro}|${s}|${t}`, 'Team ' + t])]));
     const op = !live && !cal && (tb === 'D' ? ds.open : path.length), so = tb === 'D' ? [['2a', 'Grade A to N'], ['3d', 'Most visits'], ['3a', 'Fewest visits'], ['4d', 'Longest not visited'], ['0a', 'Name']] : [['3d', 'Most visits'], ['3a', 'Fewest visits'], ['2d', 'Most days out'], ['2a', 'Fewest days out'], ['1a', 'Name'], ['0a', 'Team']];
-    return `<div class="fb pf"><div class="pt1">${live && Q.back ? `<button data-back="1">‹ Back to ${Q.back.tb === 'D' ? 'Dealers' : 'Sales'}</button>` : cp && cal ? '<button data-cb="1">‹ Back to Live</button>' : cf && cal ? '<button data-cl="1">‹ Back to list</button>' : '<button data-pt="1">‹ Portal</button>'}<em>TEST</em><span class="up1"></span><button class="rf" data-n="R" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.R[1]}</svg></button></div>`
+    return `<div class="fb pf"><div class="pt1">${live && Q.back ? `<button data-back="1">‹ Back to ${Q.back.tb === 'D' ? 'Dealers' : 'Sales'}</button>` : cp && cal ? '<button data-cb="1">‹ Back to Live</button>' : cf && cal ? '<button data-cl="1">‹ Back to list</button>' : '<button data-pt="1">‹ Portal</button>'}${D && !D.test ? '' : '<em>TEST</em>'}<span class="up1"></span><button class="rf" data-n="R" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.R[1]}</svg></button></div>`
       + (live ? pseg([['c', 'Check'], ['t', 'Team'], ['m', 'Map']], lt, 'lt') : pseg([['L', 'List'], ['C', 'Calendar']], vw, 'view'))
       + `<div class="pse">${psel('key', sc, KEY)}${cal ? '' : psel('per', Object.keys(PR).map(k => [k, k]).concat([['Custom', 'Choose dates']]), cur)}${tb === 'S' && !cp && !(cf && cf.e) ? psel('who', MODES(ro), who) : ''}</div>`
       + (!cal && cur === 'Custom' ? `<div class="pdt">${[0, 1].map(i => `<input type="date" class="dt" data-dt="${i}" value="${r[i]}" max="${NOW()}" aria-label="${i ? 'To' : 'From'}">`).join('–')}</div>` : '')
@@ -2406,7 +2428,7 @@ const NX = (() => {
     return `<div class="fb">` + fg('Section', seg(ro === 'H' ? [['H|All|All', 'All']].concat(S.map(s => [`H|${s}|All`, s])) : [[`${ro}|${se}|${tm}`, se]], `${ro}|${se}|${ro === 'H' ? 'All' : tm}`, 'key'))
       + fg('Team', seg(se === 'All' ? [[KEY, 'All teams']] : ro === 'S' ? [[KEY, tm]] : [[`${ro}|${se}|All`, 'All']].concat(T.filter(t => t[0] === se).map(t => [`${ro}|${se}|${t}`, t])), KEY, 'key'))
       + (cal ? '' : fg('Period', seg(Object.keys(PR).map(k => [k, k]), cur, 'per')) + fg('From – to', [0, 1].map(i => `<input type="date" class="dt" data-dt="${i}" value="${r[i]}" max="${NOW()}"${live ? '' : ` min="${B ? B.from : LB1}"`} aria-label="${i ? 'To' : 'From'}">`).join(' – ')))
-      + (live ? (Q.back ? `<button class="bk" data-back="1">‹ Back to ${Q.back.tb === 'D' ? 'Dealers' : 'Sales'}${Q.back.vw === 'C' ? ' calendar' : ''}</button>` : '') + '<span class="sp"></span><div class="up1"></div>'
+      + (live ? (Q.back ? `<button class="bk" data-back="1">‹ Back to ${Q.back.tb === 'D' ? 'Dealers' : 'Sales'}${Q.back.vw === 'C' ? ' calendar' : ''}</button>` : '') + ''
         : '<span class="sp"></span>' + (tb === 'S' ? fg('Show', seg(MODES(ro), who, 'who', 'eq shw')) : '') + fg('View', seg([['L', 'List'], ['C', 'Calendar']], vw, 'view', 'eq'))) + '</div>';
   }
   const LB1 = '2026-12-11';
@@ -2417,7 +2439,9 @@ const NX = (() => {
     S: ['Sales', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/><circle cx="9" cy="7" r="4"/>'], R: ['Refresh', '<path d="M3 12a9 9 0 0 1 9-9 9.750 9.750 0 0 1 6.740 2.740L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.750 9.750 0 0 1-6.740-2.740L3 16M8 16H3v5"/>'],
     F: ['Full', '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'], O: ['Log out', '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'] };
   ROOT.id = 'nx'; ROOT.hidden = true; W.id = 'm0'; LV.id = 'lv'; DW.id = 'dw'; RL.id = 'rail'; RL.setAttribute('aria-label', 'Live board'); DW.hidden = true;
-  RL.innerHTML = '<b class="tst">TEST</b>' + ['V', 'D', 'S', 'R', 'F'].concat(initData ? [] : ['O']).map(k => `<button data-n="${k}"${k === 'R' ? ' class="bb"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k][1]}</svg>${IC[k][0]}</button>`).join('');
+  const rb = (k, c, t) => `<button data-n="${k}"${c ? ` class="${c}" title="${t}" aria-label="${t}"` : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k][1]}</svg>${c === 'ib' ? '' : IC[k][0]}</button>`;
+  RL.innerHTML = `<div class="br"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-10M15 5h5v5"/></svg></i>Live board<b class="tst">TEST</b></div>${['V', 'D', 'S'].map(k => rb(k)).join('')}<div class="rt1"><span class="up2"></span>${rb('R', 'ib', 'Refresh')}${rb('F', 'ib', 'Full screen')}<div class="us"><button class="ub" data-um="1"${initData ? ' disabled' : ' aria-haspopup="true"'}><span class="hi"></span><span class="av"></span></button>${initData ? '' : `<div class="um" hidden>${rb('O')}</div>`}</div></div>`;
+  const umOff = () => { const m = RL.querySelector('.um'); if (m) m.hidden = true; };
   ROOT.append(W, RL, LV, DW); document.body.appendChild(ROOT);
   const rail = () => RL.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.n === tb));
   function show(v) {   // 開／關新版；手機寬度和登入畫面用原本的
@@ -2433,7 +2457,7 @@ const NX = (() => {
     if (!week) week = monday(NOW()); fixDay();
     W.innerHTML = `<div id="m">${fbar()}<div class="scr" id="sc"></div></div><div id="pad"></div>`; size(); draw(); loadB();
   }
-  const size = () => { const m = document.getElementById('m'); if (!m) return; m.style.zoom = scale(); document.getElementById('sc').style.setProperty('--fh', m.firstChild.offsetHeight + 'px'); stk(); };
+  const size = () => { const m = document.getElementById('m'); if (!m) return; const z = scale(), tp = ph() ? 0 : BH / z; m.style.zoom = z; m.style.setProperty('--tb', tp + 'px'); document.getElementById('sc').style.setProperty('--fh', m.firstChild.offsetHeight + tp + 'px'); stk(); };
   // 固定在上面的每一層高度：--wh 換週列、--hh 表頭、--gh 組別列
   const stk = () => { const S = document.getElementById('sc'); if (!S) return; const h = q => { const e = S.querySelector(q); return (e ? e.offsetHeight : 0) + 'px'; }; S.style.setProperty('--wh', h('.wk')); S.style.setProperty('--hh', h(':scope>table>thead')); S.style.setProperty('--gh', h('tr.tb')); };
   function draw() {
@@ -2449,7 +2473,7 @@ const NX = (() => {
   function openTo(was, now) {
     const S = document.getElementById('sc'), pad = document.getElementById('pad'); if (!was && now) back = scrollY; draw(); pad.style.height = '0'; if (ph()) return scrollTo(0, now ? 0 : back);
     if (!now) return scrollTo(0, back); if (was) return;
-    const T = S.querySelector(':scope>table'), F = document.querySelector('#m>.fb'), t = T.getBoundingClientRect().top + scrollY - F.getBoundingClientRect().height;
+    const T = S.querySelector(':scope>table'), F = document.querySelector('#m>.fb'), t = T.getBoundingClientRect().top + scrollY - F.getBoundingClientRect().height - (ph() ? 0 : BH);
     if (back > t) { const mx = document.documentElement.scrollHeight - innerHeight; if (t > mx) pad.style.height = Math.ceil(t - mx) + 2 + 'px'; scrollTo(0, t); }
   }
   const top0 = () => scrollTo(0, 0), th = (t, i, o, l, c = '') => `<th class="so ${l ? 'l' : 'ct'} ${c} ${o.c === i ? 'on ' + (o.a ? 'as' : 'dn') : ''}" tabindex="0" data-so="${i}" aria-sort="${o.c !== i ? 'none' : o.a ? 'ascending' : 'descending'}">${t}</th>`;
@@ -2622,9 +2646,13 @@ const NX = (() => {
   function shellL() {
     LV.innerHTML = '<div id="m2"><div class="fbw"></div><div class="st6 sl6"></div><div class="l3"><div class="ls"></div><div class="mp"><div id="gl"></div><div class="zm"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button></div><em>OpenFreeMap © OpenMapTiles, data from OpenStreetMap</em></div><div class="vd"><div class="vt"></div><div class="vb"></div><div class="akw"></div></div></div></div>'; shell = true; htm = {}; fitV();
   }
-  const fitV = () => { const z = scale(), m = LV.firstChild; if (!m) return; m.style.zoom = z; m.style.setProperty('--h', Math.max(620, innerHeight / z) + 'px'); const g = document.getElementById('gl'); g.style.zoom = 1 / z; if (gl) gl.resize(); };
-  const hiN = () => { const n = String((D && D.me) || '').trim(); return !n ? '' : `<b>Hi ${esc(n === n.toUpperCase() ? tn(n) : n.split(/\s+/)[0])}</b>`; };
-  function status() { const u = (tb === 'V' ? LV : W).querySelector('.up1'); if (u) u.innerHTML = hiN() + (offline ? '<i class="off"></i>Reconnecting…' : !D || stale() ? '<i class="off"></i>Loading…' : old ? '<i class="off"></i>Updating…' : `<i></i>Updated ${new Date((last || Date.now()) + 25200000).toISOString().slice(11, 19)}`); }
+  const fitV = () => { const z = scale(), m = LV.firstChild; if (!m) return; m.style.zoom = z; m.style.setProperty('--h', Math.max(620, (innerHeight - (ph() ? 0 : BH)) / z) + 'px'); const g = document.getElementById('gl'); g.style.zoom = 1 / z; if (gl) gl.resize(); };
+  const hiN = () => { const n = String((D && D.me) || '').trim(); return !n ? '' : n === n.toUpperCase() ? tn(n) : n.split(/\s+/)[0]; };
+  function status() {
+    const h = hiN(), st = offline ? '<i class="off"></i>Reconnecting…' : !D || stale() ? '<i class="off"></i>Loading…' : old ? '<i class="off"></i>Updating…' : `<i></i>Updated ${new Date((last || Date.now()) + 25200000).toISOString().slice(11, 19)}`;
+    RL.querySelector('.up2').innerHTML = st; RL.querySelector('.hi').textContent = h ? 'Hi ' + h : ''; const av = RL.querySelector('.av'); av.textContent = h[0] || ''; av.style.visibility = h ? '' : 'hidden'; RL.querySelector('.tst').style.display = D && !D.test ? 'none' : '';
+    const u = ph() && (tb === 'V' ? LV : W).querySelector('.up1'); if (u) u.innerHTML = (h ? `<b>Hi ${esc(h)}</b>` : '') + st;
+  }
   function drawL() {
     if (tb !== 'V') return; W.hidden = true; LV.hidden = false; rail(); if (!shell) shellL(); if (!D) { LV.querySelector('.ls').innerHTML = '<p class="none wt">Loading…</p>'; htm['.ls'] = 0; return; }
     const ae = document.activeElement; if (!(ae && ae.matches('.dt') && LV.contains(ae))) put('.fbw', fbar()); status(); fitV(); if (ph()) { LV.firstChild.className = 'v-' + (lt === 'm' ? 'm' : Q.emp ? 'p' : Q.team && lt === 't' ? 'p' : lt); LV.firstChild.style.setProperty('--fv', LV.querySelector('.fbw').offsetHeight + 'px'); }
@@ -2760,6 +2788,7 @@ const NX = (() => {
   function goAsk(id) { const q = (D.asks || []).find(x => x.id === id); if (!q) return; clr(); if (q.k === 'team') { Q.team = q.tm; return drawL(); } Q.emp = q.e; Q.v = q.v; const m = /^V(\d{4})(\d\d)(\d\d)/.exec(q.v); if (m && !D.visits.some(v => v.i === q.v)) return setRange('custom', m.slice(1).join('-')); drawL(); }
   ROOT.addEventListener('click', async e => {
     const t = e.target, g = s => { const x = t.closest(s); return x && ROOT.contains(x) ? x : null; }; let x;
+    if (g('[data-um]')) { const m = RL.querySelector('.um'); if (m) m.hidden = !m.hidden; return; } umOff();
     if ((x = g('[data-n]'))) return nav(x.dataset.n); if (g('[data-pt]')) { location.href = 'portal_test.html' + location.hash; return; } if ((x = g('[data-lt]'))) { const v = x.dataset.lt; if (v !== 'm') { clr(); Q.team = ''; } lt = v; drawL(); if (v === 'm' && gl) gl.resize(); return top0(); } if ((x = g('[data-dy]'))) { day = x.dataset.dy; draw(); return top0(); } if ((x = g('[data-ro]'))) return turn(x.dataset.ro, +x.dataset.i); if ((x = g('[data-zo]'))) return zoomP(x.dataset.zo, +x.dataset.i); if ((x = g('[data-rt]'))) { delete picErr[x.dataset.rt]; return fillPh(x.dataset.rt); }
     if ((x = g('[data-v]'))) return openV(x.dataset.v); if ((x = g('[data-dl]'))) return openD(x.dataset.dl);
     if (!DW.hidden) { if (t === DW || g('.xx')) DW.hidden = true; return; }
@@ -2789,11 +2818,11 @@ const NX = (() => {
   });
   document.addEventListener('keydown', e => {
     if (!on) return; const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('.sg span,th.so,tr.dl,.ev[data-v]')) { e.preventDefault(); return t.click(); }
-    if (e.key !== 'Escape') return; const z = ROOT.querySelector('.nzo'); if (z) return z.remove(); if (!DW.hidden) { DW.hidden = true; return; } if (tb === 'V') { if (Q.back) backV(); else if (Q.emp || Q.team) act1('home'); } else if (cf) outList(); else if (tb === 'D' && ds.open) { ds.open = ''; openTo(1, 0); } else if (path.length) { path = path.slice(0, -1); openTo(1, path.length); }
+    if (e.key !== 'Escape') return; const z = ROOT.querySelector('.nzo'); if (z) return z.remove(); const um = RL.querySelector('.um'); if (um && !um.hidden) { um.hidden = true; return; } if (!DW.hidden) { DW.hidden = true; return; } if (tb === 'V') { if (Q.back) backV(); else if (Q.emp || Q.team) act1('home'); } else if (cf) outList(); else if (tb === 'D' && ds.open) { ds.open = ''; openTo(1, 0); } else if (path.length) { path = path.slice(0, -1); openTo(1, path.length); }
   });
-  addEventListener('resize', () => { if (!on) return; if (ROOT.classList.contains('phn') !== ph()) { ROOT.classList.toggle('phn', ph()); htm = {}; return tb === 'V' ? drawL() : page(); } size(); if (shell) fitV(); });
-  document.addEventListener('fullscreenchange', () => { const b = RL.querySelector('[data-n=F]'); b.lastChild.textContent = document.fullscreenElement ? 'Exit' : 'Full'; });
-  return { off: () => show(false), clear, status, render() { ROOT.classList.toggle('phn', ph()); if (!pOn && ph()) { pOn = true; who = 'S'; } show(true); if (D) { ST = stats(); initKey(); } if (tb === 'V') drawL(); loadB(); } };
+  addEventListener('resize', () => { if (!on) return; if (ROOT.classList.contains('phn') !== ph()) { ROOT.classList.toggle('phn', ph()); document.body.classList.toggle('top', !ph()); htm = {}; return tb === 'V' ? drawL() : page(); } size(); if (shell) fitV(); });
+  document.addEventListener('fullscreenchange', () => { const b = RL.querySelector('[data-n=F]'); b.title = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; b.setAttribute('aria-label', b.title); });
+  return { off: () => show(false), clear, status, render() { ROOT.classList.toggle('phn', ph()); document.body.classList.toggle('top', !ph()); if (!pOn && ph()) { pOn = true; who = 'S'; } show(true); if (D) { ST = stats(); initKey(); } if (tb === 'V') drawL(); loadB(); } };
 })();
 
 const span2 = (a, b) => (a === b ? +a.slice(8) + ' ' + MON[+a.slice(5, 7) - 1] : (a.slice(5, 7) === b.slice(5, 7) ? +a.slice(8) : +a.slice(8) + ' ' + MON[+a.slice(5, 7) - 1]) + '–' + +b.slice(8) + ' ' + MON[+b.slice(5, 7) - 1]);
