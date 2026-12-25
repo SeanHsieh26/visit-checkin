@@ -424,6 +424,10 @@ html.nx body.top{padding-top:var(--bh,48px)}
 #nx.phn #m0,#nx.phn #lv{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 
 #nx.phn .sl6>.v,#nx.phn .sl6>.v:nth-child(-n+2){grid-column:span 2}
+
+.vi0{color:#6A45D1!important}.pr1 u.l{background:#8B6BE8}.ev.V{background:#EFEAFD;color:#5B38C4;font-weight:600;text-align:center;border-color:transparent}.ev.V i{font-style:normal;font-weight:500;color:#B45309;margin-left:6px}
+.tag.lvt{background:#EFEAFD!important;color:#5B38C4!important}.lvn{display:flex;gap:8px;align-items:baseline;margin:0;padding:9px 18px;background:#F6F3FE;border-bottom:1px solid #E6DFFB}.lvn b{color:#5B38C4;font-weight:600}.lvn em{font-style:normal;color:#B45309;margin-left:auto}
+#nx.phn .sl6>.v,#nx.phn .sl6>.v:nth-child(-n+2){grid-column:span 3}
 </style>
 </head>
 <body>
@@ -2059,7 +2063,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.9.3', POLL = 10000;
+const BOARD_VERSION = '5.0', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2141,10 +2145,10 @@ function pickSto(f, t) { return STO.filter(o => o.today === ymd(kh()) && covers(
 // 把 src 的今天資料放進 o
 function setToday(o, src) {
   const d = src.today; if (o === src || o.today !== d || o.to !== d) return;
-  o.visits = o.visits.filter(v => v.t.slice(0, 10) !== d).concat(src.visits.filter(v => v.t.slice(0, 10) === d)); o.maps = o.maps.filter(x => x[1] !== d).concat(src.maps.filter(x => x[1] === d)); o.logs = o.logs.filter(x => x.t.slice(0, 10) !== d).concat(src.logs.filter(x => x.t.slice(0, 10) === d)); o.people = src.people;
+  o.visits = o.visits.filter(v => v.t.slice(0, 10) !== d).concat(src.visits.filter(v => v.t.slice(0, 10) === d)); o.maps = o.maps.filter(x => x[1] !== d).concat(src.maps.filter(x => x[1] === d)); o.logs = o.logs.filter(x => x.t.slice(0, 10) !== d).concat(src.logs.filter(x => x.t.slice(0, 10) === d)); o.leave = (o.leave || []).filter(x => x[1] !== d).concat((src.leave || []).filter(x => x[1] === d)); o.people = src.people;
 }
 function keep(r, at) {   // at＝送出時間；較晚送出的今天資料才算新
-  const o = { from: r.from, to: r.to, today: r.today, ver: r.ver, at: at, people: r.people, visits: r.visits, maps: r.maps, logs: r.logs || [], days: r.days };
+  const o = { from: r.from, to: r.to, today: r.today, ver: r.ver, at: at, people: r.people, visits: r.visits, maps: r.maps, logs: r.logs || [], days: r.days, leave: r.leave || [] };
   STO = STO.filter(x => x.today === o.today && !(x.from === o.from && x.to === o.to)); STO.unshift(o); STO = STO.slice(0, 12);
   if (o.to === o.today) { if (at >= tdAt) { tdAt = at; ver = r.ver; STO.forEach(x => setToday(x, o)); } else { const n = STO.find(x => x !== o && x.to === x.today); if (n) setToday(o, n); } }
   META = { test: r.test, admin: r.admin, all: r.all, me: r.me, scope: r.scope }; if (at >= askAt) { askAt = at; ASKS = (r.asks || []).map(tnA); }
@@ -2152,7 +2156,7 @@ function keep(r, at) {   // at＝送出時間；較晚送出的今天資料才�
 function view() {   // 目前日期有資料就換上；沒有就先留著舊畫面
   const [f, t] = range(), o = pickSto(f, t); if (!o) return false;
   const inD = d => d >= f && d <= t, vs = o.visits.filter(v => inD(v.t.slice(0, 10))), ids = new Set(vs.map(v => v.i)), rec = Date.now() - 3 * 86400000;
-  D = Object.assign({}, META, { from: f, to: t, today: o.today, people: o.people.map(p => Object.assign({}, p, { n: tn(p.n) })), visits: vs.map(tnV), maps: o.maps.filter(x => inD(x[1])), logs: o.logs.filter(x => inD(x.t.slice(0, 10))), days: o.days.filter(x => inD(x[0])), asks: ASKS.filter(a => inD(a.t.slice(0, 10)) || (a.v && ids.has(a.v)) || Date.parse(a.t.replace(' ', 'T') + ':00+07:00') > rec) });
+  D = Object.assign({}, META, { from: f, to: t, today: o.today, people: o.people.map(p => Object.assign({}, p, { n: tn(p.n) })), visits: vs.map(tnV), maps: o.maps.filter(x => inD(x[1])), logs: o.logs.filter(x => inD(x.t.slice(0, 10))), days: o.days.filter(x => inD(x[0])), leave: (o.leave || []).filter(x => inD(x[1])), asks: ASKS.filter(a => inD(a.t.slice(0, 10)) || (a.v && ids.has(a.v)) || Date.parse(a.t.replace(' ', 'T') + ':00+07:00') > rec) });
   return true;
 }
 const stale = () => { const [f, t] = range(); return !D || D.from !== f || D.to !== t; };
@@ -2219,7 +2223,7 @@ function stats() {
   D.maps.forEach(x => { const p = m[x[0]]; if (p) { p.mp += x[2]; if (x[3] > p.ml) p.ml = x[3]; } });
   D.logs.forEach(x => { if (m[x.e]) m[x.e].g.push(x); });
   const work = D.days.filter(d => d[1] && (isDay() || d[0] !== D.today)).map(d => d[0]);
-  Object.values(m).forEach(p => { p.miss = work.filter(d => !p.days.has(d)).length; p.lv = p.v.length ? p.v[p.v.length - 1].t : ''; p.k = p.x ? 'g' : p.v.length || p.j.length ? '' : isDay() && !work.length ? 'g' : p.mp ? 'o' : 'z'; });
+  Object.values(m).forEach(p => { p.lo = (D.leave || []).filter(x => x[0] === p.e); p.lh = isDay() && p.lo[0] ? p.lo[0][2] : ''; const full = new Set(p.lo.filter(x => x[2] === 'AP').map(x => x[1])); p.miss = work.filter(d => !p.days.has(d) && !full.has(d)).length; p.lv = p.v.length ? p.v[p.v.length - 1].t : ''; p.k = p.x ? 'g' : p.v.length || p.j.length ? '' : isDay() && !work.length ? 'g' : p.mp ? 'o' : 'z'; if (p.k === 'z' && work.length && work.every(d => full.has(d))) p.k = 'l'; });
   return m;
 }
 let ST = {}, dayKey = '';
@@ -2385,10 +2389,10 @@ const NX = (() => {
   function pSales(K) {
     const r = rg(), lead = who === 'L', E = E0().filter(e => inScope(P[e][1], K)), A1 = E.map(e => stat(e, r)), S = A1.filter(x => (P[x.e][2] !== 'S') === lead), A = add(S), last = path[path.length - 1] || '', op = last[0] === 'e' && A1.find(x => 'e' + x.e === last); if (op) return pPerson(op, r);
     const g = last[0] === 'g' ? last.slice(1) : '', mode = sf ? 'S' : g ? (g.length > 1 ? 'S' : 'T') : who, Z = S.filter(x => !g || (g.length > 1 ? x.t === g : x.t[0] === g)), teams = [...new Set(Z.map(x => x.t).filter(isT))], o = PO[lead ? 'L' : 'S'];
-    const grp = (t, l) => { const a = add(l); return { id: 'g' + t, t, n: `${l.length} sales`, v: a.v, d: a.d / (l.length || 1), f: (a.d / (l.length || 1)).toFixed(1), p: p1(a.v, a.d) }; }, per1 = x => ({ id: 'e' + x.e, t: x.t, n: x.n, v: x.v, d: x.d, f: z0(x.d), p: lead ? z0(x.j) : p1(x.v, x.d), no: !x.d, s: P[x.e][2] === 'S' ? '' : RNN[P[x.e][2]] || '' });
-    const R = (mode === 'X' ? [...new Set(teams.map(t => t[0]))].map(s => grp(s, Z.filter(x => x.t[0] === s))) : mode === 'T' ? teams.map(t => grp(t, Z.filter(x => x.t === t))) : Z.filter(x => !sf || (x.d > 0) === (sf === 'in')).map(per1)).sort((a, b) => cmpP(o, x => [x.t, x.n, x.d, x.v])(a, b) || b.d - a.d || (a.t + a.n < b.t + b.n ? -1 : 1)), bs = g ? A1.filter(x => P[x.e][2] !== 'S' && x.t === g).map(per1) : [];
+    const grp = (t, l) => { const a = add(l); return { id: 'g' + t, t, n: `${l.length} sales`, v: a.v, d: a.d / (l.length || 1), f: (a.d / (l.length || 1)).toFixed(1), p: p1(a.v, a.d) }; }, per1 = x => ({ id: 'e' + x.e, t: x.t, n: x.n, v: x.v, d: x.d, f: z0(x.d), p: lead ? z0(x.j) : p1(x.v, x.d), no: !x.d && !x.l, s: x.l ? 'On leave' : P[x.e][2] === 'S' ? '' : RNN[P[x.e][2]] || '' });
+    const R = (mode === 'X' ? [...new Set(teams.map(t => t[0]))].map(s => grp(s, Z.filter(x => x.t[0] === s))) : mode === 'T' ? teams.map(t => grp(t, Z.filter(x => x.t === t))) : Z.filter(x => !sf || (sf === 'in' ? x.d > 0 : !x.d && !x.l)).map(per1)).sort((a, b) => cmpP(o, x => [x.t, x.n, x.d, x.v])(a, b) || b.d - a.d || (a.t + a.n < b.t + b.n ? -1 : 1)), bs = g ? A1.filter(x => P[x.e][2] !== 'S' && x.t === g).map(per1) : [];
     const n = (b, t, c = '') => `<span class="fl"><b class="${c}">${b}</b> ${t}</span>`, tile = (t, h) => `<div class="v"><small>${t}</small>${h}</div>`, fl = (k, c, b, t) => `<button class="fl ${sf === k ? 'on' : ''}" data-sf="${k}"><b class="${c}">${b}</b> ${t}</button>`;
-    return (g ? `<div class="pbc"><button data-up="${path.length - 1}">‹ ${path.length > 1 ? 'Section ' + path[0].slice(1) : who === 'X' ? 'All sections' : 'All teams'}</button><span>${g.length > 1 ? 'Team' : 'Section'} ${g}</span></div>` : `<div class="st6">${tile(lead ? 'Leaders' : 'Sales', fl('no', 're', A.no, 'no visit') + fl('in', 'gn', S.length - A.no, 'visited'))}${tile(lead ? 'Own visits' : 'Visits', n(num(A.v), 'visits'))}${lead ? tile('Joint visits', n(S.reduce((a, x) => a + x.j, 0), 'visits')) : tile('Visits per day out', n(p1(A.v, A.d), 'visits'))}${tile('Visits by team role', '<div class="ro3">' + n(num(A.r.L), 'lead') + n(num(A.r.T), 'target') + n(num(A.r.O), 'other') + '</div>')}</div><div class="pbc">${sf ? `${sf === 'no' ? 'No visit' : 'Visited'}: ${R.length}<button data-sf="${sf}">Show all</button>` : mode === 'S' ? R.length + ' sales' : pl(R.length, { X: 'section', T: 'team', L: 'leader' }[mode])}</div>`)
+    return (g ? `<div class="pbc"><button data-up="${path.length - 1}">‹ ${path.length > 1 ? 'Section ' + path[0].slice(1) : who === 'X' ? 'All sections' : 'All teams'}</button><span>${g.length > 1 ? 'Team' : 'Section'} ${g}</span></div>` : `<div class="st6">${tile(lead ? 'Leaders' : 'Sales', fl('no', 're', A.no, 'no visit') + fl('in', 'gn', S.length - A.no - A.lv, 'visited') + (A.lv ? n(A.lv, 'on leave', 'vi0') : ''))}${tile(lead ? 'Own visits' : 'Visits', n(num(A.v), 'visits'))}${lead ? tile('Joint visits', n(S.reduce((a, x) => a + x.j, 0), 'visits')) : tile('Visits per day out', n(p1(A.v, A.d), 'visits'))}${tile('Visits by team role', '<div class="ro3">' + n(num(A.r.L), 'lead') + n(num(A.r.T), 'target') + n(num(A.r.O), 'other') + '</div>')}</div><div class="pbc">${sf ? `${sf === 'no' ? 'No visit' : 'Visited'}: ${R.length}<button data-sf="${sf}">Show all</button>` : mode === 'S' ? R.length + ' sales' : pl(R.length, { X: 'section', T: 'team', L: 'leader' }[mode])}</div>`)
       + `<div class="pl2"><div class="pr3 S hd"><span>${mode === 'X' ? 'Section' : 'Team'}</span><span>${lead ? 'Leader' : 'Sales'}</span><span class="r">Days out</span><span class="r">${lead ? 'Own visits' : 'Visits'}</span><span class="r">${lead ? 'Joint visits' : 'Per day'}</span></div>${bs.concat(R).map(x => `<div class="pr3 S dl ${x.no && !x.s ? 'no' : ''}" data-id="${esc(x.id)}" data-l="${path.length}" role="button" tabindex="0">${chip(x.t, 'pl0')}<span><b>${esc(x.n)}</b>${x.s ? `<small>${x.s}</small>` : ''}</span><span class="r">${x.f}</span><span class="r">${z0(x.v)}</span><span class="r">${x.p}</span></div>`).join('')}</div>`;
   }
   function pPerson(o, r) {
@@ -2401,7 +2405,7 @@ const NX = (() => {
   function pCalS(K) {
     const now = NOW(), am = kh().getUTCHours() < 12, wk = dow(day) < 5 && !HD.has(day) && day >= B.from, E = E0().filter(e => inScope(P[e][1], K) && (P[e][2] === 'S') === (who !== 'L') && (!cp || e === cp.e) && inF(e)).sort((a, b) => (P[a][1] < P[b][1] ? -1 : P[a][1] > P[b][1] ? 1 : P[a][0] < P[b][0] ? -1 : 1)), X = {}; for (const x of V) if (x.t.startsWith(day) && P[x.e][3]) { const k = x.e + (x.t.slice(11, 13) < '12' ? 'A' : 'P'); (X[k] = X[k] || []).push(x); }
     let h = '', g = ''; for (const e of E) { const [n, t] = P[e]; if (t !== g) { h += `<div class="pgp">${isT(t) ? 'Team ' : 'Section '}${esc(t)}</div>`; g = t; }
-      h += `<div class="pdy"><b>${esc(n)}</b>${[...'AP'].map(ap => { let s = (X[e + ap] || []).map(x => pEv(x, x.k === 'CUST' ? 'C' : role(x.k, t), (x.j ? `<em>with ${esc((P[x.w] || ['–'])[0])}</em>` : '') + (x.k === 'CUST' ? `<span class="gn2">${KD(1)}</span>` : gn(x.k)))).join(''); if (!s && wk && (day < now || (ap === 'A' && !am))) s = MP.has(`${e}|${day}|${ap}`) ? '<div class="ev M">Mapping only</div>' : who !== 'L' ? '<div class="ev X">No visit</div>' : ''; return `<div class="ap1"><span>${ap}M</span><div>${s || MU}</div></div>`; }).join('')}</div>`; }
+      h += `<div class="pdy"><b>${esc(n)}</b>${[...'AP'].map(ap => { let s = (X[e + ap] || []).map(x => pEv(x, x.k === 'CUST' ? 'C' : role(x.k, t), (x.j ? `<em>with ${esc((P[x.w] || ['–'])[0])}</em>` : '') + (x.k === 'CUST' ? `<span class="gn2">${KD(1)}</span>` : gn(x.k)))).join(''); if (!s && wk && (day < now || (ap === 'A' && !am))) s = MP.has(`${e}|${day}|${ap}`) ? '<div class="ev M">Mapping only</div>' : who !== 'L' ? '<div class="ev X">No visit</div>' : ''; s = lvEv(e, day, ap, s); return `<div class="ap1"><span>${ap}M</span><div>${s || MU}</div></div>`; }).join('')}</div>`; }
     return `<div class="lg2"><span><i class="k L"></i>Lead</span><span><i class="k T"></i>Target</span><span><i class="k O"></i>Other</span><span><i class="k C"></i>Customer</span></div>${h}`;
   }
   function pCalD(K) {
@@ -2412,13 +2416,13 @@ const NX = (() => {
   const pDraw = () => (vw === 'C' ? (cf ? `<div class="pbc"><span>${esc(cf.n)}</span><button data-ca="1">${allN()}</button></div>` : '') + (tb === 'S' ? pCalS(KEY) : pCalD(KEY)) : tb === 'S' ? pSales(KEY) : pDealers(KEY));
 
   // ----- 資料：lb_board -----
-  let B = null, P = {}, V = [], DR = {}, GT = {}, VS = {}, MP = new Set(), HD = new Set(), bAt = 0, bErr = '', bBusy = false;
+  let B = null, P = {}, V = [], DR = {}, GT = {}, VS = {}, MP = new Set(), HD = new Set(), LVB = {}, bAt = 0, bErr = '', bBusy = false;
   function setB(r) {
     const e = (r.P.forEach(p => { p[1] = tn(p[1]); }), r.P.map(p => p[0])), k = r.D.map(d => d[0]); B = r; P = {}; DR = {}; GT = {}; VS = {};
     r.P.forEach(p => { P[p[0]] = [p[1], p[2], p[3], p[4]]; }); r.D.forEach(d => { DR[d[0]] = [d[1], d[2], d[3], d[4], d[5]]; GT[d[0]] = d[6]; });
     V = r.V.map(x => ({ id: x[0], k: x[1] < 0 ? 'CUST' : k[x[1]], e: e[x[2]], t: x[3], j: x.length > 4 ? 1 : 0, w: x.length > 4 ? e[x[4]] || '' : '' }));
     V.forEach(x => { if (!x.j && x.k !== 'CUST') (VS[x.k] = VS[x.k] || []).push(x); });
-    MP = new Set(r.M.map(m => { const q = m.split('|'); return e[q[0]] + '|' + q[1] + '|' + q[2]; })); HD = new Set(r.H || []);
+    MP = new Set(r.M.map(m => { const q = m.split('|'); return e[q[0]] + '|' + q[1] + '|' + q[2]; })); HD = new Set(r.H || []); LVB = {}; (r.L || []).forEach(x => { LVB[e[x[0]] + '|' + x[1]] = [x[2], x[3]]; });
   }
   async function loadB(force) {
     if (bBusy || !D || (B && !force && (B.ver === ver || Date.now() - bAt < (tb === 'V' ? 300000 : 60000)))) return;
@@ -2553,13 +2557,15 @@ const NX = (() => {
   }
 
   // ===== Sales 清單 =====
+  const lvEv = (e, d, ap, s) => { const x = LVB[e + '|' + d]; return x && x[0].includes(ap) && dow(d) < 5 && !HD.has(d) ? (s.includes('ev X') ? '' : s) + `<div class="ev V">On leave${x[1] ? '<i>Late</i>' : ''}</div>` : s; };
+  const lvAll = (e, r) => { let n = 0; for (let d = r[0] < B.from ? B.from : r[0]; d <= r[1] && d <= NOW(); d = addD(d, 1)) { if (dow(d) > 4 || HD.has(d) || (d === NOW() && r[0] !== r[1])) continue; if ((LVB[e + '|' + d] || [])[0] !== 'AP') return 0; n++; } return n ? 1 : 0; };
   const E0 = () => Object.keys(P).filter(e => P[e][3]);
   const stat = (e, r) => {
     const t = P[e][1], o = { e, n: P[e][0], t, v: 0, c: 0, j: 0, g: { A: 0, B: 0, C: 0, N: 0 }, r: { L: 0, T: 0, O: 0 }, days: new Set(), co: new Set() };
     for (const x of V) if (x.e === e && inR(x.t, r)) { o.days.add(x.t.slice(0, 10)); if (x.j) { o.j++; if (x.w) o.co.add(x.w); } else if (x.k === 'CUST') { o.v++; o.c++; } else { o.v++; o.g[DR[x.k][1]]++; o.r[role(x.k, t)]++; } }
-    o.d = o.days.size; return o;
+    o.d = o.days.size; o.l = !o.d && lvAll(e, r) ? 1 : 0; return o;
   };
-  const add = l => l.reduce((a, o) => { a.v += o.v; a.d += o.d; a.c += o.c; for (const g in a.g) a.g[g] += o.g[g]; for (const r in a.r) a.r[r] += o.r[r]; if (!o.d) a.no++; return a; }, { v: 0, d: 0, c: 0, no: 0, g: { A: 0, B: 0, C: 0, N: 0 }, r: { L: 0, T: 0, O: 0 } });
+  const add = l => l.reduce((a, o) => { a.v += o.v; a.d += o.d; a.c += o.c; for (const g in a.g) a.g[g] += o.g[g]; for (const r in a.r) a.r[r] += o.r[r]; if (o.l) a.lv++; else if (!o.d) a.no++; return a; }, { lv: 0, v: 0, d: 0, c: 0, no: 0, g: { A: 0, B: 0, C: 0, N: 0 }, r: { L: 0, T: 0, O: 0 } });
   const p1 = (a, b) => (a && b ? (a / b).toFixed(1) : MU), mid = o => ['A', 'B', 'C', 'N'].map((g, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.g[g])}</td>`).join('') + ['L', 'T', 'O'].map((r, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.r[r])}</td>`).join('') + `<td class="n q bl">${z0(o.c)}</td><td class="n q tt bl">${z0(o.v)}</td>`;
   function dealersOf(e, r) {   // 一個人去過的車商
     const t = P[e][1], m = new Map(); for (const x of V) if (x.e === e && inR(x.t, r)) { const k = x.k + '|' + x.j + '|' + x.w, o = m.get(k) || { k: x.k, j: x.j, w: x.w, n: 0, l: '' }; o.n++; if (x.t > o.l) { o.l = x.t; o.x = x; } m.set(k, o); }
@@ -2572,15 +2578,15 @@ const NX = (() => {
     const r = rg(), lead = who === 'L', tree = !sf && (who === 'X' || who === 'T'), E = E0().filter(e => inScope(P[e][1], K)), ST1 = {}; for (const e of E) ST1[e] = stat(e, r);
     const S = E.filter(e => (P[e][2] !== 'S') === lead).map(e => ST1[e]), A = add(S), mv = o => [...Object.values(o.g), ...Object.values(o.r), o.c, o.v], teamsOf = [...new Set(E.map(e => P[e][1]).filter(isT))].sort();
     const o = ord[ok0()] = ord[ok0()] || { c: tree || lead || sf ? 0 : 3, a: tree || lead || !!sf };
-    const sb = (i, n, t) => `<button class="fl ${o.c === i && !o.a ? 'on' : ''}" data-sc="${i}"><b>${n}</b> ${t}</button>`, card = (t, h) => `<div class="v"><small>${t}</small>${h}</div>`, vis = S.length - A.no;
-    const cards = `<div class="st6">${card((lead ? 'Leaders, ' : 'Sales, ') + perL(), `<button class="fl ${sf === 'no' ? 'on' : ''}" data-sf="no"><b class="re">${A.no}</b> no visit</button><button class="fl ${sf === 'in' ? 'on' : ''}" data-sf="in"><b class="gn">${vis}</b> visited</button><div class="pb"><i style="width:${100 * A.no / (S.length || 1)}%"></i><i></i></div>`)}${card(lead ? 'Own visits' : 'Visits', sb(3, num(A.v), 'visits'))}${lead ? card('Joint visits', sb(4, S.reduce((a, x) => a + x.j, 0), 'visits')) : card('Visits per day out', sb(4, p1(A.v, A.d), 'visits'))}${card('Visits by team role', [['L', 'lead'], ['T', 'target'], ['O', 'other']].map(([k, t], i) => sb((lead ? 10 : 9) + i, num(A.r[k]), t)).join(''))}</div>`;
+    const sb = (i, n, t) => `<button class="fl ${o.c === i && !o.a ? 'on' : ''}" data-sc="${i}"><b>${n}</b> ${t}</button>`, card = (t, h) => `<div class="v"><small>${t}</small>${h}</div>`, vis = S.length - A.no - A.lv;
+    const cards = `<div class="st6">${card((lead ? 'Leaders, ' : 'Sales, ') + perL(), `<button class="fl ${sf === 'no' ? 'on' : ''}" data-sf="no"><b class="re">${A.no}</b> no visit</button><button class="fl ${sf === 'in' ? 'on' : ''}" data-sf="in"><b class="gn">${vis}</b> visited</button>${A.lv ? `<span class="fl"><b class="vi0">${A.lv}</b> on leave</span>` : ''}<div class="pb"><i style="width:${100 * A.no / (S.length || 1)}%"></i><i></i></div>`)}${card(lead ? 'Own visits' : 'Visits', sb(3, num(A.v), 'visits'))}${lead ? card('Joint visits', sb(4, S.reduce((a, x) => a + x.j, 0), 'visits')) : card('Visits per day out', sb(4, p1(A.v, A.d), 'visits'))}${card('Visits by team role', [['L', 'lead'], ['T', 'target'], ['O', 'other']].map(([k, t], i) => sb((lead ? 10 : 9) + i, num(A.r[k]), t)).join(''))}</div>`;
     const days = n => (tree ? n + '<i class="d0">.0</i>' : n);
-    const person = (x, tag = '') => ({ id: 'e' + x.e, top: !!tag, v: lead ? [x.t, x.n, x.d, x.v, x.j, x.co.size, ...mv(x)] : [x.t, x.n, x.d, x.v, x.d ? x.v / x.d : -1, ...mv(x)], cl: (tag ? 'ld ' : '') + (x.d || tag ? '' : 'no'), leaf: x.e, name: x.n,
-      c: `<td>${chip(x.t, 'pl0')}</td><td class="nm">${esc(x.n)}${tag ? `<span class="tag">${tag}</span>` : ''}</td><td class="n q bl ${x.d ? '' : 'zr'}">${days(x.d)}</td><td class="n q">${z0(x.v)}</td>` + (lead ? `<td class="n q">${z0(x.j)}</td><td class="n q">${z0(x.co.size)}</td>` : `<td class="n q">${p1(x.v, x.d)}</td>`) + mid(x) });
+    const person = (x, tag = '') => ({ id: 'e' + x.e, top: !!tag, v: lead ? [x.t, x.n, x.d, x.v, x.j, x.co.size, ...mv(x)] : [x.t, x.n, x.d, x.v, x.d ? x.v / x.d : -1, ...mv(x)], cl: (tag ? 'ld ' : '') + (x.d || tag || x.l ? '' : 'no'), leaf: x.e, name: x.n,
+      c: `<td>${chip(x.t, 'pl0')}</td><td class="nm">${esc(x.n)}${tag ? `<span class="tag">${tag}</span>` : ''}${x.l ? '<span class="tag lvt">On leave</span>' : ''}</td><td class="n q bl ${x.d ? '' : 'zr'}">${days(x.d)}</td><td class="n q">${z0(x.v)}</td>` + (lead ? `<td class="n q">${z0(x.j)}</td><td class="n q">${z0(x.co.size)}</td>` : `<td class="n q">${p1(x.v, x.d)}</td>`) + mid(x) });
     const group = (t, l, kids) => { const a = add(l), n = l.length || 1; return { id: 'g' + t, v: [t, l.length, a.d / n, a.v, a.d ? a.v / a.d : -1, ...mv(a)], cl: 'gp', c: `<td>${chip(t, 'pl0')}</td><td>${l.length} sales</td><td class="n q bl">${(a.d / n).toFixed(1)}</td><td class="n q">${z0(a.v)}</td><td class="n q">${p1(a.v, a.d)}</td>${mid(a)}`, kids }; };
     const team = t => group(t, S.filter(x => x.t === t), () => [...E.filter(e => P[e][1] === t && P[e][2] !== 'S').map(e => person(ST1[e], P[e][2] === 'M' ? 'Section manager' : 'Supervisor')), ...S.filter(x => x.t === t).map(x => person(x))]);
     const sct = s => group(s, S.filter(x => x.t[0] === s), () => [...E.filter(e => P[e][1] === s && P[e][2] === 'M').map(e => person(ST1[e], 'Section manager')), ...teamsOf.filter(t => t[0] === s).map(team)]);
-    const top = tree && who === 'X' ? [...new Set(teamsOf.map(t => t[0]))].map(sct) : tree ? teamsOf.map(team) : S.filter(x => !sf || (x.d > 0) === (sf === 'in')).map(x => person(x));
+    const top = tree && who === 'X' ? [...new Set(teamsOf.map(t => t[0]))].map(sct) : tree ? teamsOf.map(team) : S.filter(x => !sf || (sf === 'in' ? x.d > 0 : !x.d && !x.l)).map(x => person(x));
     const cmp = (p, q, c, a) => { const x = p.v[c], y = q.v[c]; return x === null || y === null ? (x === null) - (y === null) : (x < y ? -1 : x > y ? 1 : 0) * (a ? 1 : -1); }, srt = (l, sub) => l.sort((p, q) => (q.top || 0) - (p.top || 0) || (sub && o.c === 0 && p.leaf ? cmp(p, q, 3, false) : cmp(p, q, o.c, o.a)) || (o.c > 1 ? cmp(p, q, 2, o.a) : 0) || (p.v[1] < q.v[1] ? -1 : 1));
     if (tree && top.length === 1 && !path.length) path = [top[0].id];
     let h = ''; const crumb = [], deep = path.length, emit = (l, lv, inn) => { for (const x of srt(l, lv > 0)) {
@@ -2606,6 +2612,7 @@ const NX = (() => {
       for (const ap of 'AP') h += `<tr class="${ap === 'A' ? 'am1' : 'pm1'}">${ap === 'A' ? `<td rowspan="2" class="nm"><span class="sk">${esc(n)}</span></td>` : ''}<td class="ap"><span class="sk">${ap}M</span></td>` + DS.map((d, i) => {
         let s = (X[e + d + ap] || []).map(x => ev(x, x.k === 'CUST' ? 'C' : role(x.k, t), (x.j ? `<em>with ${esc((P[x.w] || ['–'])[0])}</em>` : '') + (x.k === 'CUST' ? `<span class="gn2">${KD(1)}</span>` : gn(x.k)))).join('');
         if (!s && i < 5 && !HD.has(d) && d >= B.from && (d < now || (d === now && ap === 'A' && !am))) s = MP.has(`${e}|${d}|${ap}`) ? '<div class="ev M">Mapping only</div>' : who !== 'L' ? '<div class="ev X">No visit</div>' : '';
+        s = lvEv(e, d, ap, s);
         return `<td class="bl ${d === now ? 'tdy' : ''}">${s}</td>`; }).join('') + '</tr>'; }
     return (cp ? `<div class="cc"><button class="b" data-cb="1">‹ Back to Live</button><button data-ca="1">All ${who === 'L' ? 'leaders' : 'sales'}</button><i>›</i><b>${esc(cp.n)}</b></div>` : cfBar()) + bar() + `<table class="cal">${cols([196, 46, ...DS.map(() => 0)])}${calHead(`<th>${who === 'L' ? 'Leader' : 'Sales'}</th><th></th>`, DS)}<tbody>${h}</tbody></table>`;
   }
@@ -2678,16 +2685,17 @@ const NX = (() => {
   function drawL() {
     if (tb !== 'V') return; W.hidden = true; LV.hidden = false; rail(); if (!shell) shellL(); if (!D) { LV.querySelector('.ls').innerHTML = '<p class="none wt">Loading…</p>'; htm['.ls'] = 0; return; }
     const ae = document.activeElement; if (!(ae && ae.matches('.dt') && LV.contains(ae))) put('.fbw', fbar()); status(); fitV(); if (ph()) { LV.firstChild.className = 'v-' + (lt === 'm' ? 'm' : Q.emp ? 'p' : Q.team && lt === 't' ? 'p' : lt); LV.firstChild.style.setProperty('--fv', LV.querySelector('.fbw').offsetHeight + 'px'); }
-    if (stale()) { const w = '<p class="none pad">Loading…</p>'; put('.sl6', '<div class="v">&nbsp;</div>'.repeat(3)); put('.ls', w); put('.vt', ''); put('.vb', w); askBox(null); return; }
-    const one = isDay(), A = Object.values(ST).filter(p => p.r !== 'H' && inScope(tOf(p), KEY)), S = A.filter(p => p.r === 'S' && !p.x), Ld = A.filter(p => p.r !== 'S' && !p.x), act = p => p.v.length + p.j.length, k = p => ({ '': 'g', g: 'g', o: 'o', z: 'z' })[p.k], zero = A.filter(p => p.k === 'z'), mo = A.filter(p => p.k === 'o'), inT = p => !Q.team || tOf(p) === Q.team;
+    if (stale()) { const w = '<p class="none pad">Loading…</p>'; put('.sl6', '<div class="v">&nbsp;</div>'.repeat(4)); put('.ls', w); put('.vt', ''); put('.vb', w); askBox(null); return; }
+    const one = isDay(), A = Object.values(ST).filter(p => p.r !== 'H' && inScope(tOf(p), KEY)), S = A.filter(p => p.r === 'S' && !p.x), Ld = A.filter(p => p.r !== 'S' && !p.x), act = p => p.v.length + p.j.length, k = p => ({ '': 'g', g: 'g', o: 'o', z: 'z', l: 'l' })[p.k], zero = A.filter(p => p.k === 'z'), mo = A.filter(p => p.k === 'o'), inT = p => !Q.team || tOf(p) === Q.team;
     const st1 = (a, n, t, c = '', o) => `<div class="v"><button class="fl ${o ? 'on' : ''}" data-q="${a}"><b class="${c}">${n}</b> ${t}</button></div>`;
-    put('.sl6', st1('all', num(S.reduce((a, p) => a + p.v.length, 0)), 'sales visits') + st1('in', `${S.filter(p => p.v.length).length}/${S.length}`, 'sales checked in', 'gn', Q.lf === 'in') + st1('ld', `${Ld.filter(act).length}/${Ld.length}`, 'leaders checked in', '', Q.lf === 'ld'));
+    put('.sl6', st1('all', num(S.reduce((a, p) => a + p.v.length, 0)), 'sales visits') + st1('in', `${S.filter(p => p.v.length).length}/${S.filter(p => p.k !== 'l').length}`, 'sales checked in', 'gn', Q.lf === 'in') + st1('lv', S.filter(p => p.lo.length).length, 'sales on leave', 'vi0', Q.lf === 'lv') + st1('ld', `${Ld.filter(act).length}/${Ld.filter(p => p.k !== 'l').length}`, 'leaders checked in', '', Q.lf === 'ld'));
     // 左邊：依組
-    const show1 = p => !Q.lf || (Q.lf === 'ld' ? p.r !== 'S' : p.r === 'S' && (Q.lf === 'in' ? p.v.length : Q.lf === 'no' ? p.k === 'z' : p.k === 'o')), mtx = n => `${n} mapping`;
-    const row = p => { const bs = p.r !== 'S', tx = bs ? `<span class="${p.v.length || p.x ? '' : 're'}">${p.v.length} own</span>, <span class="${act(p) || p.x ? '' : 're'}">${p.j.length} joined</span>` : p.x ? 'Not counted' : p.v.length ? (one ? 'Last ' + p.lv.slice(11) : p.miss ? pl(p.miss, 'day') + ' missed' : 'Every day') : p.mp ? mtx(p.mp) : p.k === 'z' ? '<span class="re">No visit</span>' : 'Holiday'; return `<button class="pr1 ${Q.emp === p.e ? 'on' : ''}" data-q="e:${esc(p.e)}"><u class="${bs ? 'ld' : k(p)}"></u><b>${esc(p.n)}${bs ? `<small>${RNN[p.r] || ''}</small>` : ''}</b><span>${tx}</span><em>${act(p) || ''}</em></button>`; };
-    let h = ''; for (const t of [...new Set(A.map(tOf))].sort()) { const l = A.filter(p => tOf(p) === t && show1(p)).sort((a, b) => (a.r === 'S') - (b.r === 'S') || 'zog'.indexOf(k(a)) - 'zog'.indexOf(k(b)) || b.v.length - a.v.length || (a.n < b.n ? -1 : 1)); if (!l.length) continue; const s = S.filter(p => tOf(p) === t);
-      h += s.length ? `<button class="tm1 ${Q.team === t ? 'on' : ''}" data-q="t:${esc(t)}"><b>Team ${esc(t)}</b>${Q.lf === 'no' || Q.lf === 'map' ? `<span>${l.length} of ${s.length} sales</span><em></em>` : `<span>${s.filter(p => p.v.length).length} of ${s.length} visited</span><em>${s.reduce((a, p) => a + p.v.length, 0)}</em>`}</button>` : `<div class="tm1"><b>${isT(t) ? 'Team ' : 'Section '}${esc(t)}</b></div>`; h += l.map(row).join(''); }
-    const L2 = LV.querySelector('.ls'), y = L2.scrollTop; if (put('.ls', `<div class="lh"><b>${{ '': 'All people', in: 'Sales checked in', no: 'Sales with no visit', map: 'Sales with mapping only', ld: 'Leaders' }[Q.lf]}</b><span>${Q.lf === 'no' || Q.lf === 'map' ? '' : 'Visits'}</span></div>${h || '<p class="none pad">Nobody</p>'}`)) { L2.scrollTop = y; const o = L2.querySelector('.pr1.on'); if (o && (o.offsetTop < y + 50 || o.offsetTop > y + L2.clientHeight - 60)) L2.scrollTop = o.offsetTop - L2.clientHeight / 2; }
+    const show1 = p => !Q.lf || (Q.lf === 'ld' ? p.r !== 'S' : p.r === 'S' && (Q.lf === 'in' ? p.v.length : Q.lf === 'lv' ? p.lo.length : Q.lf === 'no' ? p.k === 'z' : p.k === 'o')), mtx = n => `${n} mapping`;
+    const lvS = p => (!p.lo.length ? '' : `<span class="vi0">${!one ? pl(p.lo.length, 'day') + ' leave' : p.lh === 'AP' ? 'On leave' : p.lh + 'M leave'}</span>${p.lo.some(x => x[3]) ? ' <span class="or">Late</span>' : ''}`);
+    const row = p => { const bs = p.r !== 'S', tx = p.k === 'l' ? lvS(p) : (p.lo.length ? lvS(p) + ', ' : '') + (bs ? `<span class="${p.v.length || p.x ? '' : 're'}">${p.v.length} own</span>, <span class="${act(p) || p.x ? '' : 're'}">${p.j.length} joined</span>` : p.x ? 'Not counted' : p.v.length ? (one ? 'Last ' + p.lv.slice(11) : p.miss ? pl(p.miss, 'day') + ' missed' : 'Every day') : p.mp ? mtx(p.mp) : p.k === 'z' ? '<span class="re">No visit</span>' : 'Holiday'); return `<button class="pr1 ${Q.emp === p.e ? 'on' : ''}" data-q="e:${esc(p.e)}"><u class="${bs ? 'ld' : k(p)}"></u><b>${esc(p.n)}${bs ? `<small>${RNN[p.r] || ''}</small>` : ''}</b><span>${tx}</span><em>${act(p) || ''}</em></button>`; };
+    let h = ''; for (const t of [...new Set(A.map(tOf))].sort()) { const l = A.filter(p => tOf(p) === t && show1(p)).sort((a, b) => (a.r === 'S') - (b.r === 'S') || 'zlog'.indexOf(k(a)) - 'zlog'.indexOf(k(b)) || b.v.length - a.v.length || (a.n < b.n ? -1 : 1)); if (!l.length) continue; const s = S.filter(p => tOf(p) === t);
+      h += s.length ? `<button class="tm1 ${Q.team === t ? 'on' : ''}" data-q="t:${esc(t)}"><b>Team ${esc(t)}</b>${Q.lf === 'no' || Q.lf === 'map' || Q.lf === 'lv' ? `<span>${l.length} of ${s.length} sales</span><em></em>` : `<span>${s.filter(p => p.v.length).length} of ${s.filter(p => p.k !== 'l').length} visited</span><em>${s.reduce((a, p) => a + p.v.length, 0)}</em>`}</button>` : `<div class="tm1"><b>${isT(t) ? 'Team ' : 'Section '}${esc(t)}</b></div>`; h += l.map(row).join(''); }
+    const L2 = LV.querySelector('.ls'), y = L2.scrollTop; if (put('.ls', `<div class="lh"><b>${{ '': 'All people', in: 'Sales checked in', no: 'Sales with no visit', map: 'Sales with mapping only', lv: 'Sales on leave', ld: 'Leaders' }[Q.lf]}</b><span>${Q.lf === 'no' || Q.lf === 'map' || Q.lf === 'lv' ? '' : 'Visits'}</span></div>${h || '<p class="none pad">Nobody</p>'}`)) { L2.scrollTop = y; const o = L2.querySelector('.pr1.on'); if (o && (o.offsetTop < y + 50 || o.offsetTop > y + L2.clientHeight - 60)) L2.scrollTop = o.offsetTop - L2.clientHeight / 2; }
     // 右邊
     const E = Q.emp && ST[Q.emp], mine1 = E ? E.v.map(v => ({ v, j: 0 })).concat(E.j.map(v => ({ v, j: 1 }))).sort((a, b) => (a.v.t < b.v.t ? -1 : 1)) : [], sel = mine1.find(x => x.v.i === Q.v), [f, t2] = [D.from, D.to], per2 = one ? wd(f) : `${dd(f)} – ${dd(t2)}`;
     const VB = LV.querySelector('.vb'), vy = VB.scrollTop, ho = '<button class="ho" data-q="home" aria-label="Back to overview">‹</button>'; let moved = false, why = Q.emp + '|' + Q.v + '|' + Q.team + '|' + Q.ht + f + t2;
@@ -2700,7 +2708,7 @@ const NX = (() => {
       const gopen = (d, g) => g.some(m => m.i === Q.v) || (mine1.length ? Q.gx.has(E.e + d) : !Q.gx.has(E.e + d)), gfold = (d, g) => { if (!g.length) return ''; const o = gopen(d, g); return `<button class="gx" data-q="gx:${esc(E.e)}${d}" aria-expanded="${o}"><span>Dealer mapping</span><b>${g.length}</b><i></i></button>${o ? `<div class="gxl">${g.map(grow).join('')}</div>` : ''}`; };
       const days = one ? [f] : [...new Set(mine1.map(x => x.v.t).concat(E.g.map(l => l.t)).map(t => t.slice(0, 10)))].sort().reverse(), qa = (D.asks || []).filter(a => a.e === E.e);
       put('.vt', `<div class="vh">${ho}<h2>${esc(E.n)}</h2>${chip(tOf(E), 'pl0')}${ph() ? '<button class="cb1" data-lt="m">Map</button>' : ''}<button class="cb1" data-q="cal">Calendar</button></div><div class="vs"><b>${pl(mine1.length, 'visit')}</b><span>${per2}</span></div>`);
-      moved = put('.vb', `${mine1.length ? '' : `<p class="none ${E.k === 'z' ? 're' : ''}">No visit ${one ? 'on this day' : 'in this period'}</p>`}${days.map(d => { const l = mine1.filter(x => x.v.t.startsWith(d)), g = E.g.filter(m => m.t.startsWith(d)); return (one ? '' : `<h5>${wd(d)}<span>${pl(l.length, 'visit')}</span></h5>`) + l.map(vrow).join('') + gfold(d, g); }).join('')}${qa.length ? `<h5>Questions<span>${qa.length}</span></h5>${qa.map(thr1).join('')}` : ''}`);
+      moved = put('.vb', `${E.lo.map(x => `<p class="lvn"><b>On leave</b><span>${wd(x[1])}${x[2] === 'A' ? ', morning' : x[2] === 'P' ? ', afternoon' : ''}</span>${x[3] ? `<em>Late, sent ${x[3].slice(0, 10) === x[1] ? '' : dd(x[3].slice(0, 10)) + ' '}${x[3].slice(11)}</em>` : ''}</p>`).join('')}${mine1.length || E.k === 'l' ? '' : `<p class="none ${E.k === 'z' ? 're' : ''}">No visit ${one ? 'on this day' : 'in this period'}</p>`}${days.map(d => { const l = mine1.filter(x => x.v.t.startsWith(d)), g = E.g.filter(m => m.t.startsWith(d)); return (one ? '' : `<h5>${wd(d)}<span>${pl(l.length, 'visit')}</span></h5>`) + l.map(vrow).join('') + gfold(d, g); }).join('')}${qa.length ? `<h5>Questions<span>${qa.length}</span></h5>${qa.map(thr1).join('')}` : ''}`);
       askBox(D.admin ? (sel ? { emp: E.e, name: E.n, team: E.t, vid: sel.v.i, label: `${sel.v.n} · ${dl(sel.v.t.slice(0, 10))} ${sel.v.t.slice(11)} · ${sel.v.p}`, sh: nm(sel.v), q: QS.v } : { emp: E.e, name: E.n, team: E.t, vid: '', label: '', q: act(E) ? QS.e.slice(1) : QS.e }) : null);
       getPics(mine1.slice().reverse().slice(0, 9).map(x => [x.v.i, x.v.t.slice(0, 10)]));
     } else {
