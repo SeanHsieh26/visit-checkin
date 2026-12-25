@@ -428,6 +428,15 @@ html.nx body.top{padding-top:var(--bh,48px)}
 .vi0{color:#6A45D1!important}.pr1 u.l{background:#8B6BE8}.ev.V{background:#EFEAFD;color:#5B38C4;font-weight:600;text-align:center;border-color:transparent}.ev.V i{font-style:normal;font-weight:500;color:#B45309;margin-left:6px}
 .tag.lvt{background:#EFEAFD!important;color:#5B38C4!important}.lvn{display:flex;gap:8px;align-items:baseline;margin:0;padding:9px 18px;background:#F6F3FE;border-bottom:1px solid #E6DFFB}.lvn b{color:#5B38C4;font-weight:600}.lvn em{font-style:normal;color:#B45309;margin-left:auto}
 #nx.phn .sl6>.v,#nx.phn .sl6>.v:nth-child(-n+2){grid-column:span 3}
+
+.sg .mnm{color:var(--tx);font-weight:600;min-width:150px;text-align:center;cursor:default}.sg .off{opacity:.3;pointer-events:none}
+.lmt{width:100%;table-layout:fixed;background:var(--sf)}.scr>table.lmt>thead th{height:40px;padding:0 12px;text-align:left;vertical-align:middle;font-size:14px;font-weight:600}
+.scr>table.lmt>tbody>tr>td{height:92px;vertical-align:top;padding:8px 8px 10px;border-right:1px solid #ECEEF1;border-bottom:1px solid #ECEEF1;background:var(--sf);cursor:default}.scr>table.lmt>tbody>tr:last-child>td:first-child{border-bottom-left-radius:14px}.scr>table.lmt>tbody>tr:last-child>td:last-child{border-bottom-right-radius:14px}.scr>table.lmt td.su{background:#F8F9FA}
+.lmd{display:flex;align-items:center;justify-content:space-between;height:26px;padding:0 4px;font-size:15px}.lmd b{font-weight:600}.su .lmd b{color:#8B93A0}.lmd em{font-style:normal;font-weight:500;font-size:13px;color:var(--t2)}.lmd.td b{background:#111418;color:#fff;border-radius:13px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center}
+.lmc{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;width:100%;min-height:30px;margin:5px 0 0;padding:4px 9px;border:0;border-radius:7px;background:#EFEAFE;color:#3B2A78;font:500 14px Inter,sans-serif;text-align:left;cursor:pointer}.lmc i{font-style:normal;font-weight:600;font-size:13px;min-width:25px}.lmc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lmc u{text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}.lmc em{grid-column:1/-1;font-style:normal;font-size:13px;line-height:1.5;padding:4px 0 3px;color:var(--t2);overflow-wrap:anywhere;white-space:normal}
+.lmc.x{background:#F1F2F4;color:#6B7280}.lmc.x span{text-decoration:line-through}.lmc.x u{color:#4B5563}.lmc.rj u{color:#C62828}.lmc:hover{box-shadow:inset 0 0 0 1px #00000018}.su .lmc{grid-template-columns:1fr}.su .lmc span{display:none}
+#nx.phn .lmg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--sf);border-radius:12px;padding:10px 8px;margin:0 0 12px;box-shadow:var(--sh)}.lmg small{text-align:center;font-size:12px;color:var(--t2);padding-bottom:2px}.lmg button{border:0;background:none;border-radius:9px;height:46px;padding:0;font:500 15px Inter,sans-serif;color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.lmg b{font-weight:600}.lmg i{font-style:normal;font-size:12px;font-weight:600;color:#6A45D1;height:14px;line-height:14px}.lmg i.x{color:#6B7280}.lmg .su b{color:#8B93A0}.lmg .td b{text-decoration:underline;text-underline-offset:3px}.lmg .on{background:#111418}.lmg .on b,.lmg .on i{color:#fff}
+#nx.phn .lmc{min-height:46px;margin:0 0 6px;padding:8px 12px;font-size:15px;border-radius:10px}.pmn{display:flex;justify-content:center;gap:8px;margin-top:8px}.pmn .sg{display:inline-flex;align-items:center}.pmn .sg>span{min-height:34px;display:inline-flex;align-items:center;justify-content:center;min-width:40px;padding:0 10px}
 </style>
 </head>
 <body>
@@ -2063,7 +2072,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '5.0', POLL = 10000;
+const BOARD_VERSION = '5.1', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2360,14 +2369,14 @@ const NX = (() => {
   let pY = 0, lt = 'c', day = '', pOn = false; const PO = { D: '2a', S: '3d', L: '3d' };
   const psel = (k, l, v) => `<select data-ps="${k}" aria-label="${k}">${l.map(([a, t]) => `<option value="${esc(a)}"${a === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`, pseg = (l, v, a) => `<div class="ps3">${l.map(([k, t]) => `<button class="${k === v ? 'on' : ''}" aria-pressed="${k === v}" data-${a}="${k}">${t}</button>`).join('')}</div>`;
   function pBar() {
-    const [ro, se, tm] = KEY.split('|'), T = myTeams(), S = [...new Set(T.map(t => t[0]))], live = tb === 'V', cal = !live && vw === 'C', r = live ? range() : rg(), cur = live ? Object.keys(PR).find(k => PR[k] === preset) || 'Custom' : per;
+    const [ro, se, tm] = KEY.split('|'), T = myTeams(), S = [...new Set(T.map(t => t[0]))], live = tb === 'V', cal = !live && vw !== 'L', r = live ? range() : rg(), cur = live ? Object.keys(PR).find(k => PR[k] === preset) || 'Custom' : per;
     const sc = ro === 'S' ? [[KEY, 'Team ' + tm]] : (ro === 'H' ? [['H|All|All', 'All teams']] : []).concat((ro === 'H' ? S : [se]).flatMap(s => [[`${ro}|${s}|All`, 'Section ' + s], ...T.filter(t => t[0] === s).map(t => [`${ro}|${s}|${t}`, 'Team ' + t])]));
     const op = !live && !cal && (tb === 'D' ? ds.open : path.length), so = tb === 'D' ? [['2a', 'Grade A to N'], ['3d', 'Most visits'], ['3a', 'Fewest visits'], ['4d', 'Longest not visited'], ['0a', 'Name']] : [['3d', 'Most visits'], ['3a', 'Fewest visits'], ['2d', 'Most days out'], ['2a', 'Fewest days out'], ['1a', 'Name'], ['0a', 'Team']];
     return `<div class="fb pf"><div class="pt1">${live && Q.back ? `<button data-back="1">‹ Back to ${Q.back.tb === 'D' ? 'Dealers' : 'Sales'}</button>` : cp && cal ? '<button data-cb="1">‹ Back to Live</button>' : cf && cal ? '<button data-cl="1">‹ Back to list</button>' : '<button data-pt="1">‹ Portal</button>'}${D && !D.test ? '' : '<em>TEST</em>'}<span class="up1"></span><button class="rf" data-n="R" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.R[1]}</svg></button></div>`
-      + (live ? pseg([['c', 'Check'], ['t', 'Team'], ['m', 'Map']], lt, 'lt') : pseg([['L', 'List'], ['C', 'Calendar']], vw, 'view'))
-      + `<div class="pse">${psel('key', sc, KEY)}${cal ? '' : psel('per', Object.keys(PR).map(k => [k, k]).concat([['Custom', 'Choose dates']]), cur)}${tb === 'S' && !cp && !(cf && cf.e) ? psel('who', MODES(ro), who) : ''}</div>`
+      + (live ? pseg([['c', 'Check'], ['t', 'Team'], ['m', 'Map']], lt, 'lt') : pseg([['L', 'List'], ['C', 'Calendar']].concat(tb === 'S' ? [['A', 'Leave']] : []), vw, 'view'))
+      + `<div class="pse">${psel('key', sc, KEY)}${cal ? '' : psel('per', Object.keys(PR).map(k => [k, k]).concat([['Custom', 'Choose dates']]), cur)}${lvv() ? psel('lw', LW, lwf) : tb === 'S' && !cp && !(cf && cf.e) ? psel('who', MODES(ro), who) : ''}</div>`
       + (!cal && cur === 'Custom' ? `<div class="pdt">${[0, 1].map(i => `<input type="date" class="dt" data-dt="${i}" value="${r[i]}" max="${NOW()}" aria-label="${i ? 'To' : 'From'}">`).join('–')}</div>` : '')
-      + (!live && !cal && !op ? `<div class="pse" style="margin-top:8px">${psel('sort', so, PO[tb === 'D' ? 'D' : who === 'L' ? 'L' : 'S']).replace(/<option([^>]*)>/g, '<option$1>Sort: ')}</div>` : '') + (cal ? pWeek() : '') + '</div>';
+      + (!live && !cal && !op ? `<div class="pse" style="margin-top:8px">${psel('sort', so, PO[tb === 'D' ? 'D' : who === 'L' ? 'L' : 'S']).replace(/<option([^>]*)>/g, '<option$1>Sort: ')}</div>` : '') + (lvv() ? `<div class="pmn">${mBar()}</div>` : cal ? pWeek() : '') + '</div>';
   }
   const pWeek = () => { const DS = DOW.map((_, i) => addD(week, i)), n = NOW(); return `<div class="pwk"><button class="ar" data-wk="-7" ${B && week <= monday(B.from) ? 'disabled' : ''} aria-label="Previous week">‹</button>${DS.map((d, i) => `<button class="${d === day ? 'on' : ''}" data-dy="${d}" ${d > n ? 'disabled' : ''}>${DOW[i]}<b>${d.slice(8)}</b></button>`).join('')}<button class="ar" data-wk="7" ${week >= monday(n) ? 'disabled' : ''} aria-label="Next week">›</button></div>`; };
   const fixDay = () => { const n = NOW(), e = addD(week, 6); if (day < week || day > e) day = e < n ? week : n; };
@@ -2413,7 +2422,7 @@ const NX = (() => {
     const A = Object.keys(DR).filter(k => cf ? k === cf.k : (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))), L = A.filter(k => X[k]).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
     return `<div class="lg2"><span><i class="k L"></i>Lead team</span><span><i class="k T"></i>Target team</span><span><i class="k O"></i>Other team</span></div><div class="pgp">${L.length} of ${pl(A.length, 'dealer')} visited</div>${L.map(k => `<div class="pdy"><b>${gn(k)}</b>${X[k].map(x => pEv(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</div>`).join('')}`;
   }
-  const pDraw = () => (vw === 'C' ? (cf ? `<div class="pbc"><span>${esc(cf.n)}</span><button data-ca="1">${allN()}</button></div>` : '') + (tb === 'S' ? pCalS(KEY) : pCalD(KEY)) : tb === 'S' ? pSales(KEY) : pDealers(KEY));
+  const pDraw = () => (lvv() ? lvDraw(KEY) : vw === 'C' ? (cf ? `<div class="pbc"><span>${esc(cf.n)}</span><button data-ca="1">${allN()}</button></div>` : '') + (tb === 'S' ? pCalS(KEY) : pCalD(KEY)) : tb === 'S' ? pSales(KEY) : pDealers(KEY));
 
   // ----- 資料：lb_board -----
   let B = null, P = {}, V = [], DR = {}, GT = {}, VS = {}, MP = new Set(), HD = new Set(), LVB = {}, bAt = 0, bErr = '', bBusy = false;
@@ -2425,6 +2434,7 @@ const NX = (() => {
     MP = new Set(r.M.map(m => { const q = m.split('|'); return e[q[0]] + '|' + q[1] + '|' + q[2]; })); HD = new Set(r.H || []); LVB = {}; (r.L || []).forEach(x => { LVB[e[x[0]] + '|' + x[1]] = [x[2], x[3]]; });
   }
   async function loadB(force) {
+    loadM(force);
     if (bBusy || !D || (B && !force && (B.ver === ver || Date.now() - bAt < (tb === 'V' ? 300000 : 60000)))) return;
     if (bErr && !force && Date.now() - bAt < 20000) return;
     bBusy = true; const had = B; if (!B) bErr = '';
@@ -2432,7 +2442,7 @@ const NX = (() => {
     catch (e) { if (e.message !== 'login') { bErr = 'Could not load.'; if (!B && tb !== 'V') page(); } }
     bAt = Date.now(); bBusy = false;
   }
-  function clear() { cp = cf = null; Q.gx.clear(); B = null; P = {}; V = []; DR = {}; GT = {}; VS = {}; KEY = ''; bAt = 0; tb = 'V'; Object.assign(Q, { team: '', emp: '', v: '', ht: 'no', lf: '', back: null }); path = []; ds.open = ''; drafts = {}; pv = null; }
+  function clear() { LM = {}; lm = lwf = ld = lx = ''; if (vw === 'A') vw = 'L'; cp = cf = null; Q.gx.clear(); B = null; P = {}; V = []; DR = {}; GT = {}; VS = {}; KEY = ''; bAt = 0; tb = 'V'; Object.assign(Q, { team: '', emp: '', v: '', ht: 'no', lf: '', back: null }); path = []; ds.open = ''; drafts = {}; pv = null; }
 
   // ----- 範圍：H＝全部、M＝自己的 Section、S＝自己的 Team -----
   const tOf = p => p.t || p.s, isT = t => /^[A-Z]-\d/.test(t);
@@ -2452,9 +2462,9 @@ const NX = (() => {
     const [ro, se, tm] = KEY.split('|'), T = myTeams(), S = [...new Set(T.map(t => t[0]))], live = tb === 'V', r = live ? range() : rg(), cal = !live && vw === 'C', cur = live ? Object.keys(PR).find(k => PR[k] === preset) || '' : per;
     return `<div class="fb">` + fg('Section', seg(ro === 'H' ? [['H|All|All', 'All']].concat(S.map(s => [`H|${s}|All`, s])) : [[`${ro}|${se}|${tm}`, se]], `${ro}|${se}|${ro === 'H' ? 'All' : tm}`, 'key'))
       + fg('Team', seg(se === 'All' ? [[KEY, 'All teams']] : ro === 'S' ? [[KEY, tm]] : [[`${ro}|${se}|All`, 'All']].concat(T.filter(t => t[0] === se).map(t => [`${ro}|${se}|${t}`, t])), KEY, 'key'))
-      + (cal ? '' : fg('Period', seg(Object.keys(PR).map(k => [k, k]), cur, 'per')) + fg('From – to', [0, 1].map(i => `<input type="date" class="dt" data-dt="${i}" value="${r[i]}" max="${NOW()}"${live ? '' : ` min="${B ? B.from : LB1}"`} aria-label="${i ? 'To' : 'From'}">`).join(' – ')))
+      + (lvv() ? fg('Month', mBar()) : cal ? '' : fg('Period', seg(Object.keys(PR).map(k => [k, k]), cur, 'per')) + fg('From – to', [0, 1].map(i => `<input type="date" class="dt" data-dt="${i}" value="${r[i]}" max="${NOW()}"${live ? '' : ` min="${B ? B.from : LB1}"`} aria-label="${i ? 'To' : 'From'}">`).join(' – ')))
       + (live ? (Q.back ? `<button class="bk" data-back="1">‹ Back to ${Q.back.tb === 'D' ? 'Dealers' : 'Sales'}${Q.back.vw === 'C' ? ' calendar' : ''}</button>` : '') + ''
-        : '<span class="sp"></span>' + (tb === 'S' ? fg('Show', seg(MODES(ro), who, 'who', 'eq shw')) : '') + fg('View', seg([['L', 'List'], ['C', 'Calendar']], vw, 'view', 'eq'))) + '</div>';
+        : '<span class="sp"></span>' + (lvv() ? fg('Show', seg(LW, lwf, 'lw', 'eq shw')) : tb === 'S' ? fg('Show', seg(MODES(ro), who, 'who', 'eq shw')) : '') + fg('View', seg([['L', 'List'], ['C', 'Calendar']].concat(tb === 'S' ? [['A', 'Leave']] : []), vw, 'view', 'eq'))) + '</div>';
   }
   const LB1 = '2026-12-11';
 
@@ -2474,10 +2484,39 @@ const NX = (() => {
     document.getElementById('ocss').media = v ? 'not all' : 'all'; document.getElementById('ncss').media = v ? 'all' : 'not all';
     if (v) { scrollTo(0, 0); rail(); }
   }
+  // ===== Leave 月曆：一格一天，誰休假／被拒絕／取消 =====
+  let lm = '', lwf = '', ld = '', lx = '', lBusy = false, LM = {}; const LW = [['', 'All'], ['Rejected', 'Rejected'], ['Cancelled', 'Cancelled']];
+  const lvv = () => tb === 'S' && vw === 'A', mAdd = (m, n) => { const d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5) - 1 + n, 1)); return d.toISOString().slice(0, 7); }, mNow = () => NOW().slice(0, 7), mName = m => new Date(m + '-01T00:00:00Z').toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+  const mOk = n => { const m = mAdd(lm, n); return m >= LB1.slice(0, 7) && m <= mAdd(mNow(), 6); }, mLast = m => +addD(mAdd(m, 1) + '-01', -1).slice(8);
+  const ldFix = () => { if (!lm) lm = mNow(); if (ld.slice(0, 7) !== lm) ld = lm === mNow() ? NOW() : lm + '-01'; };
+  const mBar = () => `<span class="sg"><span class="go${mOk(-1) ? '' : ' off'}" role="button" tabindex="0" aria-label="Previous month" data-lm="-1">‹</span><span class="mnm">${mName(lm)} ${lm.slice(0, 4)}</span><span class="go${mOk(1) ? '' : ' off'}" role="button" tabindex="0" aria-label="Next month" data-lm="1">›</span></span>${lm === mNow() ? '' : `<span class="sg"><span class="go" role="button" tabindex="0" data-lm="0">This month</span></span>`}`;
+  async function loadM(force) {
+    if (!lvv() || !D || lBusy) return; ldFix(); const m = lm, c = LM[m]; if (c && !force && Date.now() - c.at < 20000) return; lBusy = true;
+    try { const r = await api('lb_leave', { m }); if (!r.ok) throw new Error(r.message || r.error); const s = JSON.stringify(r.rows), ch = !c || c.s !== s; LM[m] = { at: Date.now(), s, rows: lvMerge(r.rows) }; if (ch && lvv() && lm === m) draw(); }
+    catch (e) { if (e.message !== 'login' && !(c && c.rows)) { LM[m] = { at: Date.now(), err: 1 }; if (lvv() && lm === m) draw(); } }
+    lBusy = false; if (lvv() && lm !== m) loadM();
+  }
+  // 同一人同一天：有效的合成一筆（上午＋下午＝整天）；取消、拒絕同樣時段只留最後一筆
+  function lvMerge(rows) {
+    const m = new Map(); rows.forEach(([e, n, t, d, h, at, st, tx]) => { const k = [e, d, st, st === 'OK' ? '' : h].join('|'), o = m.get(k); if (o) { o.h = [...'AP'].filter(x => (o.h + h).includes(x)).join(''); if (at >= o.at) { o.at = at; o.tx = tx; } } else m.set(k, { k, e, n: tn(n), t, d, h, at, st, tx }); });
+    const g = { OK: 0, Rejected: 1, Cancelled: 2 }; return [...m.values()].sort((a, b) => g[a.st] - g[b.st] || (a.t < b.t ? -1 : a.t > b.t ? 1 : a.n < b.n ? -1 : 1));
+  }
+  const lvLab = x => [x.h === 'A' ? 'AM' : x.h === 'P' ? 'PM' : '', x.st === 'OK' ? '' : x.st].filter(Boolean).join(' · '), lvAt = x => (x.at ? `Reported ${dm(x.at)} ${x.at.slice(11)}` : '') ;
+  const dm = s => +s.slice(8, 10) + ' ' + mName(s.slice(0, 7)).slice(0, 3);
+  const lvChip = x => `<button class="lmc ${x.st === 'OK' ? '' : x.st === 'Rejected' ? 'x rj' : 'x'}" data-lx="${esc(x.k)}" aria-expanded="${lx === x.k}" title="${esc(x.n)}"><i>${esc(x.t)}</i><span>${esc(x.n)}</span><u>${lvLab(x)}</u>${lx === x.k ? `<em>${lvAt(x)}<br>“${esc(x.tx)}”</em>` : ''}</button>`;
+  function lvDraw(K) {
+    ldFix(); const c = LM[lm]; if (!c || !c.rows) return `<p class="none wt2">${c && c.err ? 'Could not load. <button class="lk" data-n="R">Try again</button>' : 'Loading…'}</p>`;
+    const R = c.rows.filter(x => inScope(x.t, K)), ok = R.filter(x => x.st === 'OK'), F = R.filter(x => !lwf || x.st === lwf), by = {}; F.forEach(x => (by[x.d] = by[x.d] || []).push(x)); const cn = {}; ok.forEach(x => { cn[x.d] = (cn[x.d] || new Set()).add(x.e); });
+    const tile = (t, n, u, cl = '') => `<div class="v"><small>${t}</small><span class="fl"><b class="${cl}">${n}</b> ${u}</span></div>`, np = new Set(ok.map(x => x.e)).size, days = ok.reduce((s, x) => s + (x.h === 'AP' ? 1 : .5), 0), rj = R.filter(x => x.st === 'Rejected').length, ca = R.filter(x => x.st === 'Cancelled').length;
+    const top = `<div class="st6">${tile('On leave, ' + (lm === mNow() ? 'this month' : mName(lm)), np, np === 1 ? 'person' : 'people')}${tile('Leave days', days, days === 1 ? 'day' : 'days')}${tile('Rejected', rj, rj === 1 ? 'request' : 'requests', rj ? 're' : '')}${tile('Cancelled', ca, ca === 1 ? 'request' : 'requests')}</div>`;
+    const a = monday(lm + '-01'), z = lm + '-' + mLast(lm), W = []; for (let d = a; d <= z; d = addD(d, 7)) W.push(DOW.map((_, i) => addD(d, i)));
+    if (ph()) { const L = by[ld] || []; return top + `<div class="lmg">${DOW.map(d => `<small>${d}</small>`).join('')}${W.flat().map(d => (d.slice(0, 7) !== lm ? '<span></span>' : `<button data-ld="${d}" class="${d === ld ? 'on' : ''}${d === NOW() ? ' td' : ''}${dow(d) > 5 ? ' su' : ''}" aria-pressed="${d === ld}"><b>${+d.slice(8)}</b><i class="${lwf ? 'x' : ''}">${(lwf ? (by[d] || []).length : cn[d] ? cn[d].size : 0) || ''}</i></button>`)).join('')}</div><div class="pgp">${DOW[dow(ld)]} ${dm(ld)}${cn[ld] ? `, ${cn[ld].size} on leave` : ''}</div>${L.map(lvChip).join('') || `<p class="none">${lwf ? `No ${lwf.toLowerCase()} leave` : 'No one on leave'}</p>`}`; }
+    return top + `<table class="lmt"><colgroup>${DOW.map((_, i) => `<col style="width:${i < 6 ? 15.9 : 4.6}%">`).join('')}</colgroup><thead><tr>${DOW.map(d => `<th>${d}</th>`).join('')}</tr></thead><tbody>${W.map(w => `<tr>${w.map((d, i) => `<td class="${i > 5 ? 'su' : ''}">${d.slice(0, 7) !== lm ? '' : `<div class="lmd${d === NOW() ? ' td' : ''}"><b>${+d.slice(8)}</b>${cn[d] ? `<em>${cn[d].size}${i > 5 ? '' : ' on leave'}</em>` : ''}</div>${(by[d] || []).map(lvChip).join('')}`}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
   const load0 = () => `<p class="none wt2">${bErr ? `${esc(bErr)} <button class="lk" data-n="R">Try again</button>` : 'Loading…'}</p>`;
   let keepY = 0;
   function page() {   // 重畫 Dealers／Sales 整頁
-    LV.hidden = true; W.hidden = false; rail();
+    LV.hidden = true; W.hidden = false; if (tb === 'D' && vw === 'A') vw = 'L'; if (lvv()) ldFix(); rail();
     if (tb === 'S' && !MODES(KEY[0]).some(([k]) => k === who)) who = KEY[0] === 'S' || vw === 'C' ? 'S' : 'T';
     if (!week) week = monday(NOW()); fixDay();
     W.innerHTML = `<div id="m">${fbar()}<div class="scr" id="sc"></div></div><div id="pad"></div>`; size(); draw(); loadB();
@@ -2489,7 +2528,7 @@ const NX = (() => {
   function draw() {
     const S = document.getElementById('sc'); if (!S || tb === 'V') return; if (!B) { S.innerHTML = load0(); return; }
     S.className = 'scr' + (vw === 'L' && (tb === 'D' ? ds.open : path.length) ? (tb === 'D' ? ' open' : ' op1') : '');
-    S.innerHTML = vw === 'C' ? (tb === 'S' ? calSales(KEY) : calDealers(KEY)) : tb === 'S' ? salesList(KEY) : dealerList(KEY);
+    S.innerHTML = lvv() ? lvDraw(KEY) : vw === 'C' ? (tb === 'S' ? calSales(KEY) : calDealers(KEY)) : tb === 'S' ? salesList(KEY) : dealerList(KEY);
     if (ph()) { S.className = 'scr'; S.innerHTML = pDraw(); const F = document.querySelector('#m>.fb'); h = pBar(); if (F._h !== h) { F.outerHTML = h; document.querySelector('#m>.fb')._h = h; } status(); size(); preload(); return fillPh(); }
     preload(); if (vw === 'L') { const R = S.querySelectorAll(':scope>table>tbody>tr'); if (R.length) R[R.length - 1].classList.add('z'); }
     stk(); fillPh();
@@ -2557,7 +2596,7 @@ const NX = (() => {
   }
 
   // ===== Sales 清單 =====
-  const lvEv = (e, d, ap, s) => { const x = LVB[e + '|' + d]; return x && x[0].includes(ap) && dow(d) < 5 && !HD.has(d) ? (s.includes('ev X') ? '' : s) + `<div class="ev V">On leave${x[1] ? '<i>Late</i>' : ''}</div>` : s; };
+  const lvEv = (e, d, ap, s) => { const x = LVB[e + '|' + d]; return x && x[0].includes(ap) && dow(d) < 6 && !HD.has(d) ? (s.includes('ev X') ? '' : s) + `<div class="ev V">On leave${x[1] ? '<i>Late</i>' : ''}</div>` : s; };
   const lvAll = (e, r) => { let n = 0; for (let d = r[0] < B.from ? B.from : r[0]; d <= r[1] && d <= NOW(); d = addD(d, 1)) { if (dow(d) > 4 || HD.has(d) || (d === NOW() && r[0] !== r[1])) continue; if ((LVB[e + '|' + d] || [])[0] !== 'AP') return 0; n++; } return n ? 1 : 0; };
   const E0 = () => Object.keys(P).filter(e => P[e][3]);
   const stat = (e, r) => {
@@ -2829,7 +2868,8 @@ const NX = (() => {
       if ((x = g('[data-ga]'))) return goAsk(x.dataset.ga); if ((x = g('[data-af]'))) { askF = x.dataset.af; return drawL(); } if ((x = g('[data-ak]'))) return doAsk(x.dataset.ak); if ((x = g('[data-qs]'))) { drafts[akK(akT)] = x.textContent; const a = LV.querySelector('.ak textarea'); a.value = x.textContent; a.focus(); return; }
       if ((x = g('[data-rm]'))) { x.disabled = true; x.textContent = 'Sending…'; try { const r = await api('lb_remind', { id: x.dataset.rm }); if (!r.ok) throw new Error(); ver = ''; load(true); } catch (er) { x.disabled = false; x.textContent = 'Try again'; } } return;
     }
-    if ((x = g('[data-view]'))) { const v = x.dataset.view; if (cf) { if (v === 'L') outList(); return; } if (v === 'C' && vw === 'L' && B) toCal(); vw = v; cp = null; path = []; ds.open = ''; page(); return top0(); } if ((x = g('[data-who]'))) { who = x.dataset.who; cp = null; if (cf && !cf.g) cf = null; path = []; sf = ''; page(); return top0(); }
+    if ((x = g('[data-view]'))) { const v = x.dataset.view; if (v === 'A') { cf = null; lx = ''; } if (cf) { if (v === 'L') outList(); return; } if (v === 'C' && vw === 'L' && B) toCal(); vw = v; cp = null; path = []; ds.open = ''; page(); return top0(); } if ((x = g('[data-who]'))) { who = x.dataset.who; cp = null; if (cf && !cf.g) cf = null; path = []; sf = ''; page(); return top0(); }
+    if ((x = g('[data-lm]'))) { const n = +x.dataset.lm; if (n && !mOk(n)) return; lm = n ? mAdd(lm, n) : mNow(); lx = ''; ldFix(); page(); return top0(); } if ((x = g('[data-lw]'))) { lwf = x.dataset.lw; lx = ''; return page(); } if ((x = g('[data-ld]'))) { ld = x.dataset.ld; lx = ''; return draw(); } if ((x = g('[data-lx]'))) { lx = lx === x.dataset.lx ? '' : x.dataset.lx; return draw(); }
     if (g('[data-cb]')) return outCal(); if (g('[data-cl]')) return outList(); if (g('[data-ca]')) { cp = cf = null; draw(); return top0(); }
     if ((x = g('[data-wk]'))) { week = addD(week, +x.dataset.wk); fixDay(); return draw(); }
     const was = tb === 'D' ? !!ds.open : path.length;
