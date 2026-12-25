@@ -2012,7 +2012,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.7.1', POLL = 10000;
+const BOARD_VERSION = '4.8', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2302,7 +2302,7 @@ const NX = (() => {
   const MU = '<span class="mu">–</span>', num = n => n.toLocaleString('en-US'), z0 = n => (n ? num(n) : MU), pl = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`, LIM = 5;
   const GR = g => `<span class="gr g${g}">${g}</span>`, TY = { New: 'N', Used: 'U', CV: 'C', TukTuk: 'T', Others: 'O' }, TYN = t => (TY[t] ? `<span class="ty t${TY[t]}">${t}</span>` : ''), chip = (t, c = '') => `<span class="c ${c}">${esc(t)}</span>`;
   const cols = a => '<colgroup>' + a.map(w => `<col${w ? ` style="width:${w}px"` : ''}>`).join('') + '</colgroup>';
-  let cp = null, on = false, tb = 'V', vw = 'L', KEY = '', per = 'This month', cus = null, week = '', who = 'T';
+  let cp = null, cf = null, on = false, tb = 'V', vw = 'L', KEY = '', per = 'This month', cus = null, week = '', who = 'T';
 
   // ===== 手機版（≤900px）：同一份資料和按鈕，換成直的排法 =====
   const ph = () => document.documentElement.clientWidth <= 900;
@@ -2312,9 +2312,9 @@ const NX = (() => {
     const [ro, se, tm] = KEY.split('|'), T = myTeams(), S = [...new Set(T.map(t => t[0]))], live = tb === 'V', cal = !live && vw === 'C', r = live ? range() : rg(), cur = live ? Object.keys(PR).find(k => PR[k] === preset) || 'Custom' : per;
     const sc = ro === 'S' ? [[KEY, 'Team ' + tm]] : (ro === 'H' ? [['H|All|All', 'All teams']] : []).concat((ro === 'H' ? S : [se]).flatMap(s => [[`${ro}|${s}|All`, 'Section ' + s], ...T.filter(t => t[0] === s).map(t => [`${ro}|${s}|${t}`, 'Team ' + t])]));
     const op = !live && !cal && (tb === 'D' ? ds.open : path.length), so = tb === 'D' ? [['2a', 'Grade A to N'], ['3d', 'Most visits'], ['3a', 'Fewest visits'], ['4d', 'Longest not visited'], ['0a', 'Name']] : [['3d', 'Most visits'], ['3a', 'Fewest visits'], ['2d', 'Most days out'], ['2a', 'Fewest days out'], ['1a', 'Name'], ['0a', 'Team']];
-    return `<div class="fb pf"><div class="pt1">${live && Q.back ? `<button data-back="1">‹ Back to ${Q.back.tb === 'D' ? 'Dealers' : 'Sales'}</button>` : cp && cal ? '<button data-cb="1">‹ Back to Live</button>' : '<button data-pt="1">‹ Portal</button>'}<em>TEST</em><span class="up1"></span><button class="rf" data-n="R" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.R[1]}</svg></button></div>`
+    return `<div class="fb pf"><div class="pt1">${live && Q.back ? `<button data-back="1">‹ Back to ${Q.back.tb === 'D' ? 'Dealers' : 'Sales'}</button>` : cp && cal ? '<button data-cb="1">‹ Back to Live</button>' : cf && cal ? '<button data-cl="1">‹ Back to list</button>' : '<button data-pt="1">‹ Portal</button>'}<em>TEST</em><span class="up1"></span><button class="rf" data-n="R" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.R[1]}</svg></button></div>`
       + (live ? pseg([['c', 'Check'], ['t', 'Team'], ['m', 'Map']], lt, 'lt') : pseg([['L', 'List'], ['C', 'Calendar']], vw, 'view'))
-      + `<div class="pse">${psel('key', sc, KEY)}${cal ? '' : psel('per', Object.keys(PR).map(k => [k, k]).concat([['Custom', 'Choose dates']]), cur)}${tb === 'S' && !cp ? psel('who', MODES(ro), who) : ''}</div>`
+      + `<div class="pse">${psel('key', sc, KEY)}${cal ? '' : psel('per', Object.keys(PR).map(k => [k, k]).concat([['Custom', 'Choose dates']]), cur)}${tb === 'S' && !cp && !(cf && cf.e) ? psel('who', MODES(ro), who) : ''}</div>`
       + (!cal && cur === 'Custom' ? `<div class="pdt">${[0, 1].map(i => `<input type="date" class="dt" data-dt="${i}" value="${r[i]}" max="${NOW()}" aria-label="${i ? 'To' : 'From'}">`).join('–')}</div>` : '')
       + (!live && !cal && !op ? `<div class="pse" style="margin-top:8px">${psel('sort', so, PO[tb === 'D' ? 'D' : who === 'L' ? 'L' : 'S']).replace(/<option([^>]*)>/g, '<option$1>Sort: ')}</div>` : '') + (cal ? pWeek() : '') + '</div>';
   }
@@ -2341,28 +2341,28 @@ const NX = (() => {
     const grp = (t, l) => { const a = add(l); return { id: 'g' + t, t, n: `${l.length} sales`, v: a.v, d: a.d / (l.length || 1), f: (a.d / (l.length || 1)).toFixed(1), p: p1(a.v, a.d) }; }, per1 = x => ({ id: 'e' + x.e, t: x.t, n: x.n, v: x.v, d: x.d, f: z0(x.d), p: lead ? z0(x.j) : p1(x.v, x.d), no: !x.d, s: P[x.e][2] === 'S' ? '' : RNN[P[x.e][2]] || '' });
     const R = (mode === 'X' ? [...new Set(teams.map(t => t[0]))].map(s => grp(s, Z.filter(x => x.t[0] === s))) : mode === 'T' ? teams.map(t => grp(t, Z.filter(x => x.t === t))) : Z.filter(x => !sf || (x.d > 0) === (sf === 'in')).map(per1)).sort((a, b) => cmpP(o, x => [x.t, x.n, x.d, x.v])(a, b) || b.d - a.d || (a.t + a.n < b.t + b.n ? -1 : 1)), bs = g ? A1.filter(x => P[x.e][2] !== 'S' && x.t === g).map(per1) : [];
     const n = (b, t, c = '') => `<span class="fl"><b class="${c}">${b}</b> ${t}</span>`, tile = (t, h) => `<div class="v"><small>${t}</small>${h}</div>`, fl = (k, c, b, t) => `<button class="fl ${sf === k ? 'on' : ''}" data-sf="${k}"><b class="${c}">${b}</b> ${t}</button>`;
-    return (g ? `<div class="pbc"><button data-up="${path.length - 1}">‹ ${path.length > 1 ? 'Section ' + path[0].slice(1) : who === 'X' ? 'All sections' : 'All teams'}</button><span>${g.length > 1 ? 'Team' : 'Section'} ${g}</span></div>` : `<div class="st6">${tile(lead ? 'Leaders' : 'Sales', fl('no', 're', A.no, 'no visit') + fl('in', 'gn', S.length - A.no, 'visited'))}${tile(lead ? 'Own dealer visits' : 'Dealer visits', n(num(A.v), 'visits'))}${lead ? tile('Joint visits', n(S.reduce((a, x) => a + x.j, 0), 'visits')) : tile('Visits per day out', n(p1(A.v, A.d), 'visits'))}${tile('Visits by team role', '<div class="ro3">' + n(num(A.r.L), 'lead') + n(num(A.r.T), 'target') + n(num(A.r.O), 'other') + '</div>')}</div><div class="pbc">${sf ? `${sf === 'no' ? 'No visit' : 'Visited'}: ${R.length}<button data-sf="${sf}">Show all</button>` : mode === 'S' ? R.length + ' sales' : pl(R.length, { X: 'section', T: 'team', L: 'leader' }[mode])}</div>`)
+    return (g ? `<div class="pbc"><button data-up="${path.length - 1}">‹ ${path.length > 1 ? 'Section ' + path[0].slice(1) : who === 'X' ? 'All sections' : 'All teams'}</button><span>${g.length > 1 ? 'Team' : 'Section'} ${g}</span></div>` : `<div class="st6">${tile(lead ? 'Leaders' : 'Sales', fl('no', 're', A.no, 'no visit') + fl('in', 'gn', S.length - A.no, 'visited'))}${tile(lead ? 'Own visits' : 'Visits', n(num(A.v), 'visits'))}${lead ? tile('Joint visits', n(S.reduce((a, x) => a + x.j, 0), 'visits')) : tile('Visits per day out', n(p1(A.v, A.d), 'visits'))}${tile('Visits by team role', '<div class="ro3">' + n(num(A.r.L), 'lead') + n(num(A.r.T), 'target') + n(num(A.r.O), 'other') + '</div>')}</div><div class="pbc">${sf ? `${sf === 'no' ? 'No visit' : 'Visited'}: ${R.length}<button data-sf="${sf}">Show all</button>` : mode === 'S' ? R.length + ' sales' : pl(R.length, { X: 'section', T: 'team', L: 'leader' }[mode])}</div>`)
       + `<div class="pl2"><div class="pr3 S hd"><span>${mode === 'X' ? 'Section' : 'Team'}</span><span>${lead ? 'Leader' : 'Sales'}</span><span class="r">Days out</span><span class="r">${lead ? 'Own visits' : 'Visits'}</span><span class="r">${lead ? 'Joint visits' : 'Per day'}</span></div>${bs.concat(R).map(x => `<div class="pr3 S dl ${x.no && !x.s ? 'no' : ''}" data-id="${esc(x.id)}" data-l="${path.length}" role="button" tabindex="0">${chip(x.t, 'pl0')}<span><b>${esc(x.n)}</b>${x.s ? `<small>${x.s}</small>` : ''}</span><span class="r">${x.f}</span><span class="r">${z0(x.v)}</span><span class="r">${x.p}</span></div>`).join('')}</div>`;
   }
   function pPerson(o, r) {
     const m = new Map(); for (const x of V) if (x.e === o.e && inR(x.t, r)) { const k = x.k + '|' + x.j + '|' + x.w, q = m.get(k) || { k: x.k, j: x.j, w: x.w, n: 0, l: '' }; q.n++; if (x.t > q.l) { q.l = x.t; q.x = x; } m.set(k, q); }
     const gi = q => (q.k === 'CUST' ? 9 : 'ABCN'.indexOf(DR[q.k][1])), L = [...m.values()].sort((p, q) => gi(p) - gi(q) || (p.l < q.l ? 1 : -1)), nb = (h, t) => `<div>${h}${t}</div>`, b = (v, t) => nb(`<b>${v}</b>`, t), up = path.length - 1, pr = path[up - 1];
-    return `<div class="pbc"><button data-up="${up}">‹ ${pr ? (pr.length > 2 ? 'Team ' : 'Section ') + pr.slice(1) : who === 'L' ? 'All leaders' : 'All sales'}</button></div><div class="pcd"><h3>${esc(o.n)} ${chip(o.t, 'pl0')}</h3><div class="pn4">${b(o.d, 'days out')}${b(o.v, 'visits')}${P[o.e][2] === 'S' ? b(p1(o.v, o.d), 'per day') : b(o.j, 'joint visits')}</div><h5>Visits by dealer grade</h5><div class="pn4">${['A', 'B', 'C', 'N'].map(g => nb(`${GR(g)}<b>${z0(o.g[g])}</b>`, '')).join('')}</div><h5>Visits by team role</h5><div class="pn4">${b(z0(o.r.L), 'lead')}${b(z0(o.r.T), 'target')}${b(z0(o.r.O), 'other')}</div></div>`
+    return `<div class="pbc"><button data-up="${up}">‹ ${pr ? (pr.length > 2 ? 'Team ' : 'Section ') + pr.slice(1) : who === 'L' ? 'All leaders' : 'All sales'}</button></div><div class="pcd"><h3>${esc(o.n)} ${chip(o.t, 'pl0')}</h3><div class="pn4">${b(o.d, 'days out')}${b(o.v, 'visits')}${P[o.e][2] === 'S' ? b(p1(o.v, o.d), 'per day') : b(o.j, 'joint visits')}${b(z0(o.c), o.c === 1 ? 'customer' : 'customers')}</div><h5>Visits by dealer grade</h5><div class="pn4">${['A', 'B', 'C', 'N'].map(g => nb(`${GR(g)}<b>${z0(o.g[g])}</b>`, '')).join('')}</div><h5>Visits by team role</h5><div class="pn4">${b(z0(o.r.L), 'lead')}${b(z0(o.r.T), 'target')}${b(z0(o.r.O), 'other')}</div></div>`
       + `<div class="pl2"><div class="pr3 V hd"><span>Type</span><span>Dealer</span><span></span><span class="r">No.</span><span class="r">Last visit</span></div>${L.map(q => { const c = q.k === 'CUST', d = DR[q.k], ro = c ? 'O' : role(q.k, o.t); return `<div class="pr3 V">${KD(c)}<span>${c ? MU : `<button class="lk" data-dl="${esc(q.k)}">${esc(d[0])}</button>`}${ro === 'O' && !q.j ? '' : `<small>${[ro === 'L' ? 'Lead' : ro === 'T' ? 'Target' : '', q.j ? 'joined ' + esc((P[q.w] || ['–'])[0]) : ''].filter(Boolean).join(', ')}</small>`}</span>${c ? '<span></span>' : GR(d[1])}<span class="r">${q.n}</span><span class="r"><button class="lk"${vr(q.x)}>${dd(q.l)}</button></span></div>`; }).join('') || `<div class="pr3">No visits, ${perL()}</div>`}</div>`;
   }
   const pEv = (x, c, h) => ev(x, c, h);
   function pCalS(K) {
-    const now = NOW(), am = kh().getUTCHours() < 12, wk = dow(day) < 5 && !HD.has(day) && day >= B.from, E = E0().filter(e => inScope(P[e][1], K) && (P[e][2] === 'S') === (who !== 'L') && (!cp || e === cp.e)).sort((a, b) => (P[a][1] < P[b][1] ? -1 : P[a][1] > P[b][1] ? 1 : P[a][0] < P[b][0] ? -1 : 1)), X = {}; for (const x of V) if (x.t.startsWith(day) && P[x.e][3]) { const k = x.e + (x.t.slice(11, 13) < '12' ? 'A' : 'P'); (X[k] = X[k] || []).push(x); }
+    const now = NOW(), am = kh().getUTCHours() < 12, wk = dow(day) < 5 && !HD.has(day) && day >= B.from, E = E0().filter(e => inScope(P[e][1], K) && (P[e][2] === 'S') === (who !== 'L') && (!cp || e === cp.e) && inF(e)).sort((a, b) => (P[a][1] < P[b][1] ? -1 : P[a][1] > P[b][1] ? 1 : P[a][0] < P[b][0] ? -1 : 1)), X = {}; for (const x of V) if (x.t.startsWith(day) && P[x.e][3]) { const k = x.e + (x.t.slice(11, 13) < '12' ? 'A' : 'P'); (X[k] = X[k] || []).push(x); }
     let h = '', g = ''; for (const e of E) { const [n, t] = P[e]; if (t !== g) { h += `<div class="pgp">${isT(t) ? 'Team ' : 'Section '}${esc(t)}</div>`; g = t; }
       h += `<div class="pdy"><b>${esc(n)}</b>${[...'AP'].map(ap => { let s = (X[e + ap] || []).map(x => pEv(x, x.k === 'CUST' ? 'C' : role(x.k, t), (x.j ? `<em>with ${esc((P[x.w] || ['–'])[0])}</em>` : '') + (x.k === 'CUST' ? `<span class="gn2">${KD(1)}</span>` : gn(x.k)))).join(''); if (!s && wk && (day < now || (ap === 'A' && !am))) s = MP.has(`${e}|${day}|${ap}`) ? '<div class="ev M">Mapping only</div>' : who !== 'L' ? '<div class="ev X">No visit</div>' : ''; return `<div class="ap1"><span>${ap}M</span><div>${s || MU}</div></div>`; }).join('')}</div>`; }
     return `<div class="lg2"><span><i class="k L"></i>Lead</span><span><i class="k T"></i>Target</span><span><i class="k O"></i>Other</span><span><i class="k C"></i>Customer</span></div>${h}`;
   }
   function pCalD(K) {
     const al = K.split('|')[1] === 'All', X = {}; for (const x of V) if (!x.j && x.t.startsWith(day)) (X[x.k] = X[x.k] || []).push(x);
-    const A = Object.keys(DR).filter(k => (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))), L = A.filter(k => X[k]).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
+    const A = Object.keys(DR).filter(k => cf ? k === cf.k : (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))), L = A.filter(k => X[k]).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
     return `<div class="lg2"><span><i class="k L"></i>Lead team</span><span><i class="k T"></i>Target team</span><span><i class="k O"></i>Other team</span></div><div class="pgp">${L.length} of ${pl(A.length, 'dealer')} visited</div>${L.map(k => `<div class="pdy"><b>${gn(k)}</b>${X[k].map(x => pEv(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</div>`).join('')}`;
   }
-  const pDraw = () => (vw === 'C' ? (tb === 'S' ? pCalS(KEY) : pCalD(KEY)) : tb === 'S' ? pSales(KEY) : pDealers(KEY));
+  const pDraw = () => (vw === 'C' ? (cf ? `<div class="pbc"><span>${esc(cf.n)}</span><button data-ca="1">${allN()}</button></div>` : '') + (tb === 'S' ? pCalS(KEY) : pCalD(KEY)) : tb === 'S' ? pSales(KEY) : pDealers(KEY));
 
   // ----- 資料：lb_board -----
   let B = null, P = {}, V = [], DR = {}, GT = {}, VS = {}, MP = new Set(), HD = new Set(), bAt = 0, bErr = '', bBusy = false;
@@ -2381,7 +2381,7 @@ const NX = (() => {
     catch (e) { if (e.message !== 'login') { bErr = 'Could not load.'; if (!B && tb !== 'V') page(); } }
     bAt = Date.now(); bBusy = false;
   }
-  function clear() { cp = null; Q.gx.clear(); B = null; P = {}; V = []; DR = {}; GT = {}; VS = {}; KEY = ''; bAt = 0; tb = 'V'; Object.assign(Q, { team: '', emp: '', v: '', ht: 'no', lf: '', back: null }); path = []; ds.open = ''; drafts = {}; pv = null; }
+  function clear() { cp = cf = null; Q.gx.clear(); B = null; P = {}; V = []; DR = {}; GT = {}; VS = {}; KEY = ''; bAt = 0; tb = 'V'; Object.assign(Q, { team: '', emp: '', v: '', ht: 'no', lf: '', back: null }); path = []; ds.open = ''; drafts = {}; pv = null; }
 
   // ----- 範圍：H＝全部、M＝自己的 Section、S＝自己的 Team -----
   const tOf = p => p.t || p.s, isT = t => /^[A-Z]-\d/.test(t);
@@ -2506,11 +2506,11 @@ const NX = (() => {
   const E0 = () => Object.keys(P).filter(e => P[e][3]);
   const stat = (e, r) => {
     const t = P[e][1], o = { e, n: P[e][0], t, v: 0, c: 0, j: 0, g: { A: 0, B: 0, C: 0, N: 0 }, r: { L: 0, T: 0, O: 0 }, days: new Set(), co: new Set() };
-    for (const x of V) if (x.e === e && inR(x.t, r)) { o.days.add(x.t.slice(0, 10)); if (x.j) { o.j++; if (x.w) o.co.add(x.w); } else if (x.k === 'CUST') o.c++; else { o.v++; o.g[DR[x.k][1]]++; o.r[role(x.k, t)]++; } }
+    for (const x of V) if (x.e === e && inR(x.t, r)) { o.days.add(x.t.slice(0, 10)); if (x.j) { o.j++; if (x.w) o.co.add(x.w); } else if (x.k === 'CUST') { o.v++; o.c++; } else { o.v++; o.g[DR[x.k][1]]++; o.r[role(x.k, t)]++; } }
     o.d = o.days.size; return o;
   };
   const add = l => l.reduce((a, o) => { a.v += o.v; a.d += o.d; a.c += o.c; for (const g in a.g) a.g[g] += o.g[g]; for (const r in a.r) a.r[r] += o.r[r]; if (!o.d) a.no++; return a; }, { v: 0, d: 0, c: 0, no: 0, g: { A: 0, B: 0, C: 0, N: 0 }, r: { L: 0, T: 0, O: 0 } });
-  const p1 = (a, b) => (a && b ? (a / b).toFixed(1) : MU), mid = o => ['A', 'B', 'C', 'N'].map((g, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.g[g])}</td>`).join('') + ['L', 'T', 'O'].map((r, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.r[r])}</td>`).join('') + `<td class="n q tt bl">${z0(o.v)}</td>`;
+  const p1 = (a, b) => (a && b ? (a / b).toFixed(1) : MU), mid = o => ['A', 'B', 'C', 'N'].map((g, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.g[g])}</td>`).join('') + ['L', 'T', 'O'].map((r, i) => `<td class="n q${i ? '' : ' bl'}">${z0(o.r[r])}</td>`).join('') + `<td class="n q bl">${z0(o.c)}</td><td class="n q tt bl">${z0(o.v)}</td>`;
   function dealersOf(e, r) {   // 一個人去過的車商
     const t = P[e][1], m = new Map(); for (const x of V) if (x.e === e && inR(x.t, r)) { const k = x.k + '|' + x.j + '|' + x.w, o = m.get(k) || { k: x.k, j: x.j, w: x.w, n: 0, l: '' }; o.n++; if (x.t > o.l) { o.l = x.t; o.x = x; } m.set(k, o); }
     const gi = o => (o.k === 'CUST' ? 9 : 'ABCN'.indexOf(DR[o.k][1])), L = [...m.values()].sort((p, q) => gi(p) - gi(q) || (p.l < q.l ? 1 : -1)); if (!L.length) return '<p class="none">No visits in this period</p>';
@@ -2520,10 +2520,10 @@ const NX = (() => {
   let ord = {}, path = [], sf = ''; const ok0 = () => who + (sf ? 'f' : '');
   function salesList(K) {   // Section／Team／業務員各一列，展開的列接在同一張表下面
     const r = rg(), lead = who === 'L', tree = !sf && (who === 'X' || who === 'T'), E = E0().filter(e => inScope(P[e][1], K)), ST1 = {}; for (const e of E) ST1[e] = stat(e, r);
-    const S = E.filter(e => (P[e][2] !== 'S') === lead).map(e => ST1[e]), A = add(S), mv = o => [...Object.values(o.g), ...Object.values(o.r), o.v], teamsOf = [...new Set(E.map(e => P[e][1]).filter(isT))].sort();
+    const S = E.filter(e => (P[e][2] !== 'S') === lead).map(e => ST1[e]), A = add(S), mv = o => [...Object.values(o.g), ...Object.values(o.r), o.c, o.v], teamsOf = [...new Set(E.map(e => P[e][1]).filter(isT))].sort();
     const o = ord[ok0()] = ord[ok0()] || { c: tree || lead || sf ? 0 : 3, a: tree || lead || !!sf };
     const sb = (i, n, t) => `<button class="fl ${o.c === i && !o.a ? 'on' : ''}" data-sc="${i}"><b>${n}</b> ${t}</button>`, card = (t, h) => `<div class="v"><small>${t}</small>${h}</div>`, vis = S.length - A.no;
-    const cards = `<div class="st6">${card((lead ? 'Leaders, ' : 'Sales, ') + perL(), `<button class="fl ${sf === 'no' ? 'on' : ''}" data-sf="no"><b class="re">${A.no}</b> no visit</button><button class="fl ${sf === 'in' ? 'on' : ''}" data-sf="in"><b class="gn">${vis}</b> visited</button><div class="pb"><i style="width:${100 * A.no / (S.length || 1)}%"></i><i></i></div>`)}${card(lead ? 'Own dealer visits' : 'Dealer visits', sb(3, num(A.v), 'visits'))}${lead ? card('Joint visits', sb(4, S.reduce((a, x) => a + x.j, 0), 'visits')) : card('Visits per day out', sb(4, p1(A.v, A.d), 'visits'))}${card('Visits by team role', [['L', 'lead'], ['T', 'target'], ['O', 'other']].map(([k, t], i) => sb((lead ? 10 : 9) + i, num(A.r[k]), t)).join(''))}</div>`;
+    const cards = `<div class="st6">${card((lead ? 'Leaders, ' : 'Sales, ') + perL(), `<button class="fl ${sf === 'no' ? 'on' : ''}" data-sf="no"><b class="re">${A.no}</b> no visit</button><button class="fl ${sf === 'in' ? 'on' : ''}" data-sf="in"><b class="gn">${vis}</b> visited</button><div class="pb"><i style="width:${100 * A.no / (S.length || 1)}%"></i><i></i></div>`)}${card(lead ? 'Own visits' : 'Visits', sb(3, num(A.v), 'visits'))}${lead ? card('Joint visits', sb(4, S.reduce((a, x) => a + x.j, 0), 'visits')) : card('Visits per day out', sb(4, p1(A.v, A.d), 'visits'))}${card('Visits by team role', [['L', 'lead'], ['T', 'target'], ['O', 'other']].map(([k, t], i) => sb((lead ? 10 : 9) + i, num(A.r[k]), t)).join(''))}</div>`;
     const days = n => (tree ? n + '<i class="d0">.0</i>' : n);
     const person = (x, tag = '') => ({ id: 'e' + x.e, top: !!tag, v: lead ? [x.t, x.n, x.d, x.v, x.j, x.co.size, ...mv(x)] : [x.t, x.n, x.d, x.v, x.d ? x.v / x.d : -1, ...mv(x)], cl: (tag ? 'ld ' : '') + (x.d || tag ? '' : 'no'), leaf: x.e, name: x.n,
       c: `<td>${chip(x.t, 'pl0')}</td><td class="nm">${esc(x.n)}${tag ? `<span class="tag">${tag}</span>` : ''}</td><td class="n q bl ${x.d ? '' : 'zr'}">${days(x.d)}</td><td class="n q">${z0(x.v)}</td>` + (lead ? `<td class="n q">${z0(x.j)}</td><td class="n q">${z0(x.co.size)}</td>` : `<td class="n q">${p1(x.v, x.d)}</td>`) + mid(x) });
@@ -2536,13 +2536,13 @@ const NX = (() => {
     let h = ''; const crumb = [], deep = path.length, emit = (l, lv, inn) => { for (const x of srt(l, lv > 0)) {
       const op = path[lv] === x.id && inn; if (op) crumb.push([lv, x.leaf ? x.name : x.id.length > 2 ? x.id.slice(1) : 'Section ' + x.id.slice(1)]); if (deep && !op && !(inn && lv >= deep)) continue;
       h += `<tr class="dl ${x.cl} v${lv} ${op ? 'pick' : ''}" data-id="${esc(x.id)}" data-l="${lv}" tabindex="0">${x.c}</tr>`;
-      if (op) { if (x.kids) emit(x.kids(), lv + 1, true); else h += `<tr class="exp"><td colspan="${lead ? 14 : 13}">${dealersOf(x.leaf, r)}</td></tr>`; } } };
+      if (op) { if (x.kids) emit(x.kids(), lv + 1, true); else h += `<tr class="exp"><td colspan="${lead ? 15 : 14}">${dealersOf(x.leaf, r)}</td></tr>`; } } };
     emit(top, 0, true); const n = top.length;
     const cnt = sf ? `${sf === 'no' ? 'No visit' : 'Visited'}: ${lead ? pl(n, 'leader') : n + ' sales'}<button data-sf="${sf}">Show all</button>` : who === 'X' ? pl(n, 'section') : who === 'T' ? pl(n, 'team') : lead ? pl(n, 'leader') : n + ' sales';
     const root = sf ? (sf === 'no' ? 'No visit' : 'Visited') : { X: 'All sections', T: 'All teams', S: 'All sales', L: 'All leaders' }[who], bc = crumb.length ? `<button data-up="0">${root}</button>` + crumb.map(([l, t], i) => '<i>›</i>' + (i === crumb.length - 1 ? `<span>${esc(t)}</span>` : `<button data-up="${l + 1}">${esc(t)}</button>`)).join('') : cnt;
-    const hs = (lead ? ['Team', 'Leader', 'Days out', 'Own visits', 'Joint visits', 'Sales joined'] : [who === 'X' && !sf ? 'Section' : 'Team', 'Sales', 'Days out', 'Visits', 'Per day']), n1 = hs.length, H = hs.concat(['A', 'B', 'C', 'N', 'Lead', 'Target', 'Other', 'Visits']).map((t, i) => th(t, i, o, i < 2, i === 2 || i === n1 || i === n1 + 4 || i === n1 + 7 ? 'bl' : '')).join('');
-    return (crumb.length ? '' : cards) + `<table class="sl">${cols(lead ? [84, 280, 100, 110, 110, 110, 86, 86, 86, 86, 96, 96, 96, 100] : [84, 280, 120, 110, 110, 96, 96, 96, 96, 106, 106, 106, 110])}<thead><tr class="g"><th colspan="2" id="cnt" class="bc">${bc}</th><th class="bl gL" colspan="${lead ? 4 : 3}">Activity</th><th class="bl gO" colspan="4">Visits by dealer grade</th><th class="bl gT" colspan="3">Visits by team role</th><th class="bl gO">Total</th></tr><tr>${H}</tr></thead><tbody>${h}</tbody></table>`
-      + (crumb.length ? '' : `<p class="lg">Check-in started 11 Dec. &nbsp; Days out: days with at least one visit${tree ? ' (section and team rows: average per sales)' : ''}. &nbsp; Visits: dealers only, customers and joint visits are listed when you open a person. &nbsp; ${tree ? 'Section and team totals count sales only, not leaders. &nbsp; ' : ''}Team role: Lead or Target when the person's own team is lead or target team of the dealer, Other when it is neither.</p>`);
+    const hs = (lead ? ['Team', 'Leader', 'Days out', 'Own visits', 'Joint visits', 'Sales joined'] : [who === 'X' && !sf ? 'Section' : 'Team', 'Sales', 'Days out', 'Visits', 'Per day']), n1 = hs.length, H = hs.concat(['A', 'B', 'C', 'N', 'Lead', 'Target', 'Other', 'Visits', 'Visits']).map((t, i) => th(t, i, o, i < 2, i === 2 || i === n1 || i === n1 + 4 || i >= n1 + 7 ? 'bl' : '')).join('');
+    return (crumb.length ? '' : cards) + `<table class="sl">${cols(lead ? [84, 250, 90, 100, 100, 112, 82, 82, 82, 82, 90, 90, 90, 100, 100] : [84, 260, 108, 104, 104, 90, 90, 90, 90, 98, 98, 98, 104, 104])}<thead><tr class="g"><th colspan="2" id="cnt" class="bc">${bc}</th><th class="bl gL" colspan="${lead ? 4 : 3}">Activity</th><th class="bl gO" colspan="4">Visits by dealer grade</th><th class="bl gT" colspan="3">Visits by team role</th><th class="bl gO">Customer</th><th class="bl gO">Total</th></tr><tr>${H}</tr></thead><tbody>${h}</tbody></table>`
+      + (crumb.length ? '' : `<p class="lg">Check-in started 11 Dec. &nbsp; Days out: days with at least one visit${tree ? ' (section and team rows: average per sales)' : ''}. &nbsp; Visits: dealers and customers, joint visits are not included. &nbsp; Grade and team role: dealers only. &nbsp; ${tree ? 'Section and team totals count sales only, not leaders. &nbsp; ' : ''}Team role: Lead or Target when the person's own team is lead or target team of the dealer, Other when it is neither.</p>`);
   }
 
   // ===== Calendar =====
@@ -2550,19 +2550,19 @@ const NX = (() => {
   const bar = () => `<div class="wk"><button data-wk="-7" ${week <= monday(B.from) ? 'disabled' : ''} aria-label="Previous week">‹</button><b>${dd(week)} – ${dd(addD(week, 6))}</b><button data-wk="7" ${week >= monday(NOW()) ? 'disabled' : ''} aria-label="Next week">›</button>${tb === 'S' ? '<span class="lg2"><i class="k L"></i>Lead dealer<i class="k T"></i>Target dealer<i class="k O"></i>Other dealer<i class="k C"></i>Customer</span>' : '<span class="lg2"><i class="k L"></i>Lead team<i class="k T"></i>Target team<i class="k O"></i>Other team</span>'}</div>`;
   const ev = (x, c, h) => `<div class="ev ${c}"${x.id ? vr(x) + ' tabindex="0" role="button"' : ''}><b>${x.t.slice(11)}</b>${h}</div>`, gn = (k, n) => `<span class="gn2">${GR(DR[k][1])}<i>${esc(n || DR[k][0])}</i></span>`;
   function calSales(K) {
-    const DS = DOW.map((_, i) => addD(week, i)), now = NOW(), am = kh().getUTCHours() < 12, E = E0().filter(e => inScope(P[e][1], K) && (P[e][2] === 'S') === (who !== 'L') && (!cp || e === cp.e)).sort((a, b) => (P[a][1] < P[b][1] ? -1 : P[a][1] > P[b][1] ? 1 : P[a][0] < P[b][0] ? -1 : 1)), X = {};
+    const DS = DOW.map((_, i) => addD(week, i)), now = NOW(), am = kh().getUTCHours() < 12, E = E0().filter(e => inScope(P[e][1], K) && (P[e][2] === 'S') === (who !== 'L') && (!cp || e === cp.e) && inF(e)).sort((a, b) => (P[a][1] < P[b][1] ? -1 : P[a][1] > P[b][1] ? 1 : P[a][0] < P[b][0] ? -1 : 1)), X = {};
     for (const x of V) { const d = x.t.slice(0, 10); if (d >= DS[0] && d <= DS[6] && P[x.e][3]) { const k = x.e + d + (x.t.slice(11, 13) < '12' ? 'A' : 'P'); (X[k] = X[k] || []).push(x); } }
     let h = '', lt = ''; for (const e of E) { const [n, t] = P[e]; if (t !== lt) { h += `<tr class="tb"><td colspan="9">${esc(isT(t) ? 'Team ' + t : 'Section ' + t)}</td></tr>`; lt = t; }
       for (const ap of 'AP') h += `<tr class="${ap === 'A' ? 'am1' : 'pm1'}">${ap === 'A' ? `<td rowspan="2" class="nm"><span class="sk">${esc(n)}</span></td>` : ''}<td class="ap"><span class="sk">${ap}M</span></td>` + DS.map((d, i) => {
         let s = (X[e + d + ap] || []).map(x => ev(x, x.k === 'CUST' ? 'C' : role(x.k, t), (x.j ? `<em>with ${esc((P[x.w] || ['–'])[0])}</em>` : '') + (x.k === 'CUST' ? `<span class="gn2">${KD(1)}</span>` : gn(x.k)))).join('');
         if (!s && i < 5 && !HD.has(d) && d >= B.from && (d < now || (d === now && ap === 'A' && !am))) s = MP.has(`${e}|${d}|${ap}`) ? '<div class="ev M">Mapping only</div>' : who !== 'L' ? '<div class="ev X">No visit</div>' : '';
         return `<td class="bl ${d === now ? 'tdy' : ''}">${s}</td>`; }).join('') + '</tr>'; }
-    return (cp ? `<div class="cc"><button class="b" data-cb="1">‹ Back to Live</button><button data-ca="1">All ${who === 'L' ? 'leaders' : 'sales'}</button><i>›</i><b>${esc(cp.n)}</b></div>` : '') + bar() + `<table class="cal">${cols([196, 46, ...DS.map(() => 0)])}${calHead(`<th>${who === 'L' ? 'Leader' : 'Sales'}</th><th></th>`, DS)}<tbody>${h}</tbody></table>`;
+    return (cp ? `<div class="cc"><button class="b" data-cb="1">‹ Back to Live</button><button data-ca="1">All ${who === 'L' ? 'leaders' : 'sales'}</button><i>›</i><b>${esc(cp.n)}</b></div>` : cfBar()) + bar() + `<table class="cal">${cols([196, 46, ...DS.map(() => 0)])}${calHead(`<th>${who === 'L' ? 'Leader' : 'Sales'}</th><th></th>`, DS)}<tbody>${h}</tbody></table>`;
   }
   function calDealers(K) {
     const DS = DOW.map((_, i) => addD(week, i)), al = K.split('|')[1] === 'All', X = {}, now = NOW(); for (const x of V) { const d = x.t.slice(0, 10); if (!x.j && d >= DS[0] && d <= DS[6]) (X[x.k + d] = X[x.k + d] || []).push(x); }
-    const L = Object.keys(DR).filter(k => (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
-    return bar() + `<table class="cal">${cols([320, ...DS.map(() => 0)])}${calHead(`<th>${pl(L.length, 'dealer')}</th>`, DS)}<tbody>${L.map(k => `<tr class="dr"><td class="nm"><span class="sk">${gn(k)}</span></td>${DS.map(d => `<td class="bl ${d === now ? 'tdy' : ''}">${(X[k + d] || []).map(x => ev(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const L = Object.keys(DR).filter(k => cf ? k === cf.k : (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
+    return cfBar() + bar() + `<table class="cal">${cols([320, ...DS.map(() => 0)])}${calHead(`<th>${pl(L.length, 'dealer')}</th>`, DS)}<tbody>${L.map(k => `<tr class="dr"><td class="nm"><span class="sk">${gn(k)}</span></td>${DS.map(d => `<td class="bl ${d === now ? 'tdy' : ''}">${(X[k + d] || []).map(x => ev(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 
   // ===== 照片：一次最多 2 批、每批 3 筆；PICS 跟手機版共用 =====
@@ -2720,17 +2720,28 @@ const NX = (() => {
   // ----- 換頁 -----
   const clr = () => { Q.emp = ''; Q.v = ''; };
   function openV(ref) { const [id, e, d] = ref.split('~'); if (ph() && lt === 'm') lt = 't'; DW.hidden = true; if (tb !== 'V') { Q.back = { tb, vw, KEY }; keepY = scrollY; tb = 'V'; Q.team = ''; Q.lf = ''; Q.emp = e; Q.v = id; scrollTo(0, 0); return setRange('custom', d); } if (Q.v === id && Q.emp === e) Q.v = ''; else { Q.emp = e; Q.v = id; } drawL(); }
-  function live() { cp = null; clr(); Object.assign(Q, { team: '', ht: 'no', lf: '', back: null }); tb = 'V'; DW.hidden = true; scrollTo(0, 0); setRange('today'); }
+  function live() { cp = cf = null; clr(); Object.assign(Q, { team: '', ht: 'no', lf: '', back: null }); tb = 'V'; DW.hidden = true; scrollTo(0, 0); setRange('today'); }
   function backV() { const b = Q.back; Q.back = null; const same = b.KEY === KEY; tb = b.tb; vw = b.vw; if (same && document.getElementById('sc')) { LV.hidden = true; W.hidden = false; rail(); size(); draw(); } else page(); scrollTo(0, keepY); loadB(); }
   // Live 的 Calendar 按鈕：到選的日期最後一天那一週，只看這個人；可以回到原本的畫面
-  function goCal() { const p = ST[Q.emp]; if (!p) return; cp = { w: vw, e: p.e, n: p.n, r: p.r, s: [preset, from, to], q: { emp: Q.emp, v: Q.v, team: Q.team, lf: Q.lf, ht: Q.ht, back: Q.back } }; Q.back = null; const a = monday(D.to); tb = 'S'; vw = 'C'; week = a < monday(LB1) ? monday(LB1) : a; who = p.r === 'S' ? 'S' : 'L'; path = []; page(); top0(); }
-  function outCal() { const c = cp; cp = null; vw = c.w; Object.assign(Q, c.q); tb = 'V'; scrollTo(0, 0); from = c.s[1]; to = c.s[2]; setRange(c.s[0]); }
+  function goCal() { const p = ST[Q.emp]; if (!p) return; cp = { f: cf, w: vw, e: p.e, n: p.n, r: p.r, s: [preset, from, to], q: { emp: Q.emp, v: Q.v, team: Q.team, lf: Q.lf, ht: Q.ht, back: Q.back } }; Q.back = null; cf = null; const a = monday(D.to); tb = 'S'; vw = 'C'; week = a < monday(LB1) ? monday(LB1) : a; who = p.r === 'S' ? 'S' : 'L'; path = []; page(); top0(); }
+  // List 點開後按 Calendar：cf 記住點開的是誰（e 人、g Team／Section、k 車商）和原本的 List，先看所選期間最後一天那一週
+  function toCal() {
+    const id = path[path.length - 1] || '', o = { path, sf, who, fk: ds.fk, open: ds.open }, end = rg()[1] < NOW() ? rg()[1] : NOW(); let c = null;
+    if (tb === 'D') { if (ds.open) c = { k: ds.open, n: DR[ds.open][0] }; }
+    else if (id[0] === 'e') { const p = P[id.slice(1)]; c = { e: id.slice(1), n: p[0], w: p[2] === 'S' ? 'S' : 'L' }; }
+    else if (id && E0().some(e => inScope(P[e][1], KEY) && !inG(e, id.slice(1)))) c = { g: id.slice(1), n: (id.length > 2 ? 'Team ' : 'Section ') + id.slice(1), w: 'S' };
+    if (!c) return; cf = Object.assign(c, { o }); if (c.w) who = c.w; day = end; const a = monday(end); week = a < monday(B.from) ? monday(B.from) : a;
+  }
+  function outList() { const o = cf.o; cf = null; vw = 'L'; ({ path, sf, who } = o); ds.fk = o.fk; ds.open = o.open; page(); top0(); }
+  const inG = (e, g) => (g.length > 1 ? P[e][1] === g : P[e][1][0] === g), inF = e => !cf || (cf.e ? e === cf.e : !cf.g || inG(e, cf.g)), allN = () => 'All ' + (tb === 'D' ? 'dealers' : who === 'L' ? 'leaders' : 'sales');
+  const cfBar = () => (cf ? `<div class="cc"><button class="b" data-cl="1">‹ Back to list</button><button data-ca="1">${allN()}</button><i>›</i><b>${esc(cf.n)}</b></div>` : '');
+  function outCal() { const c = cp; cp = null; cf = c.f; vw = c.w; Object.assign(Q, c.q); tb = 'V'; scrollTo(0, 0); from = c.s[1]; to = c.s[2]; setRange(c.s[0]); }
   function nav(n) {
     if (n === 'R') { bErr = ''; load('all'); if (tb !== 'V' || B) loadB(true); if (tb !== 'V' && !B) draw(); return; }
     if (n === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} return; }
     if (n === 'O') { const s = session; signOut(); if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); return; }
-    DW.hidden = true; if (n === 'V') return live(); if (Q.back && Q.back.tb === n && tb === 'V') return backV(); if (n === tb) { cp = null; path = []; ds.open = ''; return openTo(0, 0); } if (tb === 'V' && !D) return;
-    cp = null; tb = n; Q.back = null; path = []; ds.open = ''; page(); top0();
+    DW.hidden = true; if (n === 'V') return live(); if (Q.back && Q.back.tb === n && tb === 'V') return backV(); if (n === tb) { cp = cf = null; path = []; ds.open = ''; return openTo(0, 0); } if (tb === 'V' && !D) return;
+    cp = cf = null; tb = n; Q.back = null; path = []; ds.open = ''; page(); top0();
   }
   function act1(q) {
     const i = q.indexOf(':'), a = i < 0 ? q : q.slice(0, i), v = i < 0 ? '' : q.slice(i + 1);
@@ -2747,15 +2758,15 @@ const NX = (() => {
     if ((x = g('[data-n]'))) return nav(x.dataset.n); if (g('[data-pt]')) { location.href = 'portal_test.html' + location.hash; return; } if ((x = g('[data-lt]'))) { const v = x.dataset.lt; if (v !== 'm') { clr(); Q.team = ''; } lt = v; drawL(); if (v === 'm' && gl) gl.resize(); return top0(); } if ((x = g('[data-dy]'))) { day = x.dataset.dy; draw(); return top0(); } if ((x = g('[data-ro]'))) return turn(x.dataset.ro, +x.dataset.i); if ((x = g('[data-zo]'))) return zoomP(x.dataset.zo, +x.dataset.i); if ((x = g('[data-rt]'))) { delete picErr[x.dataset.rt]; return fillPh(x.dataset.rt); }
     if ((x = g('[data-v]'))) return openV(x.dataset.v); if ((x = g('[data-dl]'))) return openD(x.dataset.dl);
     if (!DW.hidden) { if (t === DW || g('.xx')) DW.hidden = true; return; }
-    if ((x = g('[data-key]'))) { if (x.dataset.key === KEY) return; KEY = x.dataset.key; cp = null; path = []; ds.open = ''; sec = KEY.split('|')[1] === 'All' ? '' : KEY.split('|')[1]; if (tb === 'V') { clr(); Q.team = ''; Q.lf = ''; return drawL(); } page(); return top0(); }
+    if ((x = g('[data-key]'))) { if (x.dataset.key === KEY) return; KEY = x.dataset.key; cp = cf = null; path = []; ds.open = ''; sec = KEY.split('|')[1] === 'All' ? '' : KEY.split('|')[1]; if (tb === 'V') { clr(); Q.team = ''; Q.lf = ''; return drawL(); } page(); return top0(); }
     if ((x = g('[data-per]'))) { if (tb === 'V') { Q.v = ''; return setRange(PR[x.dataset.per]); } per = x.dataset.per; page(); return top0(); }
     if (tb === 'V') {
       if (g('[data-back]')) return backV(); if ((x = g('[data-z]'))) return gl && (x.dataset.z > 0 ? gl.zoomIn() : gl.zoomOut()); if ((x = g('[data-q]'))) return act1(x.dataset.q); if ((x = g('[data-g]'))) { Q.v = Q.v === x.dataset.g ? '' : x.dataset.g; return drawL(); }
       if ((x = g('[data-ga]'))) return goAsk(x.dataset.ga); if ((x = g('[data-af]'))) { askF = x.dataset.af; return drawL(); } if ((x = g('[data-ak]'))) return doAsk(x.dataset.ak); if ((x = g('[data-qs]'))) { drafts[akK(akT)] = x.textContent; const a = LV.querySelector('.ak textarea'); a.value = x.textContent; a.focus(); return; }
       if ((x = g('[data-rm]'))) { x.disabled = true; x.textContent = 'Sending…'; try { const r = await api('lb_remind', { id: x.dataset.rm }); if (!r.ok) throw new Error(); ver = ''; load(true); } catch (er) { x.disabled = false; x.textContent = 'Try again'; } } return;
     }
-    if ((x = g('[data-view]'))) { vw = x.dataset.view; cp = null; path = []; ds.open = ''; page(); return top0(); } if ((x = g('[data-who]'))) { who = x.dataset.who; cp = null; path = []; sf = ''; page(); return top0(); }
-    if (g('[data-cb]')) return outCal(); if (g('[data-ca]')) { cp = null; draw(); return top0(); }
+    if ((x = g('[data-view]'))) { const v = x.dataset.view; if (cf) { if (v === 'L') outList(); return; } if (v === 'C' && vw === 'L' && B) toCal(); vw = v; cp = null; path = []; ds.open = ''; page(); return top0(); } if ((x = g('[data-who]'))) { who = x.dataset.who; cp = null; if (cf && !cf.g) cf = null; path = []; sf = ''; page(); return top0(); }
+    if (g('[data-cb]')) return outCal(); if (g('[data-cl]')) return outList(); if (g('[data-ca]')) { cp = cf = null; draw(); return top0(); }
     if ((x = g('[data-wk]'))) { week = addD(week, +x.dataset.wk); fixDay(); return draw(); }
     const was = tb === 'D' ? !!ds.open : path.length;
     if ((x = g('[data-fk]'))) { ds.fk = ds.fk === x.dataset.fk ? '' : x.dataset.fk; draw(); return top0(); } if ((x = g('[data-sf]'))) { sf = sf === x.dataset.sf ? '' : x.dataset.sf; path = []; draw(); return top0(); } if ((x = g('[data-sc]'))) { Object.assign(ord[ok0()], { c: +x.dataset.sc, a: false }); return draw(); }
@@ -2767,13 +2778,13 @@ const NX = (() => {
   });
   ROOT.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') drafts[akK(akT)] = e.target.value; });
   ROOT.addEventListener('change', e => {   // 日期欄
-    const x = e.target; if (x.matches('[data-ps]')) { const k = x.dataset.ps, v = x.value; if (k === 'sort') { PO[tb === 'D' ? 'D' : who === 'L' ? 'L' : 'S'] = v; return draw(); } if (k === 'who') { who = v; path = []; sf = ''; page(); return top0(); } if (k === 'per' && v === 'Custom') { if (tb === 'V') { preset = 'custom'; return drawL(); } cus = rg(); per = v; return page(); } const b = document.createElement('i'); b.dataset[k] = v; b.hidden = true; ROOT.appendChild(b); b.click(); return b.remove(); }
+    const x = e.target; if (x.matches('[data-ps]')) { const k = x.dataset.ps, v = x.value; if (k === 'sort') { PO[tb === 'D' ? 'D' : who === 'L' ? 'L' : 'S'] = v; return draw(); } if (k === 'who') { who = v; if (cf && !cf.g) cf = null; path = []; sf = ''; page(); return top0(); } if (k === 'per' && v === 'Custom') { if (tb === 'V') { preset = 'custom'; return drawL(); } cus = rg(); per = v; return page(); } const b = document.createElement('i'); b.dataset[k] = v; b.hidden = true; ROOT.appendChild(b); b.click(); return b.remove(); }
     if (!x.matches('.dt') || !x.value) return; const [a, b] = [...x.parentElement.querySelectorAll('.dt')].map(i => i.value), now = NOW(); if (!a || !b || a > now || b > now) return; let r = a <= b ? [a, b] : x.dataset.dt === '0' ? [a, a] : [b, b];
     if (tb !== 'V') { per = 'Custom'; cus = r; page(); return; } if ((Date.parse(r[1]) - Date.parse(r[0])) / 864e5 > 30) r = x.dataset.dt === '0' ? [r[0], addD(r[0], 30)] : [addD(r[1], -30), r[1]]; Q.v = ''; x.blur(); from = r[0]; to = r[1]; setRange('custom');
   });
   document.addEventListener('keydown', e => {
     if (!on) return; const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('.sg span,th.so,tr.dl,.ev[data-v]')) { e.preventDefault(); return t.click(); }
-    if (e.key !== 'Escape') return; const z = ROOT.querySelector('.nzo'); if (z) return z.remove(); if (!DW.hidden) { DW.hidden = true; return; } if (tb === 'V') { if (Q.back) backV(); else if (Q.emp || Q.team) act1('home'); } else if (tb === 'D' && ds.open) { ds.open = ''; openTo(1, 0); } else if (path.length) { path = path.slice(0, -1); openTo(1, path.length); }
+    if (e.key !== 'Escape') return; const z = ROOT.querySelector('.nzo'); if (z) return z.remove(); if (!DW.hidden) { DW.hidden = true; return; } if (tb === 'V') { if (Q.back) backV(); else if (Q.emp || Q.team) act1('home'); } else if (cf) outList(); else if (tb === 'D' && ds.open) { ds.open = ''; openTo(1, 0); } else if (path.length) { path = path.slice(0, -1); openTo(1, path.length); }
   });
   addEventListener('resize', () => { if (!on) return; if (ROOT.classList.contains('phn') !== ph()) { ROOT.classList.toggle('phn', ph()); htm = {}; return tb === 'V' ? drawL() : page(); } size(); if (shell) fitV(); });
   document.addEventListener('fullscreenchange', () => { const b = RL.querySelector('[data-n=F]'); b.lastChild.textContent = document.fullscreenElement ? 'Exit' : 'Full'; });
