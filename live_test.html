@@ -403,6 +403,20 @@ html.nx body.top{padding:54px 0 0;margin:0}
 #rail .um{position:absolute;right:0;top:50px;background:#FFFFFF;border:1px solid var(--ln);border-radius:12px;box-shadow:0 14px 34px #0b122933;padding:6px}#rail .um[hidden]{display:none}
 #nx:not(.phn) #rail .um button{height:40px;width:150px;border-radius:8px;color:var(--tx);justify-content:flex-start;padding:0 12px}#nx:not(.phn) #rail .um button:hover{background:var(--hv);color:var(--tx)}
 #nx:not(.phn) #m>.fb{top:var(--tb,54px)}
+
+html.nx body.top{padding-top:var(--bh,48px)}
+#nx:not(.phn) #rail{height:48px;padding:0 10px}
+#nx:not(.phn) #rail button{height:48px;font-size:13.5px;padding:0 16px}#nx:not(.phn) #rail .br{font-size:14px}
+#nx:not(.phn) #rail svg{width:17px;height:17px}#nx:not(.phn) #rail .br svg{width:14px;height:14px}
+#nx:not(.phn) #rail .rt1 .ib{width:34px;height:34px}#nx:not(.phn) #rail .us .ub{height:38px}#rail .up2{font-size:12.5px}#rail .av{width:28px;height:28px;line-height:28px;font-size:12px}#rail .um{top:44px}
+#nx:not(.phn) #rail .um button{height:38px}
+#nx:not(.phn) .fbw .fb,#nx:not(.phn) #m>.fb{padding-top:9px;padding-bottom:10px;font-size:13.5px}
+#nx:not(.phn) .fb .fg small{font-size:11.5px;margin-bottom:4px}
+#nx:not(.phn) .fb .sg span{padding-top:6px;padding-bottom:6px}
+#nx:not(.phn) .fb .dt{font:500 12.5px Inter,sans-serif;padding:0 12px;height:34px;box-sizing:border-box}
+#nx:not(.phn) .l3>.ls,#nx:not(.phn) .l3>.vd{zoom:.9;top:11px;bottom:11px}
+#nx:not(.phn) .l3>.ls{left:11px;width:449px}#nx:not(.phn) .l3>.vd{right:11px;width:556px}
+#nx:not(.phn) .t4.c5 button{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2038,7 +2052,7 @@ var qrcode = function() {
 </script>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';
-const BOARD_VERSION = '4.9', POLL = 10000;
+const BOARD_VERSION = '4.9.1', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
@@ -2323,7 +2337,7 @@ function stops() {
 // ===== 新版 Live board（電腦，寬 901px 以上）：Live／Dealers／Sales =====
 // Live 用 lb_data（跟手機版同一份 D、STO）；Dealers／Sales 用 lb_board（開始打卡到今天的全部拜訪＋車商標籤）
 const NX = (() => {
-  const BH = 54, RW = () => document.documentElement.clientWidth, scale = () => (ph() ? 1 : Math.max(.7, RW() / 1720)), DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const BH = 48, RW = () => document.documentElement.clientWidth, scale = () => (ph() ? 1 : Math.max(.7, RW() / 1720)), DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const NOW = () => ymd(kh()), dd = s => s.slice(8, 10) + ' ' + MON[+s.slice(5, 7) - 1], ago = s => Math.round((Date.parse(NOW()) - Date.parse(s.slice(0, 10))) / 864e5), dow = d => (new Date(d + 'T00:00Z').getUTCDay() + 6) % 7, monday = d => addD(d, -dow(d));
   const MU = '<span class="mu">–</span>', num = n => n.toLocaleString('en-US'), z0 = n => (n ? num(n) : MU), pl = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`, LIM = 5;
   const GR = g => `<span class="gr g${g}">${g}</span>`, TY = { New: 'N', Used: 'U', CV: 'C', TukTuk: 'T', Others: 'O' }, TYN = t => (TY[t] ? `<span class="ty t${TY[t]}">${t}</span>` : ''), chip = (t, c = '') => `<span class="c ${c}">${esc(t)}</span>`;
@@ -2457,7 +2471,8 @@ const NX = (() => {
     if (!week) week = monday(NOW()); fixDay();
     W.innerHTML = `<div id="m">${fbar()}<div class="scr" id="sc"></div></div><div id="pad"></div>`; size(); draw(); loadB();
   }
-  const size = () => { const m = document.getElementById('m'); if (!m) return; const z = scale(), tp = ph() ? 0 : BH / z; m.style.zoom = z; m.style.setProperty('--tb', tp + 'px'); document.getElementById('sc').style.setProperty('--fh', m.firstChild.offsetHeight + tp + 'px'); stk(); };
+  const barZ = z => { RL.style.zoom = ph() ? '' : z; document.body.style.setProperty('--bh', BH * z + 'px'); };
+  const size = () => { const m = document.getElementById('m'); if (!m) return; const z = scale(), tp = ph() ? 0 : BH; barZ(z); m.style.zoom = z; m.style.setProperty('--tb', tp + 'px'); document.getElementById('sc').style.setProperty('--fh', m.firstChild.offsetHeight + tp + 'px'); stk(); };
   // 固定在上面的每一層高度：--wh 換週列、--hh 表頭、--gh 組別列
   const stk = () => { const S = document.getElementById('sc'); if (!S) return; const h = q => { const e = S.querySelector(q); return (e ? e.offsetHeight : 0) + 'px'; }; S.style.setProperty('--wh', h('.wk')); S.style.setProperty('--hh', h(':scope>table>thead')); S.style.setProperty('--gh', h('tr.tb')); };
   function draw() {
@@ -2473,7 +2488,7 @@ const NX = (() => {
   function openTo(was, now) {
     const S = document.getElementById('sc'), pad = document.getElementById('pad'); if (!was && now) back = scrollY; draw(); pad.style.height = '0'; if (ph()) return scrollTo(0, now ? 0 : back);
     if (!now) return scrollTo(0, back); if (was) return;
-    const T = S.querySelector(':scope>table'), F = document.querySelector('#m>.fb'), t = T.getBoundingClientRect().top + scrollY - F.getBoundingClientRect().height - (ph() ? 0 : BH);
+    const T = S.querySelector(':scope>table'), F = document.querySelector('#m>.fb'), t = T.getBoundingClientRect().top + scrollY - F.getBoundingClientRect().height - (ph() ? 0 : BH * scale());
     if (back > t) { const mx = document.documentElement.scrollHeight - innerHeight; if (t > mx) pad.style.height = Math.ceil(t - mx) + 2 + 'px'; scrollTo(0, t); }
   }
   const top0 = () => scrollTo(0, 0), th = (t, i, o, l, c = '') => `<th class="so ${l ? 'l' : 'ct'} ${c} ${o.c === i ? 'on ' + (o.a ? 'as' : 'dn') : ''}" tabindex="0" data-so="${i}" aria-sort="${o.c !== i ? 'none' : o.a ? 'ascending' : 'descending'}">${t}</th>`;
@@ -2646,7 +2661,7 @@ const NX = (() => {
   function shellL() {
     LV.innerHTML = '<div id="m2"><div class="fbw"></div><div class="st6 sl6"></div><div class="l3"><div class="ls"></div><div class="mp"><div id="gl"></div><div class="zm"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button></div><em>OpenFreeMap © OpenMapTiles, data from OpenStreetMap</em></div><div class="vd"><div class="vt"></div><div class="vb"></div><div class="akw"></div></div></div></div>'; shell = true; htm = {}; fitV();
   }
-  const fitV = () => { const z = scale(), m = LV.firstChild; if (!m) return; m.style.zoom = z; m.style.setProperty('--h', Math.max(620, (innerHeight - (ph() ? 0 : BH)) / z) + 'px'); const g = document.getElementById('gl'); g.style.zoom = 1 / z; if (gl) gl.resize(); };
+  const fitV = () => { const z = scale(), m = LV.firstChild; if (!m) return; barZ(z); m.style.zoom = z; m.style.setProperty('--h', Math.max(620, innerHeight / z - (ph() ? 0 : BH)) + 'px'); const g = document.getElementById('gl'); g.style.zoom = 1 / z; if (gl) gl.resize(); };
   const hiN = () => { const n = String((D && D.me) || '').trim(); return !n ? '' : n === n.toUpperCase() ? tn(n) : n.split(/\s+/)[0]; };
   function status() {
     const h = hiN(), st = offline ? '<i class="off"></i>Reconnecting…' : !D || stale() ? '<i class="off"></i>Loading…' : old ? '<i class="off"></i>Updating…' : `<i></i>Updated ${new Date((last || Date.now()) + 25200000).toISOString().slice(11, 19)}`;
