@@ -395,7 +395,7 @@ ${st.cq ? `<div class="list">${cands.slice(0, 6).map(p => `<button class="row" d
 ${cu ? '' : `<div class="sec"><div class="hrow"><p class="lab">Seller's name card or FB page <span class="cnt">${st.cards.length}/5</span></p>${st.cards.length < 5 ? `<button class="ibtn" id="addcard" aria-label="Add name card or screenshot">${ICON_CARD_ADD}</button>` : ''}</div>
 ${st.cards.length ? `<div class="thumbs">${st.cards.map((u, i) => `<div><img src="${u}" alt="Name card ${i + 1}"><button data-rm="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>` : ''}</div>`}
 <div class="sec"><div class="hrow"><p class="lab">${cu ? 'Take a photo with the customer' : 'Take a photo of you at the dealer'} <span class="req">*</span></p><button class="ibtn" id="cam" aria-label="${st.photo ? 'Retake photo' : st.mode === 'now' ? 'Take photo' : 'Choose photo'}">${st.photo ? ICON_RETAKE : st.mode === 'now' ? ICON_CAM_BTN : ICON_GALLERY}</button></div>${st.photo ? `<div class="shot"><img src="${st.photo}" alt="Your visiting photo"></div>` : ''}</div>
-</div><div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="go">Review and send</button></div>`;
+</div><div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}${gpsBtns()}<button class="btn" id="go">Review and send</button></div>`;
 }
 
 function dealerLabel() { return st.type === 'Customer' ? st.cname.trim() : st.dealer ? `${st.dealer.name} (${st.dealer.code})` : `New: ${st.mname.trim()}`; }
@@ -421,7 +421,7 @@ function check() {
   if (!st.purp) return 'Please choose the purpose of the visit.';
   if (st.purp === 'Other' && !st.note.trim()) return 'Please write what the visit was about in Visit notes.';
   if (!st.photo) return st.type === 'Customer' ? 'Please add your photo with the customer.' : 'Please add your photo with the signboard.';
-  return photoTimeErr();
+  return gpsErr() || photoTimeErr();
 }
 
 function renderReview() {
@@ -430,9 +430,20 @@ function renderReview() {
 ${st.farOk ? '<p class="farnote">You are far from this dealer. This visit goes to Sean Hsieh for review.</p>' : ''}<div class="sum"><div><span>Mode</span>${st.mode === 'now' ? 'Visiting now' : 'Earlier visit at ' + esc(st.vtime)}</div><div><span>Type</span>${esc(typeLabel())}</div><div><span>${st.type === 'Customer' ? 'Customer' : 'Dealer'}</span>${esc(dealerLabel())}</div><div><span>Purpose</span>${esc(st.purp)}</div><div><span>With</span>${esc(names.join(', ') || 'Nobody')}</div>${st.cards.length ? `<div><span>Name cards</span>${st.cards.length}</div>` : ''}${st.note ? `<div><span>Notes</span>${esc(st.note)}</div>` : ''}</div>
 ${st.photo ? `<p class="lab" style="text-align:left;margin:14px 0 8px">Your photo</p><div class="shot"><img src="${st.photo}" alt="Your visit photo"></div>` : ''}
 ${st.cards.length && st.type !== 'Customer' ? `<p class="lab" style="text-align:left;margin:14px 0 8px">Name cards</p><div class="thumbs">${st.cards.map((u, i) => `<div><img src="${u}" alt="Name card ${i + 1}"></div>`).join('')}</div>` : ''}</div></div>
-<div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}<button class="btn" id="send">Send</button><button class="btn2" id="back">Go back and edit</button></div>`;
+<div class="bar">${st.err ? `<p class="err">${esc(st.err)}</p>` : ''}${gpsBtns()}<button class="btn" id="send">Send</button><button class="btn2" id="back">Go back and edit</button></div>`;
 }
 // v3.8：現場打卡離這家的座標太遠 → 先問是不是真的在這家
+// 12-25：現場打卡一定要有位置
+function gpsErr() {
+  if (st.mode !== 'now' || (gps.state === 'ok' && gps.lat != null)) return '';
+  return gps.state === 'bad' ? 'Location is off. Please turn on Location for Telegram in your phone settings, then tap Try again.' : 'Still finding your location. Please wait a few seconds, then tap again.';
+}
+function gpsBtns() { return st.err && st.err === gpsErr() && gps.state === 'bad' ? `<div style="display:flex;gap:8px;margin:0 0 8px">${tlDenied() ? '<button class="chip" id="tlset">Open settings</button>' : ''}<button class="chip" id="gpsre">Try again</button></div>` : ''; }
+function retryGps() {
+  if (watchId != null && watchId !== -1) { try { navigator.geolocation.clearWatch(watchId); } catch (e) {} }
+  if (TL.timer) { clearInterval(TL.timer); TL.timer = null; }
+  watchId = null; TL.ready = null; gps.state = 'locating'; startGps();
+}
 function farFrom() {
   if (st.mode !== 'now' || !st.dealer || gps.state !== 'ok' || !DEALERS) return 0;
   const d = DEALERS.find(x => x.code === st.dealer.code);
@@ -638,13 +649,14 @@ root.addEventListener('click', async e => {
   else if (k.c) { if (st.comp.length < 6 && !st.comp.includes(k.c)) st.comp.push(k.c); st.cq = ''; }
   else if (k.rc) st.comp = st.comp.filter(x => x !== k.rc);
   else if (k.rm !== undefined) st.cards.splice(+k.rm, 1);
-  else if (b.id === 'cam') { if (st.mode === 'now') openCamera(); else pickFile(false); return; }
+  else if (b.id === 'cam') { if (st.mode === 'now') { st.err = gpsErr(); if (st.err) { render(); return; } openCamera(); } else pickFile(false); return; }
   else if (b.id === 'addcard') { document.getElementById('fileCards').click(); return; }
   else if (b.id === 'go') { st.err = check(); if (!st.err) { st.far = farFrom(); st.farOk = false; view = st.far ? 'far' : 'review'; } render(); window.scrollTo(0, st.err ? document.body.scrollHeight : 0); return; }
   else if (b.id === 'farYes') { st.farOk = true; view = 'review'; render(); window.scrollTo(0, 0); return; }
   else if (b.id === 'farNo') { st.dealer = null; st.farOk = false; st.sOpen = true; view = 'form'; render(); window.scrollTo(0, 0); return; }
   else if (b.id === 'back') { view = 'form'; st.err = ''; }
-  else if (b.id === 'send') { send(); return; }
+  else if (b.id === 'send') { st.err = gpsErr(); if (st.err) { render(); return; } send(); return; }
+  else if (b.id === 'gpsre') { st.err = ''; retryGps(); }
   else if (b.id === 'close') { goPortal(); return; }
   else if (b.id === 'board') { try { sessionStorage.setItem('openBoard', '1'); } catch (e) {} goPortal(); return; }
   else if (b.id === 'again') { resetForm(); view = 'form'; loadNearby(); }
