@@ -1,0 +1,266 @@
+(function () {
+'use strict';
+const CFG = window.PORTAL_SETTINGS, ENTRY = window.PORTAL_ENTRY === 'web' ? 'web' : 'company';
+const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ls = { get(k) { try { return localStorage.getItem('pt2_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('pt2_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('pt2_' + k); } catch (e) {} } };
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const today = () => new Date(Date.now() + 252e5).toISOString().slice(0, 10), addD = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10), wd = d => new Date(d + 'T00:00:00Z').getUTCDay();
+const dl = d => `${WD[wd(d)]} ${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]}`, when = t => (t.slice(0, 10) === today() ? '' : dl(t.slice(0, 10)) + ' ') + t.slice(11, 16);
+const num = n => Math.round(n).toLocaleString('en-US'), pct = x => x == null || !isFinite(x) ? '–' : (x * 100).toFixed(1) + '%', K = n => n == null ? '–' : num(n / 1000) + 'K';
+// 全大寫的姓名改成每個字第一個字大寫
+const tn = s => { s = String(s || ''); return s === s.toUpperCase() && !/\d/.test(s) ? s.toLowerCase().replace(/(^|[\s.'’()-])([a-z])/g, (m, a, b) => a + b.toUpperCase()) : s; };
+const IC = {
+  home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', leaders: '<path d="M12 3l2.6 5.6 6 .7-4.4 4.2 1.2 6L12 16.5l-5.4 3 1.2-6L3.400 9.300l6-.7z"/>',
+  sales: '<circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.600 3.500 5.500"/>', live: '<path d="M20 10c0 5.500-8 12-8 12S4 15.500 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  dashboard: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', dealers: '<path d="M4 10v10h16V10M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M9 20v-6h6v6"/>',
+  approvals: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10M9 12l2 2 4-4"/>', messages: '<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5"/>'
+};
+const ic = (k, s) => `<svg aria-hidden="true" width="${s || 18}" height="${s || 18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+
+/* ---------- 後台（只讀） ---------- */
+// 登入只放在這個分頁的 sessionStorage：關掉分頁或瀏覽器就沒了；另外太久沒操作也會登出
+const ss = { get(k) { try { return sessionStorage.getItem('pt2_' + k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem('pt2_' + k, v); } catch (e) {} }, del(k) { try { sessionStorage.removeItem('pt2_' + k); } catch (e) {} } };
+const IDLE = (CFG.idleHours || 3) * 36e5, RELOAD = 10000;
+let session = ss.get('session') || '', who = null, lastAct = +ss.get('act') || 0, note = ''; try { who = JSON.parse(ss.get('who')); } catch (e) {}
+const revoke = s => { if (s) api('lb_logout', { session: s }).catch(() => {}); };   // 後台的登入碼也一起作廢
+let D = null, err = '', at = 0, busy = false;
+const api = (action, body) => post(CFG.api, Object.assign({ action }, session ? { session } : {}, body || {}), 40000);
+async function post(url, o, ms) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms || 60000);
+  try {
+    const r = await fetch(url, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+const roleOf = r => r.all ? 'head' : /^Section /.test(r.scope || '') ? 'section' : 'supervisor';
+async function load() {
+  if (busy || !session) return; busy = true;
+  const t = today(), mon = addD(t, -((wd(t) + 6) % 7)), s = session;
+  try {
+    const r = await api('lb_data', { from: [t.slice(0, 8) + '01', mon].sort()[0], to: t, v: D && D.today === t ? D.ver : '', af: addD(t, -30) });
+    if (s !== session) return;
+    if (!r.ok) { if (r.error === 'login') { signOut(); return; } throw new Error(r.message || r.error); }
+    err = ''; at = Date.now();
+    if (!r.same) { r.people.forEach(p => { p.n = tn(p.n); }); D = r; who = { name: tn(r.me), role: roleOf(r), scope: r.scope }; ss.set('who', JSON.stringify(who)); }
+    if (page !== 'none' || !r.same) route();
+  } catch (e) { err = e.name === 'AbortError' || e.message === 'Failed to fetch' ? 'No connection to the check-in system.' : e.message; render(); }
+  finally { busy = false; }
+}
+// 有點擊、打字、捲動才算操作；畫面自己更新不算。先檢查有沒有過期再重新計時，離開很久後的第一下不會續命
+function idle() { if (session && Date.now() - lastAct > IDLE) { const s = session; note = `You were logged out after ${CFG.idleHours || 3} hours without activity.`; signOut(); revoke(s); return true; } return false; }
+let actS = 0;
+function touch() { if (!session || idle()) return; lastAct = Date.now(); if (lastAct - actS > 5000) { actS = lastAct; ss.set('act', lastAct); } }
+['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(t => addEventListener(t, touch, { capture: true, passive: true }));
+setInterval(idle, 5000); addEventListener('focus', idle); document.addEventListener('visibilitychange', idle);
+// 重新整理時，離開和再打開只差一下子；瀏覽器關掉後「恢復上次的分頁」會隔比較久，就要重新登入
+addEventListener('pagehide', () => { if (session) { ss.set('act', lastAct); ss.set('left', Date.now()); } });
+addEventListener('pageshow', e => { if (e.persisted) { const l = +ss.get('left'); ss.del('left'); if (session && Date.now() - l > RELOAD) { const s = session; signOut(); revoke(s); } } });
+function signOut() { AV.reset(); session = ''; who = null; D = null; ['session', 'who', 'act', 'left'].forEach(ss.del); try { sessionStorage.removeItem('lbt_last'); localStorage.removeItem('lbt_last'); } catch (e) {} frames.board = drop(frames.board); frames.dash = drop(frames.dash); login(); }
+const drop = f => { if (f) f.remove(); return null; };
+
+/* ---------- 登入：用現有的 Telegram 掃碼 ---------- */
+let qrT = 0, qrN = 0;
+// 電腦上一定要用手機掃；只有用手機開 Portal 時（掃不到自己的畫面）才給按鈕
+const PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+async function login(again) {
+  clearTimeout(qrT); if (!again) qrN = 0; const box = h => { $('#nav').innerHTML = ''; show(''); $('#page').innerHTML = `<div class="c lg"><h1>Sales Vehicle Portal</h1>${h}</div>`; };
+  box('<p class="mu">Loading…</p>'); let q;
+  // 手機切去 Telegram 再回來時，瀏覽器可能重新載入這一頁：沿用剛才那組號碼，才接得上剛按的 Log in
+  if (PHONE && !again) { try { const p = JSON.parse(ss.get('qr') || 'null'); if (p && p.end - Date.now() > 5000) q = p; } catch (e) {} }
+  if (!q) try { q = await api('lb_qr_new'); if (!q.ok) throw new Error(); q.end = Date.now() + q.ttl * 1000; if (PHONE) ss.set('qr', JSON.stringify(q)); } catch (e) { return box('<p>No connection to the check-in system.</p><button class="b k" data-a="login">Try again</button>'); }
+  const g = qrcode(0, 'M'); g.addData(q.link); g.make();
+  const tg = PHONE && /^https:\/\/t\.me\//.test(q.link), num = `<p class="mu">Your number</p><div class="num">${esc(q.num)}</div>`;
+  box(`${note ? `<p class="note">${note}</p>` : ''}` + (tg ? `${num}<ol><li>Tap Open Telegram.</li><li>Check that it shows the same number, then tap Log in.</li><li>Come straight back to this page.</li></ol><a class="b k" href="${esc(q.link)}">Open Telegram</a>` : `<p class="mu">Log in with your phone</p><div class="qr">${g.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>${num}
+<ol><li>Scan the QR code with your phone camera.</li><li>Telegram opens. Check that it shows the same number.</li><li>Tap Log in.</li></ol>`));
+  const end = q.end;
+  const poll = async () => {
+    if (session) return;
+    if (Date.now() > end) { if (++qrN < 3) return login(true); return box('<p>The QR code has expired.</p><button class="b k" data-a="login">Show a new code</button>'); }
+    try { const r = await api('lb_qr_poll', { code: q.code, key: q.key }); if (r.st === 'ok') { session = r.session; ss.del('qr'); lastAct = Date.now(); note = ''; ss.set('session', session); ss.set('act', lastAct); $('#page').innerHTML = '<p class="pad mu">Loading…</p>'; return load(); } if (r.st === 'expired') return login(true); } catch (e) {}
+    qrT = setTimeout(poll, 2500);
+  };
+  qrT = setTimeout(poll, 3000);
+}
+
+/* ---------- 案件資料：只在公司版，從這台電腦的檔案讀 ---------- */
+let CASE = null, caseErr = '';
+const RAW = {}; window.PORTAL_CASE = (k, v) => { RAW[k] = v; };
+const caseBase = new URL(CFG.caseDataFolder || "./", location.href).href;
+const rows = t => { const l = t.replace(/^\uFEFF/, '').trim().split(/\r?\n/).map(x => x.split(',')), h = l.shift(); return l.map(x => Object.fromEntries(h.map((k, i) => [k, x[i] === '' ? null : x[i]]))); };
+async function loadCase() {
+  if (ENTRY !== 'company' || CASE) return;
+  const get = f => new Promise(ok => { const s = document.createElement('script'); s.src = caseBase + f + '.js?' + Date.now(); s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); });
+  const r = await Promise.all(['meta', 'achievement', 'rates_month', 'disb_month'].map(get));
+  if (r.includes(false)) { caseErr = 'No case numbers on this computer yet.'; return render(); }
+  const m = RAW.meta.dataDate, ym = m.slice(0, 7), U = {}, put = (t, k) => rows(RAW[t]).forEach(x => { if (x[k] === ym) U[x.unit] = Object.assign(U[x.unit] || {}, x); });
+  put('achievement', '月'); put('rates_month', '期間'); put('disb_month', '撥款月');
+  const days = new Date(+m.slice(0, 4), +m.slice(5, 7), 0).getDate();
+  CASE = { date: m, U, prog: +m.slice(8) / days }; render();
+}
+const cu = u => { const x = CASE && CASE.U[u]; if (!x) return null; const n = k => x[k] == null ? null : +x[k]; return { amt: n('撥款金額'), tgt: n('撥款目標'), ach: n('業績達成率'), units: n('撥款台數'), sub: n('有效送件'), ov: n('Overall核准率') }; };
+const showCase = () => ENTRY === 'company' && who && who.role === 'head';
+
+/* ---------- 頁面 ---------- */
+const AV = window.PORTAL_APPROVALS({ esc, tn, dl, ic, api, prod: (o, ms) => post(CFG.approvalsApi, o, ms), out: () => signOut(), render: () => { if (session && who) { if (page === 'approvals') render(); else { $('#nav').innerHTML = nav(); status(); } } } });
+const canAp = () => pages().some(p => p.id === 'approvals' && p.ready);
+let page = '', Q = {}, last = null, msgs = ls.get('seen') ? JSON.parse(ls.get('seen')) : {}, bTab = '', bSt = '', bBad = false;
+const frames = { board: null, dash: null }, TAB = { live: 'V', dealers: 'D', sales: 'S' }, BACK = { V: 'live', D: 'dealers', S: 'sales' };
+const link = (p, q) => '#' + p + (Object.keys(q || {}).some(k => q[k]) ? '?' + Object.keys(q).filter(k => q[k]).map(k => k + '=' + encodeURIComponent(q[k])).join('&') : '');
+const go = (p, q) => { const h = link(p, q); if (location.hash !== h) location.hash = h; route(); };
+const pages = () => who ? CFG.pages.filter(p => (p.where === 'both' || ENTRY === 'company') && p.view.includes(who.role)) : [];
+function route() {
+  last = location.hash; if (!session) return;
+  const [p, s] = location.hash.slice(1).split('?'); Q = {}; new URLSearchParams(s || '').forEach((v, k) => { Q[k] = v; });
+  page = !who ? '' : pages().some(x => x.id === p) ? p : p && CFG.pages.some(x => x.id === p) ? 'none' : CFG.startPage; render();
+}
+function show(k) { $('#page').hidden = !!k; ['board', 'dash'].forEach(f => { if (frames[f]) frames[f].classList.toggle('show', f === k); }); }
+const say = o => { if (frames.board) frames.board.contentWindow.postMessage(Object.assign({ to: 'board' }, o), '*'); };
+let apT = 0, away = null, want = '';   // want：剛叫看板去的那一頁；看板到了以後，才把它回報的頁當成使用者自己換的
+function board(p) {
+  if (!frames.board) {
+    const f = document.createElement('iframe'); f.title = 'Live, Sales and Dealers'; f.name = JSON.stringify({ s: session, api: CFG.api }); f.src = 'portal/board.html'; $('main').appendChild(f); frames.board = f; bTab = ''; f.onload = () => { away = null; board(page); };
+    show('board'); return;
+  }
+  show('board'); const c = { away: 0 };
+  if (Q.e) c.emp = Q.e; else if (Q.v) c.visit = Q.v; else if (Q.t) c.team = Q.t; else if (bTab !== TAB[p]) c.tab = TAB[p];
+  const cmd = Q.e || Q.v || Q.t; if (away !== 0 || cmd || c.tab) say(c); away = 0;
+  if (cmd) { bTab = 'V'; history.replaceState(null, '', link('live')); last = location.hash; Q = {}; } else if (c.tab) bTab = c.tab;
+  if (cmd || c.tab) want = bTab;
+}
+addEventListener('message', e => {
+  if (e.data && e.data.act && ['board', 'dash'].some(f => frames[f] && e.source === frames[f].contentWindow)) return touch();
+  if (!frames.board || e.source !== frames.board.contentWindow || !e.data || e.data.from !== 'board') return; const m = e.data;
+  if (m.login) return signOut();
+  if (m.st) { bSt = m.st; bBad = m.bad; status(); }
+  if (m.tab && want) { if (m.tab === want) want = ''; return; }
+  if (m.tab && m.tab !== bTab && away === 0 && TAB[page]) { bTab = m.tab; const p = BACK[m.tab]; if (p !== page) { location.hash = link(p); route(); } }   // 在看板裡面換了頁，外面的選單跟著換
+});
+function status() { const M = document.querySelector('.menu'), on = M && M.querySelector('a.on'); if (on) { const L = on.offsetLeft - M.offsetLeft; if (L < M.scrollLeft || L + on.offsetWidth > M.scrollLeft + M.clientWidth) M.scrollLeft = L - (M.clientWidth - on.offsetWidth) / 2; }
+  const s = $('#st'); if (!s) return; const v = page === 'approvals', b = !!TAB[page], t = b ? bSt : v ? AV.err() ? 'No connection' : AV.at() ? 'Updated ' + new Date(AV.at() + 252e5).toISOString().slice(11, 19) : 'Loading…' : err ? err : at ? 'Updated ' + new Date(at + 252e5).toISOString().slice(11, 19) : 'Loading…';
+  s.textContent = page === 'dashboard' ? CASE ? 'Case data to ' + dl(CASE.date) : '' : t; s.classList.toggle('dot', page !== 'dashboard' && !/^Loading/.test(t) && !!t); s.classList.toggle('bad', b ? bBad : v ? !!AV.err() : !!err && page !== 'dashboard');
+}
+function nav() {
+  const u = unread().length, n = canAp() ? AV.count() : 0, a = pages().map(p => `<a href="${link(p.id)}" class="${p.id === 'messages' || p.id === 'approvals' && n ? 'ms' : ''} ${p.id === page ? 'on' : ''}"${p.id === page ? ' aria-current="page"' : ''}>${ic(p.id)}<span>${p.name}</span>${p.id === 'messages' && u ? `<b class="bg" aria-label="${u} new">${u}</b>` : ''}${p.id === 'approvals' && n ? `<b class="bg" aria-label="${n} waiting">${n}</b>` : ''}</a>`).join('');
+  return `<nav aria-label="Main"><b class="logo">Sales Vehicle Portal</b><div class="menu">${a}</div><i class="sp"></i><span class="st" id="st"></span><button class="nb" data-a="refresh">Refresh</button><button class="nb" data-a="out">Log out</button></nav>`;
+}
+function render() {
+  if (!session) return;
+  if (!who) { $('#page').innerHTML = err ? `<div class="empty"><h1>Could not load</h1><p>${esc(err)}</p><button class="b k" data-a="refresh">Try again</button><button class="b" data-a="out">Log in again</button></div>` : '<p class="pad mu">Loading…</p>'; return show(''); }
+  $('#nav').innerHTML = nav(); status(); const cur = CFG.pages.find(p => p.id === page);
+  if (TAB[page]) return board(page);
+  if (away === 0) { say({ away: 1 }); away = 1; }
+  if (page === 'approvals' && AV.typing()) return;   // 正在打字：先不重畫
+  if (page === 'dashboard') {
+    if (!frames.dash) { const f = document.createElement('iframe'); f.title = 'Dashboard'; f.name = JSON.stringify({ base: caseBase }); f.src = 'portal/dashboard.html'; $('main').appendChild(f); frames.dash = f; }
+    return show('dash');
+  }
+  show(''); const y = $('#page').scrollTop, ys = [...document.querySelectorAll('[data-sc]')].map(e => [e.dataset.sc, e.scrollTop]), same = $('#page').dataset.k === location.hash;
+  $('#page').innerHTML = page === 'none' ? `<div class="empty"><h1>This page is not open to you</h1><p>${ENTRY === 'web' ? 'It may only be in the company version, or your role cannot see it.' : 'Your role cannot see it.'}</p><a class="b k" href="${link(CFG.startPage)}">Go to Home</a></div>`
+    : !cur.ready ? `<div class="empty">${ic(page, 40)}<h1>${cur.name}</h1><p>${esc(cur.note)}</p><p class="mu">This page is not built yet.</p></div>`
+    : page === 'approvals' ? `<div class="wrap">${AV.html()}</div>`
+    : !D ? `<p class="pad mu">${esc(err || 'Loading…')}</p>` : `<div class="wrap">${err ? `<p class="note">${esc(err)} These are the last numbers.</p>` : ''}${{ home, leaders, messages }[page]()}</div>`;
+  $('#page').dataset.k = location.hash; if (same) { $('#page').scrollTop = y; ys.forEach(([k, v]) => { const e = document.querySelector(`[data-sc="${k}"]`); if (e) e.scrollTop = v; }); }
+  if (page === 'approvals') { AV.after(); if (!AV.at() && !AV.err()) AV.load(); }
+}
+
+/* ---------- 計算：規則和 Live board 相同 ---------- */
+const PER = [['today', 'Today'], ['yday', 'Yesterday'], ['week', 'This week'], ['month', 'This month']];
+function range(p) { const t = D.today, m = addD(t, -((wd(t) + 6) % 7)); return { yday: [addD(t, -1), addD(t, -1)], week: [m, t], month: [t.slice(0, 8) + '01', t] }[p] || [t, t]; }
+function calc(p) {
+  const [a, b] = range(p), one = a === b, inD = d => d >= a && d <= b, m = {};
+  D.people.forEach(x => { m[x.e] = Object.assign({}, x, { v: [], j: [], g: 0, days: new Set() }); });
+  D.visits.forEach(v => { const d = v.t.slice(0, 10); if (!inD(d)) return; if (m[v.e]) { m[v.e].v.push(v); m[v.e].days.add(d); } (v.we || []).forEach(k => { if (!m[k]) return; m[k].days.add(d); if (m[k].r !== 'S') m[k].j.push(v); }); });   // 業務員陪同事拜訪那天也算出門（和 Sales 頁一樣），但不算自己的拜訪
+  D.maps.forEach(x => { if (m[x[0]] && inD(x[1])) m[x[0]].g += x[2]; });
+  const work = D.days.filter(d => inD(d[0]) && d[1] && (one || d[0] !== D.today)).map(d => d[0]), P = Object.values(m);
+  P.forEach(x => {
+    x.lo = (D.leave || []).filter(l => l[0] === x.e && inD(l[1])); const full = new Set(x.lo.filter(l => l[2] === 'AP').map(l => l[1]));
+    x.k = x.x ? 'g' : x.v.length || x.j.length ? '' : one && !work.length ? 'g' : x.g ? 'o' : 'z'; if (x.k === 'z' && work.length && work.every(d => full.has(d))) x.k = 'l'; x.tm = x.t || x.s;
+    x.miss = work.filter(d => !x.days.has(d) && !full.has(d)).length;
+  });
+  const S = P.filter(x => x.r === 'S' && !x.x), L = P.filter(x => x.r !== 'S' && !x.x);
+  return { p, a, b, one, off: one && !work.length, P, S, L };
+}
+const sum = (l, f) => l.reduce((a, x) => a + f(x), 0), act = x => x.v.length + x.j.length;
+const agg = S => { const v = sum(S, x => x.v.length), d = sum(S, x => x.days.size); return { v, d, per: d ? (v / d).toFixed(1) : '–', in: S.filter(x => x.v.length).length, of: S.filter(x => x.k !== 'l').length }; };
+const seg = (k, cur) => `<div class="sg" role="group" aria-label="Period">${PER.map(x => `<button type="button" data-q="p:${x[0]}" class="${x[0] === cur ? 'on' : ''}" aria-pressed="${x[0] === cur}">${x[1]}</button>`).join('')}</div>`;
+const span = c => c.one ? dl(c.a) : dl(c.a < CFG.firstDay ? CFG.firstDay : c.a) + ' to ' + dl(c.b);
+const DN = {}; const dname = v => { const n = String(v.n || ''); if (/^(CUSTOMER|V999230001)$/.test(String(v.c).trim())) return 'Customer'; const m = /\(([^()]*)\)\s*$/.exec(n); return m && !/cambodia/i.test(m[1]) ? m[1] : n.split('_')[0]; };
+const secs = c => [...new Set(c.P.map(x => x.s))].filter(s => /^[A-Z]$/.test(s)).sort();
+const teams = (c, s) => [...new Set(c.P.filter(x => !s || x.s === s).map(x => x.t).filter(t => /^[A-Z]-\d/.test(t)))].sort();
+
+/* ---------- Home ---------- */
+function home() {
+  const c = calc(Q.p || 'today'), A = agg(c.S), lv = c.S.filter(x => x.lo.length).length, T = (v, t, n, href, cl) => { const h = `<span class="v ${cl || ''}">${v}</span>${t}${n ? `<br><span class="n">${n}</span>` : ''}`; return href ? `<a class="c" href="${href}">${h}</a>` : `<div class="c">${h}</div>`; };
+  const nov = c.S.filter(x => x.k === 'z'), nol = c.L.filter(x => !act(x) && x.k !== 'g' && x.k !== 'l'), far = c.P.flatMap(x => x.v.filter(v => v.d > 400).map(v => [x, v])).sort((p, q) => p[1].t < q[1].t ? 1 : -1), un = unread(), sc = showCase(), U = sc && CASE ? cu('全公司') : null;
+  const tab = Q.c || 'nov', TB = [['nov', nov.length, 'No visit sales'], ['nol', nol.length, 'No visit leader'], ['far', far.length, 'Over 400 m'], ['rep', un.length, 'New replies']];
+  const byT = (a, b) => a.tm < b.tm ? -1 : a.tm > b.tm ? 1 : a.n < b.n ? -1 : 1, li = x => `<a class="li" href="${c.one && c.p === 'today' ? link('live', { e: x.e }) : link('live')}"><span class="mu tm">${esc(x.tm)}</span><b class="gw">${esc(x.n)}</b></a>`;
+  const list = tab === 'far' ? far.map(([x, v]) => `<a class="li" href="${link('live', { v: v.i + '~' + x.e + '~' + v.t.slice(0, 10) })}"><span class="mu tm">${esc(x.tm)}</span><span class="gw"><b>${esc(x.n)}</b><span class="mu">${esc(dname(v))}, ${when(v.t)}</span></span><b class="re">${v.d > 999 ? (v.d / 1000).toFixed(1) + ' km' : v.d + ' m'}</b></a>`)
+    : tab === 'rep' ? un.map(a => { const r = a.rp[a.rp.length - 1]; return `<a class="li" href="${link('messages', { m: a.id })}"><span class="mu tm">${esc(a.tm)}</span><span class="gw"><b>${esc(tn(r.by))}</b><span class="mu">${esc(r.en || r.o)}</span></span><span class="mu">${when(r.t)}</span></a>`; }) : (tab === 'nol' ? nol : nov).sort(byT).map(li);
+  const row = (n, S, L, u, s, tot) => { const g = agg(S), k = sc && CASE ? cu(u) : null; return `<tr class="${tot ? 'tot' : 'go'}" ${tot ? '' : `data-go="${link('leaders', { s: s })}"`}><td>${n}</td><td>${g.v}</td><td>${g.in}/${g.of}</td><td>${g.per}</td><td>${L.filter(act).length}/${L.length}</td>${sc && CASE ? `<td>${k ? K(k.amt) : '–'}</td><td>${k ? K(k.tgt) : '–'}</td><td class="${k && k.ach != null ? k.ach >= CASE.prog ? 'gn' : 're' : ''}">${k ? pct(k.ach) : '–'}</td><td>${k && k.sub != null ? num(k.sub) : '–'}</td><td>${k ? pct(k.ov) : '–'}</td>` : ''}</tr>`; };
+  return `<div class="bar"><h1>Home</h1>${seg('p', c.p)}<span class="mu">${span(c)}${c.off ? ', not a working day' : ''}</span></div>
+<div class="tl">${T(A.v, 'sales visits', A.per + ' per sales per day out', link('live'))}${T(`${A.in}/${A.of}`, 'sales checked in', lv ? lv + ' on leave' : '', link('live'), 'gn')}${T(`${c.L.filter(act).length}/${c.L.length}`, 'leaders checked in', 'Own or joined visits', who.role === 'supervisor' ? '' : link('leaders'))}${T(nov.length, 'sales with no visit', '', link('home', { p: Q.p, c: 'nov' }), nov.length ? 're' : '')}</div>
+${sc ? U ? `<div class="bar"><h2>This month's cases</h2><span class="mu">Case data to ${dl(CASE.date)}. ${pct(CASE.prog)} of the month has passed.</span></div><div class="tl">${T('$' + num(U.amt), 'disbursed', 'Target $' + num(U.tgt), link('dashboard'))}${T(pct(U.ach), 'of disbursement target', '', link('dashboard'), U.ach >= CASE.prog ? 'gn' : 're')}${T(num(U.units), 'units disbursed', '', link('dashboard'))}${T(num(U.sub), 'valid submissions', '', link('dashboard'))}${T(pct(U.ov), 'overall approval rate', '', link('dashboard'))}</div>` : `<p class="note">${esc(caseErr || 'Loading case numbers…')}${caseErr ? ' 請在 Portal 資料夾點兩下「更新案件資料.bat」。' : ''}</p>` : ''}
+<div class="two"><div class="c"><div class="hd"><h2>Sections</h2><span class="mu">Click a section to see its leaders</span></div><div class="tw"><table><thead><tr><th>Section</th><th>Sales visits</th><th>Checked in</th><th>Per day out</th><th>Leaders in</th>${sc && CASE ? '<th>Disbursed</th><th>Target</th><th>Achieved</th><th>Submitted</th><th>Approval</th>' : ''}</tr></thead><tbody>${secs(c).map(s => row('Section ' + s, c.S.filter(x => x.s === s), c.L.filter(x => x.s === s), '科 ' + s, s)).join('')}${who.role === 'head' ? row('PP total', c.S.filter(x => /^[A-Z]$/.test(x.s)), c.L.filter(x => /^[A-Z]$/.test(x.s)), 'PP', '', 1) : ''}</tbody></table></div>${sc && CASE ? '<p class="mu pad">Visits follow the period above. Case numbers are always this month to the case data date.</p>' : ''}</div>
+<div class="c"><div class="hd"><h2>To check</h2></div><div class="tabs">${TB.map(x => `<button type="button" data-q="c:${x[0]}" class="${x[0] === tab ? 'on' : ''}" aria-pressed="${x[0] === tab}"><b>${x[1]}</b> ${x[2]}</button>`).join('')}</div><div class="scr" data-sc="chk">${list.join('') || '<p class="pad mu">Nothing to check here.</p>'}</div></div></div>`;
+}
+
+/* ---------- Leaders ---------- */
+function leaders() {
+  const c = calc(Q.p || 'week'), all = c.P.filter(x => x.r !== 'S'), sc = showCase() && CASE;
+  if (Q.t && teams(c).includes(Q.t)) return team(c, Q.t);
+  const S = secs(c), s = S.includes(Q.s) ? Q.s : '', cards = [];
+  S.filter(x => !s || x === s).forEach(k => {
+    const mg = all.filter(x => x.s === k && x.r === 'M'), ts = teams(c, k);
+    cards.push(`<h2 class="sec">Section ${k}</h2><div class="cards">${mg.map(x => card(c, x, 'Section manager', c.S.filter(y => y.s === k), '科 ' + k, '', sc)).join('')}${ts.map(t => { const l = all.filter(x => x.t === t && x.r === 'L'), sl = c.S.filter(x => x.t === t); return l.length ? l.map(x => card(c, x, 'Supervisor', sl, '組 ' + t, t, sc)).join('') : card(c, null, 'No supervisor listed', sl, '組 ' + t, t, sc); }).join('')}</div>`);
+  });
+  return `<div class="bar"><h1>Leaders</h1>${S.length > 1 ? `<div class="sg" role="group" aria-label="Section">${[['', 'All']].concat(S.map(x => [x, x])).map(x => `<button type="button" data-q="s:${x[0]}" class="${x[0] === s ? 'on' : ''}" aria-pressed="${x[0] === s}">${x[1]}</button>`).join('')}</div>` : ''}${seg('p', c.p)}<span class="mu">${span(c)}</span></div>${cards.join('')}`;
+}
+function card(c, x, role, S, u, t, sc) {
+  const g = agg(S), k = sc ? cu(u) : null, f = (v, n, cl) => `<div><b class="${cl || ''}">${v}</b><span>${n}</span></div>`;
+  return `<a class="c card" style="color:inherit" href="${t ? link('leaders', { p: Q.p, t }) : link('leaders', { p: Q.p, s: S.length ? S[0].s : '' })}"><div class="hd"><h3>${x ? esc(x.n) : 'Team ' + t}</h3><span class="tag">${t || 'Section ' + (x ? x.s : '')}</span><span class="mu">${role}</span></div>
+<div class="g4">${x ? f(x.v.length, 'own visits', !x.v.length && !x.x ? 're' : '') + f(x.j.length, 'joined visits', !act(x) && !x.x ? 're' : '') + f(x.days.size, 'days out') : ''}${f(g.v, 'sales visits')}${f(`${g.in}/${g.of}`, 'sales checked in')}${f(g.per, 'per day out')}</div>
+${k ? `<div class="g4 g5">${f(K(k.amt), 'disbursed')}${f(pct(k.ach), 'of target', k.ach == null ? '' : k.ach >= CASE.prog ? 'gn' : 're')}${f(k.sub == null ? '–' : num(k.sub), 'submitted')}${f(pct(k.ov), 'approval')}</div><div class="pb" title="Black line: ${pct(CASE.prog)} of the month has passed"><i style="width:${Math.min(100, (k.ach || 0) * 100)}%"></i><u style="left:${CASE.prog * 100}%"></u></div>` : ''}</a>`;
+}
+function team(c, t) {
+  const P = c.P.filter(x => x.t === t).sort((a, b) => (a.r === 'S') - (b.r === 'S') || b.v.length - a.v.length || (a.n < b.n ? -1 : 1)), sc = showCase() && CASE, k = sc ? cu('組 ' + t) : null, g = agg(c.S.filter(x => x.t === t));
+  const T = (v, n, cl) => `<div class="c"><span class="v ${cl || ''}">${v}</span>${n}</div>`;
+  return `<div class="bar"><a class="b" href="${link('leaders', { p: Q.p })}">‹ Leaders</a><h1>Team ${esc(t)}</h1>${seg('p', c.p)}<span class="mu">${span(c)}</span><i class="sp"></i><a class="b" href="${link('live', { t })}">See on Live (today)</a></div>
+<div class="tl">${T(g.v, 'sales visits')}${T(`${g.in}/${g.of}`, 'sales checked in')}${T(g.per, 'visits per day out')}${k ? T('$' + num(k.amt), 'disbursed this month, target $' + num(k.tgt)) + T(pct(k.ach), 'of disbursement target', k.ach >= CASE.prog ? 'gn' : 're') + T(num(k.sub), 'valid submissions, ' + pct(k.ov) + ' approved') : ''}</div>
+<div class="c"><div class="tw"><table><thead><tr><th>Name</th><th class="l">Role</th><th>Own visits</th><th>Joined visits</th><th>Days out</th><th>Per day out</th><th>Dealers visited</th><th>Days missed</th><th>Last visit</th></tr></thead><tbody>${P.map(x => { const o = x.r === 'S' ? x.days.size : new Set(x.v.map(v => v.t.slice(0, 10))).size, l = x.v.concat(x.j).map(v => v.t).sort().pop(); return `<tr class="go" data-go="${link('live', { e: x.e })}"><td><b>${esc(x.n)}</b></td><td class="l">${x.r === 'S' ? 'Sales' : x.r === 'L' ? 'Supervisor' : 'Section manager'}</td><td class="${x.v.length || x.x ? '' : 're'}">${x.v.length}</td><td>${x.r === 'S' ? '–' : x.j.length}</td><td>${x.days.size}</td><td>${o ? (x.v.length / o).toFixed(1) : '–'}</td><td>${new Set(x.v.filter(v => dname(v) !== 'Customer').map(v => v.c + '|' + (v.c === 'MANUAL' ? v.n : ''))).size}</td><td class="${x.miss && x.r === 'S' && !x.x ? 're' : ''}">${x.r === 'S' && !x.x ? x.miss : '–'}</td><td>${l ? when(l) : x.lo.length ? 'On leave' : '–'}</td></tr>`; }).join('')}</tbody></table></div></div><p class="mu">Click a name to see today's visits on Live. Days missed counts working days without a visit, not today and not leave.</p>`;
+}
+
+/* ---------- Messages：顯示現有 Live board 已經發過的提問和回覆，這一版不能發 ---------- */
+const asks = () => (D && D.asks || []).slice().sort((a, b) => lastT(a) < lastT(b) ? 1 : -1), lastT = a => a.rp.length ? a.rp[a.rp.length - 1].t : a.t;
+const unread = () => asks().filter(a => a.m && a.rp.length > (msgs[a.id] || 0));
+function messages() {
+  const A = asks(), op = A.find(a => a.id === Q.m);
+  if (op && op.rp.length > (msgs[op.id] || 0)) { msgs[op.id] = op.rp.length; ls.set('seen', JSON.stringify(msgs)); setTimeout(() => { $('#nav').innerHTML = nav(); status(); }); }
+  const F = [['', 'All', A], ['new', 'New replies', unread()], ['wait', 'No reply yet', A.filter(a => !a.rp.length)]], f = F.find(x => x[0] === (Q.f || '')) || F[0], cur = A.find(a => a.id === Q.m), P = {}; D.people.forEach(p => { P[p.e] = p; });
+  const to = a => a.k === 'team' ? 'Team ' + a.tm : P[a.e] ? P[a.e].n : a.e, un = new Set(unread().map(a => a.id));
+  return `<div class="bar"><h1>Messages</h1><div class="sg" role="group" aria-label="Show">${F.map(x => `<button type="button" data-q="f:${x[0]}" class="${x === f ? 'on' : ''}" aria-pressed="${x === f}">${x[1]} ${x[2].length}</button>`).join('')}</div></div>
+<p class="note">These are the questions already sent from the Live board test. Sending from Portal is not connected yet.</p>
+<div class="mc ${cur ? 'has' : ''}"><div class="c ml"><div class="scr" style="max-height:calc(100vh - 230px)" data-sc="ml">${f[2].map(a => { const r = a.rp[a.rp.length - 1]; return `<a class="li ${cur === a ? 'on' : ''}" href="${link('messages', { f: Q.f, m: a.id })}"><i class="dt ${un.has(a.id) ? '' : 'x'}"></i><span class="gw"><b>${esc(to(a))}</b><span class="mu">${esc(r ? tn(r.by) + ': ' + (r.en || r.o) : a.en || a.o)}</span></span><span class="mu">${when(lastT(a))}</span></a>`; }).join('') || '<p class="pad mu">No messages here.</p>'}</div></div>
+<div class="c mt">${cur ? `<div class="hd"><a class="b t" href="${link('messages', { f: Q.f })}">‹ List</a><h2>${esc(to(cur))}</h2><span class="tag">${esc(cur.tm)}</span>${cur.rp.length ? '' : '<span class="tag w">No reply yet</span>'}${cur.v && /^V\d{8}/.test(cur.v) ? `<a class="b t" href="${link('live', { v: cur.v + '~' + cur.e + '~' + cur.v.slice(1, 5) + '-' + cur.v.slice(5, 7) + '-' + cur.v.slice(7, 9) })}">See the visit on Live</a>` : ''}</div><div class="th">${cur.lb ? `<p class="mu">About: ${esc(cur.lb)}</p>` : ''}<div class="bm me"><b>${cur.m ? 'You' : esc(tn(cur.by))}</b> ${esc(cur.en || cur.o)}<span class="mu">${when(cur.t)}</span></div>${cur.rp.map(r => `<div class="bm"><b>${esc(tn(r.by))}</b> ${esc(r.en || r.o)}${r.en && r.o !== r.en ? `<span class="mu">${esc(r.o)}</span>` : ''}<span class="mu">${when(r.t)}${r.maybe ? ', maybe a reply' : ''}</span></div>`).join('')}</div>` : '<p class="pad mu">Choose a message on the left.</p>'}</div></div>`;
+}
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click', e => {
+  const q = e.target.closest('[data-q]'), a = e.target.closest('[data-a]'), g = e.target.closest('[data-go]');
+  if (page === 'approvals' && AV.click(e)) return;
+  if (q) { const i = q.dataset.q.indexOf(':'); return go(page, Object.assign({}, Q, { [q.dataset.q.slice(0, i)]: q.dataset.q.slice(i + 1) }, page === 'messages' ? { m: '' } : {})); }
+  if (a) { const k = a.dataset.a; if (k === 'login') return login(); if (k === 'refresh') { if (page === 'approvals') return AV.busy() ? null : AV.refresh(); if (page === 'dashboard' && frames.dash) { frames.dash = drop(frames.dash); CASE = null; loadCase(); render(); return; } if (TAB[page]) return say({ away: 0, refresh: 1 }); at = 0; if (D) D.ver = ''; status(); return load(); } if (k === 'out') { const s = session; note = ''; signOut(); revoke(s); } return; }
+  if (g) go(...(h => { const [p, s] = h.slice(1).split('?'); return [p, Object.fromEntries(new URLSearchParams(s || ''))]; })(g.dataset.go));
+});
+addEventListener('hashchange', () => { if (location.hash !== last) route(); });
+$('#app').innerHTML = '<div id="nav"></div><main><div id="page"></div></main>';
+setInterval(() => { if (session && who && !document.hidden && canAp() && !AV.busy() && Date.now() - Math.max(AV.at(), apT) > (page === 'approvals' ? 12e4 : 3e5)) { apT = Date.now(); AV.load(); } }, 5000);   // 待核准的數字：在這一頁 2 分鐘、其他頁 5 分鐘更新一次
+setInterval(() => { if (session && !document.hidden && !TAB[page] && page !== 'dashboard' && Date.now() - at > 60000) load(); }, 5000);
+document.addEventListener('visibilitychange', () => { if (session && !document.hidden && Date.now() - at > 60000) load(); });
+const old = ls.get('session'); ls.del('session'); ls.del('who'); try { localStorage.removeItem('lbt_last'); } catch (e) {} revoke(old);   // 以前放 7 天的登入：清掉
+if (session) {
+  const gap = Date.now() - (+ss.get('left') || 0); ss.del('left');
+  if (gap > RELOAD || (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward') { const s = session; signOut(); revoke(s); } else if (!idle()) { route(); load(); }
+} else login();
+loadCase();
+})();
