@@ -64,7 +64,7 @@ let qrT = 0, qrN = 0;
 // 電腦上一定要用手機掃；只有用手機開 Portal 時（掃不到自己的畫面）才給按鈕
 const PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 async function login(again) {
-  clearTimeout(qrT); if (!again) qrN = 0; const box = h => { $('#nav').innerHTML = ''; show(''); $('#page').innerHTML = `<div class="c lg"><h1>Sales Vehicle Portal</h1>${h}</div>`; };
+  clearTimeout(qrT); if (!again) qrN = 0; const box = h => { $('#nav').innerHTML = ''; show(''); $('#page').innerHTML = `<div class="c lg"><h1>Sales Portal</h1>${h}</div>`; };
   box('<p class="mu">Loading…</p>'); let q;
   // 手機切去 Telegram 再回來時，瀏覽器可能重新載入這一頁：沿用剛才那組號碼，才接得上剛按的 Log in
   if (PHONE && !again) { try { const p = JSON.parse(ss.get('qr') || 'null'); if (p && p.end - Date.now() > 5000) q = p; } catch (e) {} }
@@ -85,7 +85,7 @@ async function login(again) {
 
 // 從 Telegram 按 Open Portal in browser 過來：網址最後面帶一次性碼，先從網址拿掉，再換成登入
 async function goLogin(t) {
-  $('#nav').innerHTML = ''; $('#page').innerHTML = '<div class="c lg"><h1>Sales Vehicle Portal</h1><p class="mu">Logging in…</p></div>'; let r;
+  $('#nav').innerHTML = ''; $('#page').innerHTML = '<div class="c lg"><h1>Sales Portal</h1><p class="mu">Logging in…</p></div>'; let r;
   try { r = await api('lb_go', { t }); } catch (e) { r = {}; }
   if (!r.ok || !r.session) { note = r.error === 'expired' ? 'That link has expired. Please log in again.' : 'Could not log in. Please try again.'; return login(); }
   session = r.session; ss.del('qr'); lastAct = Date.now(); note = ''; ss.set('session', session); ss.set('act', lastAct); load();
@@ -153,7 +153,7 @@ function status() { const M = document.querySelector('.menu'), on = M && M.query
 const hiName = n => (/^(Sean|Leo|Ted) /.exec(n + ' ') || [, n])[1];
 function nav() {
   const u = unread().length, n = canAp() ? AV.count() : 0, a = pages().map(p => `<a href="${link(p.id)}" class="${p.id === 'messages' || p.id === 'approvals' && n ? 'ms' : ''} ${p.id === page ? 'on' : ''}"${p.id === page ? ' aria-current="page"' : ''}>${ic(p.id)}<span>${p.name}</span>${p.id === 'messages' && u ? `<b class="bg" aria-label="${u} new">${u}</b>` : ''}${p.id === 'approvals' && n ? `<b class="bg" aria-label="${n} waiting">${n}</b>` : ''}</a>`).join('');
-  return `<nav aria-label="Main"><b class="logo">Sales Vehicle Portal</b><div class="menu">${a}</div><i class="sp"></i><div class="hi">${who && who.name ? `<b>Hi ${esc(hiName(who.name))}</b>` : ''}<span class="st" id="st"></span></div><button class="nb rf" data-a="refresh" aria-label="Refresh"><span>Refresh</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4L3 9.500M3 4v5.500h5.500M4 13a8 8 0 0 0 14.500 4l2.500-2.500M21 20v-5.500h-5.500"/></svg></button><button class="nb" data-a="out">Log out</button></nav>`;
+  return `<nav aria-label="Main"><b class="logo">Sales Portal</b><div class="menu">${a}</div><i class="sp"></i><div class="hi">${who && who.name ? `<b>Hi ${esc(hiName(who.name))}</b>` : ''}<span class="st" id="st"></span></div><button class="nb rf" data-a="refresh" aria-label="Refresh"><span>Refresh</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4L3 9.500M3 4v5.500h5.500M4 13a8 8 0 0 0 14.500 4l2.500-2.500M21 20v-5.500h-5.500"/></svg></button><button class="nb" data-a="out">Log out</button></nav>`;
 }
 function render() {
   if (!session) return;
