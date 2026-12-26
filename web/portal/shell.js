@@ -23,7 +23,7 @@ const ss = { get(k) { try { return sessionStorage.getItem('pt2_' + k); } catch (
 const IDLE = (CFG.idleHours || 3) * 36e5, RELOAD = 10000;
 let session = ss.get('session') || '', who = null, lastAct = +ss.get('act') || 0, note = ''; try { who = JSON.parse(ss.get('who')); } catch (e) {}
 const revoke = s => { if (s) api('lb_logout', { session: s }).catch(() => {}); };   // 後台的登入碼也一起作廢
-let D = null, err = '', at = 0, busy = false;
+let D = null, err = '', at = 0, tried = 0, busy = false;
 const api = (action, body) => post(CFG.api, Object.assign({ action }, session ? { session } : {}, body || {}), 40000);
 async function post(url, o, ms) {
   const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms || 60000);
@@ -35,15 +35,15 @@ async function post(url, o, ms) {
 }
 const roleOf = r => r.all ? 'head' : /^Section /.test(r.scope || '') ? 'section' : 'supervisor';
 async function load() {
-  if (busy || !session) return; busy = true;
+  if (busy || !session) return; busy = true; tried = Date.now(); const bad = err;
   const t = today(), mon = addD(t, -((wd(t) + 6) % 7)), s = session;
   try {
     const r = await api('lb_data', { from: [t.slice(0, 8) + '01', mon].sort()[0], to: t, v: D && D.today === t ? D.ver : '', af: addD(t, -30) });
     if (s !== session) return;
     if (!r.ok) { if (r.error === 'login') { signOut(); return; } throw new Error(r.message || r.error); }
     err = ''; at = Date.now();
-    if (!r.same) { r.people.forEach(p => { p.n = tn(p.n); }); D = r; who = { name: tn(r.me), role: roleOf(r), scope: r.scope }; ss.set('who', JSON.stringify(who)); }
-    if (page !== 'none' || !r.same) route();
+    if (!r.same) { r.people.forEach(p => { p.n = tn(p.n); }); D = r; remind(); who = { name: tn(r.me), role: roleOf(r), scope: r.scope }; ss.set('who', JSON.stringify(who)); }
+    if (r.same && !bad && page === 'messages') status(); else if (page !== 'none' || !r.same) route();
   } catch (e) { err = e.name === 'AbortError' || e.message === 'Failed to fetch' ? 'No connection to the check-in system.' : e.message; render(); }
   finally { busy = false; }
 }
@@ -118,9 +118,10 @@ const link = (p, q) => '#' + p + (Object.keys(q || {}).some(k => q[k]) ? '?' + O
 const go = (p, q) => { const h = link(p, q); if (location.hash !== h) location.hash = h; route(); };
 const pages = () => who ? CFG.pages.filter(p => (p.where === 'both' || ENTRY === 'company') && p.view.includes(who.role)) : [];
 function route() {
+  const was = page;
   last = location.hash; if (!session) return;
   const [p, s] = location.hash.slice(1).split('?'); Q = {}; new URLSearchParams(s || '').forEach((v, k) => { Q[k] = v; });
-  page = !who ? '' : pages().some(x => x.id === p) ? p : p && CFG.pages.some(x => x.id === p) ? 'none' : CFG.startPage; render();
+  page = !who ? '' : pages().some(x => x.id === p) ? p : p && CFG.pages.some(x => x.id === p) ? 'none' : CFG.startPage; if (page === 'messages' && was !== page && D) setTimeout(load, Math.max(0, FAST - (Date.now() - tried))); render();
 }
 function show(k) { $('#page').hidden = !!k; ['board', 'dash'].forEach(f => { if (frames[f]) frames[f].classList.toggle('show', f === k); }); }
 const say = o => { if (frames.board) frames.board.contentWindow.postMessage(Object.assign({ to: 'board' }, o), '*'); };
@@ -270,7 +271,11 @@ document.addEventListener('click', e => {
 addEventListener('hashchange', () => { if (/^#go=/.test(location.hash)) return location.reload(); if (location.hash !== last) route(); });
 $('#app').innerHTML = '<div id="nav"></div><main><div id="page"></div></main>';
 setInterval(() => { if (session && who && !document.hidden && canAp() && !AV.busy() && Date.now() - Math.max(AV.at(), apT) > (page === 'approvals' ? 12e4 : 3e5)) { apT = Date.now(); AV.load(); } }, 5000);   // 待核准的數字：在這一頁 2 分鐘、其他頁 5 分鐘更新一次
-setInterval(() => { if (session && !document.hidden && !TAB[page] && page !== 'dashboard' && Date.now() - at > 60000) load(); }, 5000);
+// 多久更新一次：停在 Messages，而且 10 分鐘內有自己的問題（或提醒）還沒人回＝5 秒；其他時候 1 分鐘。上一次還沒回來就不送下一次
+const FAST = 5000, SLOW = 60000, WAIT = 600000, rmN = {}, rmT = {};
+function remind() { (D.asks || []).forEach(a => { if (a.id in rmN && a.rm > rmN[a.id]) rmT[a.id] = Date.now(); rmN[a.id] = a.rm; }); }
+const waiting = () => page === 'messages' && !err && !!D && (D.asks || []).some(a => a.m && !a.rp.length && Date.now() - Math.max(Date.parse(a.t.replace(' ', 'T') + ':00+07:00'), rmT[a.id] || 0) < WAIT);
+setInterval(() => { if (session && !document.hidden && !TAB[page] && page !== 'dashboard' && Date.now() - tried >= (waiting() ? FAST : err ? 10000 : SLOW)) load(); }, 1000);
 document.addEventListener('visibilitychange', () => { if (session && !document.hidden && Date.now() - at > 60000) load(); });
 const old = ls.get('session'); ls.del('session'); ls.del('who'); try { localStorage.removeItem('lbt_last'); } catch (e) {} revoke(old);   // 以前放 7 天的登入：清掉
 const goT = (/^#go=([0-9a-f]{64})$/.exec(location.hash) || [])[1]; if (/^#go=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);

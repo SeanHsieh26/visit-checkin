@@ -456,7 +456,7 @@ html.nx body.top{padding-top:var(--bh,48px)}
 <script>var qrcode = function () {};</script>
 <script>
 const API_URL = JSON.parse(window.name || '{}').api || '';
-const BOARD_VERSION = '5.1', POLL = 10000;
+const BOARD_VERSION = '5.1', POLL = 30000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const box = k => String(k).startsWith('last') ? sessionStorage : localStorage;
@@ -579,7 +579,7 @@ async function load(force) {
   busy = false; if ($('app').hidden) return;
   if (again) { again = false; return load(true); }
   if (!offline) quiet(want());
-  if (!document.hidden) timer = setTimeout(load, POLL);
+  if (!document.hidden) timer = setTimeout(load, offline ? 10000 : POLL);
 }
 let again = false, old = false, t0 = 0;   // old＝畫面是上次存的資料，正在更新
 function ticking() { if (!old || !D || $('app').hidden) return; if (small()) mHead(); setTimeout(ticking, 1000); }
