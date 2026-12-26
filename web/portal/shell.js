@@ -259,8 +259,8 @@ const tgl = (a, m) => /^\d+$/.test(a.cl || '') && Number(m) ? ` <a class="tg" hr
 const RB = {}, rbOf = id => RB[id] = RB[id] || { text: '', pv: null, err: '', busy: 0 };
 function rbox(a) {
   if (!D.admin) return ''; if (a.ro) return '<div class="rb"><span class="mu">This topic is from before the Telegram group changed, so it is view only. Ask a new question on Live.</span></div>'; const r = rbOf(a.id), e = r.err ? `<p class="re" role="alert">${esc(r.err)}</p>` : '';
-  return `<div class="rb">${r.pv ? `<div class="pv"><span class="mu">To ${esc(tn(r.pv.to))}, ${esc(r.pv.group)}</span><p>${esc(r.pv.en)}</p><p>${esc(r.pv.km)}</p></div>${e}<div class="r"><button class="b k" data-rb="send" ${r.busy ? 'disabled' : ''}>${r.busy ? 'Sending…' : 'Send'}</button><button class="b" data-rb="edit" ${r.busy ? 'disabled' : ''}>Edit</button></div>`
-    : `${e}<div class="r"><textarea id="rbT" rows="1" maxlength="500" aria-label="Message" placeholder="Type in Chinese or English…">${esc(r.text)}</textarea><button class="b k" data-rb="pre" ${r.busy ? 'disabled' : ''}>${r.busy ? 'Translating…' : 'Preview'}</button></div><span class="mu">Stays in this topic. Goes under ${a.m ? 'your' : 'the'} first message in Telegram.</span>`}</div>`;
+  return `<div class="rb"><div class="r">${r.pv ? `<div class="pv"><span class="mu">To ${esc(tn(r.pv.to))}, ${esc(r.pv.group)}</span><p>${esc(r.pv.en)}</p><p>${esc(r.pv.km)}</p></div><button class="b k" data-rb="send" ${r.busy ? 'disabled' : ''}>${r.busy ? 'Sending…' : 'Send'}</button><button class="b" data-rb="edit" ${r.busy ? 'disabled' : ''}>Edit</button>`
+    : `<textarea id="rbT" rows="1" maxlength="500" aria-label="Message" placeholder="Type in Chinese or English…">${esc(r.text)}</textarea><button class="b k" data-rb="pre" ${r.busy ? 'disabled' : ''}>${r.busy ? 'Translating…' : 'Preview'}</button>`}</div>${e}<span class="mu">Stays in this topic. Goes under ${a.m ? 'your' : 'the'} first message in Telegram.</span></div>`;
 }
 const rbShow = id => { if (page === 'messages' && Q.m === id) { const e = document.querySelector('.rb'), a = D && D.asks.find(x => x.id === id); if (e && a) { e.outerHTML = rbox(a); rbFit(); } } };
 const rbFit = () => { const t = $('#rbT'); if (t) { t.style.height = 'auto'; t.style.height = Math.min(160, t.scrollHeight + 2) + 'px'; } };
@@ -271,11 +271,11 @@ async function rbDo(k) {
   if (k === 'pre') {
     const text = r.text.trim(); if (!text) { r.err = 'Type a message first.'; return rbShow(id); }
     r.busy = 1; rbShow(id);
-    try { const x = await api('lb_preview', { emp: a.e, team: a.tm, text }); if (!x.ok) throw new Error(x.message || x.error); r.pv = { to: x.to, group: x.group, en: x.en, km: x.km, text, rid: Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('') }; }
+    try { const x = await api('lb_preview', { emp: a.e, team: a.tm, text }); if (!x.ok) throw new Error(x.message || x.error); r.pv = { to: x.to, group: x.group, en: x.en, km: x.km, text, at: Date.now(), rid: Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('') }; }
     catch (e) { r.err = off(e) ? 'No connection. Please try again.' : e.message; }
     r.busy = 0; return rbShow(id);
   }
-  const p = r.pv; if (!p) return; r.busy = 1; rbShow(id);
+  const p = r.pv; if (!p || Date.now() - p.at < 700) return; r.busy = 1; rbShow(id);
   try { const x = await api('lb_more', { id, rid: p.rid, text: p.text, en: p.en, km: p.km }); if (!x.ok) throw new Error(x.message || x.error); RB[id] = null; rbShow(id); if (D) D.ver = ''; load(); }
   catch (e) { r.err = off(e) ? 'No connection. Tap Send again. It will not be sent twice.' : e.message; }
   r.busy = 0; rbShow(id);
