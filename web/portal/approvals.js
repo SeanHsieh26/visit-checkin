@@ -2,7 +2,7 @@
 // 核准、拒絕送出後會真的通知業務員，不能收回，所以：核准以外的按鈕都要按兩次；送出後沒收到回覆時不自動重送。
 window.PORTAL_APPROVALS = function (X) {
 'use strict';
-const { esc, tn, dl, ic } = X;
+const { esc, tn, dl, ic, fbr } = X;
 const TYPE = { '建檔': "Mapping didn't match", '搬家': 'Dealer moved', '手動': 'Manual check', '位置確認': 'Location check', '歇業': 'Closed / not found', '資料修改': 'Phone / photos update' };
 let AP = null, at = 0, err = '', loading = false, busy = false, tab = 'a', cur = '', arm = '', armT = 0, msg = '', bad = '', rej = false, why = '', other = '', gen = 0;
 let use = {}, sel = new Set(), far = { pick: '', cnt: true, join: true };
@@ -152,12 +152,12 @@ function body(i) {
 function html() {
   pts = [];
   const n = items().length, v = sups().length, o = AP ? AP.inconsistent.length : 0, T = [['a', 'Approvals', n], ['v', 'Visits', v], ['i', 'Inconsistent', o]], i = find();
-  const top = `<div class="bar"><h1>Approvals</h1><div class="sg" role="group" aria-label="List">${T.map(x => `<button type="button" data-ap="tab" data-v="${x[0]}" class="${x[0] === tab ? 'on' : ''}" aria-pressed="${x[0] === tab}">${x[1]}${AP ? ' ' + x[2] : ''}</button>`).join('')}</div><span class="mu">Your decision is sent at once and cannot be undone.</span></div>${err ? `<p class="note">${esc(err)}${AP ? ' This is the last list.' : ''} Press Refresh to try again.</p>` : ''}`;
-  if (!AP) return top + (err ? '' : wait);
-  if (tab === 'i') return top + `<p class="mu">View only. Dealers mapped after an extra person, and who did not match.</p><div class="c">${AP.inconsistent.map(x => `<div class="li"><span class="gw"><b>${esc(x.name)}</b><span class="mu">${esc(x.code)}, ${esc(x.how)}</span></span><b class="re">${esc(x.who)}</b></div>`).join('') || '<p class="pad mu">No inconsistent points yet.</p>'}</div>`;
+  const top = `${fbr('Approvals', [['Show', `<div class="sg" role="group" aria-label="Show">${T.map(x => `<button type="button" data-ap="tab" data-v="${x[0]}" class="${x[0] === tab ? 'on' : ''}" aria-pressed="${x[0] === tab}">${x[1]}${AP ? ' ' + x[2] : ''}</button>`).join('')}</div>`], ['', '<span class="dv mu">Your decision is sent at once and cannot be undone.</span>']])}<div class="wrap">${err ? `<p class="note">${esc(err)}${AP ? ' This is the last list.' : ''} Press Refresh to try again.</p>` : ''}`;
+  if (!AP) return top + (err ? '' : wait) + '</div>';
+  if (tab === 'i') return top + `<p class="mu">View only. Dealers mapped after an extra person, and who did not match.</p><div class="c">${AP.inconsistent.map(x => `<div class="li"><span class="gw"><b>${esc(x.name)}</b><span class="mu">${esc(x.code)}, ${esc(x.how)}</span></span><b class="re">${esc(x.who)}</b></div>`).join('') || '<p class="pad mu">No inconsistent points yet.</p>'}</div></div>`;
   const l = listOf(), safe = AP.sup.filter(x => !x.risk), m = sel.size;
   const right = msg ? `<div class="empty">${ic('approvals', 40)}<h2>Done</h2><p style="white-space:pre-line">${esc(msg)}</p>${l.length ? B('next', '', loading ? 'Checking the list…' : 'Next item', 'k', loading) : '<p class="mu">Nothing else is waiting.</p>'}${B('back', '', '‹ List', 't bk')}</div>` : i ? body(i) : `<p class="pad mu">${l.length ? 'Choose an item on the left.' : 'Nothing is waiting for you.'}</p>`;
-  return top + `<div class="mc am ${i || msg ? 'has' : ''}"><div class="c ml">${tab === 'v' && l.length ? `<label class="sa"><input type="checkbox" data-ap="all" ${safe.length && safe.every(x => sel.has(x.key)) ? 'checked' : ''} ${safe.length && !busy ? '' : 'disabled'}> Select all ${safe.length}${safe.length < l.length ? ', except suspicious' : ''}</label>` : ''}<div class="scr" data-sc="al${tab}">${l.map(row).join('') || '<p class="pad mu">Nothing waiting.</p>'}</div>${tab === 'v' && l.length ? `<div class="af"><span class="mu">${m} selected</span><i class="sp"></i>${B('bulk', 'no', again('bulk', 'Reject ' + m), 'rd', !m)}${B('bulk', 'ok', 'Approve ' + m, 'gr', !m)}</div>` : ''}</div><div class="c mt">${right}</div></div>`;
+  return top + `<div class="mc am ${i || msg ? 'has' : ''}"><div class="c ml">${tab === 'v' && l.length ? `<label class="sa"><input type="checkbox" data-ap="all" ${safe.length && safe.every(x => sel.has(x.key)) ? 'checked' : ''} ${safe.length && !busy ? '' : 'disabled'}> Select all ${safe.length}${safe.length < l.length ? ', except suspicious' : ''}</label>` : ''}<div class="scr" data-sc="al${tab}">${l.map(row).join('') || '<p class="pad mu">Nothing waiting.</p>'}</div>${tab === 'v' && l.length ? `<div class="af"><span class="mu">${m} selected</span><i class="sp"></i>${B('bulk', 'no', again('bulk', 'Reject ' + m), 'rd', !m)}${B('bulk', 'ok', 'Approve ' + m, 'gr', !m)}</div>` : ''}</div><div class="c mt">${right}</div></div></div>`;
 }
 
 /* ----- 地圖：同一個地圖元件重複用，重畫頁面時搬回去 ----- */
