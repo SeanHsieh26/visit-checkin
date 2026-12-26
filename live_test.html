@@ -2148,11 +2148,13 @@ async function showLogin() {
   };
   qrT = setTimeout(poll, 3000);
 }
+// 按過或過了一分鐘，按鈕就不能再用
+function goBack() { if (document.querySelector('[data-a="qrGo"]')) $('login').innerHTML = '<div class="lg"><h1>Portal opens in your browser</h1><p>If it asks you to log in again, tap Open Telegram there for a new number.</p><button class="btn" data-a="qrNo">Close</button></div>'; }
 async function confirmLogin(code) {
   $('login').hidden = false; $('login').innerHTML = '<div class="lg"><h1>Live board</h1><p class="mut">Loading…</p></div>';
   let r; try { r = await api('lb_qr_info', { code }); } catch (e) { r = { message: 'No connection.' }; }
   $('login').innerHTML = r.ok ? `<div class="lg"><h1>Log in?</h1><p>The page you are logging in to must show this number:</p><div class="num">${esc(r.num)}</div><p class="mut">If it does not match, or you did not start this yourself, tap Cancel.</p><button class="btn" data-a="qrOk" data-c="${esc(code)}">Log in</button><div class="row" style="justify-content:center"><button class="gh" data-a="qrNo">Cancel</button></div></div>`
-    : `<div class="lg"><h1>Live board</h1><p>${esc(r.message || 'This code has expired.')}</p><button class="btn" data-a="qrNo">Open Live board here</button></div>`;
+    : `<div class="lg"><h1>Live board</h1><p>${esc(r.message || 'This code has expired.')}</p><button class="btn" data-a="qrNo">Close</button></div>`;
 }
 
 // ===== 載入與更新 =====
@@ -3021,8 +3023,13 @@ document.addEventListener('change', e => { if (e.target.id !== 'df' && e.target.
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el) return; const a = el.dataset.a, k = el.dataset.k;
   if (a === 'qrNew') { qrRound = 0; return showLogin(); }
-  if (a === 'qrNo') return start();
-  if (a === 'qrOk') { el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; } $('login').innerHTML = `<div class="lg"><h1>${r.ok ? 'Done' : 'Live board'}</h1><p>${r.ok ? 'Now go back to the page that showed the number. It opens by itself. It logs out when you close it or after 3 hours without activity.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Open Live board here</button></div>`; return; }
+  if (a === 'qrNo') { try { tg.close(); } catch (x) {} return; }
+  if (a === 'qrGo') { const u = new URL('web/', location.href).href.split(/[?#]/)[0] + '#go=' + el.dataset.t; try { tg.openLink(u); } catch (x) { window.open(u, '_blank', 'noopener'); } goBack(); return; }
+  if (a === 'qrOk') {
+    el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; }
+    if (r.ok && /^[0-9a-f]{64}$/.test(r.go || '')) { $('login').innerHTML = `<div class="lg"><h1>Logged in</h1><p>Open Sales Vehicle Portal in your browser. This button works for one minute.</p><button class="btn" data-a="qrGo" data-t="${r.go}">Open Portal in browser</button></div>`; setTimeout(goBack, 55000); return; }
+    $('login').innerHTML = `<div class="lg"><h1>${r.ok ? 'Logged in' : 'Not logged in'}</h1><p>${r.ok ? 'Now go back to the page that showed the number. It opens by itself.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Close</button></div>`; return;
+  }
   if (a === 'logout') { const s = session; signOut(); if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); return; }
   if (a === 'refresh') return load('all');
   if (a === 'pre') return setRange(k);
@@ -3078,7 +3085,7 @@ dragger('dv', 'dw', e => innerWidth - e.clientX, () => $('side').offsetWidth);
 dragger('dh', 'ah', e => $('side').getBoundingClientRect().bottom - e.clientY - 5, () => $('ask').offsetHeight);
 sizes();
 (function boot() {
-  if (tg && initData) { try { tg.ready(); tg.expand(); } catch (e) {} const sp = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '', m = /^lb-([0-9a-f]{32})$/.exec(sp); let used = ''; try { used = sessionStorage.getItem('lbq'); } catch (e) {} if (m && used !== m[1]) { try { sessionStorage.setItem('lbq', m[1]); } catch (e) {} return confirmLogin(m[1]); } return start(); }
+  if (tg && initData) { try { tg.ready(); tg.expand(); } catch (e) {} const sp = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '', m = /^lb-([0-9a-f]{32})$/.exec(sp); if (m) return confirmLogin(m[1]); return start(); }
   if (session) {   // 重新整理只差一下子；「恢復上次的分頁」隔比較久，要重新登入
     const l = +ss.get('left'), nav = (performance.getEntriesByType('navigation')[0] || {}).type; ss.del('left');
     if (!l || Date.now() - l > RELOAD || nav === 'back_forward') return outNow();

@@ -68,10 +68,10 @@ async function login(again) {
   box('<p class="mu">Loading…</p>'); let q;
   // 手機切去 Telegram 再回來時，瀏覽器可能重新載入這一頁：沿用剛才那組號碼，才接得上剛按的 Log in
   if (PHONE && !again) { try { const p = JSON.parse(ss.get('qr') || 'null'); if (p && p.end - Date.now() > 5000) q = p; } catch (e) {} }
-  if (!q) try { q = await api('lb_qr_new'); if (!q.ok) throw new Error(); q.end = Date.now() + q.ttl * 1000; if (PHONE) ss.set('qr', JSON.stringify(q)); } catch (e) { return box('<p>No connection to the check-in system.</p><button class="b k" data-a="login">Try again</button>'); }
+  if (!q) try { q = await api('lb_qr_new', PHONE && ENTRY === 'web' ? { go: 1 } : {}); if (!q.ok) throw new Error(); q.end = Date.now() + q.ttl * 1000; if (PHONE) ss.set('qr', JSON.stringify(q)); } catch (e) { return box('<p>No connection to the check-in system.</p><button class="b k" data-a="login">Try again</button>'); }
   const g = qrcode(0, 'M'); g.addData(q.link); g.make();
   const tg = PHONE && /^https:\/\/t\.me\//.test(q.link), num = `<p class="mu">Your number</p><div class="num">${esc(q.num)}</div>`;
-  box(`${note ? `<p class="note">${note}</p>` : ''}` + (tg ? `${num}<ol><li>Tap Open Telegram.</li><li>Check that it shows the same number, then tap Log in.</li><li>Come straight back to this page.</li></ol><a class="b k" href="${esc(q.link)}">Open Telegram</a>` : `<p class="mu">Log in with your phone</p><div class="qr">${g.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>${num}
+  box(`${note ? `<p class="note">${note}</p>` : ''}` + (tg ? `${num}<ol><li>Tap Open Telegram.</li><li>Check that it shows the same number, then tap Log in.</li><li>Tap Open Portal in browser.</li></ol><a class="b k" href="${esc(q.link)}">Open Telegram</a>` : `<p class="mu">Log in with your phone</p><div class="qr">${g.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>${num}
 <ol><li>Scan the QR code with your phone camera.</li><li>Telegram opens. Check that it shows the same number.</li><li>Tap Log in.</li></ol>`));
   const end = q.end;
   const poll = async () => {
@@ -81,6 +81,14 @@ async function login(again) {
     qrT = setTimeout(poll, 2500);
   };
   qrT = setTimeout(poll, 3000);
+}
+
+// 從 Telegram 按 Open Portal in browser 過來：網址最後面帶一次性碼，先從網址拿掉，再換成登入
+async function goLogin(t) {
+  $('#nav').innerHTML = ''; $('#page').innerHTML = '<div class="c lg"><h1>Sales Vehicle Portal</h1><p class="mu">Logging in…</p></div>'; let r;
+  try { r = await api('lb_go', { t }); } catch (e) { r = {}; }
+  if (!r.ok || !r.session) { note = r.error === 'expired' ? 'That link has expired. Please log in again.' : 'Could not log in. Please try again.'; return login(); }
+  session = r.session; ss.del('qr'); lastAct = Date.now(); note = ''; ss.set('session', session); ss.set('act', lastAct); load();
 }
 
 /* ---------- 案件資料：只在公司版，從這台電腦的檔案讀 ---------- */
@@ -252,13 +260,14 @@ document.addEventListener('click', e => {
   if (a) { const k = a.dataset.a; if (k === 'login') return login(); if (k === 'refresh') { if (page === 'approvals') return AV.busy() ? null : AV.refresh(); if (page === 'dashboard' && frames.dash) { frames.dash = drop(frames.dash); CASE = null; loadCase(); render(); return; } if (TAB[page]) return say({ away: 0, refresh: 1 }); at = 0; if (D) D.ver = ''; status(); return load(); } if (k === 'out') { const s = session; note = ''; signOut(); revoke(s); } return; }
   if (g) go(...(h => { const [p, s] = h.slice(1).split('?'); return [p, Object.fromEntries(new URLSearchParams(s || ''))]; })(g.dataset.go));
 });
-addEventListener('hashchange', () => { if (location.hash !== last) route(); });
+addEventListener('hashchange', () => { if (/^#go=/.test(location.hash)) return location.reload(); if (location.hash !== last) route(); });
 $('#app').innerHTML = '<div id="nav"></div><main><div id="page"></div></main>';
 setInterval(() => { if (session && who && !document.hidden && canAp() && !AV.busy() && Date.now() - Math.max(AV.at(), apT) > (page === 'approvals' ? 12e4 : 3e5)) { apT = Date.now(); AV.load(); } }, 5000);   // 待核准的數字：在這一頁 2 分鐘、其他頁 5 分鐘更新一次
 setInterval(() => { if (session && !document.hidden && !TAB[page] && page !== 'dashboard' && Date.now() - at > 60000) load(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (session && !document.hidden && Date.now() - at > 60000) load(); });
 const old = ls.get('session'); ls.del('session'); ls.del('who'); try { localStorage.removeItem('lbt_last'); } catch (e) {} revoke(old);   // 以前放 7 天的登入：清掉
-if (session) {
+const goT = (/^#go=([0-9a-f]{64})$/.exec(location.hash) || [])[1]; if (/^#go=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+if (goT) { const s = session; session = ''; who = null; ['session', 'who', 'act', 'left'].forEach(ss.del); revoke(s); goLogin(goT); } else if (session) {
   const gap = Date.now() - (+ss.get('left') || 0); ss.del('left');
   if (gap > RELOAD || (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward') { const s = session; signOut(); revoke(s); } else if (!idle()) { route(); load(); }
 } else login();
