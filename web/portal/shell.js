@@ -167,11 +167,14 @@ function render() {
     return show('dash');
   }
   show(''); const y = $('#page').scrollTop, ys = [...document.querySelectorAll('[data-sc]')].map(e => [e.dataset.sc, e.scrollTop]), same = $('#page').dataset.k === location.hash;
+  const ty = same && page === 'messages' && D && document.activeElement && document.activeElement.id === 'rbT';
+  if (ty) { const n = document.createElement('template'); n.innerHTML = messages(); if (n.content.querySelector('#rbT')) { ['.fbr', '.ml', '.mt>.hd', '.th'].forEach(q => document.querySelector(q).replaceWith(n.content.querySelector(q))); ys.forEach(([k, v]) => { const e = document.querySelector(`[data-sc="${k}"]`); if (e) e.scrollTop = v; }); return; } }
   $('#page').innerHTML = page === 'none' ? `<div class="empty"><h1>This page is not open to you</h1><p>${ENTRY === 'web' ? 'It may only be in the company version, or your role cannot see it.' : 'Your role cannot see it.'}</p><a class="b k" href="${link(CFG.startPage)}">Go to Home</a></div>`
     : !cur.ready ? `<div class="empty">${ic(page, 40)}<h1>${cur.name}</h1><p>${esc(cur.note)}</p><p class="mu">This page is not built yet.</p></div>`
     : page === 'approvals' ? AV.html()
     : !D ? `<p class="pad mu">${esc(err || 'Loading…')}</p>` : (n => (page === 'messages' ? messages() : page === 'home' ? home() : leaders()).replace('<div class="wrap">', m => m + n))(err ? `<p class="note">${esc(err)} These are the last numbers.</p>` : '');
   $('#page').dataset.k = location.hash; if (same) { $('#page').scrollTop = y; ys.forEach(([k, v]) => { const e = document.querySelector(`[data-sc="${k}"]`); if (e) e.scrollTop = v; }); }
+  if (page === 'messages') rbFit();
   if (page === 'approvals') { AV.after(); if (!AV.at() && !AV.err()) AV.load(); }
 }
 
@@ -247,7 +250,38 @@ function team(c, t) {
 }
 
 /* ---------- Messages：顯示現有 Live board 已經發過的提問和回覆，這一版不能發 ---------- */
-const asks = () => (D && D.asks || []).slice().sort((a, b) => lastT(a) < lastT(b) ? 1 : -1), lastT = a => a.rp.length ? a.rp[a.rp.length - 1].t : a.t;
+// 一則提問底下的往來：業務員的回覆（rp）和從這裡追加的訊息（fu），照時間、同一分鐘照 Telegram 訊息編號排
+const talk = a => a.rp.concat((a.fu || []).map(x => Object.assign({ fu: 1 }, x))).sort((x, y) => x.t < y.t ? -1 : x.t > y.t ? 1 : (x.m || 0) - (y.m || 0));
+const asks = () => (D && D.asks || []).slice().sort((a, b) => lastT(a) < lastT(b) ? 1 : -1), lastT = a => { const l = talk(a); return l.length ? l[l.length - 1].t : a.t; };
+// 超級群組的訊息才有連結；cl 只收數字
+const tgl = (a, m) => /^\d+$/.test(a.cl || '') && Number(m) ? ` <a class="tg" href="https://t.me/c/${a.cl}/${Number(m)}" target="_blank" rel="noopener noreferrer">Open in Telegram</a>` : '';
+// 追加訊息：先預覽英文和高棉文，按 Send 才送；每則對話各自記住還沒送的字
+const RB = {}, rbOf = id => RB[id] = RB[id] || { text: '', pv: null, err: '', busy: 0 };
+function rbox(a) {
+  if (!D.admin) return ''; if (a.ro) return '<div class="rb"><span class="mu">This topic is from before the Telegram group changed, so it is view only. Ask a new question on Live.</span></div>'; const r = rbOf(a.id), e = r.err ? `<p class="re" role="alert">${esc(r.err)}</p>` : '';
+  return `<div class="rb">${r.pv ? `<div class="pv"><span class="mu">To ${esc(tn(r.pv.to))}, ${esc(r.pv.group)}</span><p>${esc(r.pv.en)}</p><p>${esc(r.pv.km)}</p></div>${e}<div class="r"><button class="b k" data-rb="send" ${r.busy ? 'disabled' : ''}>${r.busy ? 'Sending…' : 'Send'}</button><button class="b" data-rb="edit" ${r.busy ? 'disabled' : ''}>Edit</button></div>`
+    : `${e}<div class="r"><textarea id="rbT" rows="1" maxlength="500" aria-label="Message" placeholder="Type in Chinese or English…">${esc(r.text)}</textarea><button class="b k" data-rb="pre" ${r.busy ? 'disabled' : ''}>${r.busy ? 'Translating…' : 'Preview'}</button></div><span class="mu">Stays in this topic. Goes under ${a.m ? 'your' : 'the'} first message in Telegram.</span>`}</div>`;
+}
+const rbShow = id => { if (page === 'messages' && Q.m === id) { const e = document.querySelector('.rb'), a = D && D.asks.find(x => x.id === id); if (e && a) { e.outerHTML = rbox(a); rbFit(); } } };
+const rbFit = () => { const t = $('#rbT'); if (t) { t.style.height = 'auto'; t.style.height = Math.min(160, t.scrollHeight + 2) + 'px'; } };
+async function rbDo(k) {
+  const a = D && D.asks.find(x => x.id === Q.m); if (!a) return; const id = a.id, r = rbOf(id); if (r.busy) return; r.err = '';
+  const off = e => e.name === 'AbortError' || e.message === 'Failed to fetch';
+  if (k === 'edit') { r.pv = null; rbShow(id); const t = $('#rbT'); if (t) t.focus(); return; }
+  if (k === 'pre') {
+    const text = r.text.trim(); if (!text) { r.err = 'Type a message first.'; return rbShow(id); }
+    r.busy = 1; rbShow(id);
+    try { const x = await api('lb_preview', { emp: a.e, team: a.tm, text }); if (!x.ok) throw new Error(x.message || x.error); r.pv = { to: x.to, group: x.group, en: x.en, km: x.km, text, rid: Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('') }; }
+    catch (e) { r.err = off(e) ? 'No connection. Please try again.' : e.message; }
+    r.busy = 0; return rbShow(id);
+  }
+  const p = r.pv; if (!p) return; r.busy = 1; rbShow(id);
+  try { const x = await api('lb_more', { id, rid: p.rid, text: p.text, en: p.en, km: p.km }); if (!x.ok) throw new Error(x.message || x.error); RB[id] = null; rbShow(id); if (D) D.ver = ''; load(); }
+  catch (e) { r.err = off(e) ? 'No connection. Tap Send again. It will not be sent twice.' : e.message; }
+  r.busy = 0; rbShow(id);
+}
+document.addEventListener('input', e => { if (e.target.id === 'rbT') { rbOf(Q.m).text = e.target.value; rbFit(); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-rb]'); if (b) rbDo(b.dataset.rb); });
 const unread = () => asks().filter(a => a.m && a.rp.length > (msgs[a.id] || 0));
 function messages() {
   const A = asks(), op = A.find(a => a.id === Q.m);
@@ -256,8 +290,8 @@ function messages() {
   const to = a => a.k === 'team' ? 'Team ' + a.tm : P[a.e] ? P[a.e].n : a.e, un = new Set(unread().map(a => a.id));
   return `${fbr('Messages', [['Show', `<div class="sg" role="group" aria-label="Show">${F.map(x => `<button type="button" data-q="f:${x[0]}" class="${x === f ? 'on' : ''}" aria-pressed="${x === f}">${x[1]} ${x[2].length}</button>`).join('')}</div>`]])}<div class="wrap">
 <p class="note">To ask a question, open a person or a visit on <a href="${link('live', {})}">Live</a>. For now, questions go only to the Team PP test group.</p>
-<div class="mc ${cur ? 'has' : ''}"><div class="c ml"><div class="scr" style="max-height:calc(100vh - 158px - 72px * var(--fz, 1))" data-sc="ml">${f[2].map(a => { const r = a.rp[a.rp.length - 1]; return `<a class="li ${cur === a ? 'on' : ''}" href="${link('messages', { f: Q.f, m: a.id })}"><i class="dt ${un.has(a.id) ? '' : 'x'}"></i><span class="gw"><b>${esc(to(a))}</b><span class="mu">${esc(r ? tn(r.by) + ': ' + (r.en || r.o) : a.en || a.o)}</span></span><span class="mu">${when(lastT(a))}</span></a>`; }).join('') || '<p class="pad mu">No messages here.</p>'}</div></div>
-<div class="c mt">${cur ? `<div class="hd"><a class="b t" href="${link('messages', { f: Q.f })}">‹ List</a><h2>${esc(to(cur))}</h2><span class="tag">${esc(cur.tm)}</span>${cur.rp.length ? '' : '<span class="tag w">No reply yet</span>'}${cur.v && /^V\d{8}/.test(cur.v) ? `<a class="b t" href="${link('live', { v: cur.v + '~' + cur.e + '~' + cur.v.slice(1, 5) + '-' + cur.v.slice(5, 7) + '-' + cur.v.slice(7, 9) })}">See the visit on Live</a>` : ''}</div><div class="th">${cur.lb ? `<p class="mu">About: ${esc(cur.lb)}</p>` : ''}<div class="bm me"><b>${cur.m ? 'You' : esc(tn(cur.by))}</b> ${esc(cur.en || cur.o)}<span class="mu">${when(cur.t)}</span></div>${cur.rp.map(r => `<div class="bm"><b>${esc(tn(r.by))}</b> ${esc(r.en || r.o)}${r.en && r.o !== r.en ? `<span class="mu">${esc(r.o)}</span>` : ''}<span class="mu">${when(r.t)}${r.maybe ? ', maybe a reply' : ''}</span></div>`).join('')}</div>` : '<p class="pad mu">Choose a message on the left.</p>'}</div></div></div>`;
+<div class="mc ${cur ? 'has' : ''}"><div class="c ml"><div class="scr" style="max-height:calc(100vh - 158px - 72px * var(--fz, 1))" data-sc="ml">${f[2].map(a => { const l = talk(a), r = l[l.length - 1]; return `<a class="li ${cur === a ? 'on' : ''}" href="${link('messages', { f: Q.f, m: a.id })}"><i class="dt ${un.has(a.id) ? '' : 'x'}"></i><span class="gw"><b>${esc(to(a))}</b><span class="mu">${esc(r ? (r.fu && r.me ? 'You' : tn(r.by)) + ': ' + (r.en || r.o) : a.en || a.o)}</span></span><span class="mu">${when(lastT(a))}</span></a>`; }).join('') || '<p class="pad mu">No messages here.</p>'}</div></div>
+<div class="c mt">${cur ? `<div class="hd"><a class="b t" href="${link('messages', { f: Q.f })}">‹ List</a><h2>${esc(to(cur))}</h2><span class="tag">${esc(cur.tm)}</span>${cur.rp.length ? '' : '<span class="tag w">No reply yet</span>'}${cur.v && /^V\d{8}/.test(cur.v) ? `<a class="b t" href="${link('live', { v: cur.v + '~' + cur.e + '~' + cur.v.slice(1, 5) + '-' + cur.v.slice(5, 7) + '-' + cur.v.slice(7, 9) })}">See the visit on Live</a>` : ''}</div><div class="th">${cur.lb ? `<p class="mu">About: ${esc(cur.lb)}</p>` : ''}<div class="bm me"><b>${cur.m ? 'You' : esc(tn(cur.by))}</b> ${esc(cur.en || cur.o)}<span class="mu">${when(cur.t)}${tgl(cur, cur.mi)}</span></div>${talk(cur).map(r => `<div class="bm ${r.fu ? 'me' : ''}"><b>${r.fu && r.me ? 'You' : esc(tn(r.by))}</b> ${esc(r.en || r.o)}${r.en && r.o !== r.en ? `<span class="mu">${esc(r.o)}</span>` : ''}<span class="mu">${when(r.t)}${r.maybe ? ', maybe a reply' : ''}${tgl(cur, r.m)}</span></div>`).join('')}</div>${rbox(cur)}` : '<p class="pad mu">Choose a message on the left.</p>'}</div></div></div>`;
 }
 
 /* ---------- 操作 ---------- */
@@ -271,10 +305,10 @@ document.addEventListener('click', e => {
 addEventListener('hashchange', () => { if (/^#go=/.test(location.hash)) return location.reload(); if (location.hash !== last) route(); });
 $('#app').innerHTML = '<div id="nav"></div><main><div id="page"></div></main>';
 setInterval(() => { if (session && who && !document.hidden && canAp() && !AV.busy() && Date.now() - Math.max(AV.at(), apT) > (page === 'approvals' ? 12e4 : 3e5)) { apT = Date.now(); AV.load(); } }, 5000);   // 待核准的數字：在這一頁 2 分鐘、其他頁 5 分鐘更新一次
-// 多久更新一次：停在 Messages，而且 10 分鐘內有自己的問題（或提醒）還沒人回＝5 秒；其他時候 1 分鐘。上一次還沒回來就不送下一次
+// 多久更新一次：停在 Messages，而且 10 分鐘內有自己的問題（或提醒、追加的訊息）還沒人回＝5 秒；其他時候 1 分鐘。上一次還沒回來就不送下一次
 const FAST = 5000, SLOW = 60000, WAIT = 600000, rmN = {}, rmT = {};
 function remind() { (D.asks || []).forEach(a => { if (a.id in rmN && a.rm > rmN[a.id]) rmT[a.id] = Date.now(); rmN[a.id] = a.rm; }); }
-const waiting = () => page === 'messages' && !err && !!D && (D.asks || []).some(a => a.m && !a.rp.length && Date.now() - Math.max(Date.parse(a.t.replace(' ', 'T') + ':00+07:00'), rmT[a.id] || 0) < WAIT);
+const waiting = () => page === 'messages' && !err && !!D && (D.asks || []).some(a => { const l = talk(a), z = l[l.length - 1], T = x => Date.parse(x.t.replace(' ', 'T') + ':00+07:00'); return (a.m && !a.rp.length || z && z.fu && z.me) && Date.now() - Math.max(T(z && z.fu && z.me ? z : a), rmT[a.id] || 0) < WAIT; });
 setInterval(() => { if (session && !document.hidden && !TAB[page] && page !== 'dashboard' && Date.now() - tried >= (waiting() ? FAST : err ? 10000 : SLOW)) load(); }, 1000);
 document.addEventListener('visibilitychange', () => { if (session && !document.hidden && Date.now() - at > 60000) load(); });
 const old = ls.get('session'); ls.del('session'); ls.del('who'); try { localStorage.removeItem('lbt_last'); } catch (e) {} revoke(old);   // 以前放 7 天的登入：清掉
