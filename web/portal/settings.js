@@ -18,8 +18,8 @@ window.PORTAL_SETTINGS = {
     { id: 'home', name: 'Home', where: 'both', view: ['head', 'section', 'supervisor'], ready: true },
     { id: 'leaders', name: 'Leaders', where: 'both', view: ['head', 'section'], ready: true },
     { id: 'sales', name: 'Sales', where: 'both', view: ['head', 'section', 'supervisor'], ready: true },
-    { id: 'live', name: 'Live', where: 'both', view: ['head', 'section', 'supervisor'], ready: true },
     { id: 'dealers', name: 'Dealers', where: 'both', view: ['head', 'section', 'supervisor'], ready: true },
+    { id: 'live', name: 'Live', where: 'both', view: ['head', 'section', 'supervisor'], ready: true },
     { id: 'approvals', name: 'Approvals', where: 'both', view: ['head'], ready: true },
     { id: 'messages', name: 'Messages', where: 'both', view: ['head', 'section', 'supervisor'], ready: true }
   ]
