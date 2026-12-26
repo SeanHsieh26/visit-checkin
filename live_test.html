@@ -2075,6 +2075,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWr
 const BOARD_VERSION = '5.1', POLL = 10000;
 const tg = window.Telegram && window.Telegram.WebApp, initData = (tg && tg.initData) || '';
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ss = { get(k) { try { return sessionStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { sessionStorage.removeItem('lbt_' + k); } catch (e) {} } };
 const ls = { get(k) { try { return localStorage.getItem('lbt_' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('lbt_' + k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem('lbt_' + k); } catch (e) {} } };
 // 姓名：全大寫的改成每個字第一個字大寫（車商名不動）
 const tn = s => { s = String(s || ''); return s === s.toUpperCase() && !/\d/.test(s) ? s.toLowerCase().replace(/(^|[\s.'’()-])([a-z])/g, (m, a, b) => a + b.toUpperCase()) : s; };
@@ -2082,7 +2083,7 @@ const tnV = v => (v.w || v.by ? Object.assign({}, v, v.w ? { w: v.w.map(tn) } : 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const kh = () => new Date(Date.now() + 25200000), ymd = d => d.toISOString().slice(0, 10), addD = (s, n) => ymd(new Date(Date.parse(s + 'T00:00:00Z') + n * 86400000));
 const dl = s => { const d = new Date(s + 'T00:00:00Z'); return WD[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
-let session = initData ? '' : ls.get('session') || '', D = null, ver = '', preset = 'today', from = '', to = '', sec = '', selE = '', selT = '', selV = '', tab = innerWidth <= 900 ? 'home' : 'team', askF = 'mine', homeT = 'no', selD = '', mode = 'live', pgN = 0, liveSet = null, busy = false, last = 0, offline = false, timer = 0, PV = null, pvErr = '', PICS = {}, picErr = {};
+let session = initData ? '' : ss.get('session') || '', D = null, ver = '', preset = 'today', from = '', to = '', sec = '', selE = '', selT = '', selV = '', tab = innerWidth <= 900 ? 'home' : 'team', askF = 'mine', homeT = 'no', selD = '', mode = 'live', pgN = 0, liveSet = null, busy = false, last = 0, offline = false, timer = 0, PV = null, pvErr = '', PICS = {}, picErr = {};
 let map = null, layer = null, fitKey = '';
 async function api(action, body) {
   const data = JSON.stringify(Object.assign({ action }, initData ? { initData } : { session }, body || {})), read = /^lb_(data|board|pics|front)$/.test(action), acs = [];
@@ -2107,8 +2108,23 @@ async function api(action, body) {
   if (!j.ok && j.error === 'login' && !/^lb_qr/.test(action)) { signOut(); throw new Error('login'); }
   return j;
 }
+// ===== 電腦的登入：只留在這個分頁，關掉分頁／瀏覽器就登出；3 小時沒有點擊、打字、捲動也登出（Telegram 裡開的不受影響） =====
+const IDLE_H = 3, RELOAD = 10000;
+let lastAct = +ss.get('act') || 0, actS = 0, outNote = '';
+const revoke = s => { if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); };   // 後台的登入碼也作廢
+function outNow(t) { const s = session; outNote = t || ''; signOut(); revoke(s); }
+function idle() { if (session && Date.now() - lastAct > IDLE_H * 36e5) { outNow('You were logged out after ' + IDLE_H + ' hours without activity.'); return true; } return false; }
+function touch() { if (!session || idle()) return; lastAct = Date.now(); if (lastAct - actS > 5000) { actS = lastAct; ss.set('act', lastAct); } }
+if (!initData) {
+  { const o = ls.get('session'); if (o) { ls.del('session'); revoke(o); } ls.del('last'); }   // 舊版留在瀏覽器裡的 7 天登入和資料
+  ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(t => addEventListener(t, touch, { capture: true, passive: true }));
+  setInterval(idle, 5000); addEventListener('focus', idle); document.addEventListener('visibilitychange', idle);
+  addEventListener('pagehide', () => { if (session) { ss.set('act', lastAct); ss.set('left', Date.now()); } });
+  addEventListener('pageshow', e => { if (e.persisted) { const l = +ss.get('left'); ss.del('left'); if (session && Date.now() - l > RELOAD) outNow(); } });
+}
 const LAST = 'last' + (initData ? '_' + ((tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || '') : '');   // 上次的今天資料，每個帳號分開存
-function signOut() { NX.clear(); session = ''; ls.del('session'); ls.del(LAST); D = null; ver = ''; STO = []; ASKS = []; tdAt = askAt = 0; af = ''; clearTimeout(timer); if (initData) return fatal('Please close this page and open it again from Telegram.'); showLogin(); }
+const keepLast = initData ? ls : ss;   // 電腦上的舊資料也只留在這個分頁
+function signOut() { NX.clear(); session = ''; ['session', 'act', 'left'].forEach(ss.del); keepLast.del(LAST); D = null; ver = ''; STO = []; ASKS = []; tdAt = askAt = 0; af = ''; clearTimeout(timer); if (initData) return fatal('Please close this page and open it again from Telegram.'); showLogin(); }
 function fatal(t) { NX.off(); $('app').hidden = true; $('login').hidden = false; $('login').innerHTML = `<div class="lg"><h1>Live board</h1><p>${esc(t)}</p></div>`; }
 
 // ===== 登入（電腦顯示 QR code；手機在 Telegram 裡確認） =====
@@ -2121,13 +2137,13 @@ async function showLogin() {
   try { qr = await api('lb_qr_new'); if (!qr.ok) throw new Error(); } catch (e) { $('login').innerHTML = '<div class="lg"><h1>Live board</h1><p>No connection.</p><button class="btn" data-a="qrNew">Try again</button></div>'; return; }
   if (ph) { $('login').innerHTML = `<div class="lg"><h1>Live board</h1><p>On a phone, open Live board inside Telegram.</p><a class="btn" href="${esc(qr.link.split('?')[0])}">Open Telegram</a><p class="mut">Then tap Live board.</p></div>`; return; }
   const g = qrcode(0, 'M'); g.addData(qr.link); g.make();
-  $('login').innerHTML = `<div class="lg"><h1>Live board</h1><p class="mut">Log in with your phone</p><div class="qr">${g.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div><p class="mut">Your number</p><div class="num">${esc(qr.num)}</div>
-<ol><li>Scan the QR code with your phone camera.</li><li>Telegram opens. Check that it shows the same number.</li><li>Tap Log in.</li></ol><a class="btn" href="${esc(qr.link)}" target="_blank" rel="noopener">Open Telegram on this computer</a></div>`;
+  $('login').innerHTML = `<div class="lg"><h1>Live board</h1>${outNote ? `<p class="mut">${esc(outNote)}</p>` : ''}<p class="mut">Log in with your phone</p><div class="qr">${g.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div><p class="mut">Your number</p><div class="num">${esc(qr.num)}</div>
+<ol><li>Scan the QR code with your phone camera.</li><li>Telegram opens. Check that it shows the same number.</li><li>Tap Log in.</li></ol></div>`;
   const end = Date.now() + qr.ttl * 1000, me = qr;
   const poll = async () => {
     if (qr !== me || !$('app').hidden) return;
     if (Date.now() > end) { if (qrRound < 3) return showLogin(); $('login').innerHTML = '<div class="lg"><h1>Live board</h1><p>The QR code has expired.</p><button class="btn" data-a="qrNew">Show a new code</button></div>'; return; }
-    if (!document.hidden) { try { const r = await api('lb_qr_poll', { code: me.code, key: me.key }); if (r.st === 'ok') { session = r.session; ls.set('session', session); qrRound = 0; return start(); } if (r.st === 'expired') return showLogin(); } catch (e) {} }
+    if (!document.hidden) { try { const r = await api('lb_qr_poll', { code: me.code, key: me.key }); if (r.st === 'ok') { session = r.session; outNote = ''; lastAct = Date.now(); ss.set('act', lastAct); ss.set('session', session); qrRound = 0; return start(); } if (r.st === 'expired') return showLogin(); } catch (e) {} }
     qrT = setTimeout(poll, 2500);
   };
   qrT = setTimeout(poll, 3000);
@@ -2175,17 +2191,17 @@ async function grab(f, t, v) {   // 同一段期間同時只抓一次
   return fly[k] = (async () => {
     try {
       const r = await api('lb_data', { from: f, to: t, v: v || '', af: af });
-      if (!r.ok) { if (r.error === 'scope') { ls.del(LAST); fatal(r.message); throw new Error('login'); } throw new Error(r.message || r.error); }
+      if (!r.ok) { if (r.error === 'scope') { keepLast.del(LAST); fatal(r.message); throw new Error('login'); } throw new Error(r.message || r.error); }
       offline = false; old = false; last = Date.now();
       if (r.same) { const o = STO.find(x => x.from === f && x.to === t); if (o) o.at = at; return r; }
-      keep(r, at); if (f === t && t === r.today) ls.set(LAST, JSON.stringify(Object.assign({}, r, { asks: [], at: Date.now() })));
+      keep(r, at); if (f === t && t === r.today) keepLast.set(LAST, JSON.stringify(Object.assign({}, r, { asks: [], at: Date.now() })));
       if (view()) render(); return r;
     } finally { delete fly[k]; }
   })();
 }
 async function start() {
   $('login').hidden = true; $('app').hidden = false;
-  if (!D) { try { const c = JSON.parse(ls.get(LAST) || 'null'); if (c && c.today === ymd(kh())) { keep(c, 0); ver = ''; old = true; last = c.at || 0; view(); } } catch (e) {} }
+  if (!D) { try { const c = JSON.parse(keepLast.get(LAST) || 'null'); if (c && c.today === ymd(kh())) { keep(c, 0); ver = ''; old = true; last = c.at || 0; view(); } } catch (e) {} }
   t0 = Date.now(); waiting(); ticking();
   render(); load(true);
 }
@@ -3006,7 +3022,7 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el) return; const a = el.dataset.a, k = el.dataset.k;
   if (a === 'qrNew') { qrRound = 0; return showLogin(); }
   if (a === 'qrNo') return start();
-  if (a === 'qrOk') { el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; } $('login').innerHTML = `<div class="lg"><h1>${r.ok ? 'Done' : 'Live board'}</h1><p>${r.ok ? 'Your computer is logged in for 7 days.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Open Live board here</button></div>`; return; }
+  if (a === 'qrOk') { el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; } $('login').innerHTML = `<div class="lg"><h1>${r.ok ? 'Done' : 'Live board'}</h1><p>${r.ok ? 'Your computer is logged in. It logs out when you close the browser or after 3 hours without activity.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Open Live board here</button></div>`; return; }
   if (a === 'logout') { const s = session; signOut(); if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); return; }
   if (a === 'refresh') return load('all');
   if (a === 'pre') return setRange(k);
@@ -3063,7 +3079,12 @@ dragger('dh', 'ah', e => $('side').getBoundingClientRect().bottom - e.clientY - 
 sizes();
 (function boot() {
   if (tg && initData) { try { tg.ready(); tg.expand(); } catch (e) {} const sp = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '', m = /^lb-([0-9a-f]{32})$/.exec(sp); let used = ''; try { used = sessionStorage.getItem('lbq'); } catch (e) {} if (m && used !== m[1]) { try { sessionStorage.setItem('lbq', m[1]); } catch (e) {} return confirmLogin(m[1]); } return start(); }
-  if (session) start(); else showLogin();
+  if (session) {   // 重新整理只差一下子；「恢復上次的分頁」隔比較久，要重新登入
+    const l = +ss.get('left'), nav = (performance.getEntriesByType('navigation')[0] || {}).type; ss.del('left');
+    if (!l || Date.now() - l > RELOAD || nav === 'back_forward') return outNow();
+    if (!idle()) start(); return;
+  }
+  showLogin();
 })();
 </script>
 </body>
