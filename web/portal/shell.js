@@ -148,9 +148,11 @@ function status() { const M = document.querySelector('.menu'), on = M && M.query
   const s = $('#st'); if (!s) return; const v = page === 'approvals', b = !!TAB[page], t = b ? bSt : v ? AV.err() ? 'No connection' : AV.at() ? 'Updated ' + new Date(AV.at() + 252e5).toISOString().slice(11, 19) : 'Loading…' : err ? err : at ? 'Updated ' + new Date(at + 252e5).toISOString().slice(11, 19) : 'Loading…';
   s.textContent = page === 'dashboard' ? CASE ? 'Case data to ' + dl(CASE.date) : '' : t; s.classList.toggle('dot', page !== 'dashboard' && !/^Loading/.test(t) && !!t); s.classList.toggle('bad', b ? bBad : v ? !!AV.err() : !!err && page !== 'dashboard');
 }
+// 打招呼：Sean、Leo、Ted 只叫名字，其他同事用全名（和 Live board 一樣）
+const hiName = n => (/^(Sean|Leo|Ted) /.exec(n + ' ') || [, n])[1];
 function nav() {
   const u = unread().length, n = canAp() ? AV.count() : 0, a = pages().map(p => `<a href="${link(p.id)}" class="${p.id === 'messages' || p.id === 'approvals' && n ? 'ms' : ''} ${p.id === page ? 'on' : ''}"${p.id === page ? ' aria-current="page"' : ''}>${ic(p.id)}<span>${p.name}</span>${p.id === 'messages' && u ? `<b class="bg" aria-label="${u} new">${u}</b>` : ''}${p.id === 'approvals' && n ? `<b class="bg" aria-label="${n} waiting">${n}</b>` : ''}</a>`).join('');
-  return `<nav aria-label="Main"><b class="logo">Sales Vehicle Portal</b><div class="menu">${a}</div><i class="sp"></i><span class="st" id="st"></span><button class="nb" data-a="refresh">Refresh</button><button class="nb" data-a="out">Log out</button></nav>`;
+  return `<nav aria-label="Main"><b class="logo">Sales Vehicle Portal</b><div class="menu">${a}</div><i class="sp"></i><div class="hi">${who && who.name ? `<b>Hi ${esc(hiName(who.name))}</b>` : ''}<span class="st" id="st"></span></div><button class="nb rf" data-a="refresh" aria-label="Refresh"><span>Refresh</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4L3 9.500M3 4v5.500h5.500M4 13a8 8 0 0 0 14.500 4l2.500-2.500M21 20v-5.500h-5.500"/></svg></button><button class="nb" data-a="out">Log out</button></nav>`;
 }
 function render() {
   if (!session) return;
