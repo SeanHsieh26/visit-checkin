@@ -224,7 +224,7 @@ const fbr = (title, G, end) => (document.documentElement.style.setProperty('--fz
 addEventListener('resize', () => { const e = $('.fbr'), z = fbZ(); if (e) { e.style.zoom = z; document.documentElement.style.setProperty('--fz', z); } });
 const seg = (k, cur) => `<div class="sg" role="group" aria-label="Period">${PER.map(x => `<button type="button" data-q="p:${x[0]}" class="${x[0] === cur ? 'on' : ''}" aria-pressed="${x[0] === cur}">${x[1]}</button>`).join('')}</div>`;
 const span = c => c.one ? dl(c.a) : dl(c.a < CFG.firstDay ? CFG.firstDay : c.a) + ' to ' + dl(c.b);
-const DN = {}; const dname = v => { const n = String(v.n || ''); if (/^(CUSTOMER|V999230001)$/.test(String(v.c).trim())) return 'Customer'; const m = /\(([^()]*)\)\s*$/.exec(n); return m && !/cambodia/i.test(m[1]) ? m[1] : n.split('_')[0]; };
+const DN = {}; const dname = v => { const n = String(v.n || ''); if (/^(CUSTOMER|V999230001)$/.test(String(v.c).trim())) return 'Customer'; if (n.includes('_')) { const q = n.split('_').map(x => x.trim()).filter(Boolean); return q.slice(q.length > 2 ? 1 : 0).join(' '); } const m = /\(([^()]*)\)\s*$/.exec(n); return m && !/cambodia/i.test(m[1]) ? m[1] : n; };
 const secs = c => [...new Set(c.P.map(x => x.s))].filter(s => /^[A-Z]$/.test(s)).sort();
 const teams = (c, s) => [...new Set(c.P.filter(x => !s || x.s === s).map(x => x.t).filter(t => /^[A-Z]-\d/.test(t)))].sort();
 

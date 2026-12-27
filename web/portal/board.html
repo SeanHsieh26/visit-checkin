@@ -763,7 +763,7 @@ const NX = (() => {
   const pRow = (t, c, n, q, red) => `<div class="pr3 O">${chip(t, c)}<span>${n ? esc(n) : red ? '<span class="re">Not visited</span>' : MU}</span><span class="r">${z0(q.n)}</span><span class="r">${q.z ? (q.z.id ? `<button class="lk"${vr(q.z)}>${dd(q.last)}</button>` : dd(q.last)) : MU}</span><span class="r ${red ? 're' : ''}">${q.ago === null ? MU : q.ago}</span></div>`;
   function pDealer(o, X) {
     const { LD, me, us, r } = X, k = o.k, l = o.d[3], T0 = o.d[4], L = VS[k] || [], act = [...new Set(L.filter(x => inR(x.t, r)).map(x => P[x.e][1]))].filter(t => t !== l && !T0.includes(t)).sort(), T = o.A.concat(act); if (me) T.sort((a, b) => us.has(b) - us.has(a));
-    const h = T.map(t => { const oth = t !== l && !T0.includes(t), mine = !me || us.has(t), c = (t === l ? 'l' : oth && mine ? 'o' : '') + (mine ? '' : ' x2'), R = [...new Set(L.filter(x => P[x.e][1] === t && inR(x.t, r)).map(x => x.e))].map(e => [P[e][0], side(k, (a, x) => x.e === e, r)]).sort((a, b) => a[1].ago - b[1].ago); return (R.length ? R : oth || !mine ? [] : [['', side(k, x => x === t, r)]]).map(([n, q]) => pRow(t, c, n, q, late(q.ago) && !oth && mine && LD.has(t))).join(''); }).join('');
+    const h = T.map(t => { const oth = t !== l && !T0.includes(t), mine = !me || us.has(t), c = (t === l ? 'l' : oth && mine ? 'o' : '') + (mine ? '' : ' x2'), R = [...new Set(L.filter(x => P[x.e][1] === t && inR(x.t, r)).map(x => x.e))].map(e => [P[e][0], side(k, (a, x) => x.e === e, r)]).sort((a, b) => a[1].ago - b[1].ago); return (R.length ? R : oth || !mine || o.od ? [] : [['', side(k, x => x === t, r)]]).map(([n, q]) => pRow(t, c, n, q, late(q.ago) && !oth && !o.od && mine && LD.has(t))).join(''); }).join('');
     return `<div class="pbc"><button data-up="0">‹ ${ds.fk ? NAME[ds.fk] : 'All dealers'}</button></div><div class="pcd"><h3>${esc(o.d[0])}</h3>${photo(k)}${info(k)}</div><div class="pl2"><div class="pr3 O hd"><span>Team</span><span>Sales</span><span class="r">Visits</span><span class="r">Last visit</span><span class="r">Days ago</span></div>${h || `<div class="pr3">No visits, ${perL()}</div>`}</div>`;
   }
   function pSales(K) {
@@ -790,7 +790,7 @@ const NX = (() => {
   }
   function pCalD(K) {
     const al = K.split('|')[1] === 'All', X = {}; for (const x of V) if (!x.j && x.t.startsWith(day)) (X[x.k] = X[x.k] || []).push(x);
-    const A = Object.keys(DR).filter(k => cf ? k === cf.k : (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))), L = A.filter(k => X[k]).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
+    const A = Object.keys(DR).filter(k => cf ? k === cf.k : (al ? listed(k) : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))).filter(k => !oldC(k) || X[k]), L = A.filter(k => X[k]).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
     return `<div class="lg2"><span><i class="k L"></i>Lead team</span><span><i class="k T"></i>Target team</span><span><i class="k O"></i>Other team</span></div><div class="pgp">${L.length} of ${pl(A.length, 'dealer')} visited</div>${L.map(k => `<div class="pdy"><b>${gn(k)}</b>${X[k].map(x => pEv(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</div>`).join('')}`;
   }
   const pDraw = () => (lvv() ? lvDraw(KEY) : vw === 'C' ? (cf ? `<div class="pbc"><span>${esc(cf.n)}</span><button data-ca="1">${allN()}</button></div>` : '') + (tb === 'S' ? pCalS(KEY) : pCalD(KEY)) : tb === 'S' ? pSales(KEY) : pDealers(KEY));
@@ -808,7 +808,7 @@ const NX = (() => {
   }
   function setB(r) {
     const e = (r.P.forEach(p => { p[1] = tn(p[1]); }), r.P.map(p => p[0])), k = r.D.map(d => d[0]); B = r; P = {}; DR = {}; GT = {}; VS = {};
-    r.P.forEach(p => { P[p[0]] = [p[1], p[2], p[3], p[4]]; }); r.D.forEach(d => { DR[d[0]] = [d[1], d[2], d[3], d[4], d[5]]; GT[d[0]] = d[6]; });
+    r.P.forEach(p => { P[p[0]] = [p[1], p[2], p[3], p[4]]; }); r.D.forEach(d => { DR[d[0]] = [d[1], d[2], d[3], d[4], d[5], d[7] || '']; GT[d[0]] = d[6]; });
     // 登記位置：同一家公司的代號，400 公尺內算同一個地點
     SITE = {}; CS = {}; Object.keys(r.C || {}).forEach(c => { const q = r.C[c], l = SITE[(r.E || {})[c] || c] = SITE[(r.E || {})[c] || c] || []; let s = l.find(o => mtr(o.la, o.ln, q[0], q[1]) <= 400); if (!s) l.push(s = { la: q[0], ln: q[1], n: l.length }); CS[c] = s; });
     V = r.V.map(x => ({ id: x[0], k: x[1] < 0 ? 'CUST' : k[x[1]], e: e[x[2]], t: x[3], j: x.length > 4 ? 1 : 0, w: x.length > 4 ? e[x[4]] || '' : '' }));
@@ -831,6 +831,8 @@ const NX = (() => {
   function initKey() { const l = String(D.scope || ''), ro = D.all ? 'H|All|All' : /^Section /.test(l) ? `M|${l.slice(8)}|All` : `S|${l.slice(5, 6)}|${l.slice(5)}`; if (!KEY || KEY[0] !== ro[0]) KEY = ro; }
   const inScope = (t, K) => { const [, s, m] = K.split('|'); return s === 'All' || (m === 'All' ? t[0] === s : t === m); };
   const myTeams = () => [...new Set(D.people.map(tOf).filter(isT))].sort();
+  // 新車一個展間一列：沒去過的展間也列出來；舊代號（old code）只在期間內有拜訪時才列，不算有沒有去
+  const oldC = k => DR[k][5] === 'o', listed = k => 'ABC'.includes(DR[k][1]) || DR[k][4].length || DR[k][5] === 's';
   const role = (k, t) => { const d = DR[k]; if (!d) return 'O'; const f = x => isT(x) && (t.length === 1 ? x[0] === t : x === t); return f(d[3]) ? 'L' : d[4].some(f) ? 'T' : 'O'; };
   const PR = { Today: 'today', Yesterday: 'yest', 'This week': 'week', 'Last week': 'lweek', 'This month': 'month' };
   const PER = p => { const t = NOW(), m = monday(t); return { Today: [t, t], Yesterday: [addD(t, -1), addD(t, -1)], 'This week': [m, t], 'Last week': [addD(m, -7), addD(m, -1)], 'This month': [t.slice(0, 8) + '01', t] }[p]; };
@@ -937,15 +939,15 @@ const NX = (() => {
     return { LD, ts, al, me, r, us, one: (k, t) => side(k, x => x === t, r).ago };
   }
   function dealerRows(X) {
-    const { LD, ts, al, me, us, r, one } = X, base = Object.keys(DR).filter(k => (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : ts.has(DR[k][3]) || DR[k][4].some(t => ts.has(t)))), bs = new Set(base);
+    const { LD, ts, al, me, us, r, one } = X, base = Object.keys(DR).filter(k => (al ? listed(k) : ts.has(DR[k][3]) || DR[k][4].some(t => ts.has(t)))).filter(k => !oldC(k) || (VS[k] || []).some(x => inR(x.t, r))), bs = new Set(base);
     const ot = Object.keys(VS).filter(k => !bs.has(k) && VS[k].some(x => inR(x.t, r) && (al || us.has(P[x.e][1]))));
     const mk = (k, o) => {
-      const d = DR[k], l = d[3], T = d[4], A = (l ? [l] : []).concat(T), hot = {}; A.forEach(t => { if (LD.has(t)) hot[t] = late(one(k, t)); });
+      const d = DR[k], l = d[3], T = d[4], od = oldC(k), A = (l ? [l] : []).concat(T), hot = {}; A.forEach(t => { if (LD.has(t) && !od) hot[t] = late(one(k, t)); });
       const ql = me ? side(k, t => us.has(t), r) : LD.has(l) ? side(k, t => t === l, r) : null, qt = me ? undefined : T.length ? side(k, t => T.includes(t), r) : null, qo = me ? side(k, t => !us.has(t), r) : side(k, t => t !== l && !T.includes(t), r);
       const tot = side(k, () => true, r).n, nv = A.filter(t => hot[t] && (!me || ts.has(t))).length, tl = T.filter(t => ts.has(t)).map(t => hot[t]), dn = s => +s.replace(/-/g, '');
       const val = (q, w) => (!q ? [null, null, null] : w ? [q.n, q.last ? dn(q.last) : 0, q.ago === null ? 9999 : q.ago] : [q.n, q.last ? dn(q.last) : null, q.ago]);
-      const f = o ? ['ot'] : [ts.has(l) ? (hot[l] ? 'ln' : 'lv') : '', tl.length ? (tl.some(Boolean) ? 'tn' : 'tv') : '', A.length > 2 ? 'mt' : ''];
-      return { k, d, o, A, hot, ql, qt, qo, f, nv, up: d[0].toUpperCase(), v: [d[0].toUpperCase(), d[2] || null, 0, nv].concat(val(ql, 1), me ? [] : val(qt, 1), val(qo, 0), tot), tot };
+      const f = o ? ['ot'] : od ? [] : [ts.has(l) ? (hot[l] ? 'ln' : 'lv') : '', tl.length ? (tl.some(Boolean) ? 'tn' : 'tv') : '', A.length > 2 ? 'mt' : ''];
+      return { k, d, o, od, A, hot, ql, qt, qo, f, nv, up: d[0].toUpperCase(), v: [d[0].toUpperCase(), d[2] || null, 0, nv].concat(val(ql, !od), me ? [] : val(qt, !od), val(qo, 0), tot), tot };
     };
     const srt = (a, b) => 'ABCN'.indexOf(a.d[1]) - 'ABCN'.indexOf(b.d[1]) || b.nv - a.nv || (a.up < b.up ? -1 : 1), L = base.map(k => mk(k, 0)).sort(srt).concat(ot.map(k => mk(k, 1)).sort(srt));
     L.forEach((x, i) => { x.v[2] = i; }); return L;
@@ -959,7 +961,7 @@ const NX = (() => {
     const cards = `<div class="st6"><div class="v"><small>Lead dealers, last 5 days</small>${fl('ln', 're', 'not visited')}${fl('lv', 'gn', 'visited')}${bar(cnt('ln'), cnt('lv'))}</div><div class="v"><small>Target dealers, last 5 days</small>${fl('tn', 're', 'not visited')}${fl('tv', 'gn', 'visited')}${bar(cnt('tn'), cnt('tv'))}</div><div class="v"><small>3+ teams</small>${fl('mt', '', 'dealers')}</div><div class="v"><small>Other dealers visited, ${perL()}</small>${fl('ot', '', 'dealers')}</div></div>`;
     const chips = x => { const c = (t, e, h) => chip(t, (t === x.d[3] ? 'l ' : '') + e + (h ? ' d' : '')); if (!me) return x.A.map(t => c(t, '', x.hot[t])).join(''); const a = x.A.filter(t => ts.has(t)), b = x.A.filter(t => !ts.has(t)); return a.map(t => c(t, '', x.hot[t])).join('') + (a.length && b.length ? '<i class="dv"></i>' : '') + b.map(t => c(t, 'x2', 0)).join(''); };
     const g = (q, red) => `<td class="n vi bl">${q ? z0(q.n) : MU}</td>${two(q, red)}`;
-    const row = x => `<tr class="dl ${op ? 'pick' : ''}" data-d="${esc(x.k)}" tabindex="0"><td class="nm">${esc(x.d[0])}</td><td>${TYN(x.d[2]) || MU}</td><td>${GR(x.d[1])}</td><td class="cs">${chips(x)}</td>${g(x.ql, !x.o)}${me ? '' : g(x.qt, 1)}${g(x.qo, 0)}<td class="n q tt bl">${z0(x.tot)}</td></tr>`;
+    const row = x => `<tr class="dl ${op ? 'pick' : ''}" data-d="${esc(x.k)}" tabindex="0"><td class="nm">${esc(x.d[0])}</td><td>${TYN(x.d[2]) || MU}</td><td>${GR(x.d[1])}</td><td class="cs">${chips(x)}</td>${g(x.ql, !x.o && !x.od)}${me ? '' : g(x.qt, !x.od)}${g(x.qo, 0)}<td class="n q tt bl">${z0(x.tot)}</td></tr>`;
     const head = op ? `<button data-up="0">${ds.fk ? NAME[ds.fk] : 'All dealers'}</button><i>›</i><span>${esc(op.d[0])}</span>` : ds.fk ? `${NAME[ds.fk]}: ${pl(L.length, 'dealer')}<button data-fk="${ds.fk}">${ds.fk === 'ot' ? 'Back to lead and target dealers' : 'Show all'}</button>` : pl(L.length, 'dealer');
     const h4 = th('Dealer', 0, o, 1) + th('Product', 1, o, 1) + th('Grade', 2, o, 1) + th('Teams', 3, o, 1), [u] = ts, lg = me ? `${chip(u, 'l')} Our team, lead &nbsp; ${chip(u)} Our team, target &nbsp; ${chip(u, 'd')}&nbsp; Red dot: our team, not visited in the last 5 days &nbsp;&nbsp;&nbsp; ${chip('D-1', 'l x2')} Another team, lead &nbsp; ${chip('D-1', 'x2')} Another team` : `${chip('A-1', 'l')} Lead team &nbsp; ${chip('A-1')} Target team &nbsp; ${chip('A-1', 'o')} Other team &nbsp; ${chip('A-1', 'd')}&nbsp; Red dot: not visited in the last 5 days`;
     return (op ? '' : cards) + (me ? `<table class="svw">${cols([0, 90, 76, 376, 106, 136, 112, 106, 136, 112, 100])}<thead><tr class="g"><th colspan="4" id="cnt" class="${op ? 'bc' : ''}">${head}</th><th class="bl gL" colspan="3">Our team${ts.size > 1 ? 's' : ''} visits</th><th class="bl gO" colspan="3">Other teams visits</th><th class="bl gO">Total</th></tr><tr>${h4}${VH(o, 4, 'bl')}${VH(o, 7, 'bl')}${th('Visits', 10, o, 0, 'bl')}</tr></thead>`
@@ -972,7 +974,7 @@ const NX = (() => {
     let h = ''; for (const t of T) {
       const oth = t !== l && !T0.includes(t), mine = !me || us.has(t), c = (t === l ? 'l' : oth && mine ? 'o' : '') + (mine ? '' : ' x2'), es = [...new Set(L.filter(x => P[x.e][1] === t && inR(x.t, r)).map(x => x.e))];
       const R = es.map(e => [P[e][0], side(k, (a, x) => x.e === e, r)]).sort((a, b) => a[1].ago - b[1].ago || (a[0] < b[0] ? -1 : 1));
-      (R.length ? R : oth || !mine ? [] : [['', side(k, x => x === t, r)]]).forEach(([n, q]) => { const bd = late(q.ago), off = oth || !mine; h += `<tr><td>${chip(t, c)}</td><td>${n ? esc(n) : MU}</td><td class="ct5">${bd && (off || !LD.has(t)) ? MU : `<span class="st ${bd ? 'red' : 'grn'}">${bd ? 'Not visited' : 'Visited'}</span>`}</td><td class="n vi">${z0(q.n)}</td>${two(q, !off)}</tr>`; });
+      (R.length ? R : oth || !mine || o.od ? [] : [['', side(k, x => x === t, r)]]).forEach(([n, q]) => { const bd = late(q.ago), off = oth || !mine; h += `<tr><td>${chip(t, c)}</td><td>${n ? esc(n) : MU}</td><td class="ct5">${bd && (off || o.od || !LD.has(t)) ? MU : `<span class="st ${bd ? 'red' : 'grn'}">${bd ? 'Not visited' : 'Visited'}</span>`}</td><td class="n vi">${z0(q.n)}</td>${two(q, !off && !o.od)}</tr>`; });
     }
     return `<div style="display:flex;gap:24px"><div style="width:27%;max-width:420px;flex:none">${photo(k)}<dl class="inf"><dt>Garage type</dt><dd>${esc(GT[k] || '–')}</dd></dl></div><div style="flex:1;min-width:0"><table class="sm">${cols([55, 136, 105, 95, 125, 100])}<thead><tr><th>Team</th><th>Sales</th><th class="ct">Last 5 days</th><th class="ct">Visits</th><th class="ct">Last visit</th><th class="ct">Days ago</th></tr></thead><tbody>${h || `<tr><td colspan="6">${MU}</td></tr>`}</tbody></table></div></div>`;
   }
@@ -1039,7 +1041,7 @@ const NX = (() => {
   }
   function calDealers(K) {
     const DS = DOW.map((_, i) => addD(week, i)), al = K.split('|')[1] === 'All', X = {}, now = NOW(); for (const x of V) { const d = x.t.slice(0, 10); if (!x.j && d >= DS[0] && d <= DS[6]) (X[x.k + d] = X[x.k + d] || []).push(x); }
-    const L = Object.keys(DR).filter(k => cf ? k === cf.k : (al ? 'ABC'.includes(DR[k][1]) || DR[k][4].length : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
+    const L = Object.keys(DR).filter(k => cf ? k === cf.k : (al ? listed(k) : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K)))).filter(k => !oldC(k) || DS.some(d => X[k + d])).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
     return cfBar() + bar() + `<table class="cal">${cols([320, ...DS.map(() => 0)])}${calHead(`<th>${pl(L.length, 'dealer')}</th>`, DS)}<tbody>${L.map(k => `<tr class="dr"><td class="nm"><span class="sk">${gn(k)}</span></td>${DS.map(d => `<td class="bl ${d === now ? 'tdy' : ''}">${(X[k + d] || []).map(x => ev(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 
