@@ -52,3 +52,8 @@ nav{background:#15181D;color:#fff;display:flex;align-items:center;gap:4px;paddin
 @media(min-width:1200px){.mc.v3{grid-template-columns:370px minmax(0,1fr) 410px}.v3 .vp{display:flex}}
 @media(max-width:1199px){.mc.m3:not(.ov){grid-template-columns:minmax(260px,34%) minmax(0,1fr)}.tp .vb{display:inline}.mc.ov{grid-template-columns:minmax(0,1fr)}.mc.ov>.ml,.mc.ov>.mt{display:none}.mc.ov>.vp{display:flex;flex-direction:column;width:100%;max-width:760px;margin:0 auto}.vp .hd .b{display:inline-flex}}
 @media(max-width:900px){.mc.m3:not(.ov){grid-template-columns:minmax(0,1fr)}.m3 .scr{max-height:none;overflow:visible}.tp .th,.tp .rb,.tp>.lk{padding-left:16px}.tp .vb,.tp .lk a{padding:6px 0}.ac .b{min-height:42px}.vp .gl{height:40vh}.ph3{height:44vh}}
+/* Refresh 更新中：電腦轉圈＋Updating，手機圖示轉動 */
+.nb.rf{min-width:66px}.nb.rf.up{cursor:default;opacity:1}
+@media(min-width:901px){nav .nb.rf{min-width:98px}.nb.rf.up span::before{content:"";display:inline-block;width:11px;height:11px;border:2px solid #7A8292;border-top-color:#fff;border-radius:50%;margin-right:7px;vertical-align:-1.5px;animation:rfsp .8s linear infinite}}
+@media(max-width:900px){.nb.rf{min-width:40px}.nb.rf.up svg{animation:rfsp .8s linear infinite}}
+@keyframes rfsp{to{transform:rotate(360deg)}}

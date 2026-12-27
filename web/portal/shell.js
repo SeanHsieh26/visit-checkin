@@ -56,7 +56,7 @@ setInterval(idle, 5000); addEventListener('focus', idle); document.addEventListe
 // 重新整理時，離開和再打開只差一下子；瀏覽器關掉後「恢復上次的分頁」會隔比較久，就要重新登入
 addEventListener('pagehide', () => { if (session) { ss.set('act', lastAct); ss.set('left', Date.now()); } });
 addEventListener('pageshow', e => { if (e.persisted) { const l = +ss.get('left'); ss.del('left'); if (session && Date.now() - l > RELOAD) { const s = session; signOut(); revoke(s); } } });
-function signOut() { AV.reset(); msgReset(); session = ''; who = null; D = null; ['session', 'who', 'act', 'left'].forEach(ss.del); try { sessionStorage.removeItem('lbt_last'); localStorage.removeItem('lbt_last'); } catch (e) {} frames.board = drop(frames.board); frames.dash = drop(frames.dash); login(); }
+function signOut() { rfT = 0; rfCb = null; AV.reset(); msgReset(); session = ''; who = null; D = null; ['session', 'who', 'act', 'left'].forEach(ss.del); try { sessionStorage.removeItem('lbt_last'); localStorage.removeItem('lbt_last'); } catch (e) {} frames.board = drop(frames.board); frames.dash = drop(frames.dash); login(); }
 const drop = f => { if (f) f.remove(); return null; };
 
 /* ---------- 登入：用現有的 Telegram 掃碼 ---------- */
@@ -141,12 +141,28 @@ addEventListener('message', e => {
   if (e.data && e.data.act && ['board', 'dash'].some(f => frames[f] && e.source === frames[f].contentWindow)) return touch();
   if (!frames.board || e.source !== frames.board.contentWindow || !e.data || e.data.from !== 'board') return; const m = e.data;
   if (m.login) return signOut();
+  if (m.rfd && rfCb) rfCb();
   if (m.st) { bSt = m.st; bBad = m.bad; status(); }
   if (m.tab && want) { if (m.tab === want) want = ''; return; }
   if (m.tab && m.tab !== bTab && away === 0 && TAB[page]) { bTab = m.tab; const p = BACK[m.tab]; if (p !== page) { location.hash = link(p); route(); } }   // 在看板裡面換了頁，外面的選單跟著換
 });
-function status() { const M = document.querySelector('.menu'), on = M && M.querySelector('a.on'); if (on) { const L = on.offsetLeft - M.offsetLeft; if (L < M.scrollLeft || L + on.offsetWidth > M.scrollLeft + M.clientWidth) M.scrollLeft = L - (M.clientWidth - on.offsetWidth) / 2; }
+// Refresh：按下去到全部抓完，名字下面和按鈕都顯示 Updating；完成就回到原本的樣子
+let rfT = 0, rfCb = null;
+function rfBtn() { const b = document.querySelector('.nb.rf'); if (!b || b.classList.contains('up') === !!rfT) return; b.classList.toggle('up', !!rfT); b.disabled = !!rfT; b.setAttribute('aria-label', rfT ? 'Updating' : 'Refresh'); b.firstElementChild.textContent = rfT ? 'Updating' : 'Refresh'; }
+function rfDo(run) {
+  if (rfT) return; const my = rfT = Date.now(), off = () => { if (rfT === my) { rfT = 0; rfCb = null; status(); } }, end = () => setTimeout(off, Math.max(0, 700 - (Date.now() - my)));
+  status(); Promise.resolve(run()).then(end, end); setTimeout(off, 60000);
+}
+async function rfRun() {
+  if (page === 'approvals') return AV.busy() ? null : AV.refresh();
+  if (page === 'dashboard' && frames.dash) { frames.dash = drop(frames.dash); CASE = null; const p = loadCase(); render(); return p; }
+  if (TAB[page]) return new Promise(ok => { rfCb = ok; say({ away: 0, refresh: 1 }); });
+  while (busy) await new Promise(ok => setTimeout(ok, 150));
+  at = 0; if (D) D.ver = ''; status(); return load();
+}
+function status() { rfBtn(); const M = document.querySelector('.menu'), on = M && M.querySelector('a.on'); if (on) { const L = on.offsetLeft - M.offsetLeft; if (L < M.scrollLeft || L + on.offsetWidth > M.scrollLeft + M.clientWidth) M.scrollLeft = L - (M.clientWidth - on.offsetWidth) / 2; }
   const s = $('#st'); if (!s) return; const v = page === 'approvals', b = !!TAB[page], t = b ? bSt : v ? AV.err() ? 'No connection' : AV.at() ? 'Updated ' + new Date(AV.at() + 252e5).toISOString().slice(11, 19) : 'Loading…' : err ? err : at ? 'Updated ' + new Date(at + 252e5).toISOString().slice(11, 19) : 'Loading…';
+  if (rfT && page !== 'dashboard') { s.textContent = 'Updating…'; s.classList.add('dot', 'bad'); return; }
   s.textContent = page === 'dashboard' ? CASE ? 'Case data to ' + dl(CASE.date) : '' : t; s.classList.toggle('dot', page !== 'dashboard' && !/^Loading/.test(t) && !!t); s.classList.toggle('bad', b ? bBad : v ? !!AV.err() : !!err && page !== 'dashboard');
 }
 // 打招呼：Sean、Leo、Ted 只叫名字，其他同事用全名（和 Live board 一樣）
@@ -397,7 +413,7 @@ document.addEventListener('click', e => {
   const q = e.target.closest('[data-q]'), a = e.target.closest('[data-a]'), g = e.target.closest('[data-go]');
   if (page === 'approvals' && AV.click(e)) return;
   if (q) { const i = q.dataset.q.indexOf(':'); return go(page, Object.assign({}, Q, { [q.dataset.q.slice(0, i)]: q.dataset.q.slice(i + 1) }, page === 'messages' ? { m: '' } : {})); }
-  if (a) { const k = a.dataset.a; if (k === 'login') return login(); if (k === 'refresh') { if (page === 'approvals') return AV.busy() ? null : AV.refresh(); if (page === 'dashboard' && frames.dash) { frames.dash = drop(frames.dash); CASE = null; loadCase(); render(); return; } if (TAB[page]) return say({ away: 0, refresh: 1 }); at = 0; if (D) D.ver = ''; status(); return load(); } if (k === 'out') { const s = session; note = ''; signOut(); revoke(s); } return; }
+  if (a) { const k = a.dataset.a; if (k === 'login') return login(); if (k === 'refresh') return rfDo(rfRun); if (k === 'out') { const s = session; note = ''; signOut(); revoke(s); } return; }
   if (g) go(...(h => { const [p, s] = h.slice(1).split('?'); return [p, Object.fromEntries(new URLSearchParams(s || ''))]; })(g.dataset.go));
 });
 addEventListener('hashchange', () => { if (/^#go=/.test(location.hash)) return location.reload(); if (location.hash !== last) route(); });
