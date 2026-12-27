@@ -450,7 +450,7 @@ html.nx body.top{padding-top:var(--bh,48px)}
  <div id="rep" hidden></div>
  <div id="side"><div id="dv" title="Drag to resize. Double-click to reset."></div><div id="stops"></div><div id="dh" title="Drag to resize. Double-click to reset."></div>
   <div id="ask"><h3 id="askT"></h3><div id="thread"></div>
-   <div id="form"><div class="qs" id="qs"></div><textarea id="q" maxlength="500" placeholder="Type in Chinese or English…"></textarea><div class="row"><button class="btn" id="pvB" data-a="preview">Preview</button><span class="mut" style="font-size:12px">The group sees English + Khmer</span></div></div>
+   <div id="form"><div class="qs" id="qs"></div><textarea id="q" maxlength="500" placeholder="Type in Chinese or English…"></textarea><div class="row"><button class="btn" id="pvB" data-a="preview">Preview</button><span class="mut" style="font-size:12px">The group sees English</span></div></div>
    <div id="pv"></div></div></div>
 </div>
 <script>var qrcode = function () {};</script>
@@ -1173,7 +1173,7 @@ const NX = (() => {
   const thr1 = a => `<div class="qa"><p><b>${a.m ? 'You' : esc(a.by)}</b> ${esc(a.en)}<small>${dd(a.t)} ${a.t.slice(11)}${a.lb ? ', ' + esc(a.lb) : ''}</small></p>${a.rp.concat((a.fu || []).map(x => Object.assign({ fu: 1 }, x))).sort((x, y) => x.t < y.t ? -1 : x.t > y.t ? 1 : (x.m || 0) - (y.m || 0)).map(r => `<p class="${r.fu ? '' : 'yo'}"><b>${r.fu && r.me ? 'You' : esc(r.by)}</b> ${esc(r.en || r.o)}${r.en && r.o !== r.en ? `<small>${esc(r.o)}</small>` : ''}<small>${dd(r.t)} ${r.t.slice(11)}${r.maybe ? ', maybe a reply' : ''}</small></p>`).join('')}${a.st === 'Waiting' ? `<p class="or">Waiting for a reply${a.rm ? `, reminded ${a.rm}×` : ''}${a.rm < 3 && D.admin ? `<button class="gh1" data-rm="${esc(a.id)}">Remind</button>` : ''}</p>` : ''}</div>`;
   function askBox(t) {
     if (akK(t) !== akK(akT)) { pv = null; perr = ''; } akT = t; const el = LV.querySelector('.akw'), had = el.contains(document.activeElement);
-    if (!put('.akw', !t ? '' : pv ? `<div class="pvw"><small>To ${esc(pv.to)}, ${esc(pv.group)}${t.sh ? ', ' + esc(t.sh) : ''}</small><p>${esc(pv.en)}</p><p>${esc(pv.km)}</p>${perr ? `<p class="re">${esc(perr)}</p>` : ''}<button class="pri" data-ak="send" ${pv.busy ? 'disabled' : ''}>${pv.busy ? 'Sending…' : 'Send'}</button><button class="gh1" data-ak="edit" ${pv.busy ? 'disabled' : ''}>Edit</button></div>`
+    if (!put('.akw', !t ? '' : pv ? `<div class="pvw"><small>To ${esc(pv.to)}, ${esc(pv.group)}${t.sh ? ', ' + esc(t.sh) : ''}</small><p>${esc(pv.en)}</p>${pv.km ? `<p>${esc(pv.km)}</p>` : ''}${perr ? `<p class="re">${esc(perr)}</p>` : ''}<button class="pri" data-ak="send" ${pv.busy ? 'disabled' : ''}>${pv.busy ? 'Sending…' : 'Send'}</button><button class="gh1" data-ak="edit" ${pv.busy ? 'disabled' : ''}>Edit</button></div>`
       : `<div class="qs">${t.q.map(q => `<button data-qs="1">${esc(q)}</button>`).join('')}</div>${perr ? `<p class="re pe">${esc(perr)}</p>` : ''}<div class="ak"><textarea rows="1" placeholder="Ask ${esc(t.name)}${t.sh ? ' about this visit' : ''}"></textarea><button data-ak="pre" ${busyP ? 'disabled' : ''}>${busyP ? 'Translating…' : 'Preview'}</button></div>`)) return;
     const x = el.querySelector('textarea'); if (x) { x.value = drafts[akK(t)] || ''; if (had) x.focus(); }
   }
@@ -1352,7 +1352,7 @@ function ask() {
   const th = t ? (D.asks || []).filter(x => t.vid ? x.v === t.vid : t.emp ? x.e === t.emp : x.k === 'team' && x.tm === t.team) : [], g = {}; th.forEach(x => (g[x.v || ''] = g[x.v || ''] || []).push(x));
   $('thread').innerHTML = t ? (t.label ? `<p class="mut" style="font-size:12px">About ${esc(t.label)}</p>` : '') + (t.vid || !t.emp ? th.map(x => thr(x)).join('') : Object.keys(g).map(k => `<div class="dg">${k ? esc(g[k][0].lb) : 'Not about a visit'}</div>` + g[k].map(x => thr(x)).join('')).join('')) : '<p class="mut" style="font-size:13px">Choose a person, a visit or a team first.</p>';
   $('form').hidden = !t || !!PV; $('qs').innerHTML = t ? t.q.map(q => `<button data-a="q">${esc(q)}</button>`).join('') : '';
-  $('pv').innerHTML = (PV ? `<div class="pv"><small class="mut">To ${esc(PV.to)} · ${esc(PV.group)}${PV.label ? ' · ' + esc(PV.label) : ''}</small><p>${esc(PV.en)}</p><p>${esc(PV.km)}</p><div class="row"><button class="btn" data-a="send" ${PV.busy ? 'disabled' : ''}>${PV.busy ? 'Sending…' : 'Send'}</button><button class="gh" data-a="edit" ${PV.busy ? 'disabled' : ''}>Edit</button></div></div>` : '') + (pvErr ? `<p class="err">${esc(pvErr)}</p>` : '');
+  $('pv').innerHTML = (PV ? `<div class="pv"><small class="mut">To ${esc(PV.to)} · ${esc(PV.group)}${PV.label ? ' · ' + esc(PV.label) : ''}</small><p>${esc(PV.en)}</p>${PV.km ? `<p>${esc(PV.km)}</p>` : ''}<div class="row"><button class="btn" data-a="send" ${PV.busy ? 'disabled' : ''}>${PV.busy ? 'Sending…' : 'Send'}</button><button class="gh" data-a="edit" ${PV.busy ? 'disabled' : ''}>Edit</button></div></div>` : '') + (pvErr ? `<p class="err">${esc(pvErr)}</p>` : '');
 }
 async function preview() {
   const t = target(), text = $('q').value.trim(); if (!t) return; if (!text) { pvErr = 'Type a question first.'; return ask(); }
