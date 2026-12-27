@@ -56,7 +56,7 @@ setInterval(idle, 5000); addEventListener('focus', idle); document.addEventListe
 // 重新整理時，離開和再打開只差一下子；瀏覽器關掉後「恢復上次的分頁」會隔比較久，就要重新登入
 addEventListener('pagehide', () => { if (session) { ss.set('act', lastAct); ss.set('left', Date.now()); } });
 addEventListener('pageshow', e => { if (e.persisted) { const l = +ss.get('left'); ss.del('left'); if (session && Date.now() - l > RELOAD) { const s = session; signOut(); revoke(s); } } });
-function signOut() { AV.reset(); session = ''; who = null; D = null; ['session', 'who', 'act', 'left'].forEach(ss.del); try { sessionStorage.removeItem('lbt_last'); localStorage.removeItem('lbt_last'); } catch (e) {} frames.board = drop(frames.board); frames.dash = drop(frames.dash); login(); }
+function signOut() { AV.reset(); msgReset(); session = ''; who = null; D = null; ['session', 'who', 'act', 'left'].forEach(ss.del); try { sessionStorage.removeItem('lbt_last'); localStorage.removeItem('lbt_last'); } catch (e) {} frames.board = drop(frames.board); frames.dash = drop(frames.dash); login(); }
 const drop = f => { if (f) f.remove(); return null; };
 
 /* ---------- 登入：用現有的 Telegram 掃碼 ---------- */
@@ -168,13 +168,14 @@ function render() {
   }
   show(''); const y = $('#page').scrollTop, ys = [...document.querySelectorAll('[data-sc]')].map(e => [e.dataset.sc, e.scrollTop]), same = $('#page').dataset.k === location.hash;
   const ty = same && page === 'messages' && D && document.activeElement && document.activeElement.id === 'rbT';
-  if (ty) { const n = document.createElement('template'); n.innerHTML = messages(); if (n.content.querySelector('#rbT')) { ['.fbr', '.ml', '.mt>.hd', '.th'].forEach(q => document.querySelector(q).replaceWith(n.content.querySelector(q))); ys.forEach(([k, v]) => { const e = document.querySelector(`[data-sc="${k}"]`); if (e) e.scrollTop = v; }); return; } }
+  if (ty && msgTyping()) return;
   $('#page').innerHTML = page === 'none' ? `<div class="empty"><h1>This page is not open to you</h1><p>${ENTRY === 'web' ? 'It may only be in the company version, or your role cannot see it.' : 'Your role cannot see it.'}</p><a class="b k" href="${link(CFG.startPage)}">Go to Home</a></div>`
     : !cur.ready ? `<div class="empty">${ic(page, 40)}<h1>${cur.name}</h1><p>${esc(cur.note)}</p><p class="mu">This page is not built yet.</p></div>`
     : page === 'approvals' ? AV.html()
     : !D ? `<p class="pad mu">${esc(err || 'Loading…')}</p>` : (n => (page === 'messages' ? messages() : page === 'home' ? home() : leaders()).replace('<div class="wrap">', m => m + n))(err ? `<p class="note">${esc(err)} These are the last numbers.</p>` : '');
-  $('#page').dataset.k = location.hash; if (same) { $('#page').scrollTop = y; ys.forEach(([k, v]) => { const e = document.querySelector(`[data-sc="${k}"]`); if (e) e.scrollTop = v; }); }
-  if (page === 'messages') rbFit();
+  $('#page').dataset.k = location.hash; const ms = page === 'messages' && !!D; if (ms) { vpMount(); rbFit(); }
+  if (same || ms) { ys.forEach(([k, v]) => { const e = [...document.querySelectorAll('[data-sc]')].find(x => x.dataset.sc === k); if (e) e.scrollTop = v; }); $('#page').scrollTop = same || ys.some(x => x[0] === ($('.cl') || { dataset: {} }).dataset.sc) ? y : 0; }
+  if (ms && !same) { const e = $('.tp.s'); if (e && e.offsetWidth) e.scrollIntoView({ block: 'nearest' }); if (wrF) { wrF = 0; const t = $('#rbT'); if (t) t.focus(); } }
   if (page === 'approvals') { AV.after(); if (!AV.at() && !AV.err()) AV.load(); }
 }
 
@@ -212,7 +213,7 @@ const teams = (c, s) => [...new Set(c.P.filter(x => !s || x.s === s).map(x => x.
 function home() {
   const c = calc(Q.p || 'today'), A = agg(c.S), lv = c.S.filter(x => x.lo.length).length, T = (v, t, n, href, cl) => { const h = `<span class="v ${cl || ''}">${v}</span>${t}${n ? `<br><span class="n">${n}</span>` : ''}`; return href ? `<a class="c" href="${href}">${h}</a>` : `<div class="c">${h}</div>`; };
   const nov = c.S.filter(x => x.k === 'z'), nol = c.L.filter(x => !act(x) && x.k !== 'g' && x.k !== 'l'), far = c.P.flatMap(x => x.v.filter(v => v.d > 400).map(v => [x, v])).sort((p, q) => p[1].t < q[1].t ? 1 : -1), un = unread(), sc = showCase(), U = sc && CASE ? cu('全公司') : null;
-  const tab = Q.c || 'nov', TB = [['nov', nov.length, 'No visit sales'], ['nol', nol.length, 'No visit leader'], ['far', far.length, 'Over 400 m'], ['rep', un.length, 'New replies']];
+  const tab = Q.c || 'nov', TB = [['nov', nov.length, 'No visit sales'], ['nol', nol.length, 'No visit leader'], ['far', far.length, 'Over 400 m'], ['rep', un.length, 'Unread']];
   const byT = (a, b) => a.tm < b.tm ? -1 : a.tm > b.tm ? 1 : a.n < b.n ? -1 : 1, li = x => `<a class="li" href="${c.one && c.p === 'today' ? link('live', { e: x.e }) : link('live')}"><span class="mu tm">${esc(x.tm)}</span><b class="gw">${esc(x.n)}</b></a>`;
   const list = tab === 'far' ? far.map(([x, v]) => `<a class="li" href="${link('live', { v: v.i + '~' + x.e + '~' + v.t.slice(0, 10) })}"><span class="mu tm">${esc(x.tm)}</span><span class="gw"><b>${esc(x.n)}</b><span class="mu">${esc(dname(v))}, ${when(v.t)}</span></span><b class="re">${v.d > 999 ? (v.d / 1000).toFixed(1) + ' km' : v.d + ' m'}</b></a>`)
     : tab === 'rep' ? un.map(a => { const r = a.rp[a.rp.length - 1]; return `<a class="li" href="${link('messages', { m: a.id })}"><span class="mu tm">${esc(a.tm)}</span><span class="gw"><b>${esc(tn(r.by))}</b><span class="mu">${esc(r.en || r.o)}</span></span><span class="mu">${when(r.t)}</span></a>`; }) : (tab === 'nol' ? nol : nov).sort(byT).map(li);
@@ -249,50 +250,147 @@ function team(c, t) {
 <div class="c"><div class="tw"><table><thead><tr><th>Name</th><th class="l">Role</th><th>Own visits</th><th>Joined visits</th><th>Days out</th><th>Per day out</th><th>Dealers visited</th><th>Days missed</th><th>Last visit</th></tr></thead><tbody>${P.map(x => { const o = x.r === 'S' ? x.days.size : new Set(x.v.map(v => v.t.slice(0, 10))).size, l = x.v.concat(x.j).map(v => v.t).sort().pop(); return `<tr class="go" data-go="${link('live', { e: x.e })}"><td><b>${esc(x.n)}</b></td><td class="l">${x.r === 'S' ? 'Sales' : x.r === 'L' ? 'Supervisor' : 'Section manager'}</td><td class="${x.v.length || x.x ? '' : 're'}">${x.v.length}</td><td>${x.r === 'S' ? '–' : x.j.length}</td><td>${x.days.size}</td><td>${o ? (x.v.length / o).toFixed(1) : '–'}</td><td>${new Set(x.v.filter(v => dname(v) !== 'Customer').map(v => v.c + '|' + (v.c === 'MANUAL' ? v.n : ''))).size}</td><td class="${x.miss && x.r === 'S' && !x.x ? 're' : ''}">${x.r === 'S' && !x.x ? x.miss : '–'}</td><td>${l ? when(l) : x.lo.length ? 'On leave' : '–'}</td></tr>`; }).join('')}</tbody></table></div></div><p class="mu">Click a name to see today's visits on Live. Days missed counts working days without a visit, not today and not leave.</p>`;
 }
 
-/* ---------- Messages：顯示現有 Live board 已經發過的提問和回覆，這一版不能發 ---------- */
+/* ---------- Messages：左＝一個人一列，中＝這個人的對話（一筆拜訪一段），右＝點開的那筆拜訪 ---------- */
 // 一則提問底下的往來：業務員的回覆（rp）和從這裡追加的訊息（fu），照時間、同一分鐘照 Telegram 訊息編號排
 const talk = a => a.rp.concat((a.fu || []).map(x => Object.assign({ fu: 1 }, x))).sort((x, y) => x.t < y.t ? -1 : x.t > y.t ? 1 : (x.m || 0) - (y.m || 0));
-const asks = () => (D && D.asks || []).slice().sort((a, b) => lastT(a) < lastT(b) ? 1 : -1), lastT = a => { const l = talk(a); return l.length ? l[l.length - 1].t : a.t; };
+const lastOf = a => { const l = talk(a); return l[l.length - 1]; }, lastT = a => { const z = lastOf(a); return z ? z.t : a.t; };
+const asks = () => (D && D.asks || []).slice().sort((a, b) => lastT(a) < lastT(b) ? 1 : -1);
+// Waiting＝最後說話的是我們、對方還沒回，也沒按 Done；Unread＝自己問的，對方回了還沒看
+const mineLast = a => { const z = lastOf(a); return !z || !!z.fu; }, wt = a => !a.dn && mineLast(a), isUn = a => !!a.m && a.rp.length > (msgs[a.id] || 0), unread = () => asks().filter(isUn);
 // 超級群組的訊息才有連結；cl 只收數字
-const tgl = (a, m) => /^\d+$/.test(a.cl || '') && Number(m) ? ` <a class="tg" href="https://t.me/c/${a.cl}/${Number(m)}" target="_blank" rel="noopener noreferrer">Open in Telegram</a>` : '';
-// 追加訊息：先預覽英文和高棉文，按 Send 才送；每則對話各自記住還沒送的字
+const tgl = (a, m) => /^\d+$/.test(a.cl || '') && Number(m) ? `<a href="https://t.me/c/${a.cl}/${Number(m)}" target="_blank" rel="noopener noreferrer">Open in Telegram</a>` : '';
+// 追加訊息：先預覽英文，按 Send 才送；每則對話各自記住還沒送的字
 const RB = {}, rbOf = id => RB[id] = RB[id] || { text: '', pv: null, err: '', busy: 0 };
 function rbox(a) {
-  if (!D.admin) return ''; if (a.ro) return '<div class="rb"><span class="mu">This topic is from before the Telegram group changed, so it is view only. Ask a new question on Live.</span></div>'; const r = rbOf(a.id), e = r.err ? `<p class="re" role="alert">${esc(r.err)}</p>` : '';
+  if (!D.admin) return ''; if (a.ro) return '<div class="rb"><span class="mu">View only: this person changed team, or the Telegram group changed. Ask a new question on Live.</span></div>'; const r = rbOf(a.id), e = r.err ? `<p class="re" role="alert">${esc(r.err)}</p>` : '';
   return `<div class="rb"><div class="r">${r.pv ? `<div class="pv"><span class="mu">To ${esc(tn(r.pv.to))}, ${esc(r.pv.group)}</span><p>${esc(r.pv.en)}</p>${r.pv.km ? `<p>${esc(r.pv.km)}</p>` : ''}</div><button class="b k" data-rb="send" ${r.busy ? 'disabled' : ''}>${r.busy ? 'Sending…' : 'Send'}</button><button class="b" data-rb="edit" ${r.busy ? 'disabled' : ''}>Edit</button>`
-    : `<textarea id="rbT" rows="1" maxlength="500" aria-label="Message" placeholder="Type in Chinese or English…">${esc(r.text)}</textarea><button class="b k" data-rb="pre" ${r.busy ? 'disabled' : ''}>${r.busy ? 'Translating…' : 'Preview'}</button>`}</div>${e}<span class="mu">Stays in this topic. Goes under ${a.m ? 'your' : 'the'} first message in Telegram.</span></div>`;
+    : `<textarea id="rbT" rows="1" maxlength="500" aria-label="Message" placeholder="Type in Chinese or English…">${esc(r.text)}</textarea><button class="b k" data-rb="pre" ${r.busy ? 'disabled' : ''}>${r.busy ? 'Translating…' : 'Preview'}</button>`}</div>${e}</div>`;
 }
 const rbShow = id => { if (page === 'messages' && Q.m === id) { const e = document.querySelector('.rb'), a = D && D.asks.find(x => x.id === id); if (e && a) { e.outerHTML = rbox(a); rbFit(); } } };
 const rbFit = () => { const t = $('#rbT'); if (t) { t.style.height = 'auto'; t.style.height = Math.min(160, t.scrollHeight + 2) + 'px'; } };
 async function rbDo(k) {
   const a = D && D.asks.find(x => x.id === Q.m); if (!a) return; const id = a.id, r = rbOf(id); if (r.busy) return; r.err = '';
-  const off = e => e.name === 'AbortError' || e.message === 'Failed to fetch';
   if (k === 'edit') { r.pv = null; rbShow(id); const t = $('#rbT'); if (t) t.focus(); return; }
   if (k === 'pre') {
     const text = r.text.trim(); if (!text) { r.err = 'Type a message first.'; return rbShow(id); }
     r.busy = 1; rbShow(id);
     try { const x = await api('lb_preview', { emp: a.e, team: a.tm, text }); if (!x.ok) throw new Error(x.message || x.error); r.pv = { to: x.to, group: x.group, en: x.en, km: x.km, text, at: Date.now(), rid: Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('') }; }
-    catch (e) { r.err = off(e) ? 'No connection. Please try again.' : e.message; }
+    catch (e) { r.err = offline(e) ? 'No connection. Please try again.' : e.message; }
     r.busy = 0; return rbShow(id);
   }
   const p = r.pv; if (!p || Date.now() - p.at < 700) return; r.busy = 1; rbShow(id);
   try { const x = await api('lb_more', { id, rid: p.rid, text: p.text, en: p.en, km: p.km }); if (!x.ok) throw new Error(x.message || x.error); RB[id] = null; rbShow(id); if (D) D.ver = ''; load(); }
-  catch (e) { r.err = off(e) ? 'No connection. Tap Send again. It will not be sent twice.' : e.message; }
+  catch (e) { r.err = offline(e) ? 'No connection. Tap Send again. It will not be sent twice.' : e.message; }
   r.busy = 0; rbShow(id);
 }
+const offline = e => e.name === 'AbortError' || e.message === 'Failed to fetch';
 document.addEventListener('input', e => { if (e.target.id === 'rbT') { rbOf(Q.m).text = e.target.value; rbFit(); } });
-document.addEventListener('click', e => { const b = e.target.closest('[data-rb]'); if (b) rbDo(b.dataset.rb); });
-const unread = () => asks().filter(a => a.m && a.rp.length > (msgs[a.id] || 0));
-function messages() {
-  const A = asks(), op = A.find(a => a.id === Q.m);
-  if (op && op.rp.length > (msgs[op.id] || 0)) { msgs[op.id] = op.rp.length; ls.set('seen', JSON.stringify(msgs)); setTimeout(() => { $('#nav').innerHTML = nav(); status(); }); }
-  const F = [['', 'All', A], ['new', 'New replies', unread()], ['wait', 'No reply yet', A.filter(a => !a.rp.length)]], f = F.find(x => x[0] === (Q.f || '')) || F[0], cur = A.find(a => a.id === Q.m), P = {}; D.people.forEach(p => { P[p.e] = p; });
-  const to = a => a.k === 'team' ? 'Team ' + a.tm : P[a.e] ? P[a.e].n : a.e, un = new Set(unread().map(a => a.id));
-  return `${fbr('Messages', [['Show', `<div class="sg" role="group" aria-label="Show">${F.map(x => `<button type="button" data-q="f:${x[0]}" class="${x === f ? 'on' : ''}" aria-pressed="${x === f}">${x[1]} ${x[2].length}</button>`).join('')}</div>`]])}<div class="wrap">
-${D.admin ? `<p class="note">To ask a question, open a person or a visit on <a href="${link('live', {})}">Live</a>. It is sent to that person's own Team group on Telegram, where everyone in the group can see it.</p>` : ''}
-<div class="mc ${cur ? 'has' : ''}"><div class="c ml"><div class="scr" style="max-height:calc(100vh - 158px - 72px * var(--fz, 1))" data-sc="ml">${f[2].map(a => { const l = talk(a), r = l[l.length - 1]; return `<a class="li ${cur === a ? 'on' : ''}" href="${link('messages', { f: Q.f, m: a.id })}"><i class="dt ${un.has(a.id) ? '' : 'x'}"></i><span class="gw"><b>${esc(to(a))}</b><span class="mu">${esc(r ? (r.fu && r.me ? 'You' : tn(r.by)) + ': ' + (r.en || r.o) : a.en || a.o)}</span></span><span class="mu">${when(lastT(a))}</span></a>`; }).join('') || '<p class="pad mu">No messages here.</p>'}</div></div>
-<div class="c mt">${cur ? `<div class="hd"><a class="b t" href="${link('messages', { f: Q.f })}">‹ List</a><h2>${esc(to(cur))}</h2><span class="tag">${esc(cur.tm)}</span>${cur.rp.length ? '' : '<span class="tag w">No reply yet</span>'}${cur.v && /^V\d{8}/.test(cur.v) ? `<a class="b t" href="${link('live', { v: cur.v + '~' + cur.e + '~' + cur.v.slice(1, 5) + '-' + cur.v.slice(5, 7) + '-' + cur.v.slice(7, 9) })}">See the visit on Live</a>` : ''}</div><div class="th">${cur.lb ? `<p class="mu">About: ${esc(cur.lb)}</p>` : ''}<div class="bm me"><b>${cur.m ? 'You' : esc(tn(cur.by))}</b> ${esc(cur.en || cur.o)}<span class="mu">${when(cur.t)}${tgl(cur, cur.mi)}</span></div>${talk(cur).map(r => `<div class="bm ${r.fu ? 'me' : ''}"><b>${r.fu && r.me ? 'You' : esc(tn(r.by))}</b> ${esc(r.en || r.o)}${r.en && r.o !== r.en ? `<span class="mu">${esc(r.o)}</span>` : ''}<span class="mu">${when(r.t)}${r.maybe ? ', maybe a reply' : ''}${tgl(cur, r.m)}</span></div>`).join('')}</div>${rbox(cur)}` : '<p class="pad mu">Choose a message on the left.</p>'}</div></div></div>`;
+// Done（記在後台，不發訊息）、Undo、Remind（發到群組）；AC＝每則對話正在做的事和錯誤
+const AC = {};
+async function acDo(id, k) {
+  const c = AC[id] = AC[id] || {}; if (c.busy) return; c.busy = k; c.err = ''; render(); const s = session;
+  try {
+    const x = await api(k === 'rem' ? 'lb_remind' : 'lb_done', k === 'undo' ? { id, off: 1 } : { id }); if (s !== session) return; if (!x.ok) throw new Error(x.message || x.error);
+    const a = D && D.asks.find(y => y.id === id); if (a) { if (k === 'rem') { a.rm++; remind(); } else a.dn = k === 'done' ? 1 : 0; D.ver = ''; } load();
+  } catch (e) { c.err = offline(e) ? k === 'rem' ? 'No connection. Check Telegram before you remind again.' : 'No connection. Please try again.' : e.message; }
+  c.busy = ''; render();
 }
+const dm = t => t.slice(0, 10) === today() ? t.slice(11, 16) : dl(t.slice(0, 10)).slice(4), visId = a => /^V\d{8}\d+$/.test(a.v || '') ? a.v : '';
+const visOf = a => D.visits.find(v => v.i === a.v) || (VS[a.v] || {}).v;
+// 這一段在講哪一筆拜訪：車商、拜訪時間；跟拜訪無關的寫提問日期
+function about(a) {
+  if (!visId(a)) return ['Not about a visit', dl(a.t.slice(0, 10)).slice(4)]; const v = visOf(a); if (v) return [dname(v), dl(v.t.slice(0, 10)).slice(4) + ' ' + v.t.slice(11)];
+  const p = String(a.lb || '').split(' · '); return [dname({ n: p[0].trim() }) || 'Visit', (p[1] || '').replace(/^[A-Z][a-z]{2} /, '')];
+}
+const PK = a => a.k === 'team' ? 'T:' + a.tm : a.e;
+const people = () => { const m = new Map(); asks().forEach(a => { const k = PK(a); if (!m.has(k)) m.set(k, []); m.get(k).push(a); }); return [...m].map(([k, l]) => ({ k, l, un: l.filter(isUn).length, wt: l.filter(wt).length })); };
+const badge = (n, c) => n ? `<b class="rn ${c || ''}">${n}</b>` : '', says = (a, r) => r ? (r.fu ? r.me ? 'You' : tn(r.by) : tn(r.by)) + ': ' + (r.en || r.o) : (a.m ? 'You' : tn(a.by)) + ': ' + (a.en || a.o);
+const shut = {}; let wrF = '', ovB = 0;
+function conv(a, cur) {
+  const s = a === cur, w = wt(a), o = shut[a.id] == null ? s || w : !shut[a.id], [n, d] = about(a), l = talk(a), z = l[l.length - 1], c = AC[a.id] || {}, dis = c.busy ? 'disabled' : '';
+  const bm = (me, who, t, o2, m) => `<div class="bm ${me ? 'me' : ''}">${esc(t)}${o2 ? `<span class="mu">${esc(o2)}</span>` : ''}<span class="mu">${who ? esc(who) + ', ' : ''}${m}</span></div>`, rm = r => w && a.rm && r === z ? `, reminded ${a.rm === 1 ? 'once' : a.rm + ' times'}` : '';
+  const st = isUn(a) ? '<span class="tag r">Unread</span>' : w ? '<span class="or">Waiting</span>' : a.dn && mineLast(a) ? '<span class="tag">Done</span>' : '<span class="tag ok">Answered</span>';
+  const ac = !D.admin || !mineLast(a) ? '' : a.dn ? `<div class="ac"><button class="b" data-ac="undo" ${dis}>Undo Done</button></div>` : `<div class="ac"><button class="b" data-ac="done" ${dis}>${c.busy === 'done' ? 'Saving…' : 'Done'}</button>${a.ro ? '' : `${s ? '' : '<button class="b" data-ac="write">Write</button>'}<button class="b" data-ac="rem" ${dis || (a.rm >= 3 ? 'disabled' : '')}>${c.busy === 'rem' ? 'Sending…' : a.rm >= 3 ? 'Reminded 3 times' : 'Remind'}</button>`}</div>`;
+  const lk = tgl(a, z && z.m || a.mi) + (visId(a) ? '<button class="vb" data-vs>See the visit</button>' : '');
+  return `<section class="tp ${s ? 's' : ''}" data-id="${esc(a.id)}"><button class="h" data-cv aria-expanded="${o}"><span class="cv" aria-hidden="true">${o ? '▾' : '▸'}</span><span class="gw"><b>${esc(n)}</b> <span class="mu">${esc(d)}</span>${o ? '' : `<span class="ls">${esc(z ? z.en || z.o : a.en || a.o)}</span>`}</span>${st}</button>${o ? `${lk ? `<div class="lk">${lk}</div>` : ''}<div class="th">${bm(1, a.m ? '' : tn(a.by), a.en || a.o, '', dm(a.t) + rm(undefined))}${l.map(r => bm(r.fu, r.fu && r.me ? '' : tn(r.by), r.en || r.o, !r.fu && r.en && r.o !== r.en ? r.o : '', dm(r.t) + (r.maybe ? ', maybe a reply' : '') + rm(r))).join('')}</div>${ac}${c.err ? `<p class="re ce" role="alert">${esc(c.err)}</p>` : ''}${s ? rbox(a) : ''}` : ''}</section>`;
+}
+// 還沒回的排最上面；停在同一個人時順序不動，打字或按 Done 才不會跳位置（新的對話放最前面）
+let ORD = { k: '', ids: [] };
+function order(g) {
+  const L = g.l.filter(wt).concat(g.l.filter(a => !wt(a))); if (ORD.k !== g.k) ORD = { k: g.k, ids: L.map(a => a.id) };
+  const add = L.filter(a => !ORD.ids.includes(a.id)).map(a => a.id); ORD.ids = add.concat(ORD.ids); return ORD.ids.map(i => L.find(a => a.id === i)).filter(Boolean);
+}
+function messages() {
+  const cur = asks().find(a => a.id === Q.m), ck = cur && PK(cur);
+  if (cur) { let n = 0; asks().forEach(a => { if (PK(a) === ck && isUn(a) && (a === cur || (shut[a.id] == null ? wt(a) : !shut[a.id]))) { msgs[a.id] = a.rp.length; n = 1; } }); if (n) { ls.set('seen', JSON.stringify(msgs)); setTimeout(() => { $('#nav').innerHTML = nav(); status(); }); } }
+  if (!cur) ORD.k = '';
+  const G = people(), F = [['', 'All ' + G.length, G], ['new', 'Unread', G.filter(g => g.un), ''], ['wait', 'Waiting', G.filter(g => g.wt), 'w']], f = F.find(x => x[0] === (Q.f || '')) || F[0], P = {}; D.people.forEach(p => { P[p.e] = p; });
+  const name = a => a.k === 'team' ? 'Team ' + a.tm : P[a.e] ? P[a.e].n : a.e, g0 = G.find(g => g.k === ck), pick = g => (g.l.find(isUn) || g.l.find(wt) || g.l[0]).id, vis = cur && visId(cur);
+  const row = g => { const a = g.l[0]; return `<a class="li ${g === g0 ? 'on' : ''} ${g.un ? 'nu' : ''}" ${g === g0 ? 'aria-current="true"' : ''} href="${link('messages', { f: Q.f, m: pick(g) })}"><span class="gw"><b>${esc(name(a))}</b>${a.k === 'team' ? '' : ` <span class="mu tm2">${esc(a.tm)}</span>`}<span class="mu ll">${esc(says(a, lastOf(a)))}</span></span><span class="r2"><span class="mu">${dm(lastT(a))}</span>${g.un ? `<span class="lb">Unread${badge(g.un)}</span>` : ''}${g.wt ? `<span class="lb">Waiting${badge(g.wt, 'w')}</span>` : ''}</span></a>`; };
+  return `${fbr('Messages', [['Show', `<div class="sg" role="group" aria-label="Show">${F.map(x => `<button type="button" data-q="f:${x[0]}" class="${x === f ? 'on' : ''}" aria-pressed="${x === f}">${x[1]}${x[0] ? badge(x[2].length, x[3]) || ' 0' : ''}</button>`).join('')}</div>`]])}<div class="wrap">
+<div class="mc m3 ${cur ? 'has' : ''} ${vis ? 'v3' : ''} ${vis && Q.o ? 'ov' : ''}"><div class="c ml"><div class="scr" data-sc="ml">${G.filter(g => f[2].includes(g) || g === g0).map(row).join('') || '<p class="pad mu">No messages here.</p>'}</div></div>
+<div class="c mt">${cur ? `<div class="hd"><a class="b t" href="${link('messages', { f: Q.f })}">‹ List</a><h2>${esc(name(cur))}</h2>${cur.k === 'team' ? '' : `<span class="tag">${esc(cur.tm)}</span>`}</div><div class="cl" data-sc="cl:${esc(ck)}">${order(g0).map(a => conv(a, cur)).join('')}</div>` : `<p class="pad mu">Choose a person on the left.${D.admin ? ` To ask a new question, open a person or a visit on <a href="${link('live', {})}">Live</a>.` : ''}</p>`}</div>${vis ? '<div id="vp"></div>' : ''}</div></div>`;
+}
+// 打字時的更新：正在打字的那一格留著不動，只換它前後的內容
+function around(p, q, keepP, keepQ) { [...p.childNodes].forEach(n => { if (n !== keepP) n.remove(); }); let aft = 0;[...q.childNodes].forEach(n => { if (n === keepQ) aft = 1; else if (aft) p.append(n); else p.insertBefore(n, keepP); }); }
+function msgTyping() {
+  const n = document.createElement('template'); n.innerHTML = messages(); const N = n.content, B = $('.tp.s'), A = N.querySelector('.tp.s'); if (!A || !B || !A.querySelector('#rbT') || !B.querySelector('#rbT')) return false;
+  const k = B.querySelector('.rb'), y = k.getBoundingClientRect().top, my = $('.ml .scr').scrollTop, c = $('.cl'); ['.fbr', '.ml', '.mt>.hd'].forEach(q => $(q).replaceWith(N.querySelector(q))); $('.ml .scr').scrollTop = my;
+  around(c, N.querySelector('.cl'), B, A); around(B, A, k, A.querySelector('.rb')); (c.scrollHeight > c.clientHeight + 1 ? c : $('#page')).scrollTop += k.getBoundingClientRect().top - y; vpDraw(); return true;
+}
+
+/* 右欄：這筆拜訪的照片、資料和小地圖。元件留著重用，畫面更新時地圖不用重載 */
+const VS = {}; let VP = null, vpId = '', vpMap = null, vpMk = null, vpLib = null, vpAt = '';
+function vpMount() {
+  const s = $('#vp'); if (!s) { vpId = ''; return; }
+  if (!VP) { VP = document.createElement('div'); VP.className = 'c vp'; VP.innerHTML = '<div class="hd"><button class="b t" data-vb>‹ Back</button><h2></h2><span class="tag"></span></div><div class="in"></div><div class="gl"><div class="gm"></div><p class="mu gx"></p></div>'; }
+  s.replaceWith(VP); vpDraw();
+}
+const set = (e, h) => { if (e._h !== h) { e._h = h; e.innerHTML = h; } };
+function vpDraw() {
+  const a = D && D.asks.find(x => x.id === Q.m), id = a && visId(a); if (!id || !VP || !VP.isConnected) return; const s = VS[id] = VS[id] || {}, v = visOf(a), [n, d] = about(a), I = VP.querySelector('.in');
+  if (vpId !== id) { vpId = id; I.scrollTop = 0; } I.dataset.sc = 'vp:' + id; if (!s.go) vpLoad(id);
+  VP.querySelector('h2').textContent = n; VP.querySelector('.tag').textContent = d;
+  const km = v && v.d != null ? (v.d > 999 ? (v.d / 1000).toFixed(1) + ' km' : v.d + ' m') + ' from dealer' : '–', P = s.pics, wait1 = s.busy && !('gt' in s) ? '…' : '–';
+  const L = v ? [['Purpose', esc(v.p || '–')], ['Distance', v.d > 400 ? `<span class="or">${km}</span>` : km], ['Garage type', esc(s.gt || wait1)], ['Lead team', esc(s.ld || wait1)]].concat(v.w ? [['With', esc(v.w.map(tn).join(', '))]] : [], v.l ? [['Entry', 'Late entry']] : [], v.q ? [['Status', 'Not approved yet']] : []) : [];
+  set(I, (P && P.length ? `<div class="ph3 n${Math.min(3, P.length)}">${P.slice(0, 3).map((p, i) => `<button data-pz="${i}" aria-label="${esc(p.label || 'Photo')}, larger"><img src="${esc(p.data)}" alt="${esc(p.label || 'Photo')}"><span>${esc(p.label || '')}${i === 2 && P.length > 3 ? ` +${P.length - 3}` : ''}</span></button>`).join('')}</div>` : s.perr ? '<p class="mu">Photos could not load. <button class="vb on" data-vr>Try again</button></p>' : P ? '' : s.err ? '' : '<p class="mu">Loading photos…</p>')
+    + (v ? `<dl>${L.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>${v.nt ? `<div class="nt">${esc(v.nt)}</div>` : ''}<div class="lk"><a href="${link('live', { v: v.i + '~' + v.e + '~' + v.t.slice(0, 10) })}">See the visit on Live</a>${v.la != null ? `<a href="https://www.google.com/maps/search/?api=1&query=${v.la},${v.ln}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>` : ''}</div>` : s.err ? `<p class="mu">${esc(s.err)} <button class="vb on" data-vr>Try again</button></p>` : '<p class="mu">Loading the visit…</p>'));
+  vpGeo(v, s);
+}
+async function vpLoad(id) {
+  const s = VS[id], me = session, v0 = D.visits.find(v => v.i === id), ok = () => me === session && VS[id] === s; s.go = s.busy = 1; s.err = s.perr = '';
+  const ph = async day => { try { const r = await api('lb_pics', { ids: [id], day }); if (!ok()) return; if (!r.ok) throw new Error(r.error); s.pics = ((r.visits.find(x => x.id === id) || {}).pics || []).filter(p => /^data:image\//.test(p.data)); } catch (e) { s.perr = 1; } if (ok()) vpDraw(); };
+  if (v0) ph(v0.t.slice(0, 10));
+  try { const r = await api('lb_visit', { id }); if (!ok()) return; if (!r.ok) throw new Error(r.message || r.error); s.v = r.v; s.gt = r.gt; s.ld = r.ld; } catch (e) { if (!ok()) return; if (!v0) s.err = offline(e) ? 'No connection.' : e.message; else s.gt = s.ld = ''; }
+  s.busy = 0; if (page === 'messages') { if (!v0 && s.v) render(); else vpDraw(); } if (!v0 && s.v) ph(s.v.t.slice(0, 10));
+}
+function vpGeo(v, s) {
+  const box = VP.querySelector('.gm'), x = VP.querySelector('.gx'), has = v && v.la != null && v.ln != null; box.hidden = !has; x.textContent = has ? '' : v ? 'No location for this visit.' : ''; if (!has || !box.offsetWidth) return;
+  if (!vpLib) vpLib = window.maplibregl ? Promise.resolve() : new Promise((ok, no) => { const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'portal/maplibre-gl-4.7.1.css'; document.head.appendChild(c); const j = document.createElement('script'); j.src = 'portal/maplibre-gl-4.7.1.js'; j.onload = ok; j.onerror = no; document.head.appendChild(j); });
+  const id = v.i; vpLib.then(() => {
+    if (vpId !== id || !box.offsetWidth) return; const c = [v.ln, v.la], k = id + c;
+    if (!vpMap) { vpMap = new maplibregl.Map({ container: box, style: 'https://tiles.openfreemap.org/styles/bright', center: c, zoom: 14.5, attributionControl: { compact: false }, dragRotate: false, pitchWithRotate: false, touchPitch: false }); vpMap.addControl(new maplibregl.NavigationControl({ showCompass: false })); vpMap.on('error', () => {}); vpMk = new maplibregl.Marker({ color: '#2F66F0' }).setLngLat(c).addTo(vpMap); }
+    else { vpMap.resize(); if (vpAt !== k) { vpMk.setLngLat(c); vpMap.jumpTo({ center: c, zoom: 14.5 }); } } vpAt = k;
+  }).catch(() => { vpLib = null; if (vpId === id) { box.hidden = !vpMap; x.textContent = vpMap ? '' : 'The map could not load.'; } });
+}
+async function vpZoom(i) {
+  const id = vpId, P = VS[id].pics, p = P && P[i]; if (!p) return; const z = document.createElement('div'), me = session; let k = i; z.className = 'azoom'; z.innerHTML = `<img alt="Photo, large"><button class="b" aria-label="Close">Close</button>${P.length > 1 ? '<button class="b nx" aria-label="Next photo">Next photo</button>' : ''}`;
+  const img = z.querySelector('img'), show = async () => { const q = P[k]; img.src = q.full || q.data; const v = VS[id] && (D.visits.find(y => y.i === id) || VS[id].v); if (q.full || !q.thumb || !v) return; try { const r = await api('lb_pics', { ids: [id], day: v.t.slice(0, 10), full: q.id }), g = r.ok && r.visits[0] && r.visits[0].pics[0]; if (g && me === session && /^data:image\//.test(g.data)) { q.full = g.data; if (P[k] === q) img.src = g.data; } } catch (e) {} };
+  const off = () => { z.remove(); removeEventListener('keydown', key); }, nx = n => { k = (k + n + P.length) % P.length; show(); }, key = e => { if (e.key === 'Escape') off(); else if (e.key === 'ArrowRight') nx(1); else if (e.key === 'ArrowLeft') nx(-1); };
+  z.onclick = e => e.target.closest('.nx') ? nx(1) : off(); addEventListener('keydown', key); document.body.appendChild(z); z.querySelector('button').focus(); show();
+}
+function msgReset() { [VS, RB, AC, shut].forEach(o => Object.keys(o).forEach(k => delete o[k])); if (vpMap) vpMap.remove(); if (VP) VP.remove(); VP = vpMap = vpMk = null; vpId = vpAt = ORD.k = ''; document.querySelectorAll('.azoom').forEach(x => x.remove()); }
+addEventListener('resize', () => { if (page === 'messages') vpDraw(); });
+document.addEventListener('click', e => {
+  if (page !== 'messages') return; const t = q => e.target.closest(q), id = (t('.tp') || { dataset: {} }).dataset.id, to = o => go('messages', Object.assign({ f: Q.f, m: id }, o)); let b;
+  if ((b = t('[data-rb]'))) return rbDo(b.dataset.rb);
+  if ((b = t('[data-ac]'))) { if (b.dataset.ac !== 'write') return acDo(id, b.dataset.ac); wrF = 1; shut[id] = 0; return to(); }
+  if (t('[data-vs]')) { ovB = 1; shut[id] = 0; return to({ o: 1 }); }
+  if (t('[data-vb]')) { if (ovB) { ovB = 0; return history.back(); } return go('messages', { f: Q.f, m: Q.m }); }
+  if (t('[data-cv]')) { const o = t('[data-cv]').getAttribute('aria-expanded') === 'true'; if (id === Q.m) { shut[id] = o ? 1 : 0; return render(); } shut[id] = 0; return to(); }
+  if ((b = t('[data-pz]'))) return vpZoom(+b.dataset.pz);
+  if (t('[data-vr]')) { VS[vpId] = {}; vpDraw(); }
+});
 
 /* ---------- 操作 ---------- */
 document.addEventListener('click', e => {
@@ -308,7 +406,7 @@ setInterval(() => { if (session && who && !document.hidden && canAp() && !AV.bus
 // 多久更新一次：停在 Messages，而且 10 分鐘內有自己的問題（或提醒、追加的訊息）還沒人回＝5 秒；其他時候 1 分鐘。上一次還沒回來就不送下一次
 const FAST = 5000, SLOW = 60000, WAIT = 600000, rmN = {}, rmT = {};
 function remind() { (D.asks || []).forEach(a => { if (a.id in rmN && a.rm > rmN[a.id]) rmT[a.id] = Date.now(); rmN[a.id] = a.rm; }); }
-const waiting = () => page === 'messages' && !err && !!D && (D.asks || []).some(a => { const l = talk(a), z = l[l.length - 1], T = x => Date.parse(x.t.replace(' ', 'T') + ':00+07:00'); return (a.m && !a.rp.length || z && z.fu && z.me) && Date.now() - Math.max(T(z && z.fu && z.me ? z : a), rmT[a.id] || 0) < WAIT; });
+const waiting = () => page === 'messages' && !err && !!D && (D.asks || []).some(a => { const l = talk(a), z = l[l.length - 1], T = x => Date.parse(x.t.replace(' ', 'T') + ':00+07:00'); return !a.dn && (a.m && !a.rp.length || z && z.fu && z.me) && Date.now() - Math.max(T(z && z.fu && z.me ? z : a), rmT[a.id] || 0) < WAIT; });
 setInterval(() => { if (session && !document.hidden && !TAB[page] && page !== 'dashboard' && Date.now() - tried >= (waiting() ? FAST : err ? 10000 : SLOW)) load(); }, 1000);
 document.addEventListener('visibilitychange', () => { if (session && !document.hidden && Date.now() - at > 60000) load(); });
 const old = ls.get('session'); ls.del('session'); ls.del('who'); try { localStorage.removeItem('lbt_last'); } catch (e) {} revoke(old);   // 以前放 7 天的登入：清掉
