@@ -258,7 +258,7 @@ const asks = () => (D && D.asks || []).slice().sort((a, b) => lastT(a) < lastT(b
 // Waiting＝最後說話的是我們、對方還沒回，也沒按 Done；Unread＝自己問的，對方回了還沒看
 const mineLast = a => { const z = lastOf(a); return !z || !!z.fu; }, wt = a => !a.dn && mineLast(a), isUn = a => !!a.m && a.rp.length > (msgs[a.id] || 0), unread = () => asks().filter(isUn);
 // 超級群組的訊息才有連結；cl 只收數字
-const tgl = (a, m) => /^\d+$/.test(a.cl || '') && Number(m) ? `<a href="https://t.me/c/${a.cl}/${Number(m)}" target="_blank" rel="noopener noreferrer">Open in Telegram</a>` : '';
+const tgl = (a, m) => /^\d+$/.test(a.cl || '') && Number(m) ? `<a ${PHONE ? `href="https://t.me/c/${a.cl}/${Number(m)}" target="_blank" rel="noopener noreferrer"` : `href="tg://privatepost?channel=${a.cl}&post=${Number(m)}"`}>Open in Telegram</a>` : '';
 // 追加訊息：先預覽英文，按 Send 才送；每則對話各自記住還沒送的字
 const RB = {}, rbOf = id => RB[id] = RB[id] || { text: '', pv: null, err: '', busy: 0 };
 function rbox(a) {
