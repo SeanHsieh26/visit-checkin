@@ -167,9 +167,12 @@ function status() { rfBtn(); const M = document.querySelector('.menu'), on = M &
 }
 // 打招呼：Sean、Leo、Ted 只叫名字，其他同事用全名（和 Live board 一樣）
 const hiName = n => (/^(Sean|Leo|Ted) /.exec(n + ' ') || [, n])[1];
+// Live 裡面的三頁（Sean 12-27 選 A）：選單平常只有 Live，進到 Live 才展開。誰看得到仍照 settings.js
+const LVP = ['live', 'sales', 'dealers'], lvn = p => p.id === 'live' ? 'Overview' : p.name;
 function nav() {
-  const u = unread().length, n = canAp() ? AV.count() : 0, a = pages().map(p => `<a href="${link(p.id)}" class="${p.id === 'messages' || p.id === 'approvals' && n ? 'ms' : ''} ${p.id === page ? 'on' : ''}"${p.id === page ? ' aria-current="page"' : ''}>${ic(p.id)}<span>${p.name}</span>${p.id === 'messages' && u ? `<b class="bg" aria-label="${u} new">${u}</b>` : ''}${p.id === 'approvals' && n ? `<b class="bg" aria-label="${n} waiting">${n}</b>` : ''}</a>`).join('');
-  return `<nav aria-label="Main"><b class="logo">Sales Portal</b><div class="menu">${a}</div><i class="sp"></i><div class="hi">${who && who.name ? `<b>Hi ${esc(hiName(who.name))}</b>` : ''}<span class="st" id="st"></span></div><button class="nb rf" data-a="refresh" aria-label="Refresh"><span>Refresh</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4L3 9.500M3 4v5.500h5.500M4 13a8 8 0 0 0 14.500 4l2.500-2.500M21 20v-5.500h-5.500"/></svg></button><button class="nb" data-a="out">Log out</button></nav>`;
+  const u = unread().length, n = canAp() ? AV.count() : 0, G = pages().filter(p => TAB[p.id]).sort((a, b) => LVP.indexOf(a.id) - LVP.indexOf(b.id)), g0 = G[0], inG = G.length > 1 && !!TAB[page],
+    a = pages().filter(p => !TAB[p.id] || p === g0).map(p => `<a href="${link(p.id)}" class="${p.id === 'messages' || p.id === 'approvals' && n ? 'ms' : ''} ${p.id === page || inG && p === g0 ? 'on' : ''}"${p.id === page && !inG ? ' aria-current="page"' : ''}>${ic(p.id)}<span>${p.name}</span>${p.id === 'messages' && u ? `<b class="bg" aria-label="${u} new">${u}</b>` : ''}${p.id === 'approvals' && n ? `<b class="bg" aria-label="${n} waiting">${n}</b>` : ''}</a>${inG && p === g0 ? `<div class="su" role="group" aria-label="Live pages">${G.map(x => `<a href="${link(x.id)}"${x.id === page ? ' class="on" aria-current="page"' : ''}>${lvn(x)}</a>`).join('')}</div>` : ''}`).join('');
+  return `<nav aria-label="Main"><b class="logo">Sales Portal</b><div class="menu">${a}</div><i class="sp"></i><div class="hi">${who && who.name ? `<b>Hi ${esc(hiName(who.name))}</b>` : ''}<span class="st" id="st"></span></div>${inG ? `<select class="lvs" id="lvs" aria-label="Live page">${G.map(x => `<option value="${x.id}"${x.id === page ? ' selected' : ''}>${lvn(x)}</option>`).join('')}</select>` : ''}<button class="nb rf" data-a="refresh" aria-label="Refresh"><span>Refresh</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4L3 9.500M3 4v5.500h5.500M4 13a8 8 0 0 0 14.500 4l2.500-2.500M21 20v-5.500h-5.500"/></svg></button><button class="nb" data-a="out">Log out</button></nav>`;
 }
 function render() {
   if (!session) return;
@@ -431,5 +434,6 @@ if (goT) { const s = session; session = ''; who = null; ['session', 'who', 'act'
   const gap = Date.now() - (+ss.get('left') || 0); ss.del('left');
   if (gap > RELOAD || (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward') { const s = session; signOut(); revoke(s); } else if (!idle()) { route(); load(); }
 } else login();
+document.addEventListener('change', e => { if (e.target.id === 'lvs') location.hash = link(e.target.value); });
 loadCase();
 })();

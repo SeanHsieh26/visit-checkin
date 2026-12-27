@@ -57,3 +57,8 @@ nav{background:#15181D;color:#fff;display:flex;align-items:center;gap:4px;paddin
 @media(min-width:901px){nav .nb.rf{min-width:98px}.nb.rf.up span::before{content:"";display:inline-block;width:11px;height:11px;border:2px solid #7A8292;border-top-color:#fff;border-radius:50%;margin-right:7px;vertical-align:-1.5px;animation:rfsp .8s linear infinite}}
 @media(max-width:900px){.nb.rf{min-width:40px}.nb.rf.up svg{animation:rfsp .8s linear infinite}}
 @keyframes rfsp{to{transform:rotate(360deg)}}
+/* Live 裡面的三頁：電腦排在 Live 右邊，手機是問候那一列的下拉選單 */
+.su{display:flex;align-items:center;gap:2px;padding-right:10px;background:#222A3C;box-shadow:inset 0 -3px #2F66F0}.menu .su a{height:auto;padding:5px 11px;border-radius:7px;font-size:15px}.menu .su a.on{background:#fff;color:#15181D;font-weight:700;box-shadow:none}.lvs{display:none}
+@media(max-width:1500px){.su{padding-right:6px}.menu .su a{padding:5px 8px;font-size:14.5px}}
+@media(min-width:901px) and (max-width:1199px){.menu>a{padding:0 7px}.su{gap:0;padding-right:4px}.menu .su a{padding:5px 6px;font-size:14px}}@media(min-width:901px) and (max-width:960px){.menu>a{padding:0 5px}.menu .su a{padding:5px 4px}}
+@media(max-width:900px){.su{display:none}.lvs{display:block;flex:none;height:36px;border:1px solid #CDD1D9;border-radius:9px;background:#fff;color:#15181D;font-weight:600;font-size:16px;padding:0 6px}}
