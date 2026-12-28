@@ -483,7 +483,7 @@ mark.srm{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
 .dsp .phs{padding:12px 16px 0;margin:0}.dsp .phs .none{margin:0}.dsp button:focus-visible,.dsp a:focus-visible{outline:2px solid #2F66F0;outline-offset:-2px}
 #nx.phn .dsp{overflow:clip;border-radius:12px}#nx.phn .dsp header{position:static;padding:12px}#nx.phn .dph{padding:12px 12px 0;height:196px}#nx.phn .dmp{margin:10px 12px 0}#nx.phn .dga{padding:8px 12px 0}#nx.phn .din{padding:12px}#nx.phn .pv9{padding-left:12px;padding-right:12px;min-height:44px}#nx.phn .pvl{padding:12px 12px 12px 20px}#nx.phn .dvs h6{margin:0 12px 4px}
 #nx.phn .pbc .srx{height:36px;width:auto;flex:1 1 150px;max-width:260px}#nx.phn .srx input{font-size:16px}#nx.phn .pbc .srx button{margin:0}#nx.phn .pcd.g9{margin-top:12px}
-#nx.zi:not(.phn) #m>.fb,#nx.zi:not(.phn) .fbw .fb{flex-wrap:wrap;row-gap:8px}#nx.zi:not(.phn) #sc .bxL>table.kk{min-width:1180px}</style>
+</style>
 </head>
 <body>
 <div id="login" hidden></div>
@@ -777,9 +777,7 @@ function stops() {
 // ===== 新版 Live board（電腦，寬 901px 以上）：Live／Dealers／Sales =====
 // Live 用 lb_data（跟手機版同一份 D、STO）；Dealers／Sales 用 lb_board（開始打卡到今天的全部拜訪＋車商標籤）
 const NX = (() => {
-  const ZL = [.25, .3333, .5, .6667, .75, .8, .9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5], ZS = [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4]; let zuV = 1;
-  const ZU = () => { const w = innerWidth, h = innerHeight, W0 = outerWidth, H0 = outerHeight, r = devicePixelRatio; if (!w || !h || !W0 || !H0) return zuV; const ok = ZL.filter(u => w * u <= W0 * 1.01 && h * u <= H0 * 1.01), m = ok.filter(u => ZS.some(s => Math.abs(r / u / s - 1) < .012)); return zuV = (m.length ? m : ok.length ? ok : [1]).pop(); };
-  const BH = 0, RW = () => document.documentElement.clientWidth, zu = () => (ph() ? 1 : ZU()), scale = () => (ph() ? 1 : Math.max(.7, RW() * ZU() / 1720)), wid = () => { const u = zu(); return u === 1 ? '' : 1720 / u + 'px'; }, DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const BH = 0, RW = () => document.documentElement.clientWidth, scale = () => (ph() ? 1 : Math.max(.7, RW() / 1720)), DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const NOW = () => ymd(kh()), dd = s => s.slice(8, 10) + ' ' + MON[+s.slice(5, 7) - 1], ago = s => Math.round((Date.parse(NOW()) - Date.parse(s.slice(0, 10))) / 864e5), dow = d => (new Date(d + 'T00:00Z').getUTCDay() + 6) % 7, monday = d => addD(d, -dow(d));
   const MU = '<span class="mu">–</span>', num = n => n.toLocaleString('en-US'), z0 = n => (n ? num(n) : MU), pl = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`, LIM = 5;
   const GR = g => `<span class="gr g${g}">${g}</span>`, TY = { New: 'N', Used: 'U', CV: 'C', TukTuk: 'T', Others: 'O' }, TYN = t => (TY[t] ? `<span class="ty t${TY[t]}">${t}</span>` : ''), chip = (t, c = '') => `<span class="c ${c}">${esc(t)}</span>`;
@@ -962,8 +960,8 @@ const NX = (() => {
     if (!week) week = monday(NOW()); fixDay();
     W.innerHTML = `<div id="m">${fbar()}<div class="scr" id="sc"></div></div><div id="pad"></div>`; size(); draw(); loadB();
   }
-  const barZ = z => { ROOT.classList.toggle('zi', zu() > 1); RL.style.zoom = ph() ? '' : z; document.body.style.setProperty('--bh', BH * z + 'px'); };
-  const size = () => { const m = document.getElementById('m'); if (!m) return; const z = scale(), tp = ph() ? 0 : BH; barZ(z); m.style.zoom = z; m.style.width = wid(); m.style.setProperty('--tb', tp + 'px'); document.getElementById('sc').style.setProperty('--fh', m.firstChild.getBoundingClientRect().height / m.getBoundingClientRect().width * m.offsetWidth + tp + 'px'); stk(); fitB(); };
+  const barZ = z => { RL.style.zoom = ph() ? '' : z; document.body.style.setProperty('--bh', BH * z + 'px'); };
+  const size = () => { const m = document.getElementById('m'); if (!m) return; const z = scale(), tp = ph() ? 0 : BH; barZ(z); m.style.zoom = z; m.style.setProperty('--tb', tp + 'px'); document.getElementById('sc').style.setProperty('--fh', m.firstChild.getBoundingClientRect().height / m.getBoundingClientRect().width * m.offsetWidth + tp + 'px'); stk(); fitB(); };
   // 固定在上面的每一層高度：--wh 換週列、--hh 表頭、--gh 組別列
   const stk = () => { const S = document.getElementById('sc'); if (!S) return; const f = S.previousElementSibling; if (f && !ph()) { f.classList.remove('tt'); if (f.scrollWidth > f.clientWidth + 1) f.classList.add('tt'); } const h = q => { const e = S.querySelector(q); return (e ? e.offsetHeight : 0) + 'px'; }; S.style.setProperty('--wh', h('.wk')); S.style.setProperty('--hh', h(':scope>table>thead')); S.style.setProperty('--gh', h('tr.tb')); };
   function draw() {
@@ -1127,7 +1125,7 @@ const NX = (() => {
   function openD(k) {
     if (!DR[k]) return; const L = (VS[k] || []).slice(-5).reverse();
     DW.innerHTML = `<div class="pnl" role="dialog" aria-label="Dealer"><button class="xx" aria-label="Close">×</button><h3>${esc(DR[k][0])}</h3><div class="dtop">${photo(k)}${info(k)}</div><h4>Last visits</h4>${L.length ? `<table class="lvs">${L.map(x => `<tr><td>${x.id ? `<button class="lk"${vr(x)}>${dd(x.t)}</button>` : dd(x.t)}</td><td>${chip(P[x.e][1], 'pl0')}</td><td>${esc(P[x.e][0])}</td></tr>`).join('')}</table>` : '<p class="none">No visits yet</p>'}</div>`;
-    DW.firstChild.style.zoom = Math.max(.8, RW() * zu() / 1720); DW.hidden = false; DW.querySelector('.xx').focus(); fillPh();
+    DW.firstChild.style.zoom = Math.max(.8, RW() / 1720); DW.hidden = false; DW.querySelector('.xx').focus(); fillPh();
   }
 
   // ===== 搜尋（Sean 12-27）：車商找名稱或 Dealer Code；業務員找名字、Team、Section。找全部，不受 Section、Team、Product 影響 =====
@@ -1234,7 +1232,7 @@ const NX = (() => {
     return false;
   }
   // 左右兩個框：上緣切齊，下緣離螢幕底 20，各自捲動
-  function fitB() { const l = W.querySelector('.bxL'); if (!l || !LL()) return; const z = scale(), h = Math.max(360 / zu(), Math.floor((innerHeight - 20 * z - l.getBoundingClientRect().top - scrollY) / z)) + 'px'; l.style.height = h; W.querySelector('.dsp').style.height = h; }
+  function fitB() { const l = W.querySelector('.bxL'); if (!l || !LL()) return; const z = scale(), h = Math.max(360, Math.floor((innerHeight - 20 * z - l.getBoundingClientRect().top - scrollY) / z)) + 'px'; l.style.height = h; W.querySelector('.dsp').style.height = h; }
   let ky = null; const keepB = () => { const l = W.querySelector('.bxL'); ky = l && LL() ? [l.scrollTop, W.querySelector('.dsp').scrollTop] : null; }, backB = () => { const l = W.querySelector('.bxL'); if (ky && l) { l.scrollTop = ky[0]; W.querySelector('.dsp').scrollTop = ky[1]; } ky = null; };
   function drawB(S) {
     const [c, t] = tb === 'S' ? salesList(KEY) : dealerList(KEY); if (!S.querySelector('.sp2')) S.innerHTML = `<div class="cds"></div><div class="sp2"><div class="bxL"></div><aside class="dsp" aria-label="${tb === 'D' ? 'Dealer' : 'Salesperson'}"></aside></div>`;
@@ -1250,7 +1248,7 @@ const NX = (() => {
   function shellL() {
     LV.innerHTML = '<div id="m2"><div class="fbw"></div><div class="st6 sl6"></div><div class="l3"><div class="ls"></div><div class="mp"><div id="gl"></div><div class="zm"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button></div><div class="bubl" hidden>Visits per dealer<span><i class="b1"></i>1</span><span><i class="b2"></i>2</span><span><i class="b3"></i>3</span><span><i class="b4"></i>4</span><span><i class="b5"></i>5+</span></div><em>OpenFreeMap © OpenMapTiles, data from OpenStreetMap</em></div><div class="vd"><div class="vt"></div><div class="vb"></div><div class="akw"></div></div></div></div>'; shell = true; htm = {}; fitV();
   }
-  const fitV = () => { const z = scale(), m = LV.firstChild; if (!m) return; barZ(z); m.style.zoom = z; m.style.width = wid(); m.style.setProperty('--h', Math.max(620 / zu(), innerHeight / z - (ph() ? 0 : BH)) + 'px'); const g = document.getElementById('gl'); g.style.zoom = 1 / z; if (gl) gl.resize(); };
+  const fitV = () => { const z = scale(), m = LV.firstChild; if (!m) return; barZ(z); m.style.zoom = z; m.style.setProperty('--h', Math.max(620, innerHeight / z - (ph() ? 0 : BH)) + 'px'); const g = document.getElementById('gl'); g.style.zoom = 1 / z; if (gl) gl.resize(); };
   const hiN = () => { const n = String((D && D.me) || '').trim(); return !n ? '' : n === n.toUpperCase() ? tn(n) : n.split(/\s+/)[0]; };
   function status() {
     const h = hiN(), st = offline ? '<i class="off"></i>Reconnecting…' : !D || stale() ? '<i class="off"></i>Loading…' : old ? '<i class="off"></i>Updating…' : `<i></i>Updated ${new Date((last || Date.now()) + 25200000).toISOString().slice(11, 19)}`;
