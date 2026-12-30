@@ -807,7 +807,7 @@ const NX = (() => {
   const cmpP = (o, g) => (a, b) => { const p = g(a)[+o[0]], q = g(b)[+o[0]]; return (p < q ? -1 : p > q ? 1 : 0) * (o[1] === 'a' ? 1 : -1); };
   function pDealers(K) {
     const X = dealerCtx(K), all = dealerRows(X), q9 = sq(), op = ds.open && (all.find(x => x.k === ds.open) || (q9 && DR[ds.open])), cnt = f => all.filter(x => x.f.includes(f)).length; if (ds.open && !op) ds.open = ''; if (op) { setP(ds.open); return `<div class="pbc"><button data-up="0">‹ ${q9 ? 'Search results' : ds.fk ? NAME[ds.fk] : 'All dealers'}</button></div><section class="dsp phd"></section>`; }
-    const lst = x => { const q = side(x.k, () => true, X.r); return q.ago; }, L = q9 ? dealerRows(X, hitD(q9)) : all.filter(x => (ds.fk ? x.f.includes(ds.fk) : !x.o || wOn())); L.forEach(x => { x.la = lst(x); x.pv = [x.up, 0, x.v[2], x.tot, x.la === null ? 9999 : x.la]; }); L.sort((a, b) => cmpP(PO.D, x => x.pv)(a, b) || a.v[2] - b.v[2]);
+    const lst = x => { const q = side(x.k, () => true, X.r); return q.ago; }, L = q9 ? dealerRows(X, hitD(q9).filter(k => !oldC(k))) : all.filter(x => (ds.fk ? x.f.includes(ds.fk) : !x.o || wOn())); L.forEach(x => { x.la = lst(x); x.pv = [x.up, 0, x.v[2], x.tot, x.la === null ? 9999 : x.la]; }); L.sort((a, b) => cmpP(PO.D, x => x.pv)(a, b) || a.v[2] - b.v[2]);
     const fl = (k, c, t) => `<button class="fl ${ds.fk === k ? 'on' : ''}" data-fk="${k}"><b class="${c}">${num(cnt(k))}</b> ${t}</button>`, tile = (t, h) => `<div class="v"><small>${t}</small>${h}</div>`;
     return `<div class="st6">${tile('Lead, last 5 days', fl('ln', 're', 'not visited') + fl('lv', 'gn', 'visited'))}${tile('Target, last 5 days', fl('tn', 're', 'not visited') + fl('tv', 'gn', 'visited'))}${tile('3+ teams', fl('mt', '', 'dealers'))}${tile('Other dealers visited', fl('ot', '', 'dealers'))}</div>`
       + `<div class="pbc">${sBox()}<span>${q9 ? found(L.length, L.length === 1 ? 'dealer' : 'dealers') : ds.fk ? `${NAME[ds.fk]}: ${L.length}<button data-fk="${ds.fk}">Show all</button>` : pl(L.length, 'dealer')}</span></div><div class="pl2"><div class="pr3 D hd"><span></span><span>Dealer</span><span>Lead team</span><span class="r">Total visits</span><span class="r">Days ago</span></div>`
@@ -835,7 +835,7 @@ const NX = (() => {
   }
   function pCalD(K) {
     const al = K.split('|')[1] === 'All', X = {}; for (const x of V) if (!x.j && x.t.startsWith(day)) (X[x.k] = X[x.k] || []).push(x);
-    const q9 = cQ(), A = q9 ? hitD(q9).filter(k => !oldC(k) || X[k]) : Object.keys(DR).filter(k => cf ? k === cf.k : (al ? listed(k) : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K))) || (wOn() && went(k))).filter(k => (cf || okF(k)) && (!oldC(k) || X[k])), L = A.filter(k => X[k]).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
+    const q9 = cQ(), A = q9 ? hitD(q9).filter(k => !oldC(k)) : Object.keys(DR).filter(k => cf ? k === cf.k : (al ? listed(k) : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K))) || (wOn() && went(k))).filter(k => (cf || okF(k)) && !oldC(k)), L = A.filter(k => X[k]).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
     return `<div class="lg2"><span><i class="k L"></i>Lead team</span><span><i class="k T"></i>Target team</span><span><i class="k O"></i>Other team</span></div><div class="pgp">${L.length} of ${pl(A.length, 'dealer')} visited</div>${L.map(k => `<div class="pdy"><b>${gn(k)}</b>${X[k].map(x => pEv(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</div>`).join('')}`;
   }
   const pDraw = () => (lvv() ? lvDraw(KEY) : vw === 'C' ? (cf ? `<div class="pbc"><span>${esc(cf.n)}</span><button data-ca="1">${allN()}</button></div>` : '') + (cf || cp ? '' : `<div class="pbc">${sBox()}${cQ() && tb === 'S' ? `<span>${found(hitS(cQ()).length, 'sales')}</span>` : ''}</div>`) + (tb === 'S' ? pCalS(KEY) : pCalD(KEY)) : tb === 'S' ? pSales(KEY) : pDealers(KEY));
@@ -877,7 +877,7 @@ const NX = (() => {
   function initKey() { const l = String(D.scope || ''), ro = D.all ? 'H|All|All' : /^Section /.test(l) ? `M|${l.slice(8)}|All` : `S|${l.slice(5, 6)}|${l.slice(5)}`; if (!KEY || KEY[0] !== ro[0]) KEY = ro; }
   const inScope = (t, K) => { const [, s, m] = K.split('|'); return s === 'All' || (m === 'All' ? t[0] === s : t === m); };
   const myTeams = () => [...new Set(D.people.map(tOf).filter(isT))].sort();
-  // 新車一個展間一列：沒去過的展間也列出來；舊代號（old code）只在期間內有拜訪時才列，不算有沒有去
+  // 新車一個展間一列：沒去過的展間也列出來；舊代號（old code）Dealers 頁不列（Sean 12-30），Live、Sales 照舊
   const oldC = k => DR[k][5] === 'o', listed = k => 'ABC'.includes(DR[k][1]) || DR[k][4].length || DR[k][5] === 's';
   // ----- Dealers 的 Product 篩選：New 可再勾品牌（可複選）。舊代號列在公司賣的每個品牌底下 -----
   let prd = '', brs = new Set(), bmo = false;
@@ -992,8 +992,8 @@ const NX = (() => {
     return { LD, ts, al, me, r, us, one: (k, t) => side(k, x => x === t, r).ago };
   }
   function dealerRows(X, ks) {   // ks：搜尋找到的車商（不看篩選）
-    const { LD, ts, al, me, us, r, one } = X, base = Object.keys(DR).filter(k => (al ? listed(k) : ts.has(DR[k][3]) || DR[k][4].some(t => ts.has(t)))).filter(k => !oldC(k) || (VS[k] || []).some(x => inR(x.t, r))), bs = new Set(base);
-    const ot = Object.keys(VS).filter(k => !bs.has(k) && VS[k].some(x => inR(x.t, r) && (al || us.has(P[x.e][1]))));
+    const { LD, ts, al, me, us, r, one } = X, base = Object.keys(DR).filter(k => (al ? listed(k) : ts.has(DR[k][3]) || DR[k][4].some(t => ts.has(t)))).filter(k => !oldC(k)), bs = new Set(base);
+    const ot = Object.keys(VS).filter(k => !bs.has(k) && DR[k] && !oldC(k) && VS[k].some(x => inR(x.t, r) && (al || us.has(P[x.e][1]))));
     const mk = (k, o) => {
       const d = DR[k], l = d[3], T = d[4], od = oldC(k), A = (l ? [l] : []).concat(T), hot = {}; A.forEach(t => { if (LD.has(t) && !od) hot[t] = late(one(k, t)); });
       const ql = me ? side(k, t => us.has(t), r) : LD.has(l) ? side(k, t => t === l, r) : null, qt = me ? undefined : T.length ? side(k, t => T.includes(t), r) : null, qo = me ? side(k, t => !us.has(t), r) : side(k, t => t !== l && !T.includes(t), r);
@@ -1009,7 +1009,7 @@ const NX = (() => {
   const VH = (o, i, c) => th('Visits', i, o, 0, c) + th('Last visit', i + 1, o, 0) + th('Days ago', i + 2, o, 0);
   function dealerList(K) {
     const X = dealerCtx(K), { me, ts, LD } = X, all = dealerRows(X), cnt = f => all.filter(x => x.f.includes(f)).length, o = ds, q9 = sq();
-    const L = (q9 ? dealerRows(X, hitD(q9)) : all.filter(x => (ds.fk ? x.f.includes(ds.fk) : !x.o || wOn()))).sort((a, b) => { const p = a.v[o.c], q = b.v[o.c]; if (p === null || q === null) return (p === null) - (q === null) || a.v[2] - b.v[2]; return (p < q ? -1 : p > q ? 1 : 0) * (o.a ? 1 : -1) || a.v[2] - b.v[2]; });
+    const L = (q9 ? dealerRows(X, hitD(q9).filter(k => !oldC(k))) : all.filter(x => (ds.fk ? x.f.includes(ds.fk) : !x.o || wOn()))).sort((a, b) => { const p = a.v[o.c], q = b.v[o.c]; if (p === null || q === null) return (p === null) - (q === null) || a.v[2] - b.v[2]; return (p < q ? -1 : p > q ? 1 : 0) * (o.a ? 1 : -1) || a.v[2] - b.v[2]; });
     const M = q9 ? L.slice(0, CAP) : L; if (ds.open && !M.some(x => x.k === ds.open)) ds.open = ''; const cur = ds.open || (M[0] || { k: '' }).k; setP(cur);   // 沒點時右邊先放第一家
     const fl = (k, c, t) => `<button class="fl ${ds.fk === k ? 'on' : ''}" data-fk="${k}" aria-pressed="${ds.fk === k}"><b class="${c}">${num(cnt(k))}</b> ${t}</button>`, bar = (a, b) => `<div class="pb"${a + b ? '' : ' style="visibility:hidden"'}><i style="width:${100 * a / (a + b || 1)}%"></i><i></i></div>`;
     const cards = `<div class="st6"><div class="v"><small>Lead dealers, last 5 days</small>${fl('ln', 're', 'not visited')}${fl('lv', 'gn', 'visited')}${bar(cnt('ln'), cnt('lv'))}</div><div class="v"><small>Target dealers, last 5 days</small>${fl('tn', 're', 'not visited')}${fl('tv', 'gn', 'visited')}${bar(cnt('tn'), cnt('tv'))}</div><div class="v"><small>3+ teams</small>${fl('mt', '', 'dealers')}</div><div class="v"><small>Other dealers visited, ${perL()}</small>${fl('ot', '', 'dealers')}</div></div>`;
@@ -1087,7 +1087,7 @@ const NX = (() => {
   }
   function calDealers(K) {
     const DS = DOW.map((_, i) => addD(week, i)), al = K.split('|')[1] === 'All', X = {}, now = NOW(); for (const x of V) { const d = x.t.slice(0, 10); if (!x.j && d >= DS[0] && d <= DS[6]) (X[x.k + d] = X[x.k + d] || []).push(x); }
-    const q9 = cQ(), F9 = q9 ? hitD(q9).filter(k => !oldC(k) || DS.some(d => X[k + d])) : null, L = F9 ? F9.slice(0, CAP) : Object.keys(DR).filter(k => cf ? k === cf.k : (al ? listed(k) : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K))) || (wOn() && went(k))).filter(k => (cf || okF(k)) && (!oldC(k) || DS.some(d => X[k + d]))).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
+    const q9 = cQ(), F9 = q9 ? hitD(q9).filter(k => !oldC(k)) : null, L = F9 ? F9.slice(0, CAP) : Object.keys(DR).filter(k => cf ? k === cf.k : (al ? listed(k) : (isT(DR[k][3]) && inScope(DR[k][3], K)) || DR[k][4].some(t => inScope(t, K))) || (wOn() && went(k))).filter(k => (cf || okF(k)) && !oldC(k)).sort((a, b) => 'ABCN'.indexOf(DR[a][1]) - 'ABCN'.indexOf(DR[b][1]) || (DR[a][0].toUpperCase() < DR[b][0].toUpperCase() ? -1 : 1));
     return cfBar() + bar() + `<table class="cal">${cols([320, ...DS.map(() => 0)])}${calHead(`<th>${F9 ? found(F9.length, F9.length === 1 ? 'dealer' : 'dealers') : pl(L.length, 'dealer')}</th>`, DS)}<tbody>${L.map(k => `<tr class="dr"><td class="nm"><span class="sk">${gn(k)}</span></td>${DS.map(d => `<td class="bl ${d === now ? 'tdy' : ''}">${(X[k + d] || []).map(x => ev(x, role(k, P[x.e][1]), `<u>${esc(P[x.e][1])}</u><span>${esc(P[x.e][0])}</span>`)).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 
