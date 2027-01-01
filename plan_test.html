@@ -13,8 +13,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .top{background:#13294B;color:#fff;padding:16px;border-bottom:4px solid #D4BE84;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
 .top button{background:none;border:0;color:#fff;font-size:28px;line-height:1;width:32px;padding:0}.top b{display:block;font-size:18px}.top small{color:#E0CC95;font-size:13px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;margin:10px 8px;padding:6px;border-radius:12px}
-.tabs button,.days button{height:44px;border:0;border-radius:9px;background:#fff;font-weight:700;font-size:15px}.tabs .on{background:#13294B;color:#fff}
-.days{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 8px 10px}.days button{border:1px solid #C3CBD8;font-size:14px}.days .on{background:#E3EBFB;border-color:#2F66F0;color:#1D4ED8}
+.tabs button{height:44px;border:0;border-radius:9px;background:#fff;font-weight:700;font-size:15px}.tabs .on{background:#13294B;color:#fff}
+.days{margin:0 8px 10px;text-align:center;font-weight:700;font-size:14px;color:#1D4ED8}
 .card{background:#fff;border-radius:12px;margin:0 8px 10px;overflow:hidden}.ct{background:#13294B;color:#fff;min-height:48px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}.in{padding:10px 12px}
 .it{border:1px solid #DFE4EC;border-radius:10px;padding:9px 11px;margin-bottom:8px}.l1{display:flex;align-items:center;justify-content:space-between}.tag{font-size:12.5px;font-weight:700;border-radius:6px;padding:3px 8px;background:#E3EBFB;color:#1D4ED8}.tag.n{background:#EEF1F6;color:#5E6878}.dl{font-size:15px;font-weight:700;margin-top:6px;overflow-wrap:anywhere}
 .l3{display:flex;align-items:center;gap:6px;margin-top:7px}.l3 small{margin-right:auto;color:#5E6878;font-size:12px}.b{border:1px solid #C3CBD8;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:700;background:#fff}.b.g{background:#0B7A3B;border-color:#0B7A3B;color:#fff}
@@ -64,7 +64,7 @@ const t12 = t => { const h = +t.slice(0, 2); return ((h + 11) % 12 + 1) + ':' + 
 
 // D＝後台資料；S＝手機上還沒送的草稿（cases、各天拜訪、按過但還沒傳到的 Submitted／Removed）
 let D = null, S = null, ALL = [];
-let view = 'main', tab = 'cases', day = 0, q = '', form = null, manual = null, sheet = null, err = '', busy = false, editing = {};
+let view = 'main', tab = 'cases', q = '', form = null, manual = null, sheet = null, err = '', busy = false, editing = {};
 
 async function api(action, body) {
   const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, initData }, body || {})) });
@@ -72,7 +72,7 @@ async function api(action, body) {
   return res.json();
 }
 const save = () => store.set('draft', S);
-const date = () => D.days[day];
+const date = () => D.days[0];   // 只排當天（01-02 Sean）
 const plan = () => S.plans[date()] || (S.plans[date()] = { visits: [], noVisit: false, dirty: false });
 const pendingCases = () => S.cases;
 const ready = () => plan().noVisit || plan().visits.length > 0;
@@ -163,7 +163,7 @@ function casesView() {
 }
 function visitsView() {
   const p = plan(), d = date(), srv = D.plans[d] || {};
-  let h = '<div class="days">' + D.days.map((x, i) => '<button data-a="day" data-v="' + i + '" class="' + (i === day ? 'on' : '') + '">' + (i ? 'Next' : 'Today') + ' · ' + dlong(x) + '</button>').join('') + '</div>';
+  let h = '<div class="days"><div>Today · ' + dlong(d) + '</div></div>';
   if (srv.sentAt && !p.dirty && !editing[d]) {
     return h + (isSent() ? sentNote() : '') + '<div class="card"><div class="ct">Your visit plan</div><div class="in">' +
       (p.noVisit ? '<div class="dr"><span class="nm"><b>No visit</b></span></div>' : p.visits.map(v => '<div class="dr"><b style="width:76px">' + t12(v.time) + '</b><span class="nm"><b>' + esc(v.name) + '</b>' + (v.type === 'Customer' ? '' : '<small>' + (v.code === 'MANUAL' ? 'New dealer' : 'Dealer') + '</small>') + '</span></div>').join('')) +
@@ -258,7 +258,6 @@ document.addEventListener('click', e => {
     else if (manual) manual = null;
     else { location.href = 'portal_test.html' + location.hash; return; }
   } else if (a === 'tab') { tab = v; q = ''; manual = null; err = ''; }
-  else if (a === 'day') { day = +v; q = ''; manual = null; }
   else if (a === 'new') { view = 'add'; form = { isNew: true, id: newId(), product: '', amount: 0, code: '', name: '' }; q = ''; manual = null; window.scrollTo(0, 0); }
   else if (a === 'edit') { const c = S.cases.find(x => x.id === b.dataset.id); view = 'add'; form = Object.assign({ isNew: false }, c); q = ''; manual = null; window.scrollTo(0, 0); }
   else if (a === 'drop') {
@@ -292,7 +291,7 @@ document.addEventListener('click', e => {
     const p = plan();
     if (p.noVisit) { p.noVisit = false; p.dirty = true; save(); }
     else sheet = { done: () => { p.visits = []; p.noVisit = true; p.dirty = true; save(); },
-      html: () => "<b>Clear this day's visits?</b><div class=\"lab\">" + (day ? 'Next' : 'Today') + ' · ' + dshort(date()) + '. Your cases to submit stay.</div><div class="two"><button data-a="close">Cancel</button><button class="dark" data-a="yes">Yes, clear</button></div>' };
+      html: () => "<b>Clear this day's visits?</b><div class=\"lab\">" + 'Today · ' + dshort(date()) + '. Your cases to submit stay.</div><div class="two"><button data-a="close">Cancel</button><button class="dark" data-a="yes">Yes, clear</button></div>' };
   }
   else if (a === 'change') editing[date()] = true;
   else if (a === 'time') { sheet.done(v); sheet = null; }
