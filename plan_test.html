@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Today's plan (TEST)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F1F3F7;color:#13294B;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+#root{max-width:560px;margin:0 auto;padding-bottom:96px}
+.top{background:#13294B;color:#fff;padding:16px;border-bottom:4px solid #D4BE84;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top button{background:none;border:0;color:#fff;font-size:28px;line-height:1;width:32px;padding:0}.top b{display:block;font-size:18px}.top small{color:#E0CC95;font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;margin:10px 8px;padding:6px;border-radius:12px}
+.tabs button,.days button{height:44px;border:0;border-radius:9px;background:#fff;font-weight:700;font-size:15px}.tabs .on{background:#13294B;color:#fff}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 8px 10px}.days button{border:1px solid #C3CBD8;font-size:14px}.days .on{background:#E3EBFB;border-color:#2F66F0;color:#1D4ED8}
+.card{background:#fff;border-radius:12px;margin:0 8px 10px;overflow:hidden}.ct{background:#13294B;color:#fff;min-height:48px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}.in{padding:10px 12px}
+.it{border:1px solid #DFE4EC;border-radius:10px;padding:9px 11px;margin-bottom:8px}.l1{display:flex;align-items:center;justify-content:space-between}.tag{font-size:12.5px;font-weight:700;border-radius:6px;padding:3px 8px;background:#E3EBFB;color:#1D4ED8}.tag.n{background:#EEF1F6;color:#5E6878}.dl{font-size:15px;font-weight:700;margin-top:6px;overflow-wrap:anywhere}
+.l3{display:flex;align-items:center;gap:6px;margin-top:7px}.l3 small{margin-right:auto;color:#5E6878;font-size:12px}.b{border:1px solid #C3CBD8;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:700;background:#fff}.b.g{background:#0B7A3B;border-color:#0B7A3B;color:#fff}
+.add{display:block;width:100%;border:1.5px dashed #8A97AC;background:none;border-radius:10px;height:46px;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #D5DBE5;z-index:4}.bar div{max-width:560px;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;font-size:14px;font-weight:700;gap:10px}.bar span{flex:1}
+.send{background:#D4BE84;border:0;border-radius:10px;padding:14px 38px;font-weight:700;font-size:16px}.send:disabled{background:#D9DEE7;color:#5B6473}
+.lab{font-weight:700;font-size:13px;color:#5E6878;margin:12px 2px 6px}.chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}.chips button{height:42px;border:1px solid #C3CBD8;border-radius:9px;background:#fff;font-weight:700;font-size:14px}.chips .on{background:#13294B;color:#fff;border-color:#13294B}
+.inp{width:100%;height:46px;border-radius:9px;background:#F1F3F7;border:2px solid transparent;padding:0 12px;font-size:16px}.inp:focus{background:#fff;border-color:#2F66F0;outline:0}
+.dr{display:flex;align-items:center;gap:8px;min-height:50px;width:100%;border:0;border-top:1px solid #E3E7ED;background:none;padding:5px 6px;text-align:left}.dr .nm{flex:1;overflow-wrap:anywhere}.dr b{display:block;font-size:14.5px}.dr small{font-size:12px;color:#5E6878}
+.sel{background:#EAF0F8;border-radius:9px;border-top:0;margin-bottom:6px}.pl{width:32px;height:32px;flex:none;border:1px solid #C3CBD8;border-radius:9px;display:grid;place-items:center;font-size:21px}
+.tm{background:#13294B;color:#fff;border:0;border-radius:9px;padding:8px 10px;font-weight:700;font-size:14px;flex:none}.x{background:none;border:0;font-size:22px;color:#5E6878;padding:4px 6px}
+.rv{background:#B42318;color:#fff;border-radius:5px;padding:1px 5px;font-size:11px;font-weight:700;margin-right:4px}.ms{background:#C2560C}
+.nv{background:#fff;color:#13294B;border:0;border-radius:9px;padding:8px 14px;font-size:14px;font-weight:700}.nv.on{background:#D4BE84}
+.link{display:block;width:100%;min-height:46px;border:0;border-top:1px solid #E3E7EE;background:none;font-weight:700}
+.ok{margin:0 8px 10px;background:#E3F4E9;color:#1F6E3A;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700}
+.err{margin:0 8px 10px;background:#B42318;color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.sand{display:block;width:calc(100% - 16px);margin:0 8px;height:48px;border:0;border-radius:10px;background:#F1E8CF;color:#4A3D17;font-weight:700}
+.row2{display:grid;grid-template-columns:1fr auto;gap:8px}.dark{background:#13294B;color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:700;height:46px}
+.dim{position:fixed;inset:0;background:rgba(15,25,45,.55);z-index:10}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:#fff;border-radius:16px 16px 0 0;padding:16px;z-index:11;max-height:85vh;overflow:auto}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.times button{height:38px;border:1px solid #C3CBD8;border-radius:9px;background:#fff;font-weight:700;font-size:14px}.times .on{background:#13294B;color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two button{height:44px;border:0;border-radius:10px;font-weight:700;background:#EEF0F4}.two .dark{background:#13294B}
+.mid{text-align:center;padding:40px 16px;color:#5E6878}
+</style>
+</head>
+<body>
+<div id="root"><div class="mid">Loading…</div></div>
+<script>
+(() => {
+const API_URL = 'https://script.google.com/macros/s/AKfycbx0fJa9j0Oi5UEFMh7y_bWrK1bncsc4UiQ4YLtZcGYD5dAF-04nn5KyqWZza0CCIEz5Yg/exec';   // 測試版後台
+const tg = window.Telegram && window.Telegram.WebApp;
+const initData = tg ? tg.initData : '';
+const UID = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || 'x';
+const PRODUCTS = ['NPC', 'NCV', 'UPC 2015+', 'Older UPC', 'UCV 2010+', 'Older UCV', 'Refinance', 'TukTuk'];
+const TARGET = ['NPC', 'NCV', 'UPC 2015+', 'UCV 2010+'];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const TIMES = []; for (let m = 510; m <= 1110; m += 30) if (m !== 750) TIMES.push(String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
+const root = document.getElementById('root');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k) { try { return JSON.parse(localStorage.getItem('dp_' + k + '_' + UID)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('dp_' + k + '_' + UID, JSON.stringify(v)); } catch (e) {} } };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+const money = n => 'USD ' + Number(n).toLocaleString('en-US');
+const dayObj = ymd => { const p = ymd.split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2])); };
+const dshort = ymd => { const d = dayObj(ymd); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
+const dlong = ymd => dshort(ymd) + ' (' + WD[dayObj(ymd).getUTCDay()] + ')';
+const t12 = t => { const h = +t.slice(0, 2); return ((h + 11) % 12 + 1) + ':' + t.slice(3) + ' ' + (h < 12 ? 'AM' : 'PM'); };
+
+// D＝後台資料；S＝手機上還沒送的草稿（cases、各天拜訪、按過但還沒傳到的 Submitted／Removed）
+let D = null, S = null, ALL = [];
+let view = 'main', tab = 'cases', day = 0, q = '', form = null, manual = null, sheet = null, err = '', busy = false, editing = {};
+
+async function api(action, body) {
+  const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, initData }, body || {})) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+const save = () => store.set('draft', S);
+const date = () => D.days[day];
+const plan = () => S.plans[date()] || (S.plans[date()] = { visits: [], noVisit: false, dirty: false });
+const pendingCases = () => S.cases;
+const ready = () => plan().noVisit || plan().visits.length > 0;
+
+// 伺服器資料＋手機草稿合併：改過還沒送的（dirty）用手機的，其他用伺服器的
+function merge(server) {
+  const old = store.get('draft') || { cases: [], plans: {}, queue: [] };
+  const queued = {}; (old.queue || []).forEach(x => { queued[x.item.id] = 1; });
+  const local = {}; old.cases.forEach(c => { local[c.id] = c; });
+  const cases = server.cases.filter(c => !queued[c.id]).map(c => local[c.id] && local[c.id].dirty ? local[c.id] : c);
+  old.cases.forEach(c => { if (c.dirty && !queued[c.id] && !cases.some(x => x.id === c.id)) cases.push(c); });
+  const plans = {};
+  server.days.forEach(d => {
+    const o = old.plans[d], s = server.plans[d];
+    plans[d] = o && o.dirty ? o : { visits: s.visits, noVisit: s.noVisit, dirty: false };
+  });
+  return { cases: cases, plans: plans, queue: old.queue || [] };
+}
+
+async function load() {
+  if (tg) { tg.ready(); tg.expand(); }
+  if (!initData) { root.innerHTML = '<div class="mid">Please open this page from Telegram</div>'; return; }
+  const c = store.get('load'), d = store.get('draft');
+  if (c && d) { D = c; S = d; if (D.days.every(x => S.plans[x])) render(); }
+  try {
+    const r = await api('dp_load');
+    if (!r.ok) { root.innerHTML = '<div class="mid">' + esc(r.message || 'Something went wrong.') + '</div>'; D = null; return; }
+    D = r; S = merge(r); store.set('load', r); save(); render(); flush(); dealers();
+  } catch (e) {
+    if (!D) root.innerHTML = '<div class="mid">No connection. Please close and open again.</div>';
+    else { err = 'No connection. Showing what is saved on this phone.'; render(); }
+  }
+}
+// 全部車商名單（和打卡頁同一支 dealers），搜尋用
+async function dealers() {
+  const c = store.get('all');
+  if (c) ALL = c.d;
+  try { const r = await api('dealers', { ver: c ? c.ver : '' }); if (r.ok && !r.same && r.dealers) { ALL = r.dealers.map(x => [x[0], x[1], x[6] || '']); store.set('all', { ver: r.ver, d: ALL }); } } catch (e) {}
+}
+// Submitted／Removed 先記在手機，再傳；沒網路下次開頁面再傳
+let flushing = null;
+function flush() {
+  if (flushing) return flushing;
+  flushing = (async () => {
+    while (S.queue.length) {
+      const x = S.queue[0];
+      try { const r = await api('dp_item', x); if (!r.ok && r.error === 'busy') break; } catch (e) { break; }
+      S.queue.shift(); save();
+    }
+    flushing = null;
+  })();
+  return flushing;
+}
+
+// ===== 畫面 =====
+function head(title) { return '<div class="top"><button data-a="back" aria-label="Back">‹</button><div><b>' + title + '</b><small>' + esc([D.me.name, D.me.empId, D.me.team].filter(Boolean).join(' · ')) + '</small></div></div>'; }
+function bar(text, btn) { return '<div class="bar"><div><span>' + text + '</span>' + btn + '</div></div>'; }
+function render() {
+  const y = window.scrollY, f = document.activeElement && document.activeElement.id;
+  root.innerHTML = view === 'add' ? addView() : mainView();
+  if (sheet) root.insertAdjacentHTML('beforeend', '<div class="dim" data-a="close"></div><div class="sheet">' + sheet.html() + '</div>');
+  window.scrollTo(0, y);
+  if (f) { const el = document.getElementById(f); if (el) { el.focus(); if (el.type === 'text') el.setSelectionRange(el.value.length, el.value.length); } }
+}
+function mainView() {
+  const p = plan(), cases = pendingCases(), n = p.visits.length;
+  const count = cases.length + (cases.length === 1 ? ' case' : ' cases');
+  const foot = count + ' · ' + (p.noVisit ? 'No visit' : n + (n === 1 ? ' visit' : ' visits'));
+  return head("Today's plan") +
+    '<div class="tabs"><button data-a="tab" data-v="cases" class="' + (tab === 'cases' ? 'on' : '') + '">Plan to submit</button><button data-a="tab" data-v="visits" class="' + (tab === 'visits' ? 'on' : '') + '">Visit plan</button></div>' +
+    (err ? '<div class="err">' + esc(err) + '</div>' : '') +
+    (tab === 'cases' ? casesView() : visitsView()) +
+    bar(foot, '<button class="send" data-a="send"' + (ready() && !busy ? '' : ' disabled') + '>' + (busy ? 'Sending…' : 'Send plan') + '</button>');
+}
+function casesView() {
+  const cases = pendingCases(), total = cases.reduce((s, c) => s + c.amount, 0), today = D.days[0];
+  return '<div class="card"><div class="ct"><span>Cases to submit</span><span>' + cases.length + (cases.length === 1 ? ' case' : ' cases') + ' · ' + money(total) + '</span></div><div class="in">' +
+    cases.map(c => '<div class="it"><div class="l1"><span class="tag' + (TARGET.indexOf(c.product) < 0 ? ' n' : '') + '">' + esc(c.product) + '</span><b>' + money(c.amount) + '</b></div><div class="dl">' + esc(c.name) + '</div><div class="l3"><small>' +
+      (!c.added || c.added === today ? 'Added today' : 'Added ' + dshort(c.added) + ' · not submitted yet') + (c.dirty ? ' · not sent' : '') +
+      '</small><button class="b" data-a="edit" data-id="' + c.id + '">Edit</button><button class="b" data-a="drop" data-s="Removed" data-id="' + c.id + '">Remove</button><button class="b g" data-a="drop" data-s="Submitted" data-id="' + c.id + '">Submitted</button></div></div>').join('') +
+    '<button class="add" data-a="new">+ Add case</button></div></div>';
+}
+function visitsView() {
+  const p = plan(), d = date(), srv = D.plans[d] || {};
+  let h = '<div class="days">' + D.days.map((x, i) => '<button data-a="day" data-v="' + i + '" class="' + (i === day ? 'on' : '') + '">' + (i ? 'Next' : 'Today') + ' · ' + dlong(x) + '</button>').join('') + '</div>';
+  if (srv.sentAt && !p.dirty && !editing[d]) {
+    return h + '<div class="ok">✓ Sent ' + t12(srv.sentAt.slice(11, 16)) + '. (TEST: not posted to the group yet.)</div><div class="card"><div class="ct">Your visit plan</div><div class="in">' +
+      (p.noVisit ? '<div class="dr"><span class="nm"><b>No visit</b></span></div>' : p.visits.map(v => '<div class="dr"><b style="width:76px">' + t12(v.time) + '</b><span class="nm"><b>' + esc(v.name) + '</b>' + (v.type === 'Customer' ? '' : '<small>' + (v.code === 'MANUAL' ? 'New dealer' : 'Dealer') + '</small>') + '</span></div>').join('')) +
+      '</div></div><button class="sand" data-a="change">Change plan</button>';
+  }
+  h += '<div class="card"><div class="ct"><span>Your visit plan</span><button class="nv' + (p.noVisit ? ' on' : '') + '" data-a="novisit">' + (p.noVisit ? '✓ ' : '') + 'No visit</button></div><div class="in">';
+  if (manual && manual.for === 'visit') return h + manualBox() + '</div></div>';
+  h += '<input class="inp" type="text" id="q" placeholder="Search dealers" value="' + esc(q) + '">';
+  h += '<div id="list">' + visitList() + '</div><button class="link" data-a="manual" data-v="visit">Can\'t find it? Enter it yourself</button></div></div>';
+  return h;
+}
+const vkey = x => x.code === 'MANUAL' ? 'M:' + x.name.toLowerCase().replace(/\s+/g, '') : x.code;
+function found(text) {
+  const t = text.toLowerCase().replace(/\s+/g, '');
+  const mine = D.dealers.filter(x => x.name.toLowerCase().replace(/\s+/g, '').indexOf(t) >= 0);
+  const have = {}; mine.forEach(x => { have[x.code] = 1; });
+  return mine.concat(ALL.filter(a => !have[a[0]] && (a[1] + ' ' + a[2]).toLowerCase().replace(/\s+/g, '').indexOf(t) >= 0).slice(0, 30).map(a => ({ code: a[0], name: a[1] })));
+}
+function visitList() {
+  const p = plan(), inPlan = {}; p.visits.forEach(v => { inPlan[vkey(v)] = 1; });
+  let h = '';
+  if (!q && p.visits.length) h += '<div class="lab">In your plan</div>' + p.visits.map((v, i) => '<div class="dr sel"><span class="nm"><b>' + esc(v.name) + '</b>' + (v.type === 'Customer' ? '' : '<small>' + (v.code === 'MANUAL' ? 'New dealer' : 'Dealer') + '</small>') + '</span><button class="tm" data-a="retime" data-i="' + i + '">' + t12(v.time) + '</button><button class="x" data-a="unvisit" data-i="' + i + '" aria-label="Remove">×</button></div>').join('');
+  if (!q) h += '<button class="dr" data-a="pick" data-code="CUSTOMER" data-name="Customer visit"><span class="nm"><b>Customer visit</b></span><span class="pl">+</span></button>';
+  let list;
+  if (q) list = found(q);
+  else {
+    // 昨天排了沒去 → Revisit 到期 → 其他最久沒去的在前
+    const rank = x => x.missed ? 0 : x.revisit ? 1 : 2;
+    list = D.dealers.slice().sort((a, b) => rank(a) - rank(b) || String(a.last).localeCompare(String(b.last)));
+    if (list.length) h += '<div class="lab">Your dealers · longest not visited first</div>';
+  }
+  h += list.filter(x => !inPlan[vkey(x)]).map(x => '<button class="dr" data-a="pick" data-code="' + esc(x.code) + '" data-name="' + esc(x.name) + '"><span class="nm"><b>' + esc(x.name) + '</b><small>' +
+    (x.missed ? '<span class="rv ms">Not visited</span>' : '') + (x.revisit ? '<span class="rv">Revisit</span>' : '') + (x.last ? 'Last visit ' + dshort(x.last) + ' · ' + x.ago + (x.ago === 1 ? ' day ago' : ' days ago') : '') + '</small></span><span class="pl">+</span></button>').join('');
+  return h;
+}
+function manualBox() {
+  return '<div style="display:flex;justify-content:space-between;align-items:center"><b>Dealer *</b><button class="b" data-a="mcancel">Cancel</button></div><div class="lab">Dealer or garage name</div><div class="row2"><input class="inp" type="text" id="mn" maxlength="80" value="' + esc(manual.name) + '"><button class="dark" data-a="mok">Confirm</button></div>';
+}
+function addView() {
+  let dl;
+  if (manual && manual.for === 'case') dl = manualBox();
+  else if (form.code === 'MANUAL') dl = '<div style="display:flex;justify-content:space-between;align-items:center"><b>Dealer *</b><button class="b" data-a="mchange">Change</button></div><div style="color:#1F6E3A;font-weight:700;font-size:13px;margin:8px 0">✓ You added a new dealer</div><div class="dark" style="display:flex;align-items:center;min-height:46px">New: ' + esc(form.name) + '</div>';
+  else dl = '<div class="lab">Dealer</div><input class="inp" type="text" id="q" placeholder="Search dealers" value="' + esc(q) + '"><div id="list">' + caseList() + '</div><button class="link" data-a="manual" data-v="case">Can\'t find it? Enter it yourself</button>';
+  return head(form.isNew ? 'Add case' : 'Edit case') + '<div class="card" style="margin-top:10px"><div class="in"><div class="lab" style="margin-top:0">Product</div><div class="chips">' +
+    PRODUCTS.map(p => '<button data-a="prod" data-v="' + p + '" class="' + (form.product === p ? 'on' : '') + '">' + p + '</button>').join('') +
+    '</div><div class="lab">Amount (USD)</div><input class="inp" type="text" inputmode="numeric" id="amt" value="' + (form.amount ? Number(form.amount).toLocaleString('en-US') : '') + '">' + dl + '</div></div>' +
+    bar('', '<button class="send" id="addbtn" data-a="addok"' + (formOk() ? '' : ' disabled') + '>' + (form.isNew ? 'Add to list' : 'Save') + '</button>');
+}
+const formOk = () => !!(form.product && form.amount > 0 && form.amount <= 10000000 && form.code);
+function caseList() {
+  const row = (code, name) => { const on = form.code === code; return '<button class="dr' + (on ? ' sel' : '') + '" data-a="dealer" data-code="' + esc(code) + '" data-name="' + esc(name) + '"><span class="nm"><b>' + esc(name) + '</b></span>' + (on ? '<b style="color:#1D4ED8">✓</b>' : '') + '</button>'; };
+  if (q) return found(q).map(x => row(x.code, x.name)).join('');
+  const recent = D.dealers.filter(x => x.last).sort((a, b) => b.last.localeCompare(a.last));
+  const chosen = form.code && form.code !== 'CUSTOMER' && !recent.some(x => x.code === form.code && x.name === form.name) ? row(form.code, form.name) : '';
+  return row('CUSTOMER', 'Direct customer') + chosen + recent.map(x => row(x.code, x.name)).join('');
+}
+function timeSheet(name, current, done) {
+  sheet = { done: done, html: () => '<b>' + esc(name) + '</b><div class="lab" style="margin-top:2px">What time?</div>' +
+    [['Morning', t => t <= '12:00'], ['Afternoon', t => t > '12:00']].map(g => '<div class="lab">' + g[0] + '</div><div class="times">' + TIMES.filter(g[1]).map(t => '<button data-a="time" data-v="' + t + '" class="' + (t === current ? 'on' : '') + '">' + t12(t).slice(0, -3) + '</button>').join('') + '</div>').join('') };
+}
+function addVisit(code, name) {
+  const type = code === 'CUSTOMER' ? 'Customer' : 'Dealer';
+  timeSheet(name, '', t => { const p = plan(); p.visits.push({ time: t, type: type, code: code, name: name }); p.visits.sort((a, b) => a.time.localeCompare(b.time)); p.noVisit = false; p.dirty = true; q = ''; save(); });
+}
+
+// ===== 送出 =====
+async function send() {
+  if (busy || !ready()) return;
+  busy = true; err = ''; render();
+  const d = date(), p = plan(), cases = pendingCases().map(c => Object.assign({}, c));
+  try {
+    await flush();
+    const r = await api('dp_send', { day: d, cases: cases, visits: p.visits, noVisit: p.noVisit });
+    if (!r.ok) err = r.message || 'Something went wrong. Please try again.';
+    else {
+      const queued = {}; S.queue.forEach(x => { queued[x.item.id] = 1; });
+      S.cases = r.cases.filter(c => !queued[c.id]); p.dirty = false; editing[d] = false;
+      D.plans[d] = { sentAt: r.sentAt, visits: p.visits, noVisit: p.noVisit };
+      store.set('load', D); save();
+    }
+  } catch (e) { err = 'No connection. Your plan is saved on this phone. Please tap Send plan again.'; }
+  busy = false; render();
+}
+
+// ===== 按鍵 =====
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b || busy) return;
+  const a = b.dataset.a, v = b.dataset.v;
+  if (a === 'back') {
+    if (view === 'add') { view = 'main'; manual = null; q = ''; }
+    else if (manual) manual = null;
+    else { location.href = 'portal_test.html' + location.hash; return; }
+  } else if (a === 'tab') { tab = v; q = ''; manual = null; err = ''; }
+  else if (a === 'day') { day = +v; q = ''; manual = null; }
+  else if (a === 'new') { view = 'add'; form = { isNew: true, id: newId(), product: '', amount: 0, code: '', name: '' }; q = ''; manual = null; window.scrollTo(0, 0); }
+  else if (a === 'edit') { const c = S.cases.find(x => x.id === b.dataset.id); view = 'add'; form = Object.assign({ isNew: false }, c); q = ''; manual = null; window.scrollTo(0, 0); }
+  else if (a === 'drop') {
+    const i = S.cases.findIndex(x => x.id === b.dataset.id), c = S.cases[i], s = b.dataset.s;
+    const text = s === 'Removed' ? 'Remove this case?' : 'Mark this case as submitted?';
+    sheet = { done: () => { S.cases.splice(S.cases.indexOf(c), 1); S.queue.push({ item: c, status: s }); save(); flush(); },
+      html: () => '<b>' + text + '</b><div class="lab">' + esc(c.product) + ' · ' + money(c.amount) + ' · ' + esc(c.name) + '</div><div class="two"><button data-a="close">Cancel</button><button class="dark" data-a="yes">Yes</button></div>' };
+  }
+  else if (a === 'prod') form.product = v;
+  else if (a === 'dealer') { form.code = b.dataset.code; form.name = b.dataset.name; }
+  else if (a === 'addok') {
+    if (!formOk()) return;
+    const c = { id: form.id, product: form.product, amount: form.amount, code: form.code, name: form.name, added: form.added || D.days[0], dirty: true };
+    const i = S.cases.findIndex(x => x.id === c.id); if (i < 0) S.cases.push(c); else S.cases[i] = c;
+    save(); view = 'main'; q = ''; window.scrollTo(0, 0);
+  }
+  else if (a === 'manual') manual = { for: v, name: q };
+  else if (a === 'mcancel') manual = null;
+  else if (a === 'mchange') { manual = { for: 'case', name: form.name }; form.code = ''; }
+  else if (a === 'mok') {
+    const name = manual.name.trim().replace(/\s+/g, ' '); if (!name) return;
+    if (manual.for === 'case') { form.code = 'MANUAL'; form.name = name; } else addVisit('MANUAL', name);
+    manual = null; q = '';
+  }
+  else if (a === 'pick') addVisit(b.dataset.code, b.dataset.name);
+  else if (a === 'retime') { const p = plan(), x = p.visits[+b.dataset.i]; timeSheet(x.name, x.time, t => { x.time = t; p.visits.sort((m, n) => m.time.localeCompare(n.time)); p.dirty = true; save(); }); }
+  else if (a === 'unvisit') { const p = plan(); p.visits.splice(+b.dataset.i, 1); p.dirty = true; save(); }
+  else if (a === 'novisit') {
+    const p = plan();
+    if (p.noVisit) { p.noVisit = false; p.dirty = true; save(); }
+    else sheet = { done: () => { p.visits = []; p.noVisit = true; p.dirty = true; save(); },
+      html: () => "<b>Clear this day's visits?</b><div class=\"lab\">" + (day ? 'Next' : 'Today') + ' · ' + dshort(date()) + '. Your cases to submit stay.</div><div class="two"><button data-a="close">Cancel</button><button class="dark" data-a="yes">Yes, clear</button></div>' };
+  }
+  else if (a === 'change') editing[date()] = true;
+  else if (a === 'time') { sheet.done(v); sheet = null; }
+  else if (a === 'yes') { sheet.done(); sheet = null; }
+  else if (a === 'close') sheet = null;
+  else if (a === 'send') { send(); return; }
+  render();
+});
+// 打字時只換清單，不整頁重畫
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'q') { q = e.target.value; document.getElementById('list').innerHTML = view === 'add' ? caseList() : visitList(); }
+  else if (id === 'mn') manual.name = e.target.value;
+  else if (id === 'amt') {
+    const n = Number(e.target.value.replace(/\D/g, '').slice(0, 8));
+    form.amount = n; e.target.value = n ? n.toLocaleString('en-US') : '';
+    document.getElementById('addbtn').disabled = !formOk();
+  }
+});
+load();
+})();
+</script>
+</body>
+</html>
