@@ -76,6 +76,10 @@ const date = () => D.days[day];
 const plan = () => S.plans[date()] || (S.plans[date()] = { visits: [], noVisit: false, dirty: false });
 const pendingCases = () => S.cases;
 const ready = () => plan().noVisit || plan().visits.length > 0;
+// 這一天送出過、之後沒再改任何東西
+const sentAt = () => (D.plans[date()] || {}).sentAt || '';
+const isSent = () => !!sentAt() && !plan().dirty && !S.changed[date()] && !S.cases.some(c => c.dirty);
+const casesChanged = () => { D.days.forEach(d => { S.changed[d] = true; }); };
 
 // 伺服器資料＋手機草稿合併：改過還沒送的（dirty）用手機的，其他用伺服器的
 function merge(server) {
@@ -89,14 +93,14 @@ function merge(server) {
     const o = old.plans[d], s = server.plans[d];
     plans[d] = o && o.dirty ? o : { visits: s.visits, noVisit: s.noVisit, dirty: false };
   });
-  return { cases: cases, plans: plans, queue: old.queue || [] };
+  return { cases: cases, plans: plans, queue: old.queue || [], changed: old.changed || {} };
 }
 
 async function load() {
   if (tg) { tg.ready(); tg.expand(); }
   if (!initData) { root.innerHTML = '<div class="mid">Please open this page from Telegram</div>'; return; }
   const c = store.get('load'), d = store.get('draft');
-  if (c && d) { D = c; S = d; if (D.days.every(x => S.plans[x])) render(); }
+  if (c && d) { D = c; S = d; S.changed = S.changed || {}; if (D.days.every(x => S.plans[x])) render(); }
   try {
     const r = await api('dp_load');
     if (!r.ok) { root.innerHTML = '<div class="mid">' + esc(r.message || 'Something went wrong.') + '</div>'; D = null; return; }
@@ -144,9 +148,11 @@ function mainView() {
   return head("Today's plan") +
     '<div class="tabs"><button data-a="tab" data-v="cases" class="' + (tab === 'cases' ? 'on' : '') + '">Plan to submit</button><button data-a="tab" data-v="visits" class="' + (tab === 'visits' ? 'on' : '') + '">Visit plan</button></div>' +
     (err ? '<div class="err">' + esc(err) + '</div>' : '') +
+    (isSent() && tab === 'cases' ? sentNote() : '') +
     (tab === 'cases' ? casesView() : visitsView()) +
-    bar(foot, '<button class="send" data-a="send"' + (ready() && !busy ? '' : ' disabled') + '>' + (busy ? 'Sending…' : 'Send plan') + '</button>');
+    bar(foot, '<button class="send" data-a="send"' + (ready() && !busy && !isSent() ? '' : ' disabled') + '>' + (busy ? 'Sending…' : isSent() ? '✓ Sent' : 'Send plan') + '</button>');
 }
+function sentNote() { return '<div class="ok">✓ Sent ' + t12(sentAt().slice(11, 16)) + '. (TEST: not posted to the group yet.)</div>'; }
 function casesView() {
   const cases = pendingCases(), total = cases.reduce((s, c) => s + c.amount, 0), today = D.days[0];
   return '<div class="card"><div class="ct"><span>Cases to submit</span><span>' + cases.length + (cases.length === 1 ? ' case' : ' cases') + ' · ' + money(total) + '</span></div><div class="in">' +
@@ -159,10 +165,11 @@ function visitsView() {
   const p = plan(), d = date(), srv = D.plans[d] || {};
   let h = '<div class="days">' + D.days.map((x, i) => '<button data-a="day" data-v="' + i + '" class="' + (i === day ? 'on' : '') + '">' + (i ? 'Next' : 'Today') + ' · ' + dlong(x) + '</button>').join('') + '</div>';
   if (srv.sentAt && !p.dirty && !editing[d]) {
-    return h + '<div class="ok">✓ Sent ' + t12(srv.sentAt.slice(11, 16)) + '. (TEST: not posted to the group yet.)</div><div class="card"><div class="ct">Your visit plan</div><div class="in">' +
+    return h + (isSent() ? sentNote() : '') + '<div class="card"><div class="ct">Your visit plan</div><div class="in">' +
       (p.noVisit ? '<div class="dr"><span class="nm"><b>No visit</b></span></div>' : p.visits.map(v => '<div class="dr"><b style="width:76px">' + t12(v.time) + '</b><span class="nm"><b>' + esc(v.name) + '</b>' + (v.type === 'Customer' ? '' : '<small>' + (v.code === 'MANUAL' ? 'New dealer' : 'Dealer') + '</small>') + '</span></div>').join('')) +
       '</div></div><button class="sand" data-a="change">Change plan</button>';
   }
+  if (isSent()) h += sentNote();
   h += '<div class="card"><div class="ct"><span>Your visit plan</span><button class="nv' + (p.noVisit ? ' on' : '') + '" data-a="novisit">' + (p.noVisit ? '✓ ' : '') + 'No visit</button></div><div class="in">';
   if (manual && manual.for === 'visit') return h + manualBox() + '</div></div>';
   h += '<input class="inp" type="text" id="q" placeholder="Search dealers" value="' + esc(q) + '">';
@@ -225,7 +232,7 @@ function addVisit(code, name) {
 
 // ===== 送出 =====
 async function send() {
-  if (busy || !ready()) return;
+  if (busy || !ready() || isSent()) return;
   busy = true; err = ''; render();
   const d = date(), p = plan(), cases = pendingCases().map(c => Object.assign({}, c));
   try {
@@ -234,7 +241,7 @@ async function send() {
     if (!r.ok) err = r.message || 'Something went wrong. Please try again.';
     else {
       const queued = {}; S.queue.forEach(x => { queued[x.item.id] = 1; });
-      S.cases = r.cases.filter(c => !queued[c.id]); p.dirty = false; editing[d] = false;
+      S.cases = r.cases.filter(c => !queued[c.id]); p.dirty = false; editing[d] = false; delete S.changed[d];
       D.plans[d] = { sentAt: r.sentAt, visits: p.visits, noVisit: p.noVisit };
       store.set('load', D); save();
     }
@@ -257,7 +264,7 @@ document.addEventListener('click', e => {
   else if (a === 'drop') {
     const i = S.cases.findIndex(x => x.id === b.dataset.id), c = S.cases[i], s = b.dataset.s;
     const text = s === 'Removed' ? 'Remove this case?' : 'Mark this case as submitted?';
-    sheet = { done: () => { S.cases.splice(S.cases.indexOf(c), 1); S.queue.push({ item: c, status: s }); save(); flush(); },
+    sheet = { done: () => { casesChanged(); S.cases.splice(S.cases.indexOf(c), 1); S.queue.push({ item: c, status: s }); save(); flush(); },
       html: () => '<b>' + text + '</b><div class="lab">' + esc(c.product) + ' · ' + money(c.amount) + ' · ' + esc(c.name) + '</div><div class="two"><button data-a="close">Cancel</button><button class="dark" data-a="yes">Yes</button></div>' };
   }
   else if (a === 'prod') form.product = v;
@@ -265,7 +272,9 @@ document.addEventListener('click', e => {
   else if (a === 'addok') {
     if (!formOk()) return;
     const c = { id: form.id, product: form.product, amount: form.amount, code: form.code, name: form.name, added: form.added || D.days[0], dirty: true };
-    const i = S.cases.findIndex(x => x.id === c.id); if (i < 0) S.cases.push(c); else S.cases[i] = c;
+    const i = S.cases.findIndex(x => x.id === c.id), o = S.cases[i];
+    if (!o) { S.cases.push(c); casesChanged(); }
+    else if (['product', 'amount', 'code', 'name'].some(k => o[k] !== c[k])) { S.cases[i] = c; casesChanged(); }
     save(); view = 'main'; q = ''; window.scrollTo(0, 0);
   }
   else if (a === 'manual') manual = { for: v, name: q };
