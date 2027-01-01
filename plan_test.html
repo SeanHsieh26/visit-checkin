@@ -75,7 +75,9 @@ const save = () => store.set('draft', S);
 const date = () => D.days[0];   // 只排當天（01-02 Sean）
 const plan = () => S.plans[date()] || (S.plans[date()] = { visits: [], noVisit: false, dirty: false });
 const pendingCases = () => S.cases;
-const ready = () => plan().noVisit || plan().visits.length > 0;
+// 任兩筆拜訪至少差 30 分鐘（時段本來就是每半小時，所以＝不能同一時間，01-02 Sean）
+const clash = () => { const v = plan().noVisit ? [] : plan().visits, x = v.find((a, i) => v.findIndex(b => b.time === a.time) !== i); return x ? x.time : ''; };
+const ready = () => plan().noVisit || (plan().visits.length > 0 && !clash());
 // 這一天送出過、之後沒再改任何東西
 const sentAt = () => (D.plans[date()] || {}).sentAt || '';
 const isSent = () => !!sentAt() && !plan().dirty && !S.changed[date()] && !S.cases.some(c => c.dirty);
@@ -148,6 +150,7 @@ function mainView() {
   return head("Today's plan") +
     '<div class="tabs"><button data-a="tab" data-v="cases" class="' + (tab === 'cases' ? 'on' : '') + '">Plan to submit</button><button data-a="tab" data-v="visits" class="' + (tab === 'visits' ? 'on' : '') + '">Visit plan</button></div>' +
     (err ? '<div class="err">' + esc(err) + '</div>' : '') +
+    (clash() ? '<div class="err">Two visits at ' + t12(clash()) + '. Change one of the times before sending.</div>' : '') +
     (isSent() && tab === 'cases' ? sentNote() : '') +
     (tab === 'cases' ? casesView() : visitsView()) +
     bar(foot, '<button class="send" data-a="send"' + (ready() && !busy && !isSent() ? '' : ' disabled') + '>' + (busy ? 'Sending…' : isSent() ? '✓ Sent' : 'Send plan') + '</button>');
@@ -226,10 +229,11 @@ function isPast(t) {
   const n = new Date(Date.now() + 7 * 3600e3).toISOString(), d = n.slice(0, 10);
   return date() < d || (date() === d && t <= n.slice(11, 16));
 }
-function timeSheet(name, current, done) {
-  sheet = { done: done, html: () => '<b>' + esc(name) + '</b><div class="lab" style="margin-top:2px">What time?</div>' +
-    (TIMES.every(isPast) ? '<div class="err">No time left today. The last slot is 6:30 PM.</div>' : '') +
-    [['Morning', t => t <= '12:00'], ['Afternoon', t => t > '12:00']].map(g => '<div class="lab">' + g[0] + '</div><div class="times">' + TIMES.filter(g[1]).map(t => '<button data-a="time" data-v="' + t + '" class="' + (t === current ? 'on' : '') + '"' + (isPast(t) ? ' disabled' : '') + '>' + t12(t).slice(0, -3) + '</button>').join('') + '</div>').join('') };
+function timeSheet(name, current, done, self) {
+  const blocked = t => isPast(t) || plan().visits.some(v => v !== self && v.time === t);
+  sheet = { done: done, blocked: blocked, html: () => '<b>' + esc(name) + '</b><div class="lab" style="margin-top:2px">What time?</div>' +
+    (TIMES.every(blocked) ? '<div class="err">No time left today. The last slot is 6:30 PM.</div>' : '') +
+    [['Morning', t => t <= '12:00'], ['Afternoon', t => t > '12:00']].map(g => '<div class="lab">' + g[0] + '</div><div class="times">' + TIMES.filter(g[1]).map(t => '<button data-a="time" data-v="' + t + '" class="' + (t === current ? 'on' : '') + '"' + (blocked(t) ? ' disabled' : '') + '>' + t12(t).slice(0, -3) + '</button>').join('') + '</div>').join('') };
 }
 function addVisit(code, name) {
   const type = code === 'CUSTOMER' ? 'Customer' : 'Dealer';
@@ -291,7 +295,7 @@ document.addEventListener('click', e => {
     manual = null; q = '';
   }
   else if (a === 'pick') addVisit(b.dataset.code, b.dataset.name);
-  else if (a === 'retime') { const p = plan(), x = p.visits[+b.dataset.i]; timeSheet(x.name, x.time, t => { x.time = t; p.visits.sort((m, n) => m.time.localeCompare(n.time)); p.dirty = true; save(); }); }
+  else if (a === 'retime') { const p = plan(), x = p.visits[+b.dataset.i]; timeSheet(x.name, x.time, t => { x.time = t; p.visits.sort((m, n) => m.time.localeCompare(n.time)); p.dirty = true; save(); }, x); }
   else if (a === 'unvisit') { const p = plan(); p.visits.splice(+b.dataset.i, 1); p.dirty = true; save(); }
   else if (a === 'novisit') {
     const p = plan();
@@ -300,7 +304,7 @@ document.addEventListener('click', e => {
       html: () => "<b>Clear this day's visits?</b><div class=\"lab\">" + 'Today · ' + dshort(date()) + '. Your cases to submit stay.</div><div class="two"><button data-a="close">Cancel</button><button class="dark" data-a="yes">Yes, clear</button></div>' };
   }
   else if (a === 'change') editing[date()] = true;
-  else if (a === 'time') { if (!isPast(v)) { sheet.done(v); sheet = null; } }   // 視窗開著時間過了就不收，重畫變灰
+  else if (a === 'time') { if (!sheet.blocked(v)) { sheet.done(v); sheet = null; } }   // 視窗開著時間過了就不收，重畫變灰
   else if (a === 'yes') { sheet.done(); sheet = null; }
   else if (a === 'close') sheet = null;
   else if (a === 'send') { send(); return; }
