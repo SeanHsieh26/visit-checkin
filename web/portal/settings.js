@@ -12,11 +12,10 @@ window.PORTAL_SETTINGS = {
   // 核准用的後台：正式打卡系統（和手機 Portal 同一個）。這裡按下去就是真的，會通知業務員
   approvalsApi: 'https://script.google.com/macros/s/AKfycbyuLbLpNabFk1ReknBISFofj2sHJfBrY26fcHpUv35qt4h2L3f2Cup45XWXaMQkhPKAiQ/exec',
   firstDay: '2026-12-11',   // 打卡正式開始日
-  startPage: 'home',
+  startPage: 'live',
   idleHours: 3,             // 幾小時沒有操作就自動登出（關掉瀏覽器也會登出）
   pages: [
-    { id: 'home', name: 'Home', where: 'both', view: ['head', 'section', 'supervisor'], ready: true },
-    { id: 'leaders', name: 'Leaders', where: 'both', view: ['head', 'section'], ready: true },
+    // Home、Leaders 先拿掉，以後要放什麼再加回來
     { id: 'sales', name: 'Sales', where: 'both', view: ['head', 'section', 'supervisor'], ready: true },
     { id: 'dealers', name: 'Dealers', where: 'both', view: ['head', 'section', 'supervisor'], ready: true },
     { id: 'live', name: 'Live', where: 'both', view: ['head', 'section', 'supervisor'], ready: true },
