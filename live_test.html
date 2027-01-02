@@ -3027,8 +3027,8 @@ document.addEventListener('click', async e => {
   if (a === 'qrGo') { const u = new URL('web/', location.href).href.split(/[?#]/)[0] + '#go=' + el.dataset.t; try { tg.openLink(u); } catch (x) { window.open(u, '_blank', 'noopener'); } goBack(); return; }
   if (a === 'qrOk') {
     el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; }
-    if (r.ok && /^[0-9a-f]{64}$/.test(r.go || '')) { $('login').innerHTML = `<div class="lg"><h1>Logged in</h1><p>Open Sales Vehicle Portal in your browser. This button works for one minute.</p><button class="btn" data-a="qrGo" data-t="${r.go}">Open Portal in browser</button></div>`; setTimeout(goBack, 55000); return; }
-    $('login').innerHTML = `<div class="lg"><h1>${r.ok ? 'Logged in' : 'Not logged in'}</h1><p>${r.ok ? 'Now go back to the page that showed the number. It opens by itself.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Close</button></div>`; return;
+    if (r.ok && /^[0-9a-f]{64}$/.test(r.go || '')) { $('login').innerHTML = `<div class="lg"><h1>${r.name ? 'Hi ' + esc((/^(Sean|Leo|Ted) /.exec(r.name + ' ') || [0, r.name])[1]) + ',<br>welcome to Portal' : 'Logged in'}</h1><p>Open Sales Vehicle Portal in your browser. This button works for one minute.</p><button class="btn" data-a="qrGo" data-t="${r.go}">Open Portal in browser</button></div>`; setTimeout(goBack, 55000); return; }
+    $('login').innerHTML = `<div class="lg"><h1>${r.ok ? (r.name ? 'Hi ' + esc((/^(Sean|Leo|Ted) /.exec(r.name + ' ') || [0, r.name])[1]) + ',<br>welcome to Portal' : 'Logged in') : 'Not logged in'}</h1><p>${r.ok ? 'Now go back to the page that showed the number. It opens by itself.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Close</button></div>`; return;
   }
   if (a === 'logout') { const s = session; signOut(); if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); return; }
   if (a === 'refresh') return load('all');

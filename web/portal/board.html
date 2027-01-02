@@ -1572,7 +1572,7 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-a]'); if (!el) return; const a = el.dataset.a, k = el.dataset.k;
   if (a === 'qrNew') { qrRound = 0; return showLogin(); }
   if (a === 'qrNo') return start();
-  if (a === 'qrOk') { el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; } $('login').innerHTML = `<div class="lg"><h1>${r.ok ? 'Done' : 'Live board'}</h1><p>${r.ok ? 'Your computer is logged in for 7 days.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Open Live board here</button></div>`; return; }
+  if (a === 'qrOk') { el.disabled = true; let r; try { r = await api('lb_qr_ok', { code: el.dataset.c }); } catch (x) { r = { message: 'No connection. Please try again.' }; } $('login').innerHTML = `<div class="lg"><h1>${r.ok ? (r.name ? 'Hi ' + esc((/^(Sean|Leo|Ted) /.exec(r.name + ' ') || [0, r.name])[1]) + ',<br>welcome to Portal' : 'Done') : 'Live board'}</h1><p>${r.ok ? 'Your computer is logged in for today.' : esc(r.message)}</p><button class="btn" data-a="qrNo">Open Live board here</button></div>`; return; }
   if (a === 'logout') { const s = session; signOut(); if (s) fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lb_logout', session: s }) }).catch(() => {}); return; }
   if (a === 'refresh') return load('all');
   if (a === 'pre') return setRange(k);
