@@ -116,7 +116,7 @@ let page = '', Q = {}, last = null, msgs = ls.get('seen') ? JSON.parse(ls.get('s
 const frames = { board: null, dash: null }, TAB = { live: 'V', dealers: 'D', sales: 'S' }, BACK = { V: 'live', D: 'dealers', S: 'sales' };
 const link = (p, q) => '#' + p + (Object.keys(q || {}).some(k => q[k]) ? '?' + Object.keys(q).filter(k => q[k]).map(k => k + '=' + encodeURIComponent(q[k])).join('&') : '');
 const go = (p, q) => { const h = link(p, q); if (location.hash !== h) location.hash = h; route(); };
-const pages = () => who ? CFG.pages.filter(p => (p.where === 'both' || ENTRY === 'company') && p.view.includes(who.role) && (p.id !== 'approvals' || who.admin !== false)) : [];   // Approvals 只給能核准的帳號看
+const pages = () => who ? CFG.pages.filter(p => (p.where === 'both' || ENTRY === 'company') && p.view.includes(who.role) && (!['approvals', 'messages'].includes(p.id) || who.admin !== false)) : [];   // Approvals、Messages 只給管理帳號看
 
 function route() {
   const was = page;
